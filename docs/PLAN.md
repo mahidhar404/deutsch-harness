@@ -1,126 +1,142 @@
-# Master Architecture & Implementation Plan
+# 6-Phase Master Development Plan (DeutschHarness)
 
-> Status: **Aligned to Mahi's updated vision (`intent/intent.md`, ADR-009).** Implementation of Phase 1+ stays paused until Mahi completes ownership walkthrough & confirms Stage 1 specs.
-
-## 1. North Star & Scope
-
-**Intent check (`intent/intent.md`):**
-- **Core Product:** A frictionless, **GTA-style Character-Arc & Mission Game** for learning real German — German-only conversations with intelligent NPCs who push back, coached live by a **2–3 viewer Live Streamer Chat** side-feed with an honest **Green / Amber / Rose** speaking indicator, an **Invisible Difficulty Thermostat** (Easy → Hard), **Vocabulary, Grammar, Listening, Reading, Writing & Paragraphs** woven natively into mission gameplay and automatically updated from the event log after every completed mission, and a mandatory **Goethe-format Boss Exam Mission every 5 missions** gating progression to the next tier so **100% of Goethe B1** is mastered by campaign completion.
-- **Retention mechanisms strengthened:** Spacing (FSRS-5 feeding due items into mission beats), Retrieval (German-only negotiation + Streamer Chat correction replays + 4-skill mission tasks), Encoding Context (recurring GTA-style character arcs + episodic NPC memory), Desirable Difficulty (Invisible Difficulty Thermostat + directional nudges, zero spoilers).
-- **AI-Native Universal Store:** **ChromaDB** (`data/chroma/`) is the single database for everything (content, characters, missions, B1 syllabus, episodic memory, and strictly append-only learner history/telemetry).
-- **Portfolio / Career Goal:** Every phase doubles as recruiter-ready proof of work across **Agentic Harness Engineering**, **Hybrid RAG**, **Evals**, **Antigravity Hooks**, **Skills**, and **MCP**.
-
-**Explicitly ruled out:**
-- Rigid 60-day calendars, artificial 20-turn counters, or disconnected standalone textbook/exam tabs (all 4 skills live *inside* missions).
-- Bulk transcription of the 110 GB video folder and local LoRA training on this Mac (`ADR-004`).
+> **Status:** Complete 6-phase Staff-Architect roadmap aligned to [intent.md](../intent/intent.md) and [ARCHITECTURE.md](./ARCHITECTURE.md).
+> **Branch:** `experiment` (`main` frozen cleanly at Phase 0 commit `5cbcf6b`). **Zero application code written — awaiting Mahi's explicit green signal before starting Phase 1.**
 
 ---
 
-## 2. Target System Architecture
+## Foundation Complete: Phase 0 (Done on `main`)
+- [x] Packaging & quality gates (`pyproject.toml`, `Makefile` offline `--no-sync`, `uv.lock`, `conftest.py` `isolated_chroma`, `agent/tests/test_boundaries.py`)
+- [x] Local corpus verified (`make smoke`: 10 ChromaDB 768-d collections, 4,938 native `.mp3` clips, Goethe A1–B1 PDFs) + curated open datasets & Piper German voices (~871 MB, 100% gitignored, cataloged in `data/README.md`)
+- [x] 5-Framework Operating Base wired: 15 progressive-disclosure skills, `.agents/hooks.json` (`safety_guard.py` + `verification_gate.py`, Layer 2 verified at `9/10`), Karpathy Phase 1A spec (`docs/specs/phase-1a-store.md`), and `docs/loop_memory/`
 
-```text
-antigravity-instructor/
-├── agent/                  # Pure AI layer (NEVER imports backend/ or evals/)
-│   ├── models.py           # ModelClient protocol: DeepSeek (primary) + optional Gemma fallback
-│   ├── schemas.py          # Strict Pydantic schemas (NpcReply, CorrectionResult, StreamerChatFeed, MissionGateVerdict)
-│   ├── structured.py       # Schema check + B1 syllabus guardrail + retry-with-feedback + telemetry Answer
-│   ├── instructions/       # Goal-oriented, SHA-256 content-hashed markdown prompts
-│   │   ├── npc_character.md
-│   │   ├── streamer_coach.md
-│   │   └── mission_debrief.md
-│   ├── harness.py          # Mission Planner -> NPC Character Actor -> Inline Coach / Streamer Chat pipeline
-│   └── stub.py             # Deterministic stub for offline CI tests (never recorded as live telemetry)
-├── backend/                # Deterministic state, ChromaDB universal store, Hybrid RAG, API, CLI, MCP
-│   ├── store.py            # Single ChromaDB gateway (content: put; history/telemetry: strictly append-only)
-│   ├── fsrs.py             # Pure FSRS-5 scheduling math (zero I/O)
-│   ├── lexicon.py          # Deterministic Goethe B1 syllabus, morphology & German-only language gate
-│   ├── events.py           # Append-only event log + SHA-256 hash chain + deterministic FSRS/campaign replay
-│   ├── rag.py              # Hybrid RAG: Episodic NPC Memory + 4,938 Course Clips/Voicemails + Grammar + traces
-│   ├── planner.py          # Deterministic Mission & Difficulty Thermostat planner (mission beats, FSRS-due & uncovered B1 targets)
-│   ├── service.py          # Single backend -> agent/ boundary + 3-gate mission pass verifier + live telemetry
-│   ├── web.py              # FastAPI adapter (typed answers & hidden NPC state stay server-side)
-│   ├── cli.py              # Typer CLI for terminal missions & evals
-│   └── mcp_server.py       # Stdio MCP server wired to .agents/plugins/jana-mcp/
-├── context/
-│   └── grammar_rules.toml  # Mahi's owned grammar rule taxonomy
-├── evals/                  # Eval-first reliability suite
-│   ├── cases/              # Mahi's owned JSONL cases (correction, mission_conversation, rag, mission_gates)
-│   ├── scoring.py          # Deterministic scorers + RAG Recall@k / MRR
-│   ├── runner.py           # k=5 runner with git SHA, prompt hash, latency/token provenance
-│   ├── gate.py             # Regression gate against committed baselines (verified cases only)
-│   └── report.py           # Per-rule breakdown + hand-readable failure listing
-├── web/                    # Single polished React 19 + strict TypeScript UI (Mission Board + Live Mission/Streamer Chat + B1 Readiness)
-└── data/                   # Gitignored: ChromaDB universal store (80 MB), 4,938 real clips (188 MB), Goethe PDFs (77 MB)
-```
+---
 
-### Hard Dependency Rules
-1. `agent/` imports NOTHING from `backend/` or `evals/` (enforced by AST test).
-2. Only `backend/store.py` writes to ChromaDB; history collections are strictly append-only (enforced by code + AST test).
+## Hard Architectural Invariants (Enforced Across All 6 Phases)
+1. `agent/` imports **NOTHING** from `backend/` or `evals/` (AST test).
+2. Only `backend/store.py` writes to ChromaDB; `events`, `memory`, `story_runs`, `model_calls` are **strictly append-only** (code + AST test).
 3. Only `backend/service.py` calls `agent/`.
-4. `web/` talks to the backend exclusively through `web/src/lib/api.ts`.
+4. `web/` talks to the backend **exclusively** through `web/src/lib/api.ts`; hidden NPC goals & Boss Exam answer keys stay strictly server-side.
+5. Every phase runs through `.agents/skills/phase-loop-orchestrator/SKILL.md` (**Karpathy Spec → Build → Layer 1 Deterministic Checks → Layer 2 Fresh-Context Critic >= 8/10 → Study Guide & Loop Memory → Layer 3 Human Sign-Off**).
 
 ---
 
-## 3. Phased Build Plan
+## Phase 1 — Deterministic Core, Universal Store & Enriched Morphology
+**Builds:**
+- `backend/store.py` — Single ChromaDB gateway (6 mutable content + 4 append-only history collections, 768-d zero-vector offline placeholder, idempotent `append`, monotonic `next_seq`).
+- `backend/fsrs.py` — Pure FSRS-5 spaced-repetition math (zero I/O, honest recall decay).
+- `backend/lexicon.py` — Deterministic Goethe B1 syllabus validator, `fold()` NFC/casefold normalizer, **German-only turn detector** (rejects English shortcuts), and streaming morphology loader for `data/raw/datasets/kaikki_german/kaikki-german.jsonl.gz` + `vocabforge_cefr_german`.
+- `backend/events.py` — Append-only event log with **SHA-256 hash chain** (`verify_chain()`) and deterministic drop-and-rebuild projection replay across **FSRS-5** + all **6 Skill Ledger sections** (*Vocabulary, Grammar, Listening, Reading, Writing, Paragraphs*).
+- `backend/tests/test_store.py`, `test_fsrs.py`, `test_lexicon.py`, `test_events.py`, `test_boundaries.py`.
 
-Every phase runs through `.agents/skills/phase-loop-orchestrator/SKILL.md` (**Karpathy Spec → Build → Layer 1 Deterministic Checks → Layer 2 Fresh-Context Subagent Critic → Study Guide & Loop Memory → Layer 3 Mahi Learning Gate**).
+**Why:** Deterministic code owns truth, German-only gating, B1 morphology, and 6-section progression before any LLM enters the loop.
+**Out of Scope:** Missions, LLM calls, RAG embeddings, HTTP/UI.
+**Acceptance Criteria:**
+- [ ] Append-only collections reject `put()`/`delete()` even on empty lists; `append(idempotent=True)` handles identical replay vs. mutated-payload rejection
+- [ ] Offline `embedding=None` writes use 768-d zero vector (zero ONNX download); AST test confines `chromadb` imports to `store.py` & `smoke.py`
+- [ ] Event replay proves dropping derived state and replaying `events` yields bit-identical FSRS + 6-section Skill Ledger state, and `verify_chain()` detects single-field tampering
+- [ ] Lexicon tests pass on German inflections, separable verbs, compounds, strict proper nouns, and deterministic English-turn blocking
+- [ ] `make check` green (>= 80% cov) + Layer 2 fresh-context critic >= 8/10
 
-### Phase 0 — Repo Foundation, Data, Toolchain & 5-Framework Harness
-**Builds:** `pyproject.toml`, `Makefile`, `.env.example`, verified ChromaDB data copy, 15 progressive-disclosure skills, `.agents/hooks.json` (`safety_guard.py` + `verification_gate.py`), and Phase 1A Karpathy spec.
-**Success criteria:**
-- [x] `make check` (`ruff format`, `ruff check`, `pyright`, `pytest --cov >= 80%`) passes offline
-- [x] `make smoke` confirms `data/chroma/` loads all 10 collections (`2,988` words, `7,765` lexicon, `4,938` clips, `34` grammar, `90` story, etc.)
-- [x] `.agents/hooks.json` verified via adversarial unit tests and Layer 2 fresh-context critic (`9/10`, 0 blockers)
-- [x] `.gitignore` verified: `.env`, `data/chroma/`, `data/clips/`, `evals/runs/`, and `awesome-generative-ai-guide/` stay untracked
+---
 
-### Phase 1 — Deterministic Core (Universal Store, FSRS, Lexicon + German Gate, Event Replay, Mission Thermostat)
-**Builds:** `backend/store.py`, `backend/fsrs.py`, `backend/lexicon.py`, `backend/events.py`, `backend/planner.py`.
-**Why:** Deterministic code owns truth, German-only gating, B1 syllabus coverage tracking, FSRS-5 math, and mission progression before any LLM enters the loop.
-**Success criteria:**
-- [ ] Single ChromaDB gateway (`store.py`) enforces append-only history, offline 768-d placeholder handling, and AST single-gateway boundary
-- [ ] Event replay proves dropping derived state and replaying events produces identical FSRS & campaign/mission state
-- [ ] Lexicon unit tests pass on inflections, separable verbs, compounds, strict proper nouns, and deterministic **German-only turn detection**
-- [ ] Mission & Difficulty Thermostat planner (`planner.py`) selects missions, Easy→Hard difficulty tier, FSRS-due words, uncovered B1 grammar targets, and mandatory **every-5-mission Goethe Boss Exam gates** with zero LLM calls
+## Phase 2 — 600-Mission A1→C2 Campaign Engine, One-Time Curriculum Seeder & 120 Goethe Boss Exams
+**Builds:**
+- `backend/campaign.py` — Typed Character Arcs, NPC personas (personality, hidden friction/obstacle, **Hidden Dynamic Tone** transitions `strict_sie` vs. `sweet_du`, **Branching Narrative Consequence** hooks, and **Interactive Cultural Codex** entries), and the **600-mission A1→C2 curriculum schema** (**100 per band: `Missions #1–50` Core Sequential Track unlocking the next CEFR band A1→A2→B1→B2→C1→C2, plus `Missions #51–100` Revision & Reinforcement Track** per band) stored in ChromaDB (`story`), each defining its **Stage A Training Playground** (unique mission vocabulary + distinct zero-jargon Puzzle & Cultural Tricks — zero duplicate tricks across missions + pronunciation clip/TTS targets), **Stage B Live Mission (`Sprechen`)** (3 concrete negotiation objectives), AND **Stage C Multi-Modal Goethe "Seal-the-Deal" Finale** (`Hören` voice note check + `Lesen` contract/message discrepancy trap + `Schreiben` structured German paragraph + deterministic FSRS-5 lock-in).
+- `backend/seed_campaign.py` — **One-Time Validated Curriculum Seeder** (runs once via `store.py` + `lexicon.py` validation, grounded in Goethe PDFs, `VocabForge` A1–C2, `Kaikki` 371K, `UniversalCEFR`, `Tatoeba` 789K, `Falko–MERLIN`, and `4,938` clips): populates `data/chroma/` cleanly with **600 unique, non-repetitive A1–C2 missions** (300 Core `#1–50` + 300 Revision `#51–100`), **2,000+ distinct zero-jargon grammar & per-word tricks**, **3,000+ core Goethe A1–B1 → 10,000+ full A1–C2 vocabulary entries**, and optional emergency offline fallback templates (never bypassing `store.py` or `lexicon.py`).
+- `backend/planner.py` — Deterministic **Mission, Playground & Invisible Difficulty Thermostat Planner (A1 → C2)**: enforces sequential unlock across Core `#1–50` per band (clearing Band `#50` Boss Exam unlocks the next CEFR band `#1–50`, while `#51–100` unlock as optional FSRS-5 revision missions) with zero LLM calls and zero future spoilers.
+- `backend/exams.py` — Mandatory **Every-5-Missions Goethe-Format Boss Exam** engine (Core Boss Exams every 5 missions, with Mission `#50` of each CEFR band acting as the band certification gate unlocking the next level A1→A2→B1→B2→C1→C2, plus revision checkpoints in `#51–100`), strictly keeping answer keys server-side.
+- `backend/tests/test_campaign.py`, `test_seed_campaign.py`, `test_planner.py`, `test_exams.py`.
 
-### Phase 2 — Agentic Mission & Live Streamer Chat Harness
-**Builds:** `agent/models.py`, `agent/schemas.py`, `agent/structured.py`, `agent/instructions/{npc_character,streamer_coach,mission_debrief}.md`, `agent/harness.py`, `backend/service.py`.
-**Why:** Separates immersive NPC roleplay + pushback from deterministic German-only gating, Green/Amber/Rose accuracy judging, and 2–3 viewer Live Streamer Chat reactions so immersion never breaks and every correction is validated.
-**Success criteria:**
-- [ ] Boundary test enforces `agent/` imports nothing from `backend/` or `evals/`
-- [ ] NPC Character Agent holds its hidden friction/obstacle, counters naturally in German, passes B1 syllabus validation with retry-with-feedback, and never breaks character to lecture
-- [ ] Inline Coach outputs strict `CorrectionResult` + **Green/Amber/Rose** turn status + 2–3 validated **Live Streamer Chat** viewer messages (corrections when Amber, German callout when Rose, directional nudges when stuck)
-- [ ] Deterministic 3-gate **Mission Passed** check enforces: (1) German-only beats, (2) narrative goal achieved, (3) target rules mastered (with 1-turn follow-up when a target rule was missed)
-- [ ] Live calls log full telemetry (`latency_ms`, tokens, attempts, prompt hash, pass/fail); stub calls never log
+**Why:** Eliminates blank-page fatigue and disconnected textbook tabs by wiring 4-skill progression, B1 syllabus coverage, and Goethe exam milestones cleanly into the game loop.
+**Out of Scope:** Live LLM turns, vector RAG queries, web frontend.
+**Acceptance Criteria:**
+- [ ] Progressive unlock strictly hides locked tiers and blocks Mission 6+ until Boss Exam #1 (Mission 5) passes
+- [ ] Completing a mission emits typed events that auto-update all 6 Skill Ledger sections (`Vocabulary, Grammar, Listening, Reading, Writing, Paragraphs`)
+- [ ] Difficulty Thermostat shifts target tier deterministically based on live FSRS/grammar mastery
+- [ ] Boss Exam answer keys never serialize into public client payload models
+- [ ] `make check` green + Layer 2 fresh-context critic >= 8/10
 
-### Phase 3 — Hybrid RAG (Episodic Character Memory + 4,938 Course Clips & In-World Assets)
-**Builds:** `backend/rag.py` combining pre-retrieval metadata filtering + `nomic-embed-text` semantic similarity + exact `rule_id`/lemma BM25 boost + RRF + calibrated relevance floors, with full retrieval traces.
-**Why:** Makes recurring NPCs remember earlier missions and player choices without future spoilers, powers clickable native German audio clips inside Streamer Chat rule cards, and supplies in-world listening voicemails & grammar clues.
-**Success criteria:**
-- [ ] Episodic RAG filters strictly to completed missions (`mission_order < current_mission`, zero future spoilers)
-- [ ] Course-Clip RAG maps a detected `rule_id` + phrase to real `.mp3` clips from `data/clips/` and matching grammar lessons — abstaining cleanly below relevance floor
-- [ ] Retrieval traces record query, filters, candidates, scores, abstention flag, and latency
-- [ ] Unit tests run offline with fake embedder and `isolated_chroma`
+---
 
-### Phase 4 — Portfolio-Grade Evals (`k=5`, RAG Metrics, Regression Gate)
-**Builds:** `evals/runner.py`, `evals/report.py`, `evals/gate.py`, plus Mahi-reviewed `evals/scoring.py` and verified cases in `evals/cases/` across:
-1. Grammar correction & Green/Amber/Rose accuracy (`k=5` `pass^k`, precision, recall, false-alarm rate, English-slip detection, per-`rule_id` accuracy)
-2. Mission conversation & Streamer Chat relevance (NPC stays in character & counters naturally; Streamer Chat gives accurate, non-spoiler, validated German)
-3. Hybrid RAG retrieval (**Recall@k**, **MRR**, abstention correctness)
-4. 3-Gate Mission Pass calibration (adversarial tests ensuring English or unresolved goals cannot pass a mission) + DeepSeek vs. optional local Gemma comparison
-**Success criteria:**
-- [ ] Mahi reviews and marks starter cases `"verified": true` (including deciding `prep-002`)
-- [ ] `uv run -m evals run --model deepseek --k 5` produces provenance-tagged report + per-failure listing
-- [ ] `uv run -m evals rag` reports Recall@k and MRR on gold retrieval pairs
-- [ ] `uv run -m evals gate` fails deterministically when verified scores regress
+## Phase 3 — Agentic Mission & Live Streamer Chat Harness
+**Builds:**
+- `agent/models.py` — Provider-agnostic `ModelClient` protocol wiring **live LLM-first generation** on every turn: **DeepSeek API primary → local Ollama (`gemma4:12b-mlx`) secondary**, with timeouts, bounded backoff+jitter on retryable `429`/`503`/timeout only, plus an **explicitly flagged Offline Backup Cache** (one-time pre-seeded fallback bank in ChromaDB used *only* when both DeepSeek and Ollama are unavailable — never pre-fed by default).
+- `agent/schemas.py` — Strict Pydantic models: `NpcReply` (German text + beginner English subtitle + hidden `tone_register: strict_sie|sweet_du` + emotional state), `CorrectionResult` (`status: green|amber|rose`, exact `span`, `correction`, `rule_id`, `explanation_en`, `tone_matched_bonus`), `StreamerChatMessage` / `StreamerChatFeed` (2–3 crisp validated viewer messages), `MissionGateVerdict`, `Answer[T]` telemetry envelope.
+- `agent/instructions/{npc_character,streamer_coach,mission_debrief}.md` — Goal-oriented, SHA-256 content-hashed prompts ordered for **Prefix/KV caching** (stable instructions first, XML-delimited untrusted learner/context data last).
+- `agent/structured.py` — Strict Pydantic + deterministic B1 lexicon validator with code-enforced `MAX_RETRIES = 3` retry-with-feedback listing exact rejected tokens.
+- `agent/harness.py` — Isolated **NPC Character Actor → Independent Streamer Chat Coach** pipeline (zero NPC CoT leaked to Coach!).
+- `agent/stub.py` — Deterministic scripted stub model for offline CI (never writes live telemetry).
+- `backend/service.py` — Single `backend/ -> agent/` gateway enforcing German-only turn gating, **3-Gate Mission Passed** verification (German-only + narrative goal resolved + target concepts mastered with 1-turn follow-up on missed rule), and append-only `model_calls` telemetry.
+- `agent/tests/test_harness.py`, `backend/tests/test_service.py`.
 
-### Phase 5 — Lightweight Game UI, CLI & MCP Server
-**Builds:** FastAPI `backend/web.py`, Typer `backend/cli.py`, stdio `backend/mcp_server.py` (enabling `.agents/plugins/jana-mcp`), and a sleek **zero-3D / zero-WebGL** dark-ground React UI focused on **three cohesive screens**:
-1. **Mission Board** (character arc overview, unlocked Main Story + Side Missions scaling Easy → Hard, integrated in-world Listening/Reading/Writing briefings, zero future spoilers)
-2. **Live Mission + Streamer Chat** (center-stage German-only NPC conversation, Green/Amber/Rose live turn dots, Mission Goal Meter, right-rail Live Streamer Chat with clickable rule breakdowns + playable native German clips, one-word lifebuoy, and clean `WordCard`)
-3. **B1 Readiness & Skill Ledger (`Me`)** (automatically updated after every completed mission across all 6 sections — **Vocabulary, Grammar, Listening, Reading, Writing, and Paragraphs** — showing only unlocked progress up to where your story currently sits, plus honest B1 syllabus % covered, German-only turn rate, FSRS recall forecast, and live model/RAG telemetry)
-**Success criteria:**
-- [ ] Zero word-by-word garbled glosses; `WordCard` and Streamer Chat have zero badge overlaps and pass `Krankenversicherungskarte` layout checks
-- [ ] Failed sends preserve the learner's German draft with clear retry banner
-- [ ] Hidden NPC objectives & typed answers never leak to the browser (verified by API tests)
+**Why:** Delivers natural in-character German pushback + live Twitch-style validated coaching while keeping every failure visible and every AI call measurable.
+**Out of Scope:** Vector RAG similarity search (wired in Phase 4), live web UI.
+**Acceptance Criteria:**
+- [ ] `agent/tests/test_boundaries.py` proves `agent/` imports zero modules from `backend/` or `evals/`
+- [ ] English turn returns `status="rose"`, pauses mission progress, triggers in-character German nudge + Streamer Chat German callout
+- [ ] Every NPC line and Streamer Chat German correction passes B1/lexicon validation with bounded retries; exhausted retries surface typed error (never swallowed, never fake Green)
+- [ ] Live calls write full provenance (`model`, `prompt_hash`, `latency_ms`, `tokens`, `attempts`) to `model_calls`; stub calls never write telemetry
+- [ ] `make check` green + Layer 2 fresh-context critic (`code-reviewer` + `german-pedagogy` + `ai-security-guardrails`) >= 8/10
+
+---
+
+## Phase 4 — Hybrid RAG Knowledge Runtime
+**Builds:**
+- `backend/rag.py` — Auditable Hybrid Retrieval engine over `data/chroma/` (`nomic-embed-text` 768-d local embeddings + BM25/exact `rule_id` + `fold()` lemma boost merged via **RRF `k=60`**):
+  1. **Episodic Character Memory:** Strict pre-retrieval filter `mission_order < current_mission` (zero future spoilers) recalling prior player choices & recurring mistakes.
+  2. **Course-Clip & Grammar RAG:** Maps detected `rule_id` + phrase to real `.mp3` clips from `data/clips/` (4,938 clips) and matching grammar lessons (`34` lessons) for clickable Streamer Chat cards and in-world Listening voicemails.
+  3. **Calibrated Relevance Floor & Abstention:** Returns empty cleanly below threshold rather than injecting noisy chunks (defeating DeR2 degradation).
+  4. **Citation & Retrieval Traces:** Verifies every cited clip/lesson ID came from retrieved candidates and logs `RetrievalTrace` (`query`, `filters`, `candidates`, `scores`, `abstained`, `latency_ms`).
+- `backend/tests/test_rag.py` (offline fake 768-d embedder + `isolated_chroma`, zero Ollama required in CI).
+
+**Why:** Makes NPCs remember your past missions and grounds every Streamer Chat fix in authentic native German audio clips with measurable Recall@k and MRR.
+**Out of Scope:** Bulk media re-transcription (`ADR-004`).
+**Acceptance Criteria:**
+- [ ] Episodic retrieval never returns records with `mission_order >= current_mission` (verified by adversarial unit test)
+- [ ] Hybrid RRF beats single-arm retrieval on exact `rule_id`/lemma + paraphrase queries in deterministic tests
+- [ ] Out-of-scope queries abstain cleanly below relevance floor instead of returning random clips
+- [ ] Cited ID verification rejects hallucinated clip/lesson IDs
+- [ ] `make check` green + Layer 2 fresh-context critic >= 8/10
+
+---
+
+## Phase 5 — Portfolio-Grade Evals (`k=5`, Non-Synthetic Datasets, RAG Metrics & CI Gate)
+**Builds:**
+- Curated starter datasets in `evals/cases/` bootstrapped from **Falko–MERLIN** (real learner GEC pairs, marked `"verified": false` until Mahi signs off), **Tatoeba** (clean-German false-alarm tests), and **UniversalCEFR** (reading/paragraph difficulty calibration).
+- `evals/scoring.py` (Mahi-owned truth) — Deterministic scorers: schema validity, precision/recall, **false-alarm rate** (asymmetric error cost), English-slip detection, per-`rule_id` accuracy, **`pass^k`** reliability, RAG **`Recall@k` / `MRR` / abstention**, and 3-gate anti-gaming calibration.
+- `evals/runner.py` — `k=5` runner recording git SHA, clean/dirty tree flag, pinned model ID, prompt content hashes, case file hashes, latency, and token/cost totals into gitignored `evals/runs/`.
+- `evals/report.py` — Per-rule breakdown + hand-readable per-failure listing (`input`, `expected`, `actual`, traces) + DeepSeek vs. sequential local `gemma4:12b-mlx` comparison table.
+- `evals/gate.py` — Deterministic regression gate blocking merges whenever verified metrics drop beyond tolerance (unverified cases reported separately, never gating).
+- `evals/tests/test_evals.py`.
+
+**Why:** Turns DeutschHarness into an auditable, recruiter-defensible AI engineering benchmark where every prompt, retrieval, or model change is proved by numbers — never vibes.
+**Out of Scope:** Uncalibrated LLM judges without Cohen's kappa check against SME labels.
+**Acceptance Criteria:**
+- [ ] Unverified cases (`"verified": false`) are strictly excluded from `evals/gate.py` regression pass/fail
+- [ ] `uv run --no-sync python -m evals.runner --model stub --k 5` runs offline end-to-end with full provenance JSON + per-failure report
+- [ ] RAG eval computes exact `Recall@k`, `MRR`, and abstention accuracy on curated query → clip/memory pairs
+- [ ] `evals/gate.py` fails deterministically on synthetic score drop and passes on baseline match
+- [ ] `make check` green + Layer 2 fresh-context critic >= 8/10
+
+---
+
+## Phase 6 — Lightweight Game Web UI, Offline Piper NPC Voices, CLI & MCP Server
+**Builds:**
+- `backend/tts.py` — Offline local German voice synthesis via `Piper` ONNX models in `data/models/piper/` (`de_DE-thorsten-medium` + `de_DE-eva_k-x_low`) voicing **both NPC replies and the learner's own German sentences** with caching & graceful degradation.
+- `backend/web.py` — FastAPI adapter bound strictly to `127.0.0.1` serving mission endpoints, SSE/streaming turn updates, safe `data/clips/` + Piper audio playback, and server-side Boss Exam grading (zero answer leakage).
+- `backend/cli.py` — Clean CLI for terminal missions, smoke checks, and eval runs.
+- `backend/mcp_server.py` — Stdio MCP server exposing typed, least-privilege tools (`get_mission_board`, `check_sentence`, `send_mission_turn`, `retrieve_clips`, `get_b1_readiness`) and enabling `.agents/plugins/jana-mcp/`.
+- `web/` — Visually high-craft, **zero-3D / zero-WebGL** dark-ground (`#06070D`, warm saffron/gold focal accent, reserved `der`/`die`/`das` gender colors) React 19 + strict TypeScript (`never any`) UI talking exclusively via `web/src/lib/api.ts`, focused on **3 cohesive screens**:
+  1. **Mission Board** — Character arc overview, unlocked Main Story & Side Missions (Easy → Hard), mandatory 5-mission Goethe Boss Exam milestones, in-world Listening/Reading/Writing briefings.
+  2. **Training Playground → Fixed-Viewport Live Mission (`Sprechen`) → Multi-Modal Goethe "Seal-the-Deal" (`Hören` + `Lesen` + `Schreiben`)** — Starts in the **100% Beginner-First Training Playground** (slow 1-word-at-a-time cards with English first → German + audio pronunciation → visual picture → context sentence → explicit "I understand ✓" checkbox; conversational zero-jargon "puzzle-piece" grammar coach with dynamic per-word tricks; and 3 guided warm-up reps), transitions into a **fixed-height split viewport with dedicated internal scrollbars** for both the center **Live LLM-Powered Mission** (DeepSeek API → local Ollama fallback → explicit offline cache only if both are down; smaller-font English subtitles beneath NPC German lines; `▶ Voice` on both NPC and player sentences; hidden Dynamic NPC Tone `strict`→`Sie` vs. `sweet`→`du` with `+10 ⚡ Tips` Tone-Matched celebration pop-up and NPC Intel reveal; Cultural Codex; Branching Consequences; Green/Amber/Rose live indicator; 3-objective Trust Meter) and right-rail **Live Streamer Chat** (beginner-friendly fixes, functional hype/tip rewards, clickable rule cards & native clips, draft preserved on error), and concludes in the **Multi-Modal Goethe Seal-the-Deal Finale** (`Hören` voice note recall + `Lesen` Spot-the-Trap document verification + `Schreiben` structured German paragraph).
+  3. **B1 Readiness & 6-Section Skill Ledger (`Me`)** — Auto-updated **Vocabulary, Grammar, Listening, Reading, Writing, Paragraphs** (strictly unlocked progress, zero future spoilers), honest Goethe B1 % covered, German-only rate, FSRS recall forecast, and live model/RAG latency telemetry.
+- `backend/tests/test_web.py`, `test_mcp.py`, `test_tts.py`.
+
+**Why:** Delivers one unforgettable, fast, bug-free daily German game backed by real native audio, local NPC voices, and production MCP tooling.
+**Acceptance Criteria:**
+- [ ] Zero `any` in TypeScript; `tsc` + Vite production build pass cleanly; zero 3D/WebGL dependencies
+- [ ] Layout passes `Krankenversicherungskarte` overflow check, zero nested `<button>`, zero badge overlaps, unsent German draft preserved on send failure
+- [ ] API tests prove Boss Exam answers and hidden NPC friction never leak to the browser
 - [ ] `jana-mcp` plugin enabled and verified over stdio MCP
-- [ ] Live A-to-Z browser walkthrough passes with zero HTTP 500s and zero console errors
+- [ ] Live A-to-Z browser walkthrough passes with zero HTTP 500s and zero console errors + full `make check` green + Layer 2 critic >= 8/10

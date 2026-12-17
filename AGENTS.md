@@ -3,10 +3,10 @@
 ## Mission & Invisible Truths
 
 **DeutschHarness** (`deutsch-harness`) is a production-grade German instructor for one
-learner (Mahi, India -> Germany, targeting Goethe-Zertifikat B1), engineered to an
-**Anthropic-bar AI Engineer / Forward Deployed Engineer (FDE)** standard over 60 days.
+learner (Mahi, India -> Germany, progressing from **complete beginner A1 → Goethe B1 → native-grade C2** across **600 structured missions**), engineered to an
+**Anthropic-bar AI Engineer / Forward Deployed Engineer (FDE)** standard.
 Three inseparable goals govern every trade-off:
-1. Make daily German stick via a frictionless **GTA-style character-arc mission game** — German-only conversations with smart NPC pushback, a **Live Streamer Chat** coaching side-feed (Green/Amber/Rose live indicator), woven Listening/Reading/Writing, FSRS-5, and real course clips covering 100% of Goethe B1.
+1. Make daily German stick via a frictionless **GTA-style character-arc mission game** spanning **600 progressive missions (100 per CEFR band: A1, A2, B1, B2, C1, C2)**, **2,000+ pre-seeded zero-jargon grammar & real-world tricks**, and **3,000+ core Goethe A1–B1 → 10,000+ full A1–C2 vocabulary entries** in ChromaDB, following a **4-stage loop** — **Stage A Beginner-First Training Playground** (1-word-at-a-time visuals + zero-jargon puzzle-piece grammar & per-word tricks + 3-rep warm-up) → **Stage B Live LLM-Powered Mission** (`DeepSeek API` → local `Ollama` → explicit offline cache only if both are down; German-only progression with smaller-font English NPC subtitles, voice on both sides, hidden Dynamic Tone `Sie`/`du` + `+10` tip bonus, fixed scrollable panels, and **Live Streamer Chat** coaching) → **Stage C Multi-Modal Goethe "Seal-the-Deal"** (`Hören` voice note + `Lesen` contract trap + `Schreiben` paragraph + FSRS-5 vocab/grammar lock-in) → **Stage D Auto-Updating 6-Section Skill Ledger** + **Mandatory Goethe-Format Boss Exam every 5 missions** (120 Boss Exams across A1→C2).
 2. Build recruiter-defensible AI engineering proof of work (**Agentic Harness**, **Hybrid RAG**, **ChromaDB AI-Native Store**, **Evals**, **Hooks**, **Skills**, **MCP**).
 3. Train Mahi from beginner to FDE mastery by building practically (*"you can outsource your thinking, but you can't outsource your understanding"*).
 

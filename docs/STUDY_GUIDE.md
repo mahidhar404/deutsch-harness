@@ -530,4 +530,20 @@ Changing `intent/intent.md` and `docs/PLAN.md` **before coding** cost 5 minutes 
 
 ---
 
+---
+
+# Chapter 0.8: Staff-Architect 6-Phase Blueprint & `experiment` Branch (`ADR-010`)
+
+## 1. Why Split `main` vs. `experiment`?
+- **`main` (`5cbcf6b`)**: Frozen cleanly at Phase 0 (your 100 lines of runtime code, 15 skills, hooks, and updated vision) so you can learn every concept bite-by-bite without feeling behind.
+- **`experiment`**: Dedicated sandbox branch holding our complete Staff-Architect design (`docs/ARCHITECTURE.md` + 6-phase `docs/PLAN.md`), ready for agile, checkpoint-verified buckets once you sign off on key decisions.
+
+## 2. What `docs/ARCHITECTURE.md` & `docs/PLAN.md` Document
+- **5-Layer Engineering Spine + KARC** across all 4 isolated boxes (`web/`, `backend/`, `agent/`, `evals/`).
+- **7-step Turn & Mission Lifecycle**: Deterministic German-only gate → Mission & Difficulty Thermostat Planner → Spoiler-free Hybrid RAG → NPC Actor (bounded B1 retry loop) → Independent Streamer Chat Coach (zero CoT leak) → 3-Gate Mission Pass → Append-only `events` replay updating all 6 Skill Ledger sections (`Vocabulary, Grammar, Listening, Reading, Writing, Paragraphs`) + mandatory **every-5-missions Goethe Boss Exam**.
+- **Per-Stage Latency Budget** (p95 < 2.5s interactive turn) and **All 7 Whiteboard Defense Axes** (10x scale, Lethal Trifecta, latency/cost, audit/hash-chain, earned 2-agent split, horizontal expansion, model churn).
+- **6 Build Phases**: Phase 1 (Deterministic Core + Kaikki Morphology + 6-Section Replay) → Phase 2 (GTA Campaign + Difficulty Thermostat + 5-Mission Goethe Boss Exams) → Phase 3 (Agent Harness + Live Streamer Chat) → Phase 4 (Hybrid RAG) → Phase 5 (Falko–MERLIN/Tatoeba `k=5` Evals & CI Gate) → Phase 6 (Piper NPC Voices + FastAPI + CLI + MCP + Zero-3D React Game UI).
+
+---
+
 *(Chapter 1 will be appended here automatically right after we build Phase 1!)*

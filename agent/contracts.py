@@ -1,0 +1,161 @@
+"""Phase 3 Pure AI Layer Contracts: Live LLM Routing, NPC Actor & Independent Streamer Coach.
+
+INVARIANT: `agent/` NEVER imports from `backend/` or `evals/` (enforced by AST boundary test).
+Implementation Status: ARCHITECTURAL INTERFACE SCAFFOLD (ready for Mahi to implement).
+
+TODO(mahi) — Phase 3 Implementation Checklist:
+1. Implement `DeepSeekClient` (primary) and `OllamaClient` (`gemma4:12b-mlx` fallback) in
+   `agent/models.py` with timeouts + bounded exponential backoff on retryable errors only
+   (`429`, `503`, timeout), plus an explicitly flagged Offline Backup adapter when BOTH are down.
+2. Author SHA-256 content-hashed, prefix-cache-ordered prompts in `agent/instructions/`:
+   - `npc_character.md` (stable persona + guardrails first; XML-delimited learner turn last).
+   - `streamer_coach.md` (isolated fresh context — zero NPC reasoning trace!).
+3. Implement `StructuredValidator` in `agent/structured.py` with `MAX_RETRIES = 3` retry-with-
+   feedback listing rejected tokens from the injected lexicon checker callback.
+4. Implement `MissionHarness` in `agent/harness.py` orchestrating NPC Actor -> Streamer Coach
+   and `StubModelClient` in `agent/stub.py` for 100% offline deterministic CI tests.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Literal, Protocol
+
+from pydantic import BaseModel, Field
+
+TurnStatus = Literal["green", "amber", "rose"]
+NpcToneState = Literal["strict_sie", "sweet_du"]
+ProviderTier = Literal["deepseek_api", "ollama_local", "offline_backup_cache", "stub"]
+
+
+class NpcReply(BaseModel):
+    """Strict validated output from the Live NPC Character LLM."""
+
+    reply_de: str = Field(min_length=1)
+    subtitle_en: str = Field(min_length=1)
+    hidden_tone: NpcToneState
+    emotional_expression: Literal[
+        "strict", "skeptical", "warming", "sweet", "offended", "convinced"
+    ]
+    objective_progress_delta: int = Field(ge=0, le=1)
+    branch_triggered: str | None = None
+    cultural_codex_tags: list[str] = Field(default_factory=list)
+
+
+class StreamerChatMessage(BaseModel):
+    """One crisp, B1-validated live viewer reaction in the right-rail Streamer Chat."""
+
+    handle: str = Field(min_length=2, max_length=24)
+    message: str = Field(min_length=1, max_length=180)
+    tone: Literal["green", "amber", "rose", "neutral"]
+    clip_rule_id: str | None = None
+
+
+class CorrectionResult(BaseModel):
+    """Independent Streamer Coach evaluation (fresh context, zero generator CoT leak)."""
+
+    status: TurnStatus
+    span: str | None = None
+    correction_de: str | None = None
+    rule_id: str = "NONE"
+    explanation_en: str = ""
+    tone_matched_bonus: bool = False
+    tips_awarded: int = Field(default=0, ge=0, le=20)
+    streamer_feed: list[StreamerChatMessage] = Field(min_length=1, max_length=3)
+
+
+class MissionGateVerdict(BaseModel):
+    """3-Gate anti-gaming verdict evaluated before passing a mission."""
+
+    german_only_gate: bool
+    narrative_goal_gate: bool
+    concept_mastery_gate: bool
+    passed: bool
+    followup_prompt_de: str | None = None
+
+
+@dataclass(frozen=True)
+class ModelTelemetry:
+    """Full provenance span logged to append-only `model_calls` (never written by stubs)."""
+
+    provider: ProviderTier
+    model_id: str
+    prompt_hash: str
+    attempts: int
+    passed: bool
+    latency_ms: int
+    input_tokens: int
+    output_tokens: int
+    error: str | None = None
+
+
+@dataclass(frozen=True)
+class Answer[T: BaseModel]:
+    """Typed envelope pairing validated structured output with call provenance."""
+
+    data: T
+    telemetry: ModelTelemetry
+
+
+class ModelClient(Protocol):
+    """Provider-agnostic LLM client (DeepSeek API -> Ollama Local -> Offline Backup)."""
+
+    @property
+    def provider_tier(self) -> ProviderTier: ...
+    @property
+    def model_id(self) -> str: ...
+    def complete_json(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        schema_name: str,
+        timeout_s: float = 20.0,
+    ) -> tuple[str, int, int]: ...
+
+
+LexiconCheckFn = Callable[[str], tuple[bool, tuple[str, ...]]]
+
+
+@dataclass(frozen=True)
+class ValidationRequest[T: BaseModel]:
+    """Grouped parameters for bounded structured generation."""
+
+    schema: type[T]
+    system_prompt: str
+    user_prompt: str
+    lexicon_check: LexiconCheckFn | None = None
+    max_retries: int = 3
+
+
+class StructuredValidatorProtocol(Protocol):
+    """Bounded retry-with-feedback validator (MAX_RETRIES = 3)."""
+
+    def generate_validated[T: BaseModel](
+        self,
+        *,
+        client: ModelClient,
+        request: ValidationRequest[T],
+    ) -> Answer[T]: ...
+
+
+class MissionHarnessProtocol(Protocol):
+    """Isolated 2-call pipeline: Live NPC Character Actor -> Independent Streamer Coach."""
+
+    def run_npc_turn(
+        self,
+        *,
+        mission_context: str,
+        episodic_memory: str,
+        learner_message: str,
+    ) -> Answer[NpcReply]: ...
+
+    def run_streamer_coach(
+        self,
+        *,
+        learner_message: str,
+        npc_reply_de: str,
+        npc_hidden_tone: NpcToneState,
+        active_rules_context: str,
+    ) -> Answer[CorrectionResult]: ...

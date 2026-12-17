@@ -66,3 +66,17 @@ Every non-obvious design choice and every new dependency is recorded here so Mah
 - **Reason:** Mahi identified two critical UX failures in a rigid 20-turn calendar format: blank-page fatigue (learners don't know what to talk about for 20 arbitrary turns) and immersion breaks from red-pen grammar lectures. Mission goals + NPC friction solve blank-page fatigue; Live Streamer Chat turns strict Pydantic `CorrectionResult` coaching into an engaging, non-immersion-breaking feedback loop; and weaving 4 skills inside missions achieves full B1 coverage without returning to 8 disconnected screens.
 - **Alternatives rejected:** (1) Rigid 60-day / 20-turn daily episodes (artificial pacing, blank-page fatigue); (2) Separate textbook Exam/Codex tabs (shallow breadth, breaks narrative cohesion); (3) Unconstrained free-form English-tolerant chat (lets learners avoid real German production).
 - **Revisit trigger:** Revisit Streamer Chat density or mission-gate strictness after Mahi completes his first 5 live missions and reviews real failure traces in `evals/`.
+
+## ADR-010: Parallel Branch Strategy (`main` for Gradual Learning vs. `experiment` for Full 6-Phase End-to-End Architecture)
+- **Date:** 2026-12-17
+- **Decision:** Keep `main` cleanly anchored at Phase 0 (`5cbcf6b`) so Mahi can learn and build piece-by-piece at his own pace, while executing the full **6-Phase Staff-Architect System Design** (`docs/ARCHITECTURE.md` + `docs/PLAN.md`) on the dedicated `experiment` branch with zero code written until explicit Karpathy Layer 1 bucket sign-off.
+- **Reason:** Resolves the tension between wanting a complete working end-to-end GTA German Mission Game quickly vs. taking the time to truly understand and own every single line of code on `main`.
+- **Alternatives rejected:** Building everything directly on `main` (overwhelms learning cadence and muddies daily explain-back gates).
+- **Revisit trigger:** Cherry-pick or rebuild verified slices onto `main` only after Mahi completes each ownership bite and Daily Learning Gate.
+
+## ADR-011: Decouple Foundation Acquisition (Pre-Mission Training Playground) from Active Production (German-Only Live Mission)
+- **Date:** 2026-12-17
+- **Decision:** Give every mission a mandatory **Stage A: Training Playground** (English-guided teaching of that mission's exact vocabulary, expected grammar rules, and native/Piper audio pronunciation) immediately before **Stage B: German-Only Live Mission** (where the player actively forms German sentences under NPC pushback and Live Streamer Chat coaching).
+- **Reason:** Mahi identified that a pure German-only live mission is impossible for an absolute beginner who has not yet learned the required words, grammar rules, or pronunciations. Splitting prep (English-guided Playground) from performance (German-only Live Mission) preserves 100% immersion during gameplay while making Mission #1 genuinely playable from zero German.
+- **Alternatives rejected:** (1) Dropping beginners cold into German-only chat (causes immediate frustration/blank-page stall); (2) Allowing English inside the live NPC negotiation (breaks immersion and lets learners avoid active German sentence formation).
+- **Revisit trigger:** Allow returning/advanced players to toggle "Fast-Track Playground" once they score >= 90% on a chapter's pre-check.
