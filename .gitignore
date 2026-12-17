@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local data, Chroma vectors, clips, models, eval runs, and external reference library
+data/chroma/
+data/clips/
+data/models/
+data/train/
+data/raw/*
+!data/raw/.gitkeep
+evals/runs/
+awesome-generative-ai-guide/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / Web
+node_modules/
+web/dist/
+backend/static/app/
+
+# OS
+.DS_Store

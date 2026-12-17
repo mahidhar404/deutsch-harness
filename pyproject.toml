@@ -1,0 +1,68 @@
+[project]
+name = "deutsch-harness"
+version = "0.1.0"
+description = "Production-grade German instructor with Agentic Harness, Hybrid RAG, and Evals at the core"
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb>=1.5.9",
+    "fastapi>=0.141.1",
+    "numpy>=2.5.2",
+    "openai>=3.63.0",
+    "pydantic>=2.13.5",
+    "uvicorn[standard]>=0.52.4",
+]
+
+[tool.uv]
+package = true
+default-groups = ["dev"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend", "agent", "evals"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests", "agent/tests", "evals/tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["ignore::ResourceWarning", "ignore::pytest.PytestRemovedIn10Warning"]
+
+[tool.coverage.run]
+source = ["backend", "agent", "evals"]
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+fail_under = 80
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["web", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "SIM", "UP", "PL", "S", "PT", "FAST", "C90", "PLR1702"]
+preview = true
+explicit-preview-rules = true
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"*/tests/*" = ["S101", "PLR2004"]
+"conftest.py" = ["S101"]
+
+[tool.pyright]
+include = ["backend", "agent", "evals", "conftest.py", ".agents/hooks"]
+pythonVersion = "3.13"
+venvPath = "."
+venv = ".venv"

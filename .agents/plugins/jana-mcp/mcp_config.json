@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "jana": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "backend.mcp_server"]
+    }
+  }
+}
