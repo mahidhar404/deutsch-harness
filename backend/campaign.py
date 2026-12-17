@@ -144,3 +144,19 @@ class BossExamEngineProtocol(Protocol):
         exam_id: str,
         answers: dict[str, object],
     ) -> tuple[bool, float, list[str]]: ...
+
+
+@dataclass(frozen=True)
+class CustomMissionIdea:
+    """Learner-pitched story scenario for collaborative mission creation."""
+
+    scenario_prompt_en: str
+    target_cefr: CefrBand
+    preferred_npc_tone: ToneRegister = "strict_sie"
+
+
+class CustomMissionCreatorProtocol(Protocol):
+    """Co-creates a validated 4-stage MissionBlueprint from a learner's story idea."""
+
+    def draft_mission(self, idea: CustomMissionIdea) -> MissionBlueprint: ...
+    def save_custom_mission(self, store: Store, mission: MissionBlueprint) -> str: ...
