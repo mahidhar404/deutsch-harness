@@ -128,6 +128,7 @@ class ModelClient(Protocol):
         user_prompt: str,
         schema_name: str,
         timeout_s: float = 20.0,
+        max_tokens: int | None = None,
     ) -> tuple[str, int, int]: ...
 
 
