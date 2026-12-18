@@ -87,6 +87,10 @@
 | Live Streamer Chat coaching (`green/amber/rose`, exact span fix, 2–3 viewer reactions) | **Independent Coach LLM + Strict Schema** | Separate context window (no generator CoT leak), tied to `context/grammar_rules.toml`. |
 | Multi-agent expansion / Fine-tuning | **Not used in v1** | Earned complexity only; DeepSeek + Harness + Hybrid RAG clears bar cleanly without 15x token overhead or Mac GPU load. |
 
+### 2.2 Mission Publication & Immutability Gate (`draft` → `eval_passed` → `published_immutable`)
+- **Zero Unverified Content Shown to Learner:** Every newly generated mission (from DeepSeek API / Ollama or `seed_campaign.py`) runs through `MissionPublicationGateProtocol.evaluate_before_publish()` checking (1) `lexicon.py` 100% valid German, (2) zero textbook jargon, (3) uniqueness against existing ChromaDB missions/tricks, (4) full Stage 0→A→B→C→D content isolation (zero cross-mission bleed when switching missions!), and (5) SHA-256 `content_hash`.
+- **Immutable After First View:** Once `first_viewed_at` is stamped on first learner open, the mission moves to `published_immutable` — any subsequent mutation attempt raises `ImmutableMissionError` so learner history and Revision Database pointers never break.
+
 ---
 
 ## 3. Turn & Mission Lifecycle (Training Playground → Live Mission)

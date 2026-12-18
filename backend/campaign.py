@@ -26,6 +26,11 @@ from backend.store import Store
 CefrBand = Literal["A1", "A2", "B1", "B2", "C1", "C2"]
 MissionTrack = Literal["core_sequential", "revision"]
 ToneRegister = Literal["strict_sie", "sweet_du"]
+MissionLifecycleState = Literal["draft", "eval_passed", "published_immutable"]
+
+
+class ImmutableMissionError(Exception):
+    """Raised when attempting to mutate a mission after the learner has viewed it."""
 
 
 @dataclass(frozen=True)
@@ -156,6 +161,42 @@ class MissionBlueprint:
     cultural_codex_keys: tuple[str, ...]
     playground: TrainingPlaygroundPacket
     seal_the_deal: SealTheDealSpec
+    lifecycle_state: MissionLifecycleState = "draft"
+    content_hash: str = ""  # SHA-256 hash frozen once pre-publication evals pass
+    first_viewed_at: str | None = None  # Non-null => permanently immutable forever!
+
+
+@dataclass(frozen=True)
+class MissionEvalReport:
+    """5-check automated eval gate run BEFORE a mission is ever shown to the learner."""
+
+    mission_id: str
+    lexicon_valid: bool
+    zero_jargon_valid: bool
+    uniqueness_valid: bool
+    stage_consistency_valid: bool
+    schema_complete: bool
+    passed: bool
+    content_hash: str
+    failure_reasons: tuple[str, ...] = ()
+
+
+class MissionPublicationGateProtocol(Protocol):
+    """Generates -> evaluates -> freezes missions so viewed missions are NEVER altered."""
+
+    def generate_draft(self, mission_id: str, cefr: CefrBand) -> MissionBlueprint: ...
+    def evaluate_before_publish(
+        self,
+        store: Store,
+        draft: MissionBlueprint,
+    ) -> MissionEvalReport: ...
+    def publish_verified(
+        self,
+        store: Store,
+        draft: MissionBlueprint,
+        report: MissionEvalReport,
+    ) -> MissionBlueprint: ...
+    def mark_viewed_and_freeze(self, store: Store, mission_id: str) -> MissionBlueprint: ...
 
 
 @dataclass(frozen=True)
