@@ -16,6 +16,7 @@ from backend.campaign import (
     DoorstepDistractionEvent,
     LegoSentenceExercise,
     MissionBlueprint,
+    MissionHistorySummary,
     PuzzleTrickCard,
     SealTheDealSpec,
     SeedSummary,
@@ -98,6 +99,10 @@ def test_phase_2_through_6_contracts_instantiate_cleanly() -> None:
         ),
     )
     assert CustomMissionIdea("DB fine", "B1").target_cefr == "B1"
+    hist = MissionHistorySummary(
+        "A1-001", "A1", 1, "core_sequential", "WG Room", "completed", 0.94, 1
+    )
+    assert hist.status == "completed"
     seal = SealTheDealSpec(
         listening_voice_note_de="Die Miete ist 800 Euro warm.",
         listening_question_en="Is heating included?",

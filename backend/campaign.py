@@ -206,6 +206,33 @@ class CustomMissionIdea:
     preferred_npc_tone: ToneRegister = "strict_sie"
 
 
+@dataclass(frozen=True)
+class MissionHistorySummary:
+    """Single row in the top-bar Mission Switcher & Campaign History Drawer."""
+
+    mission_id: str
+    cefr: CefrBand
+    band_index: int
+    track: MissionTrack
+    title: str
+    status: Literal["completed", "unlocked", "locked", "boss_exam"]
+    fsrs_recall_pct: float | None = None
+    completed_runs: int = 0
+
+
+class MissionNavigatorProtocol(Protocol):
+    """Top-bar mission switcher allowing forward play & revisiting any completed mission."""
+
+    def list_band_missions(
+        self,
+        band: CefrBand,
+        track: MissionTrack,
+        ledger: SkillLedger,
+    ) -> list[MissionHistorySummary]: ...
+
+    def reopen_mission_history(self, store: Store, mission_id: str) -> list[dict[str, object]]: ...
+
+
 class CustomMissionCreatorProtocol(Protocol):
     """Co-creates a validated 4-stage MissionBlueprint from a learner's story idea."""
 
