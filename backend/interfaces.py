@@ -83,12 +83,42 @@ class SpeechSynthesizerProtocol(Protocol):
     ) -> Path: ...
 
 
+@dataclass(frozen=True)
+class LedgerRevisionItem:
+    """Single encountered item inside the Stage D Searchable Personal Revision Database."""
+
+    item_id: str
+    category: Literal["word", "trick", "listening", "reading", "writing", "paragraph"]
+    cefr: str
+    german_text: str
+    english_summary: str
+    fsrs_recall_prob: float
+    due_iso: str | None
+    audio_clip_id: str | None = None
+
+
+@dataclass(frozen=True)
+class RevisionDatabaseQuery:
+    """Filter/search query over strictly encountered (unlocked) learner items."""
+
+    search_text: str = ""
+    category: Literal["all", "word", "trick", "listening", "reading", "writing", "paragraph"] = (
+        "all"
+    )
+    only_due: bool = False
+    limit: int = 50
+
+
 class MissionServiceProtocol(Protocol):
     """Single backend -> agent gateway orchestrating Stages A, B, C, and D."""
 
     def submit_live_turn(self, req: TurnRequest) -> TurnResponse: ...
     def spend_hype_tip(self, mission_id: str, tool: Literal["word_hint", "npc_intel"]) -> str: ...
     def submit_seal_the_deal(self, sub: SealSubmission) -> SealVerdict: ...
+    def search_revision_database(
+        self, query: RevisionDatabaseQuery
+    ) -> list[LedgerRevisionItem]: ...
+    def record_quick_revision(self, item_id: str, remembered: bool) -> LedgerRevisionItem: ...
 
 
 class McpToolServerProtocol(Protocol):

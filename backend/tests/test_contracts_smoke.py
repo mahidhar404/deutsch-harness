@@ -23,7 +23,14 @@ from backend.campaign import (
     TrainingPlaygroundPacket,
     WordTrainingCard,
 )
-from backend.interfaces import SealSubmission, SealVerdict, TurnRequest, TurnResponse
+from backend.interfaces import (
+    LedgerRevisionItem,
+    RevisionDatabaseQuery,
+    SealSubmission,
+    SealVerdict,
+    TurnRequest,
+    TurnResponse,
+)
 from backend.rag import RetrievalCandidate, RetrievalTrace
 from evals.contracts import CaseOutcome, EvalCase, EvalMetrics, RunProvenance
 
@@ -193,3 +200,9 @@ def test_phase_2_through_6_contracts_instantiate_cleanly() -> None:
     assert resp.tone_matched_popup is True
     assert sub.listening_choice_index == 1
     assert verd.mission_passed is True
+    rev = LedgerRevisionItem(
+        "word:kaution", "word", "A1", "die Kaution", "security deposit", 0.92, None
+    )
+    q = RevisionDatabaseQuery(search_text="kaution", category="word")
+    assert rev.category == "word"
+    assert q.search_text == "kaution"
