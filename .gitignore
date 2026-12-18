@@ -1,7 +1,14 @@
-# Secrets
+# Secrets & Credentials (never commit keys or .env)
 .env
 .env.*
 !.env.example
+secrets/
+*gcp-key*.json
+*service-account*.json
+*service_account*.json
+*credentials*.json
+*.pem
+*.key
 
 # Local data, Chroma vectors, clips, models, eval runs, and external reference library
 data/chroma/

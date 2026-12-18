@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from agent.contracts import (
+    DEFAULT_MISSION_GEN_MAX_TOKENS,
+    DEFAULT_TURN_MAX_TOKENS,
     DEFAULT_VERTEX_MODEL,
     DEFAULT_VERTEX_THINKING_LEVEL,
     Answer,
@@ -143,6 +145,8 @@ def test_phase_2_through_6_contracts_instantiate_cleanly() -> None:
     assert mission.band_index == 1
     assert SeedSummary(600, 2000, 10000, 120, 0).missions_seeded == 600
 
+
+def test_phase_3_through_6_contracts_instantiate_cleanly() -> None:
     npc = NpcReply(
         reply_de="Guten Tag! Erzählen Sie mir von sich.",
         subtitle_en="Good day! Tell me about yourself.",
@@ -176,9 +180,12 @@ def test_phase_2_through_6_contracts_instantiate_cleanly() -> None:
     )
     assert DEFAULT_VERTEX_MODEL == "google/gemini-4-hydrogen"
     assert DEFAULT_VERTEX_THINKING_LEVEL == "high"
+    assert DEFAULT_TURN_MAX_TOKENS == 2048
+    assert DEFAULT_MISSION_GEN_MAX_TOKENS == 8192
     assert telemetry.provider == "vertex_ai"
     assert telemetry.thinking_level == "high"
     assert vreq.thinking_level == "high"
+    assert vreq.max_tokens == 2048
     env = Answer(data=npc, telemetry=telemetry)
     gate = MissionGateVerdict(
         german_only_gate=True,

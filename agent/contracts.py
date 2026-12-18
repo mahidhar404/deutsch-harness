@@ -6,9 +6,11 @@ Implementation Status: ARCHITECTURAL INTERFACE SCAFFOLD (ready for Mahi to imple
 TODO(mahi) — Phase 3 Implementation Checklist:
 1. Implement `VertexHydrogenClient` (PRIMARY key model: Vertex AI OpenAI-compatible global
    endpoint using `google/gemini-4-hydrogen` at `thinking_level="high"` via `reasoning_effort`,
-   refreshing ADC OAuth2 tokens before ~1-hour expiry, and setting `max_tokens >= 2048` so
-   high-level reasoning tokens never starve visible JSON output), `DeepSeekClient` (secondary
-   cloud fallback & cross-model judge), and `OllamaClient` (`gemma4:12b-mlx` local fallback) in
+   refreshing ADC OAuth2 tokens before ~1-hour expiry, and applying task-sized token headroom:
+   `DEFAULT_TURN_MAX_TOKENS = 2048` for live turns and `DEFAULT_MISSION_GEN_MAX_TOKENS = 8192`
+   for full Co-Create mission blueprints so high-level reasoning tokens never starve JSON output),
+   `DeepSeekClient` (secondary cloud fallback & cross-model judge), and `OllamaClient`
+   (`gemma4:12b-mlx` local fallback) in
    `agent/models.py` with timeouts + bounded exponential backoff on retryable errors only
    (`429`, `503`, timeout), plus an explicitly flagged Offline Backup adapter when ALL live
    providers are down.
@@ -36,6 +38,8 @@ ThinkingLevel = Literal["low", "medium", "high", "xhigh"]
 
 DEFAULT_VERTEX_MODEL = "google/gemini-4-hydrogen"
 DEFAULT_VERTEX_THINKING_LEVEL: ThinkingLevel = "high"
+DEFAULT_TURN_MAX_TOKENS = 2048
+DEFAULT_MISSION_GEN_MAX_TOKENS = 8192
 
 
 class NpcReply(BaseModel):
@@ -139,6 +143,7 @@ class ValidationRequest[T: BaseModel]:
     user_prompt: str
     lexicon_check: LexiconCheckFn | None = None
     thinking_level: ThinkingLevel | None = DEFAULT_VERTEX_THINKING_LEVEL
+    max_tokens: int = DEFAULT_TURN_MAX_TOKENS
     max_retries: int = 3
 
 
