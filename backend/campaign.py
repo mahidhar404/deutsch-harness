@@ -60,14 +60,65 @@ class PuzzleTrickCard:
 
 
 @dataclass(frozen=True)
+class BlunderPreview:
+    """Contrastive 'What NOT to Say' funny foreigner blunder + comic NPC reaction."""
+
+    wrong_de: str
+    right_de: str
+    npc_reaction_de: str
+    explanation_en: str
+
+
+@dataclass(frozen=True)
+class SentenceBlueprint:
+    """Reusable 'Sentence DNA' skeleton with swappable slots."""
+
+    label_en: str
+    template_de: str
+    slot_options: tuple[str, ...]
+    example_en: str
+
+
+@dataclass(frozen=True)
+class LegoSentenceExercise:
+    """Shuffled German Lego chunks -> freehand sentence builder."""
+
+    english_prompt: str
+    ordered_chunks: tuple[str, ...]
+    target_sentence_de: str
+
+
+@dataclass(frozen=True)
+class DoorstepDistractionEvent:
+    """Unexpected realistic mid-scene interruption (e.g., DHL courier, neighbor)."""
+
+    trigger_label: str
+    interruption_de: str
+    interruption_en: str
+    composure_tip_en: str
+
+
+@dataclass(frozen=True)
 class TrainingPlaygroundPacket:
-    """Complete Stage A pre-mission preparation payload."""
+    """Complete Stage A GTA-style Pre-Mission Heist-Prep Playground payload."""
 
     mission_id: str
     mentor_intro_en: str
     word_cards: tuple[WordTrainingCard, ...]
     puzzle_tricks: tuple[PuzzleTrickCard, ...]
     warmup_prompts: tuple[str, ...]
+    memory_palace_hotspots: tuple[str, ...] = ()
+    rejected_applicant_voicemail_de: str = ""
+    rejected_applicant_voicemail_en: str = ""
+    blunder_previews: tuple[BlunderPreview, ...] = ()
+    sentence_blueprints: tuple[SentenceBlueprint, ...] = ()
+    lego_exercises: tuple[LegoSentenceExercise, ...] = ()
+    shadowing_sentences_de: tuple[str, ...] = ()
+    sparring_prompts_de: tuple[str, ...] = ()
+    rapid_fire_seconds: int = 10
+    doorstep_distraction: DoorstepDistractionEvent | None = None
+    micro_expression_cues_enabled: bool = True
+    max_pocket_notes: int = 3
 
 
 @dataclass(frozen=True)

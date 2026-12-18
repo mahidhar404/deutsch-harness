@@ -31,7 +31,7 @@
 
 ## Phase 2 — 600-Mission A1→C2 Campaign, One-Time Seeder & 120 Goethe Boss Exams
 **Typed Interfaces & Contracts:**
-- [backend/campaign.py](../backend/campaign.py) — `WordTrainingCard`, `PuzzleTrickCard`, `TrainingPlaygroundPacket`, `SealTheDealSpec`, `MissionBlueprint`, `SeedSummary`, `CampaignSeederProtocol`, `MissionPlannerProtocol`, `BossExamEngineProtocol`
+- [backend/campaign.py](../backend/campaign.py) — `WordTrainingCard`, `PuzzleTrickCard`, `BlunderPreview`, `SentenceBlueprint`, `LegoSentenceExercise`, `DoorstepDistractionEvent`, `TrainingPlaygroundPacket` (all 9 Playground + 2 Realistic Play mechanics), `SealTheDealSpec`, `MissionBlueprint`, `CustomMissionIdea`, `SeedSummary`, `CampaignSeederProtocol`, `MissionPlannerProtocol`, `BossExamEngineProtocol`, `CustomMissionCreatorProtocol`
 
 ### Phase 2 TODO Checklist
 - [ ] Implement `backend/seed_campaign.py` (`CampaignSeederProtocol`) writing strictly through `Store` + `Lexicon` to seed **600 unique missions** (100 per CEFR band A1–C2: `#1–50` Core Sequential + `#51–100` Revision), **2,000+ distinct zero-jargon tricks**, and **3,000+ Goethe A1–B1 → 10,000+ full A1–C2 vocabulary entries**.

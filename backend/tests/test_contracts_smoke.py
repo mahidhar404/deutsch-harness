@@ -11,10 +11,15 @@ from agent.contracts import (
     StreamerChatMessage,
 )
 from backend.campaign import (
+    BlunderPreview,
+    CustomMissionIdea,
+    DoorstepDistractionEvent,
+    LegoSentenceExercise,
     MissionBlueprint,
     PuzzleTrickCard,
     SealTheDealSpec,
     SeedSummary,
+    SentenceBlueprint,
     TrainingPlaygroundPacket,
     WordTrainingCard,
 )
@@ -52,7 +57,40 @@ def test_phase_2_through_6_contracts_instantiate_cleanly() -> None:
         word_cards=(word,),
         puzzle_tricks=(trick,),
         warmup_prompts=("Ich fahre mit ___ Bus.",),
+        memory_palace_hotspots=("kaution", "bus", "mietvertrag"),
+        rejected_applicant_voicemail_de="Sie war streng wegen der Kaution!",
+        rejected_applicant_voicemail_en="She was strict about the deposit!",
+        blunder_previews=(
+            BlunderPreview(
+                "Hey du, gib mir das Zimmer!",
+                "Können Sie mir das Zimmer zeigen?",
+                "Wir sind hier beim 'Sie'!",
+                "Never use casual du with a strict landlord.",
+            ),
+        ),
+        sentence_blueprints=(
+            SentenceBlueprint(
+                "Who I am", "Ich bin sehr {slot}.", ("ruhig", "pünktlich"), "I am very quiet."
+            ),
+        ),
+        lego_exercises=(
+            LegoSentenceExercise(
+                "I am quiet and go by bus.",
+                ("Ich bin", "sehr ruhig", "und fahre", "mit dem Bus."),
+                "Ich bin sehr ruhig und fahre mit dem Bus.",
+            ),
+        ),
+        shadowing_sentences_de=("Ich fahre jeden Tag mit dem Bus.",),
+        sparring_prompts_de=("Wie fahren Sie zur Arbeit?",),
+        rapid_fire_seconds=10,
+        doorstep_distraction=DoorstepDistractionEvent(
+            "DHL Courier",
+            "Paket für Frau Weber!",
+            "Package for Frau Weber!",
+            "Stay calm and hold your German word order.",
+        ),
     )
+    assert CustomMissionIdea("DB fine", "B1").target_cefr == "B1"
     seal = SealTheDealSpec(
         listening_voice_note_de="Die Miete ist 800 Euro warm.",
         listening_question_en="Is heating included?",
