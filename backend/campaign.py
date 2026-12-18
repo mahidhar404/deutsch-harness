@@ -245,6 +245,7 @@ class CustomMissionIdea:
     scenario_prompt_en: str
     target_cefr: CefrBand
     preferred_npc_tone: ToneRegister = "strict_sie"
+    insert_as_next_core_50: bool = True
 
 
 @dataclass(frozen=True)
@@ -275,7 +276,12 @@ class MissionNavigatorProtocol(Protocol):
 
 
 class CustomMissionCreatorProtocol(Protocol):
-    """Co-creates a validated 4-stage MissionBlueprint from a learner's story idea."""
+    """Co-creates a 4-stage mission via LLM, runs 5-check evals, and pushes to Band Top-50."""
 
-    def draft_mission(self, idea: CustomMissionIdea) -> MissionBlueprint: ...
-    def save_custom_mission(self, store: Store, mission: MissionBlueprint) -> str: ...
+    def draft_mission_via_llm(self, idea: CustomMissionIdea) -> MissionBlueprint: ...
+    def publish_into_core_50(
+        self,
+        store: Store,
+        mission: MissionBlueprint,
+        report: MissionEvalReport,
+    ) -> MissionBlueprint: ...
