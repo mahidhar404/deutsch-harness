@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 from agent.contracts import (
+    DEFAULT_VERTEX_MODEL,
+    DEFAULT_VERTEX_THINKING_LEVEL,
     Answer,
     CorrectionResult,
     MissionGateVerdict,
     ModelTelemetry,
     NpcReply,
     StreamerChatMessage,
+    ValidationRequest,
 )
 from backend.campaign import (
     BlunderPreview,
@@ -156,15 +159,26 @@ def test_phase_2_through_6_contracts_instantiate_cleanly() -> None:
         ],
     )
     telemetry = ModelTelemetry(
-        provider="deepseek_api",
-        model_id="deepseek-chat",
+        provider="vertex_ai",
+        model_id=DEFAULT_VERTEX_MODEL,
         prompt_hash="abc123",
         attempts=1,
         passed=True,
         latency_ms=420,
         input_tokens=300,
         output_tokens=80,
+        thinking_level=DEFAULT_VERTEX_THINKING_LEVEL,
     )
+    vreq = ValidationRequest(
+        schema=NpcReply,
+        system_prompt="Stay in German character.",
+        user_prompt="Guten Tag!",
+    )
+    assert DEFAULT_VERTEX_MODEL == "google/gemini-4-hydrogen"
+    assert DEFAULT_VERTEX_THINKING_LEVEL == "high"
+    assert telemetry.provider == "vertex_ai"
+    assert telemetry.thinking_level == "high"
+    assert vreq.thinking_level == "high"
     env = Answer(data=npc, telemetry=telemetry)
     gate = MissionGateVerdict(
         german_only_gate=True,
@@ -201,7 +215,7 @@ def test_phase_2_through_6_contracts_instantiate_cleanly() -> None:
         20,
         1,
         (),
-        "deepseek_api",
+        "vertex_ai",
         False,
     )
     sub = SealSubmission("A1-001", 1, 0, "Hallo Frau Weber...")

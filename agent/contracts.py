@@ -4,9 +4,14 @@ INVARIANT: `agent/` NEVER imports from `backend/` or `evals/` (enforced by AST b
 Implementation Status: ARCHITECTURAL INTERFACE SCAFFOLD (ready for Mahi to implement).
 
 TODO(mahi) — Phase 3 Implementation Checklist:
-1. Implement `DeepSeekClient` (primary) and `OllamaClient` (`gemma4:12b-mlx` fallback) in
+1. Implement `VertexHydrogenClient` (PRIMARY key model: Vertex AI OpenAI-compatible global
+   endpoint using `google/gemini-4-hydrogen` at `thinking_level="high"` via `reasoning_effort`,
+   refreshing ADC OAuth2 tokens before ~1-hour expiry, and setting `max_tokens >= 2048` so
+   high-level reasoning tokens never starve visible JSON output), `DeepSeekClient` (secondary
+   cloud fallback & cross-model judge), and `OllamaClient` (`gemma4:12b-mlx` local fallback) in
    `agent/models.py` with timeouts + bounded exponential backoff on retryable errors only
-   (`429`, `503`, timeout), plus an explicitly flagged Offline Backup adapter when BOTH are down.
+   (`429`, `503`, timeout), plus an explicitly flagged Offline Backup adapter when ALL live
+   providers are down.
 2. Author SHA-256 content-hashed, prefix-cache-ordered prompts in `agent/instructions/`:
    - `npc_character.md` (stable persona + guardrails first; XML-delimited learner turn last).
    - `streamer_coach.md` (isolated fresh context — zero NPC reasoning trace!).
@@ -26,7 +31,11 @@ from pydantic import BaseModel, Field
 
 TurnStatus = Literal["green", "amber", "rose"]
 NpcToneState = Literal["strict_sie", "sweet_du"]
-ProviderTier = Literal["deepseek_api", "ollama_local", "offline_backup_cache", "stub"]
+ProviderTier = Literal["vertex_ai", "deepseek_api", "ollama_local", "offline_backup_cache", "stub"]
+ThinkingLevel = Literal["low", "medium", "high", "xhigh"]
+
+DEFAULT_VERTEX_MODEL = "google/gemini-4-hydrogen"
+DEFAULT_VERTEX_THINKING_LEVEL: ThinkingLevel = "high"
 
 
 class NpcReply(BaseModel):
@@ -87,6 +96,7 @@ class ModelTelemetry:
     latency_ms: int
     input_tokens: int
     output_tokens: int
+    thinking_level: ThinkingLevel | None = None
     error: str | None = None
 
 
@@ -99,12 +109,14 @@ class Answer[T: BaseModel]:
 
 
 class ModelClient(Protocol):
-    """Provider-agnostic LLM client (DeepSeek API -> Ollama Local -> Offline Backup)."""
+    """Provider-agnostic LLM client (Vertex AI Hydrogen High -> DeepSeek -> Ollama -> Offline)."""
 
     @property
     def provider_tier(self) -> ProviderTier: ...
     @property
     def model_id(self) -> str: ...
+    @property
+    def thinking_level(self) -> ThinkingLevel | None: ...
     def complete_json(
         self,
         *,
@@ -126,6 +138,7 @@ class ValidationRequest[T: BaseModel]:
     system_prompt: str
     user_prompt: str
     lexicon_check: LexiconCheckFn | None = None
+    thinking_level: ThinkingLevel | None = DEFAULT_VERTEX_THINKING_LEVEL
     max_retries: int = 3
 
 

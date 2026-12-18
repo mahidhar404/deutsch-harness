@@ -18,8 +18,8 @@
 - **Four Explicit Assumption Buckets:**
   - *Data shape:* Single local ChromaDB store (`data/chroma/`, 10 collections, **768-d** `nomic-embed-text`), 4,938 native `.mp3` clips (`data/clips/`), Goethe A1/A2/B1 PDFs (`data/raw/`), plus ~790 MB curated open datasets (`Kaikki` 371K entries, `Falko-MERLIN` 24K GEC pairs, `UniversalCEFR` 1,542 graded texts, `VocabForge`, `Tatoeba` 789K sentences) and 81 MB offline `Piper TTS` German voices.
   - *Input types:* German learner chat text, in-world reading/writing/paragraph submissions, Goethe Boss Exam answers, and local audio playback (`clips/` + `Piper TTS`).
-  - *Operating constraints:* Single learner on one Apple Silicon Mac; interactive turn target **p95 < 2.5s** (non-blocking audio); local server bound strictly to `127.0.0.1`; cool Mac thermals (no bulk local Whisper transcription or local LoRA training; DeepSeek API primary, local `gemma4:12b-mlx` strictly optional/sequential).
-  - *Blast radius:* Wrong German taught confidently causes negative retention; silent DB mutation corrupts learner history; secret leaks expose `DEEPSEEK_API_KEY`. Every high-risk invariant is enforced in deterministic code + `.agents/hooks.json`.
+  - *Operating constraints:* Single learner on one Apple Silicon Mac; interactive turn target **p95 < 2.5s** (non-blocking audio); local server bound strictly to `127.0.0.1`; cool Mac thermals (no bulk local Whisper transcription or local LoRA training; **Vertex AI `google/gemini-4-hydrogen` (`thinking_level="high"`) primary** → **DeepSeek API secondary** → local `gemma4:12b-mlx` strictly optional/sequential).
+  - *Blast radius:* Wrong German taught confidently causes negative retention; silent DB mutation corrupts learner history; secret leaks expose GCP service account keys or `DEEPSEEK_API_KEY`. Every high-risk invariant is enforced in deterministic code + `.agents/hooks.json`.
 
 ---
 
@@ -62,7 +62,7 @@
                                           ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │  PURE AI LAYER (agent/ — NEVER imports backend/ or evals/; AST-enforced)    │
-│  • models.py (DeepSeek primary, Gemma fallback, StubModel offline CI)       │
+│  • models.py (Vertex AI Hydrogen High, DeepSeek, Ollama, StubModel CI)      │
 │  • schemas.py (NpcReply, CorrectionResult, StreamerChatFeed, GateVerdict)   │
 │  • structured.py (Schema + B1 Lexicon Check + Bounded MAX_RETRIES)          │
 │  • instructions/*.md (Goal-oriented, SHA-256 content-hashed, cache-ordered) │
@@ -83,7 +83,7 @@
 |---|---|---|
 | Append-only enforcement, FSRS-5 math, 6-section projection, B1 syllabus %, 5-mission boss gate, German-only language detection, B1 lexicon validation | **Deterministic Python** | Zero hallucination, 100% reproducible, <10ms, unit-testable offline. |
 | Episodic NPC recall (`mission_order < current`), course-clip & grammar rule grounding | **Hybrid RAG** (`backend/rag.py`) | Grounded citations, zero spoilers, calibrated abstention, no fine-tuning needed. |
-| Natural German NPC dialogue with hidden friction/pushback & dynamic tone | **Live LLM (`DeepSeek API` → Local `Ollama`) + Guardrails** | Every NPC turn is generated dynamically under strict Pydantic + B1 lexicon guardrails (never pre-fed by default; optional pre-seeded ChromaDB backup cache activates *only* if both DeepSeek and Ollama are unreachable and surfaces an explicit Offline Backup badge). |
+| Natural German NPC dialogue with hidden friction/pushback & dynamic tone | **Live LLM (`Vertex AI google/gemini-4-hydrogen` `high` → `DeepSeek API` → Local `Ollama`) + Guardrails** | Every NPC turn is generated dynamically under strict Pydantic + B1 lexicon guardrails (never pre-fed by default; optional pre-seeded ChromaDB backup cache activates *only* if all live providers are unreachable and surfaces an explicit Offline Backup badge). |
 | Live Streamer Chat coaching (`green/amber/rose`, exact span fix, 2–3 viewer reactions) | **Independent Coach LLM + Strict Schema** | Separate context window (no generator CoT leak), tied to `context/grammar_rules.toml`. |
 | Multi-agent expansion / Fine-tuning | **Not used in v1** | Earned complexity only; DeepSeek + Harness + Hybrid RAG clears bar cleanly without 15x token overhead or Mac GPU load. |
 
@@ -125,7 +125,7 @@ Learner submits German turn in Mission M (Beat B)
    • Candidate grammar rules & native audio clips (logs full RetrievalTrace)
    │
    ▼
-4. [Bounded Live LLM #1: DeepSeek API -> Local Ollama Fallback -> Explicit Offline Cache Only If Both Down] agent.run_npc_turn(plan, memory, learner_msg)
+4. [Bounded Live LLM #1: Vertex AI google/gemini-4-hydrogen (high) -> DeepSeek API -> Local Ollama -> Explicit Offline Cache Only If All Down] agent.run_npc_turn(plan, memory, learner_msg)
    • Always hits live LLM (never static pre-fed scripts by default); stays 100% in character under hooks & guardrails
    • Returns natural German reply + smaller-font beginner English subtitle + hidden Dynamic NPC Tone (`strict_sie` vs. `sweet_du`)
    • Tone-matching check awards congratulatory pop-up + `+10 ⚡ Tips` when player matches register (`Sie` on strict, `du` on sweet invite); NPC Intel reveals hidden tone on demand
