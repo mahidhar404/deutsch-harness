@@ -547,3 +547,28 @@ Changing `intent/intent.md` and `docs/PLAN.md` **before coding** cost 5 minutes 
 ---
 
 *(Chapter 1 will be appended here automatically right after we build Phase 1!)*
+
+
+---
+
+# Chapter 2–6: Full End-to-End Build on `experiment` (Phases 2, 3, 4, 5 & 6)
+
+## 1. What We Built Across All 6 Phases
+DeutschHarness is now a complete full-stack AI-native German mission engine on branch `experiment`:
+- **Phase 1 (`backend/store.py`, `fsrs.py`, `lexicon.py`, `events.py`)**: Single ChromaDB gateway (6 mutable + 4 append-only history collections), 19-parameter FSRS-5 math, deterministic German-only turn gate, SHA-256 hash-chained `events` log.
+- **Phase 2 (`backend/seed_campaign.py`, `planner.py`, `exams.py`)**: 600 unique progressive A1–C2 missions (50 Core Sequential + 50 Revision per band), 2,400 zero-jargon puzzle tricks, 120 mandatory every-5-missions Goethe-format Boss Exams, 5-check `MissionPublicationGate` freezing missions permanently (`published_immutable`) on first view, and server-side Boss Exam grading with an explicit public-key allowlist (`PUBLIC_EXAM_KEYS`) so zero answer keys ever leak.
+- **Phase 3 (`agent/models.py`, `structured.py`, `harness.py`, `prompts.py`, `stub.py`)**: Pure AI layer (zero `backend`/`evals` imports) with a thread/context-safe `FailoverModelRouter` (`Vertex AI google/gemini-4-hydrogen` at `thinking_level="high"` → `DeepSeek API` → local `Ollama gemma4:12b-mlx` → explicit `OfflineBackupClient`), split token headroom (`2048` turns vs `8192` Co-Create), bounded `MAX_RETRIES = 3` retry-with-feedback, HTML-escaped XML delimiters (`wrap_untrusted`), and Generator–Evaluator Isolation (NPC Actor ↔ Independent Streamer Chat Coach).
+- **Phase 4 (`backend/rag.py`)**: Auditable Hybrid RAG combining 768-d Dense search (`OllamaEmbedder` / `FakeEmbedder`) + Okapi BM25 + exact `rule_id` boost merged via Reciprocal Rank Fusion (`k = 60`), strict `mission_order < current_mission_order` spoiler guards, calibrated relevance floor abstention, and citation verification.
+- **Phase 5 (`evals/metrics.py`, `runner.py`, `report.py`, `gate.py`)**: Reproducible `k=5` `pass^k` runner writing full provenance JSON manifests to gitignored `evals/runs/`, strictly excluding unverified cases (`verified=False`) from `RegressionGate` CI blocking, and computing Precision, Recall, False-Alarm Rate, German-Gate Accuracy, RAG `Recall@k`, `MRR`, and Abstention.
+- **Phase 6 (`backend/service.py`, `tts.py`, `web.py`, `cli.py`, `mcp_server.py`, `web/`)**:
+  - `MissionService` is the **SINGLE** module in `backend/` allowed to import `agent/` (AST-enforced!).
+  - `PiperSpeechSynthesizer` caches local German WAV synthesis (`de_DE-eva_k-x_low.onnx`, `de_DE-thorsten-medium.onnx`) with graceful fallback to browser `de-DE` TTS.
+  - `web.py` runs FastAPI strictly on `127.0.0.1:8000`, serves the built React 19 + strict TypeScript frontend (`web/dist/`), and enforces zero secret leakage.
+  - `mcp_server.py` exposes 4 least-privilege stdio JSON-RPC 2.0 tools (`get_mission_board`, `check_sentence`, `retrieve_clips`, `get_mastery_ledger`) powering `.agents/plugins/jana-mcp/`.
+  - `web/` unifies 5 feather-light zero-3D creative design disciplines (Berlin Midnight Editorial, Tactile Spatial Depth, Chromatic German Gender Grammar + bespoke SVG word illustrations & interactive Memory Palace, Fixed-Viewport GTA Broadcast Live Mission HUD, and Swiss Telemetry + SVG FSRS-5 Retention Curve + Stage D Searchable Revision Database).
+
+## 2. Biggest Real-World Catches From Our 3-Layer Verification Funnel
+1. **Reasoning Token Starvation (`Vertex AI Hydrogen high`):** A `max_tokens=128` probe spent all 128 tokens on `reasoning_tokens`, returning an empty string -> caught live and fixed with `EmptyCompletionError` + split `2048` / `8192` token headroom.
+2. **Fail-Fast & XML Breakout Defense (Phase 3 Layer 2 Critic):** Caught non-retryable `401`/`403` retry amplification and sibling-tag XML injection -> fixed with fail-fast `ModelClientError`, full `html.escape`, and `ContextVar` router provenance (`7.0/10` → `9.5/10`).
+3. **Pedagogical Case & Register Bugs (Phase 2 Live Vertex + Layer 2 Critic):** First seeder pass failed `0/5` live due to nominative template slotting (`"bringen Sie der Termin"`) and `sweet_du`/`Sie` audio clashes -> fixed with 10 typed German `_ScenarioSpec` templates, 8 rule-matched `_TrickFamily` examples, and informal `du` voice scripts (`0/5` → `5/5`, `8.8/10` avg).
+4. **Event Payload Alignment (Phase 6 Integration Test):** Caught payload key mismatches between `MissionService` and `events.py` (`skill` vs `kind`, `bonus_tips`, `cost`, `exam_id`) before shipping.

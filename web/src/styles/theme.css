@@ -1,0 +1,510 @@
+/* ============================================================================
+ * DeutschHarness — 5-Concept Unified Editorial & Spatial CSS Architecture
+ * 1. Berlin Midnight Editorial (#06070D obsidian, glass cards, saffron->gold accent)
+ * 2. Tactile Spatial Depth (Zero-3D GPU transforms, magnetic cards, SVG waveforms)
+ * 3. Chromatic German Gender Grammar (der blue, die rose, das jade, adj amber)
+ * 4. GTA-Style Broadcast Live Mission HUD (fixed scrollable panels, Streamer Chat)
+ * 5. Swiss Telemetry & FSRS-5 Editorial Analytics (tabular mono, retention curves)
+ * ============================================================================ */
+
+:root {
+  --bg-obsidian: #06070d;
+  --bg-surface: rgba(14, 18, 32, 0.78);
+  --bg-surface-strong: #0e1322;
+  --bg-elevated: rgba(24, 31, 52, 0.72);
+  --border-hairline: rgba(148, 163, 184, 0.16);
+  --border-glow: rgba(255, 166, 61, 0.42);
+  --text-primary: #f4f6fb;
+  --text-secondary: #9aa7c0;
+  --text-muted: #67748e;
+
+  /* Signature Saffron -> Gold Focal Accent (1 focal element per screen) */
+  --accent-grad: linear-gradient(135deg, #ff8a2b 0%, #ffc947 100%);
+  --accent-solid: #ff9f38;
+
+  /* Reserved German Gender Chromatic Tokens */
+  --der: #60a5fa;
+  --der-bg: rgba(96, 165, 250, 0.12);
+  --die: #fb7185;
+  --die-bg: rgba(251, 113, 133, 0.12);
+  --das: #34d399;
+  --das-bg: rgba(52, 211, 153, 0.12);
+  --adj: #fbbf24;
+  --adj-bg: rgba(251, 191, 36, 0.12);
+
+  /* Live Turn Status Indicators */
+  --green: #34d399;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(ellipse 68% 45% at 15% -5%, rgba(255, 138, 43, 0.12), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 8%, rgba(96, 165, 250, 0.1), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 50% 100%, rgba(52, 211, 153, 0.06), transparent 65%);
+  background-attachment: fixed;
+}
+
+/* German-first overflow hygiene (tested on Krankenversicherungskarte) */
+.german-text {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.app-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 18px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Concept 1 + 2: Glass Editorial Top Bar */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--bg-surface);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--accent-grad);
+  display: grid;
+  place-items: center;
+  color: #111318;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 8px 24px rgba(255, 138, 43, 0.32);
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.brand-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+  animation: pulseSoft 2.2s ease-in-out infinite;
+}
+
+.nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Interactive Buttons (Zero nested buttons) */
+.btn {
+  appearance: none;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(34, 44, 72, 0.88);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-focal {
+  background: var(--accent-grad);
+  color: #111318;
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(255, 138, 43, 0.28);
+}
+
+.btn-focal:hover:not(:disabled) {
+  background: var(--accent-grad);
+  box-shadow: 0 14px 32px rgba(255, 138, 43, 0.42);
+  border-color: transparent;
+}
+
+.btn-ghost-active {
+  border-color: var(--border-glow);
+  background: rgba(255, 138, 43, 0.14);
+  color: #ffd38c;
+}
+
+/* Concept 2: Tactile Spatial Cards */
+.card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 166, 61, 0.34);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-solid);
+  margin-bottom: 6px;
+}
+
+.heading-xl {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 30px);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+.heading-md {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: -0.015em;
+}
+
+/* Concept 3: Chromatic Gender Badges & Puzzle Snap */
+.gender-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.gender-der { color: var(--der); background: var(--der-bg); border-color: rgba(96, 165, 250, 0.38); }
+.gender-die { color: var(--die); background: var(--die-bg); border-color: rgba(251, 113, 133, 0.38); }
+.gender-das { color: var(--das); background: var(--das-bg); border-color: rgba(52, 211, 153, 0.38); }
+.gender-adj { color: var(--adj); background: var(--adj-bg); border-color: rgba(251, 191, 36, 0.38); }
+
+/* Neutral metadata pill (never reuses reserved German gender colors) */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.puzzle-snap-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(8, 11, 22, 0.85);
+  border: 1px dashed rgba(255, 166, 61, 0.42);
+  animation: puzzleSnap 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Concept 4: Fixed-Viewport Broadcast Live Mission Split Screen */
+.live-hud-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.95fr);
+  gap: 16px;
+  height: calc(100vh - 175px);
+  min-height: 540px;
+  max-height: 780px;
+}
+
+.hud-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
+}
+
+.hud-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: rgba(11, 15, 28, 0.9);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panel-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+.panel-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 999px;
+}
+
+.hud-composer {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border-hairline);
+  background: rgba(9, 12, 23, 0.94);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-bubble {
+  max-width: 88%;
+  padding: 12px 15px;
+  border-radius: 15px;
+  border: 1px solid var(--border-hairline);
+  line-height: 1.48;
+}
+
+.chat-bubble-npc {
+  align-self: flex-start;
+  background: rgba(20, 27, 46, 0.92);
+  border-top-left-radius: 4px;
+}
+
+.chat-bubble-user {
+  align-self: flex-end;
+  background: rgba(255, 138, 43, 0.14);
+  border-color: rgba(255, 166, 61, 0.34);
+  border-top-right-radius: 4px;
+}
+
+.npc-subtitle {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  padding-top: 5px;
+}
+
+.status-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.status-green { color: var(--green); background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.38); }
+.status-amber { color: var(--amber); background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.38); }
+.status-rose { color: var(--rose); background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.38); }
+.status-neutral { color: var(--text-secondary); background: rgba(148, 163, 184, 0.1); border-color: rgba(148, 163, 184, 0.25); }
+
+/* Concept 5: Swiss Telemetry Grid & Inputs */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid-6 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.input-field,
+.textarea-field {
+  width: 100%;
+  background: rgba(6, 9, 18, 0.88);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 10px 13px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.16s ease;
+}
+
+.input-field:focus,
+.textarea-field:focus {
+  border-color: var(--accent-solid);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.trust-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.trust-fill {
+  height: 100%;
+  background: var(--accent-grad);
+  transition: width 0.35s ease;
+}
+
+/* Modal Drawer for Top-Bar 600-Mission Switcher */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 5, 11, 0.78);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-sheet {
+  width: min(920px, 100%);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: #0b0f1e;
+  border: 1px solid rgba(255, 166, 61, 0.32);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+}
+
+.toast-banner {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 70;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(14, 22, 38, 0.96);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  color: #d1fae5;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes puzzleSnap {
+  0% { transform: scale(0.97); opacity: 0.65; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot,
+  .puzzle-snap-box,
+  .btn,
+  .card,
+  .trust-fill,
+  .input-field,
+  .textarea-field {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .live-hud-grid,
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+    height: auto;
+    max-height: none;
+  }
+}

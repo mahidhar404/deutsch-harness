@@ -36,3 +36,13 @@ def test_store_imports_zero_network_or_llm_libraries() -> None:
     store_path = BACKEND_DIR / "store.py"
     bad = sorted(_imported_roots(store_path).intersection(FORBIDDEN_STORE_IMPORTS))
     assert bad == []
+
+
+def test_only_service_imports_agent() -> None:
+    violations: list[str] = []
+    for py_file in sorted(BACKEND_DIR.rglob("*.py")):
+        if "tests" in py_file.parts:
+            continue
+        if "agent" in _imported_roots(py_file) and py_file.name != "service.py":
+            violations.append(str(py_file.relative_to(BACKEND_DIR)))
+    assert violations == []

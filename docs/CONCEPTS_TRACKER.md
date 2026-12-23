@@ -94,3 +94,19 @@
 | [ ] | **Loop Engineering & 4-Condition Loop Test** | Automating repeatable workflows only when: (1) repeats, (2) verifiable done-rule, (3) affordable retry budget, (4) all execution + verification tools present | `.agents/skills/phase-loop-orchestrator/` |
 | [ ] | **Loop Training Mode (`ON` / `OFF`)** | Launching every new loop with step-by-step human pauses, skip-passing-steps, and retry caps — graduating to autonomous `OFF` only after 3+ clean runs | `.agents/skills/phase-loop-orchestrator/` |
 | [ ] | **Persistent Loop Memory** | Writing a structured Markdown memory log per run (`what worked`, `what failed`, `next lessons`) because *"the agent forgets; the repo doesn't"* | `docs/loop_memory/` |
+
+
+---
+
+## Phases 2–6 Full-Stack Engineering Concepts
+
+| Status | Concept | Plain-English Meaning | Where Used |
+|---|---|---|---|
+| [ ] | **Reasoning Token Starvation & Split Token Budgets** | High-thinking models spend `max_tokens` on internal `reasoning_tokens` first; split `2048` (turns) vs `8192` (full blueprint generation) so JSON never truncates | `agent/contracts.py`, `agent/models.py` |
+| [ ] | **`contextvars.ContextVar` Per-Request Provenance** | Thread/async-safe per-call storage so a shared `FailoverModelRouter` never mixes telemetry across concurrent requests | `agent/models.py` |
+| [ ] | **Publish-Once Immutability Freeze (`published_immutable`)** | Locking a generated mission's SHA-256 hash on `first_viewed_at` so historical transcripts and FSRS links never break | `backend/seed_campaign.py` |
+| [ ] | **Public-Key Allowlist DTO vs. Denylist** | Returning only explicitly allowed public exam fields (`PUBLIC_EXAM_KEYS`) so newly added server-side secrets can never leak by omission | `backend/exams.py` |
+| [ ] | **Okapi BM25 + Dense Cosine RRF (`k=60`)** | Combining exact German word/rule matching with 768-d semantic embeddings via Reciprocal Rank Fusion + calibrated abstention floor | `backend/rag.py` |
+| [ ] | **Verified-Only Eval Regression Gate** | Reporting unverified draft cases separately while gating CI merges strictly on human-verified cases (`verified=True`) | `evals/metrics.py`, `evals/gate.py` |
+| [ ] | **Single Service Gateway AST Boundary** | Enforcing via AST that ONLY `backend/service.py` imports `agent/` and ONLY `backend/store.py`/`smoke.py` import `chromadb` | `backend/tests/test_backend_boundaries.py` |
+| [ ] | **Draft-Preservation UX Invariant** | Clearing the learner's typed German input ONLY after confirmed HTTP 200 so a transient network/LLM error never wipes their sentence | `web/src/components/LiveMissionStage.tsx` |
