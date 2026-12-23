@@ -69,6 +69,12 @@ class AiChoiceBody(BaseModel):
     provider: str = Field(min_length=1, max_length=40)
 
 
+class InsightSeenBody(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    text_en: str = Field(min_length=1, max_length=2000)
+    mission_id: str = Field(default="", max_length=20)
+
+
 class CoCreateBody(BaseModel):
     scenario_pitch: str = Field(min_length=5, max_length=400)
     cefr: CefrBand = "A1"
@@ -87,6 +93,20 @@ def _register_ai_routes(app: FastAPI, service: MissionService) -> None:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+def _register_insight_routes(app: FastAPI, service: MissionService) -> None:
+    @app.get("/api/daily")
+    def daily(mission_id: str = "") -> dict[str, object]:
+        return service.daily_insights(mission_id)
+
+    @app.get("/api/insights/seen")
+    def seen_insights() -> list[dict[str, object]]:
+        return service.seen_insights()
+
+    @app.post("/api/insights/seen")
+    def mark_insight_seen(body: InsightSeenBody) -> dict[str, object]:
+        return service.mark_insight_seen(body.title, body.text_en, body.mission_id)
+
+
 def _register_core_routes(app: FastAPI, service: MissionService) -> None:
     @app.get("/api/health")
     def health() -> dict[str, object]:
@@ -95,10 +115,6 @@ def _register_core_routes(app: FastAPI, service: MissionService) -> None:
     @app.get("/api/board")
     def board() -> dict[str, object]:
         return service.get_mission_board()
-
-    @app.get("/api/daily")
-    def daily() -> dict[str, object]:
-        return service.daily_insights()
 
     @app.get("/api/missions/{band}/{track}")
     def list_missions(band: CefrBand, track: MissionTrack) -> list[dict[str, object]]:
@@ -246,6 +262,7 @@ def create_app(
     resolved_service = service or MissionService(Store(Settings.from_env().chroma_dir))
     resolved_tts = tts or PiperSpeechSynthesizer()
     _register_ai_routes(app, resolved_service)
+    _register_insight_routes(app, resolved_service)
     _register_core_routes(app, resolved_service)
     _register_turn_routes(app, resolved_service)
     _register_exam_routes(app, resolved_service)

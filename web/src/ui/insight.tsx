@@ -7,17 +7,20 @@ import { cleanMentorLine, codexFor } from '../lib/content';
 import { Character } from '../art/Characters';
 import { Icon } from './Icon';
 
-let today: Promise<DailyInsights> | null = null;
+/** One pair of extra facts per mission and visit, so they do not change while the learner reads. */
+const fresh = new Map<string, Promise<DailyInsights>>();
+const reported = new Set<string>();
 
-/** Today's extra facts. A failed load leaves the space empty and tries again next time. */
-export function useDaily(): DailyInsights | null {
+/** Two facts the learner has not read yet. A failed load leaves the space empty. */
+export function useDaily(missionId: string): DailyInsights | null {
   const [daily, setDaily] = useState<DailyInsights | null>(null);
   useEffect(() => {
     let live = true;
-    today ??= api.getDaily();
-    today.then((d) => { if (live) setDaily(d); }).catch(() => { today = null; });
+    const wanted = fresh.get(missionId) ?? api.getDaily(missionId);
+    fresh.set(missionId, wanted);
+    wanted.then((d) => { if (live) setDaily(d); }).catch(() => { fresh.delete(missionId); });
     return () => { live = false; };
-  }, []);
+  }, [missionId]);
   return daily;
 }
 
@@ -32,13 +35,25 @@ export function cultureOf(mission: MissionPublic): InsightCard[] {
   return codexKeysOf(mission).map((k) => { const c = codexFor(k); return { title: c.title, text_en: c.detail }; });
 }
 
-export function Insight({ card }: { card: InsightCard }) {
-  return <div className="insight"><h3>{card.title}</h3><p>{card.text_en}</p></div>;
+/** One fact. Showing it saves it, so the next extra facts are new ones. */
+export function Insight({ card, missionId }: { card: InsightCard & { goes_with?: string }; missionId: string }) {
+  useEffect(() => {
+    if (reported.has(card.text_en)) return;
+    reported.add(card.text_en);
+    api.markInsightSeen(card, missionId).catch(() => { reported.delete(card.text_en); });
+  }, [card, missionId]);
+  return (
+    <div className="insight">
+      <h3>{card.title}</h3>
+      <p>{card.text_en}</p>
+      {card.goes_with && <small>Goes with “{card.goes_with}”</small>}
+    </div>
+  );
 }
 
 /** Fills the space beside a lesson. The cards change as the learner moves along. */
 export function InsightSide({ mission, turn }: { mission: MissionPublic; turn: number }) {
-  const daily = useDaily();
+  const daily = useDaily(mission.mission_id);
   const mind = [...psychologyOf(mission), ...(daily?.psychology ? [daily.psychology] : [])];
   const culture = [...cultureOf(mission), ...(daily?.culture ? [daily.culture] : [])];
   const psychology = mind[turn % mind.length];
@@ -48,13 +63,13 @@ export function InsightSide({ mission, turn }: { mission: MissionPublic; turn: n
       {psychology && (
         <section key={psychology.title} className="card card-leaf insight-card">
           <h2><Character name="Lukas Meier" mood="sweet" disc /> Lukas says</h2>
-          <Insight card={psychology} />
+          <Insight card={psychology} missionId={mission.mission_id} />
         </section>
       )}
       {fact && (
         <section key={fact.title} className="card insight-card">
           <h2><Icon name="bulb" /> Good to know</h2>
-          <Insight card={fact} />
+          <Insight card={fact} missionId={mission.mission_id} />
         </section>
       )}
     </aside>

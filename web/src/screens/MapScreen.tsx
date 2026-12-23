@@ -33,7 +33,7 @@ export function MapScreen({ board, created, onOpen, onCoCreate }: MapScreenProps
   const [retry, setRetry] = useState(0);
   const [picked, setPicked] = useState<MissionHistorySummary | null>(null);
   const [next, setNext] = useState<MissionHistorySummary | null>(null);
-  const daily = useDaily();
+  const daily = useDaily('');
   const currentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -169,7 +169,7 @@ export function MapScreen({ board, created, onOpen, onCoCreate }: MapScreenProps
           <p>{toBoss === 1 ? 'It’s your very next mission. Good luck!' : `${toBoss - 1} more ${toBoss === 2 ? 'mission' : 'missions'}, then a boss exam.`}</p>
           <div className="pips" aria-hidden="true">{Array.from({ length: CHAPTER }, (_, i) => <i key={i} className={i < CHAPTER - toBoss ? 'is-on' : ''} />)}</div>
         </article>
-        {daily?.culture && <article className="card card-sky"><h2><Icon name="bulb" /> Today in Germany</h2><Insight card={daily.culture} /></article>}
+        {daily?.culture && <article className="card card-sky"><h2><Icon name="bulb" /> Today in Germany</h2><Insight card={daily.culture} missionId="" /></article>}
         <article className="card card-grape">
           <h2><Icon name="wand" /> Make your own</h2>
           <p>Describe a real situation you need German for, and it becomes a mission.</p>

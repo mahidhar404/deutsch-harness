@@ -288,11 +288,22 @@ export interface RevisionItem {
   mission_title: string;
 }
 
-/** Something new about Germany for each day. Null until written stories are installed. */
+/** An extra fact the learner has not read yet. `goes_with` names a read fact it is close to. */
+export interface FreshInsight extends InsightCard {
+  goes_with: string;
+}
+
 export interface DailyInsights {
   day: string;
-  culture: InsightCard | null;
-  psychology: InsightCard | null;
+  culture: FreshInsight | null;
+  psychology: FreshInsight | null;
+}
+
+export interface SeenInsight extends InsightCard {
+  fact_id: string;
+  kind: 'culture' | 'psychology';
+  mission_id: string;
+  day: string;
 }
 
 export interface AiChoices {
@@ -348,7 +359,16 @@ export const api = {
 
   getBoard: (): Promise<BoardState> => requestJson<BoardState>('/api/board'),
 
-  getDaily: (): Promise<DailyInsights> => requestJson<DailyInsights>('/api/daily'),
+  getDaily: (missionId: string): Promise<DailyInsights> =>
+    requestJson<DailyInsights>(`/api/daily?mission_id=${encodeURIComponent(missionId)}`),
+
+  getSeenInsights: (): Promise<SeenInsight[]> => requestJson<SeenInsight[]>('/api/insights/seen'),
+
+  markInsightSeen: (card: InsightCard, missionId: string): Promise<{ saved: boolean }> =>
+    requestJson<{ saved: boolean }>('/api/insights/seen', {
+      method: 'POST',
+      body: JSON.stringify({ title: card.title, text_en: card.text_en, mission_id: missionId }),
+    }),
 
   listBandMissions: (band: CefrBand, track: MissionTrack): Promise<MissionHistorySummary[]> =>
     requestJson<MissionHistorySummary[]>(`/api/missions/${band}/${track}`),

@@ -68,6 +68,7 @@ from backend.goals import (
     project_progress,
     tone_slip,
 )
+from backend.insights import InsightLibrary
 from backend.interfaces import (
     LedgerRevisionItem,
     RevisionDatabaseQuery,
@@ -87,7 +88,7 @@ from backend.seed_campaign import (
     mission_from_record,
 )
 from backend.store import Record, Store
-from backend.stories import blueprint_from_story, load_stories
+from backend.stories import blueprint_from_story
 from backend.viewers import Moment, react
 
 TIP_COST_HINT = 10
@@ -268,6 +269,7 @@ class MissionService:
         self._navigator = MissionNavigator(store, self._planner)
         self._exams = BossExamEngine(store)
         self._gate = MissionPublicationGate()
+        self._insights = InsightLibrary(store)
         primary = model_client or build_default_model_router()
         self._primary_client: ModelClient = primary
         self._harness = MissionHarness(
@@ -392,16 +394,22 @@ class MissionService:
             },
         }
 
-    def daily_insights(self) -> dict[str, object]:
-        """One culture fact and one psychology tip for today, from all written stories."""
-        day = datetime.now().astimezone().date()
-        stories = list(load_stories().values())
-        picked: dict[str, object] = {"day": day.isoformat()}
-        for key, field in (("culture", "culture"), ("psychology", "lukas_psychology")):
-            cards = [card for story in stories for card in story[field]]
-            # A prime step walks through every card, so neighbouring days come from other stories.
-            picked[key] = cards[day.toordinal() * 7919 % len(cards)] if cards else None
-        return picked
+    def daily_insights(self, mission_id: str = "") -> dict[str, object]:
+        """One unread culture fact and one unread psychology tip that fit this mission."""
+        seen = self._insights.seen()
+        return {
+            "day": datetime.now().astimezone().date().isoformat(),
+            "culture": self._insights.suggest("culture", mission_id, seen),
+            "psychology": self._insights.suggest("psychology", mission_id, seen),
+        }
+
+    def mark_insight_seen(self, title: str, text_en: str, mission_id: str) -> dict[str, object]:
+        now = datetime.now().astimezone()
+        return {"saved": self._insights.mark_seen(title, text_en, mission_id, now)}
+
+    def seen_insights(self) -> list[dict[str, object]]:
+        """Every fact the learner has read, newest first."""
+        return [asdict(row) for row in self._insights.seen()]
 
     def list_band_missions(
         self,
@@ -1170,6 +1178,7 @@ class MissionService:
             msg = f"The story did not pass its checks: {'; '.join(report.failure_reasons)}"
             raise RuntimeError(msg)
         published = self._gate.publish_verified(self._store, draft, report)
+        self._insights.refresh()
         return {
             "mission_id": published.mission_id,
             "cefr": published.cefr,

@@ -1,7 +1,7 @@
 /** Everything the learner has met so far: progress, flashcards, and a searchable list. */
 
 import { useEffect, useState } from 'react';
-import { api, type BoardState, type HealthState, type MissionPublic, type RevisionItem } from '../lib/api';
+import { api, type BoardState, type HealthState, type MissionPublic, type RevisionItem, type SeenInsight } from '../lib/api';
 import { useApp } from '../lib/app';
 import { cleanTip, cleanTitle, objectFor } from '../lib/content';
 import { playSfx } from '../lib/sound';
@@ -22,6 +22,7 @@ const NAMES: Record<RevisionItem['category'], string> = {
 const DECK = 10;
 /** Rows added each time, so hundreds of saved items stay quick to scroll. */
 const PAGE = 24;
+const FACTS = 6;
 
 const EMPTY_TEXT: Record<Category, string> = {
   all: 'Finish a mission and all of it lands here.', word: 'Open a mission to collect its ten words.', trick: 'Open a mission to collect its tricks.',
@@ -182,6 +183,8 @@ export function ReviewScreen({ board, health, mission, streak, onReplay, onNext 
         <button type="button" className="btn btn-sun btn-big" onClick={onNext}>Next mission: {board.recommended_mission_id} <Icon name="arrow" /></button>
       </div>
 
+      <ReadFacts />
+
       <details className="card more">
         <summary>Behind the scenes</summary>
         <dl className="codex">
@@ -234,5 +237,29 @@ function Deck({ cards, busy, onGrade, onClose }: { cards: RevisionItem[]; busy: 
         </div>
       </div>
     </div>
+  );
+}
+
+/** Every fact about Germany the learner has read, to look up again. */
+function ReadFacts() {
+  const [facts, setFacts] = useState<SeenInsight[]>([]);
+  const [all, setAll] = useState(false);
+  useEffect(() => { api.getSeenInsights().then(setFacts).catch(() => undefined); }, []);
+  if (facts.length === 0) return null;
+  const shown = all ? facts : facts.slice(0, FACTS);
+  return (
+    <section className="card" aria-label="Facts you have read">
+      <h2><Icon name="bulb" /> Facts you’ve read <small className="muted">{facts.length}</small></h2>
+      <div className="read-facts">
+        {shown.map((f) => (
+          <div key={f.fact_id} className="insight">
+            <small>{f.kind === 'psychology' ? 'Lukas says' : 'Good to know'}</small>
+            <h3>{f.title}</h3>
+            <p>{f.text_en}</p>
+          </div>
+        ))}
+      </div>
+      {facts.length > FACTS && <button type="button" className="btn btn-white" onClick={() => setAll(!all)}>{all ? 'Show fewer' : 'Show all'}</button>}
+    </section>
   );
 }

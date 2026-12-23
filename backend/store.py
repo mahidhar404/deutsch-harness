@@ -18,7 +18,9 @@ _BATCH_SIZE = 1000
 CONTENT_COLLECTIONS: frozenset[str] = frozenset(
     {"words", "lexicon", "clips", "grammar", "exercises", "story"}
 )
-HISTORY_COLLECTIONS: frozenset[str] = frozenset({"events", "memory", "story_runs", "model_calls"})
+HISTORY_COLLECTIONS: frozenset[str] = frozenset(
+    {"events", "memory", "story_runs", "model_calls", "insight_views"}
+)
 SEQUENCED_COLLECTIONS: frozenset[str] = frozenset({"events", "model_calls"})
 ALLOWED_COLLECTIONS: frozenset[str] = CONTENT_COLLECTIONS | HISTORY_COLLECTIONS
 

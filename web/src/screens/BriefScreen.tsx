@@ -16,7 +16,7 @@ export function BriefScreen({ mission, onGo }: { mission: MissionPublic; onGo: (
   const place = placeOf(mission);
   const lesson = readStored<LessonProgress>(lessonKey(mission), EMPTY_LESSON);
   const started = lesson.done.length > 0 && !lesson.finished;
-  const daily = useDaily();
+  const daily = useDaily(mission.mission_id);
   const persona = mission.npc_persona.replace(/\.$/, '');
 
   return (
@@ -51,19 +51,19 @@ export function BriefScreen({ mission, onGo }: { mission: MissionPublic; onGo: (
         </section>
         <section className="card card-leaf">
           <h2><Character name="Lukas Meier" mood="sweet" disc /> Lukas says</h2>
-          {psychologyOf(mission).map((c) => <Insight key={c.title} card={c} />)}
+          {psychologyOf(mission).map((c) => <Insight key={c.title} card={c} missionId={mission.mission_id} />)}
         </section>
         <section className="card">
           <h2><Icon name="bulb" /> Good to know</h2>
-          {cultureOf(mission).map((c) => <Insight key={c.title} card={c} />)}
+          {cultureOf(mission).map((c) => <Insight key={c.title} card={c} missionId={mission.mission_id} />)}
         </section>
       </div>
 
       {daily?.culture && daily.psychology && (
         <section className="card card-sky daily">
-          <h2><Icon name="star" /> New today</h2>
-          <Insight card={daily.culture} />
-          <Insight card={daily.psychology} />
+          <h2><Icon name="star" /> New for you</h2>
+          <Insight card={daily.culture} missionId={mission.mission_id} />
+          <Insight card={daily.psychology} missionId={mission.mission_id} />
         </section>
       )}
     </div>

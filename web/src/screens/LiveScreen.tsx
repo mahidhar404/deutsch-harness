@@ -319,7 +319,7 @@ export function LiveScreen({ mission, tips, onBoardRefresh, onGo }: LiveScreenPr
         </Panel>
         <section className="panel panel-reads" aria-label="Good to know">
           <h2><Icon name="star" /> Good to know</h2>
-          {[psychologyOf(mission)[live.turns.length % psychologyOf(mission).length], cultureOf(mission)[live.turns.length % Math.max(1, cultureOf(mission).length)]].map((c) => c && <Insight key={c.title} card={c} />)}
+          {[psychologyOf(mission)[live.turns.length % psychologyOf(mission).length], cultureOf(mission)[live.turns.length % Math.max(1, cultureOf(mission).length)]].map((c) => c && <Insight key={c.title} card={c} missionId={mission.mission_id} />)}
         </section>
       </aside>
 
