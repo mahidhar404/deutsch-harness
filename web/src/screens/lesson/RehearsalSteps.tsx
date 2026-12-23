@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MissionPublic } from '../../lib/api';
 import { useApp } from '../../lib/app';
-import { seededShuffle, translationFor, voiceFor } from '../../lib/content';
+import { seededShuffle, translationFor, voiceOf, withoutMark } from '../../lib/content';
 import { playSfx } from '../../lib/sound';
 import { Character, type Mood } from '../../art/Characters';
 import { Icon } from '../../ui/Icon';
 import { German, Notice, Speak } from '../../ui/kit';
-import { Choices, type StepProps } from './shared';
+import { Choices, type Line, type StepProps } from './shared';
 
 interface Round {
   mood: Mood;
@@ -16,6 +16,7 @@ interface Round {
   why: string;
 }
 
+const REPLY_EN = 'Do you have a moment?';
 const REPLIES: Record<'Sie' | 'du', string> = { Sie: 'Haben Sie kurz Zeit?', du: 'Hast du kurz Zeit?' };
 
 /** Read the face and the words, then answer with the matching "you". */
@@ -58,15 +59,15 @@ export function RehearsalStep({ mission, report, ready }: StepProps) {
       <h1>Read their face. Sie or du?</h1>
       <div className="pips center" aria-label={`Round ${at + 1} of ${rounds.length}`}>{rounds.map((r, i) => <i key={r.de} className={i < at || (i === at && right) ? 'is-on' : ''} />)}</div>
       <div className="rehearse">
-        <Character key={round.mood} name={mission.npc_name} mood={picked && !right ? 'offended' : right ? 'sweet' : round.mood} talking={speaking === round.de.trim()} disc />
+        <Character key={round.mood} name={mission.npc_name} gender={mission.npc_gender} mood={picked && !right ? 'offended' : right ? 'sweet' : round.mood} talking={speaking === round.de.trim()} disc />
         <div className="bubble bubble-left">
-          <German text={round.de} className="de-big" /> <Speak text={round.de} voice={voiceFor(mission.npc_name)} />
+          <German text={round.de} className="de-big" /> <Speak text={round.de} voice={voiceOf(mission)} />
           <small>{round.en}</small>
         </div>
       </div>
       <div className="choices choices-2">
         {(['Sie', 'du'] as const).map((c) => (
-          <button key={c} type="button" lang="de" disabled={right} className={`choice ${picked === c ? (c === round.answer ? 'is-right' : 'is-wrong') : ''}`} onClick={() => answer(c)}>{REPLIES[c]}</button>
+          <button key={c} type="button" disabled={right} className={`choice ${picked === c ? (c === round.answer ? 'is-right' : 'is-wrong') : ''}`} onClick={() => answer(c)}><span lang="de">{REPLIES[c]}</span><small>{REPLY_EN}</small></button>
         ))}
       </div>
       <div aria-live="polite" className="center">
@@ -79,28 +80,34 @@ export function RehearsalStep({ mission, report, ready }: StepProps) {
 
 interface Quick {
   ask: string;
-  options: string[];
+  options: Line[];
   answer: string;
 }
+
+const ARTICLES = ['der', 'die', 'das'] as const;
 
 function quickQuestions(mission: MissionPublic): Quick[] {
   const pg = mission.playground;
   const out: Quick[] = [];
   const seed = mission.mission_id;
-  // A trigger with notes such as "(moving)" is not a phrase anyone could say, so skip those here.
-  const trick = pg.puzzle_tricks.find((t) => !/[()]|-|verb|^zu /.test(t.trigger_phrase)) ?? null;
-  if (trick) {
-    const raw = trick.trigger_phrase.replace(/\s+\+\s+/g, ' ');
-    if (raw !== trick.snapped_phrase) out.push({ ask: 'Which one is right?', options: seededShuffle([trick.snapped_phrase, raw], `${seed}q1`), answer: trick.snapped_phrase });
-  } else if (pg.puzzle_tricks[0]) {
-    const t = pg.puzzle_tricks[0];
-    out.push({ ask: 'Which one is right?', options: seededShuffle([t.good_example_de, t.bad_example_de], `${seed}q1`), answer: t.good_example_de });
-  }
-  out.push({ ask: 'Someone frowns at you. How do you ask for a moment?', options: seededShuffle([REPLIES.Sie, REPLIES.du], `${seed}q2`), answer: REPLIES.Sie });
-  const word = pg.word_cards[0];
+  pg.puzzle_tricks.slice(0, 2).forEach((t, i) => {
+    out.push({
+      ask: 'Which one is right?', answer: t.good_example_de,
+      options: seededShuffle([{ de: t.good_example_de, en: t.good_example_en }, { de: t.bad_example_de, en: withoutMark(t.bad_example_en) }], `${seed}q${i}`),
+    });
+  });
+  out.splice(1, 0, {
+    ask: 'Someone frowns at you. How do you ask for a moment?', answer: REPLIES.Sie,
+    options: seededShuffle([{ de: REPLIES.Sie, en: REPLY_EN }, { de: REPLIES.du, en: REPLY_EN }], `${seed}polite`),
+  });
+  const nouns = pg.word_cards.filter((w) => /^(der|die|das)\s/.test(w.german_word));
+  const word = seededShuffle(nouns, `${seed}noun`)[0];
   if (word) {
-    const other = pg.word_cards[1]?.german_word ?? 'der Tisch';
-    out.push({ ask: `“${word.english_meaning}” is…`, options: seededShuffle([word.german_word, other], `${seed}q3`), answer: word.german_word });
+    const [article = '', ...rest] = word.german_word.split(' ');
+    out.push({
+      ask: 'der, die or das?', answer: word.german_word,
+      options: ARTICLES.map((a) => ({ de: a === article ? word.german_word : `${a} ${rest.join(' ')}`, en: word.english_meaning })),
+    });
   }
   return out;
 }
@@ -109,7 +116,7 @@ function quickQuestions(mission: MissionPublic): Quick[] {
 export function RapidStep({ mission, report }: StepProps) {
   const { speak } = useApp();
   const pg = mission.playground;
-  const total = pg.rapid_fire_seconds || 10;
+  const total = Math.max(20, pg.rapid_fire_seconds);
   const questions = useMemo(() => quickQuestions(mission), [mission]);
   const [phase, setPhase] = useState<'idle' | 'running' | 'over' | 'won'>('idle');
   const [left, setLeft] = useState(total);
@@ -199,7 +206,7 @@ export function RapidStep({ mission, report }: StepProps) {
       )}
       {phase === 'won' && (
         <>
-          <Character name={mission.npc_name} mood="sweet" disc className="step-avatar" />
+          <Character name={mission.npc_name} gender={mission.npc_gender} mood="sweet" disc className="step-avatar" />
           {d && <Notice icon="phone" tone="sky"><p><span lang="de">“{d.interruption_de}”</span> means “{d.interruption_en}” {d.composure_tip_en}</p></Notice>}
           <button type="button" className="btn btn-quiet" onClick={start}><Icon name="redo" /> Beat your time</button>
         </>

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 
 import pytest
 
@@ -15,6 +16,8 @@ from backend.seed_campaign import (
     mission_to_record,
 )
 from backend.seed_campaign import _mission_learner_texts as learner_texts
+from backend.service import MissionService
+from backend.store import Store
 from backend.stories import check_story, load_stories, stems_hit
 
 STORIES = load_stories()
@@ -52,3 +55,12 @@ def test_short_stems_only_match_the_start_of_a_word() -> None:
     assert stems_hit("Ich esse Brot.", (("rot",),)) == (False,)
     assert stems_hit("Der Koffer ist rot.", (("rot",),)) == (True,)
     assert stems_hit("Wo ist mein Koffer?", (("?",), ("koff",))) == (True, True)
+
+
+def test_daily_insights_serve_one_culture_fact_and_one_psychology_tip(tmp_path: Path) -> None:
+    daily = MissionService(Store(tmp_path / "chroma")).daily_insights()
+    for key in ("culture", "psychology"):
+        card = daily[key]
+        assert isinstance(card, dict)
+        assert card["title"]
+        assert card["text_en"]

@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { pocketKey, trickPieces, useApp } from '../../lib/app';
-import { cleanTip, normalizeGerman, seededShuffle, translationFor, voiceFor } from '../../lib/content';
+import { cleanTip, normalizeGerman, seededShuffle, translationFor, voiceOf, withoutMark } from '../../lib/content';
 import { playSfx } from '../../lib/sound';
 import { usePersisted } from '../../lib/storage';
 import { Character } from '../../art/Characters';
 import { Icon } from '../../ui/Icon';
 import { German, Speak } from '../../ui/kit';
-import { Choices, type StepProps } from './shared';
+import { Choices, type Line, type StepProps } from './shared';
 
 /** Snap two pieces together, then spot the natural sentence. */
 export function TrickStep({ mission, index, report }: StepProps) {
@@ -14,12 +14,16 @@ export function TrickStep({ mission, index, report }: StepProps) {
   const trick = mission.playground.puzzle_tricks[index];
   const [snapped, setSnapped] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
-  const options = useMemo(
-    () => (trick ? seededShuffle([trick.good_example_de, trick.bad_example_de], trick.trick_id + mission.mission_id) : []),
+  const options = useMemo<Line[]>(
+    () => (trick ? seededShuffle([
+      { de: trick.good_example_de, en: trick.good_example_en },
+      { de: trick.bad_example_de, en: withoutMark(trick.bad_example_en) },
+    ], trick.trick_id + mission.mission_id) : []),
     [trick, mission.mission_id],
   );
   if (!trick) return null;
-  const pieces = trickPieces(trick);
+  const pieces = trickPieces(trick.trigger_phrase);
+  const english = trickPieces(trick.trigger_phrase_en);
 
   function snap() {
     if (snapped || !trick) return;
@@ -33,8 +37,8 @@ export function TrickStep({ mission, index, report }: StepProps) {
       <h1>{snapped ? 'Now, which sentence sounds natural?' : 'Tap the pieces to snap them together'}</h1>
       <button type="button" className={`snap ${snapped ? 'is-snapped' : ''}`} onClick={snap} aria-label={snapped ? trick.snapped_phrase : `Snap together: ${pieces.join(' and ')}`}>
         {snapped
-          ? <span className="piece piece-whole" lang="de">{trick.snapped_phrase}</span>
-          : pieces.map((p, i) => <span key={p} className={`piece piece-${i}`}><German text={p} /></span>)}
+          ? <span className="piece piece-whole"><span lang="de">{trick.snapped_phrase}</span><small>{trick.snapped_phrase_en}</small></span>
+          : pieces.map((p, i) => <span key={p} className={`piece piece-${i}`}><German text={p} /><small>{pieces.length === english.length ? english[i] : i === 0 ? trick.trigger_phrase_en : ''}</small></span>)}
       </button>
       {snapped && (
         <>
@@ -44,7 +48,7 @@ export function TrickStep({ mission, index, report }: StepProps) {
             const ok = opt === trick.good_example_de;
             if (ok) speak(trick.good_example_de, 'npc_male_thorsten', 0.92);
             report(ok
-              ? { ok, title: 'Nice ear!', note: cleanTip(trick.trick_explanation_en), de: trick.good_example_de }
+              ? { ok, title: 'Nice ear!', note: cleanTip(trick.trick_explanation_en), de: trick.good_example_de, en: trick.good_example_en }
               : { ok, title: 'Listen again', note: cleanTip(trick.trick_explanation_en) });
           }} />
         </>
@@ -62,19 +66,19 @@ export function BlunderStep({ mission, index, ready }: StepProps) {
     <>
       <h1>What not to say. Try it, it’s safe here!</h1>
       <div className="blunder">
-        <Character name={mission.npc_name} mood={tried ? 'offended' : 'neutral'} talking={speaking === blunder.npc_reaction_de.trim()} disc className={tried ? 'shake' : ''} />
+        <Character name={mission.npc_name} gender={mission.npc_gender} mood={tried ? 'offended' : 'neutral'} talking={speaking === blunder.npc_reaction_de.trim()} disc className={tried ? 'shake' : ''} />
         <div className="bubble bubble-left" aria-live="polite">
-          {tried ? <><German text={blunder.npc_reaction_de} /> <Speak text={blunder.npc_reaction_de} voice={voiceFor(mission.npc_name)} /></> : <span className="muted">Waiting to hear from you…</span>}
+          {tried ? <><German text={blunder.npc_reaction_de} /> <Speak text={blunder.npc_reaction_de} voice={voiceOf(mission)} /><small>{blunder.npc_reaction_en}</small></> : <span className="muted">Waiting to hear from you…</span>}
         </div>
       </div>
       {!tried ? (
-        <button type="button" className="btn btn-coral btn-big" onClick={() => { setTried(true); playSfx('wrong'); speak(blunder.npc_reaction_de, voiceFor(mission.npc_name)); ready(); }}>
-          Say: <span lang="de">“{blunder.wrong_de}”</span>
+        <button type="button" className="btn btn-coral btn-big" onClick={() => { setTried(true); playSfx('wrong'); speak(blunder.npc_reaction_de, voiceOf(mission)); ready(); }}>
+          <span>Say: <span lang="de">“{blunder.wrong_de}”</span><small>{blunder.wrong_en}</small></span>
         </button>
       ) : (
         <div className="versus">
-          <div className="versus-bad"><Icon name="x" /><German text={blunder.wrong_de} /></div>
-          <div className="versus-good"><Icon name="check" /><German text={blunder.right_de} /><Speak text={blunder.right_de} voice="learner_de" /></div>
+          <div className="versus-bad"><Icon name="x" /><div><German text={blunder.wrong_de} /><small>{blunder.wrong_en}</small></div></div>
+          <div className="versus-good"><Icon name="check" /><div><German text={blunder.right_de} /><small>{blunder.right_en}</small></div><Speak text={blunder.right_de} voice="learner_de" /></div>
           <p>{blunder.explanation_en}</p>
         </div>
       )}
@@ -92,19 +96,24 @@ const fillSlot = (template: string, slot: string): string => {
 export function SlotsStep({ mission, index, ready }: StepProps) {
   const { speak } = useApp();
   const bp = mission.playground.sentence_blueprints[index];
-  const [slot, setSlot] = useState(bp?.slot_options[0] ?? '');
+  const [at, setAt] = useState(0);
   if (!bp) return null;
+  const slot = bp.slot_options[at] ?? '';
+  const slotEn = bp.slot_options_en[at] ?? '';
   const sentence = fillSlot(bp.template_de, slot);
   const [before = '', after = ''] = fillSlot(bp.template_de, '\u0000').split('\u0000');
   return (
     <>
       <h1>One sentence, many uses. Swap the word.</h1>
-      <p className="lead">{bp.example_en}</p>
-      <div className="slot-sentence" lang="de">{before}<span key={slot} className="slot">{slot}</span>{after} <Speak text={sentence} voice="learner_de" /></div>
+      <p className="lead">{bp.label_en}</p>
+      <div className="slot-sentence">
+        <span lang="de">{before}<span key={slot} className="slot">{slot}</span>{after}</span> <Speak text={sentence} voice="learner_de" />
+        <small>{bp.template_en ? fillSlot(bp.template_en, slotEn) : bp.example_en}</small>
+      </div>
       <div className="chips center">
-        {bp.slot_options.map((opt) => (
-          <button key={opt} type="button" lang="de" className={`tile ${opt === slot ? 'is-on' : ''}`} aria-pressed={opt === slot}
-            onClick={() => { playSfx('snap'); setSlot(opt); speak(fillSlot(bp.template_de, opt), 'learner_de', 0.9); ready(); }}>{opt}</button>
+        {bp.slot_options.map((opt, i) => (
+          <button key={opt} type="button" className={`tile ${i === at ? 'is-on' : ''}`} aria-pressed={i === at}
+            onClick={() => { playSfx('snap'); setAt(i); speak(fillSlot(bp.template_de, opt), 'learner_de', 0.9); ready(); }}><span lang="de">{opt}</span><small>{bp.slot_options_en[i]}</small></button>
         ))}
       </div>
     </>
@@ -117,7 +126,7 @@ export function BuildStep({ mission, index, report }: StepProps) {
   const ex = mission.playground.lego_exercises[index];
   const tiles = useMemo(() => {
     if (!ex) return [];
-    const mixed = seededShuffle(ex.ordered_chunks.map((text, i) => ({ text, i })), `${mission.mission_id}lego${index}`);
+    const mixed = seededShuffle(ex.ordered_chunks.map((text, i) => ({ text, en: ex.ordered_chunks_en[i] ?? '', i })), `${mission.mission_id}lego${index}`);
     return mixed.every((t, i) => t.i === i) ? [...mixed].reverse() : mixed;
   }, [ex, mission.mission_id, index]);
   const [order, setOrder] = useState<number[]>([]);
@@ -133,7 +142,7 @@ export function BuildStep({ mission, index, report }: StepProps) {
     const ok = normalizeGerman(built) === normalizeGerman(ex.target_sentence_de);
     if (ok) speak(ex.target_sentence_de, 'learner_de', 0.92);
     report(ok
-      ? { ok, title: 'Perfect order!', note: ex.english_prompt, de: ex.target_sentence_de }
+      ? { ok, title: 'Perfect order!', note: 'Say it out loud once more.', de: ex.target_sentence_de, en: ex.english_prompt }
       : { ok, title: 'Almost!', note: 'Tap a block to send it back, then try another order.' });
   }
 
@@ -144,11 +153,11 @@ export function BuildStep({ mission, index, report }: StepProps) {
       <div className="build-line" aria-label="Your sentence" aria-live="polite">
         {order.length === 0 && <span className="muted">Tap the blocks in order</span>}
         {order.map((n) => (
-          <button key={n} type="button" lang="de" className="tile is-placed" onClick={() => { playSfx('tap'); setOrder((o) => o.filter((x) => x !== n)); }}>{tiles[n]?.text}</button>
+          <button key={n} type="button" className="tile is-placed" onClick={() => { playSfx('tap'); setOrder((o) => o.filter((x) => x !== n)); }}><span lang="de">{tiles[n]?.text}</span><small>{tiles[n]?.en}</small></button>
         ))}
       </div>
       <div className="chips center">
-        {tiles.map((t, i) => <button key={t.i} type="button" lang="de" className="tile" disabled={order.includes(i)} onClick={() => place(i)}>{t.text}</button>)}
+        {tiles.map((t, i) => <button key={t.i} type="button" className="tile" disabled={order.includes(i)} onClick={() => place(i)}><span lang="de">{t.text}</span><small>{t.en}</small></button>)}
       </div>
       {order.length > 0 && <button type="button" className="btn btn-quiet" onClick={() => setOrder([])}><Icon name="redo" /> Start over</button>}
     </>
@@ -167,8 +176,8 @@ export function FreehandStep({ mission, index, report }: StepProps) {
     const ok = normalizeGerman(text) === normalizeGerman(ex.target_sentence_de);
     if (ok) speak(ex.target_sentence_de, 'learner_de', 0.92);
     report(ok
-      ? { ok, title: 'From memory. Wow!', note: ex.english_prompt, de: ex.target_sentence_de }
-      : { ok, title: 'So close', note: 'Compare it with the answer and fix the difference.', de: ex.target_sentence_de });
+      ? { ok, title: 'From memory. Wow!', note: 'Say it out loud once more.', de: ex.target_sentence_de, en: ex.english_prompt }
+      : { ok, title: 'So close', note: 'Compare it with the answer and fix the difference.', de: ex.target_sentence_de, en: ex.english_prompt });
   }
 
   return (
@@ -184,7 +193,7 @@ export function FreehandStep({ mission, index, report }: StepProps) {
           <button type="button" className="btn btn-quiet" onClick={() => setPeek((p) => !p)}><Icon name="eye" /> {peek ? 'Hide' : 'Peek'}</button>
         </div>
       </form>
-      {peek && <div className="example"><German text={ex.target_sentence_de} /></div>}
+      {peek && <div className="example"><div><German text={ex.target_sentence_de} /><small>{ex.english_prompt}</small></div></div>}
     </>
   );
 }
@@ -206,7 +215,7 @@ export function PocketStep({ mission }: StepProps) {
     ...pg.shadowing_sentences_de,
     ...pg.word_cards.map((w) => w.context_sentence_de),
     ...pg.blunder_previews.map((b) => b.right_de),
-  ])].slice(0, 5);
+  ])].slice(0, 6);
 
   function toggle(line: string) {
     if (notes.includes(line)) setNotes(notes.filter((n) => n !== line));

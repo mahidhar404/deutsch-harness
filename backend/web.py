@@ -79,6 +79,10 @@ def _register_core_routes(app: FastAPI, service: MissionService) -> None:
     def board() -> dict[str, object]:
         return service.get_mission_board()
 
+    @app.get("/api/daily")
+    def daily() -> dict[str, object]:
+        return service.daily_insights()
+
     @app.get("/api/missions/{band}/{track}")
     def list_missions(band: CefrBand, track: MissionTrack) -> list[dict[str, object]]:
         return service.list_band_missions(band, track)

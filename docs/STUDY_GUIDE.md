@@ -588,3 +588,20 @@ The whole learner-facing app in `web/` was redrawn. The backend and its API did 
 1. **A type that lies is worse than no type.** The old boss exam screen expected fields the server never sent, so TypeScript was happy and the voice note could never play. Types at an API edge have to be checked against a real response.
 2. **Opening a mission is a write.** The first `GET /api/mission/{id}` freezes it for good and does not check the lock, so the app checks before following a typed link.
 3. **Clear the draft only after success.** The message box is emptied after the server replies, never before.
+
+
+---
+
+# Chapter 8: Missions You Have to Earn
+
+## 1. What Changed
+- **Written stories (`context/stories/*.json`, `backend/stories.py`)**: one JSON object per mission. `check_story` refuses a story with a missing English line, fewer than ten words, or an example answer that would not meet its own goal.
+- **Goals (`backend/goals.py`)**: progress is never stored as a number. It is rebuilt from the `TurnLogged` events, so the log stays the only truth. A goal needs real German, the right "Sie" or "du", and either the story's key words or a judgement from the AI that quotes the learner's own words.
+- **Local AI (`backend/service.py`)**: if Ollama answers on this computer it writes replies, judges goals and reviews the final text. If not, the story's own lines are used and the screen says so.
+- **Create**: the AI writes a mission in four parts, each checked before the next. It is saved as `MY-001` and never takes a slot on the map.
+- **Review (`backend/review.py`)**: words, tricks, voice notes, letters, every message and every final text of a finished mission.
+
+## 2. Catches Worth Remembering
+1. **Never trust a judge without evidence.** The AI must quote what the learner wrote. If the quote is not in the message, the goal stays open.
+2. **Key words alone can be gamed.** "Koffer Koffer Koffer weg bitte" held the right word, so a message must also look like a sentence: enough words, few repeats, small connecting words.
+3. **Search stems at the start of a word.** The stem "rot" also sits inside "Brot".

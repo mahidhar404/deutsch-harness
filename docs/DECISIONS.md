@@ -80,3 +80,10 @@ Every non-obvious design choice and every new dependency is recorded here so Mah
 - **Reason:** Mahi identified that a pure German-only live mission is impossible for an absolute beginner who has not yet learned the required words, grammar rules, or pronunciations. Splitting prep (English-guided Playground) from performance (German-only Live Mission) preserves 100% immersion during gameplay while making Mission #1 genuinely playable from zero German.
 - **Alternatives rejected:** (1) Dropping beginners cold into German-only chat (causes immediate frustration/blank-page stall); (2) Allowing English inside the live NPC negotiation (breaks immersion and lets learners avoid active German sentence formation).
 - **Revisit trigger:** Allow returning/advanced players to toggle "Fast-Track Playground" once they score >= 90% on a chapter's pre-check.
+
+
+## ADR-012: Written Stories, Evidence-Based Goals, and Local AI First
+- **Date:** 2026-12-23
+- **Context:** Template missions repeated the same ten situations, and progress in a conversation rose with any German sentence.
+- **Decision:** Missions come from written stories in `context/stories/`. When a story replaces a template mission the learner already opened, the opened version is kept in the append-only `story_runs` collection. Goals pass only on evidence from the learner's own words in the right tone, and the finish stays shut until all are met. A running local Ollama is used automatically. No paid API is needed.
+- **Consequences:** Every German line needs an English one, enforced on import. Without an AI the conversation follows the story's script and grammar is not checked, which the screen states.

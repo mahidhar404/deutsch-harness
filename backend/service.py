@@ -78,7 +78,7 @@ from backend.seed_campaign import (
     mission_from_record,
 )
 from backend.store import Record, Store
-from backend.stories import blueprint_from_story
+from backend.stories import blueprint_from_story, load_stories
 from backend.viewers import Moment, react
 
 TIP_COST_HINT = 10
@@ -346,6 +346,17 @@ class MissionService:
                 "tone_matches": ledger.tone_matches,
             },
         }
+
+    def daily_insights(self) -> dict[str, object]:
+        """One culture fact and one psychology tip for today, from all written stories."""
+        day = datetime.now().astimezone().date()
+        stories = list(load_stories().values())
+        picked: dict[str, object] = {"day": day.isoformat()}
+        for key, field in (("culture", "culture"), ("psychology", "lukas_psychology")):
+            cards = [card for story in stories for card in story[field]]
+            # A prime step walks through every card, so neighbouring days come from other stories.
+            picked[key] = cards[day.toordinal() * 7919 % len(cards)] if cards else None
+        return picked
 
     def list_band_missions(
         self,

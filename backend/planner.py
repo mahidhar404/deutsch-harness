@@ -164,7 +164,7 @@ def card_details(rec: Record | None) -> dict[str, str]:
         return {}
     raw = json.loads(str(rec.metadata["payload"]))
     words = raw["playground"]["word_cards"]
-    keys = ("title_de", "city", "scene_key", "npc_name", "npc_gender", "story_en")
+    keys = ("title_de", "city", "place_en", "scene_key", "npc_name", "npc_gender", "story_en")
     return {
         **{key: str(raw.get(key, "")) for key in keys},
         "chapter": str(raw.get("arc_name", "")),

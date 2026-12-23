@@ -1,9 +1,11 @@
 /** Strict TypeScript API client — the ONLY module in `web/` that talks to FastAPI. */
 
 export type CefrBand = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
-export type MissionTrack = 'core_sequential' | 'revision';
+export type MissionTrack = 'core_sequential' | 'revision' | 'custom';
 export type GenderColor = 'der' | 'die' | 'das' | 'adj';
 export type TurnStatus = 'green' | 'amber' | 'rose';
+/** Empty on missions written before characters carried it. */
+export type NpcGender = 'm' | 'f' | '';
 export type VoiceProfile = 'npc_female_eva' | 'npc_male_thorsten' | 'learner_de';
 
 export interface LedgerSummary {
@@ -36,6 +38,15 @@ export interface MissionHistorySummary {
   status: 'completed' | 'unlocked' | 'locked' | 'boss_exam';
   fsrs_recall_pct: number | null;
   completed_runs: number;
+  title_de: string;
+  chapter: string;
+  city: string;
+  place_en: string;
+  scene_key: string;
+  npc_name: string;
+  npc_gender: NpcGender;
+  story_en: string;
+  emoji: string;
 }
 
 export interface WordTrainingCard {
@@ -48,6 +59,7 @@ export interface WordTrainingCard {
   context_sentence_en: string;
   visual_scene_prompt: string;
   audio_clip_id: string | null;
+  emoji: string;
 }
 
 export interface PuzzleTrickCard {
@@ -61,6 +73,10 @@ export interface PuzzleTrickCard {
   trick_explanation_en: string;
   good_example_de: string;
   bad_example_de: string;
+  trigger_phrase_en: string;
+  snapped_phrase_en: string;
+  good_example_en: string;
+  bad_example_en: string;
 }
 
 export interface BlunderPreview {
@@ -68,6 +84,9 @@ export interface BlunderPreview {
   right_de: string;
   npc_reaction_de: string;
   explanation_en: string;
+  wrong_en: string;
+  right_en: string;
+  npc_reaction_en: string;
 }
 
 export interface SentenceBlueprint {
@@ -75,12 +94,21 @@ export interface SentenceBlueprint {
   template_de: string;
   slot_options: string[];
   example_en: string;
+  template_en: string;
+  slot_options_en: string[];
 }
 
 export interface LegoSentenceExercise {
   english_prompt: string;
   ordered_chunks: string[];
   target_sentence_de: string;
+  ordered_chunks_en: string[];
+}
+
+/** One short read: a German psychology tip or a fact about German culture. */
+export interface InsightCard {
+  title: string;
+  text_en: string;
 }
 
 export interface DoorstepDistractionEvent {
@@ -108,6 +136,10 @@ export interface TrainingPlaygroundPacket {
   doorstep_distraction: DoorstepDistractionEvent | null;
   micro_expression_cues_enabled: boolean;
   max_pocket_notes: number;
+  psychology: InsightCard[];
+  culture: InsightCard[];
+  shadowing_sentences_en: string[];
+  sparring_prompts_en: string[];
 }
 
 export interface SealTheDealPublic {
@@ -118,6 +150,18 @@ export interface SealTheDealPublic {
   reading_clauses_de: string[];
   writing_prompt_en: string;
   required_target_words: string[];
+  listening_voice_note_en: string;
+  reading_doc_title_en: string;
+  reading_clauses_en: string[];
+}
+
+/** What the server has accepted so far in the live conversation. */
+export interface LiveProgress {
+  goals_met: boolean[];
+  /** The learner's own words that met each goal, or an empty string. */
+  evidence: string[];
+  trust: number;
+  ready: boolean;
 }
 
 export interface MissionPublic {
@@ -139,6 +183,15 @@ export interface MissionPublic {
   playground: TrainingPlaygroundPacket;
   seal_the_deal_public: SealTheDealPublic;
   past_runs: Record<string, unknown>[];
+  title_de: string;
+  story_en: string;
+  city: string;
+  place_en: string;
+  scene_key: string;
+  npc_gender: NpcGender;
+  opener_de: string;
+  opener_en: string;
+  live_progress: LiveProgress;
 }
 
 export interface StreamerMessage {
@@ -168,6 +221,11 @@ export interface TurnResponse {
   correction_de?: string | null;
   explanation_en?: string | null;
   rule_id?: string;
+  goals_met: boolean[];
+  new_goals: number[];
+  tone_ok: boolean;
+  learner_en: string;
+  still_missing_en: string;
 }
 
 export interface CoCreateResponse {
@@ -181,19 +239,12 @@ export interface CoCreateResponse {
 }
 
 /** Mirrors `BossExamEngine.public_exam_payload` (answer keys are stripped on the server). */
-export interface BossExamPublic {
+export interface BossExamPublic extends SealTheDealPublic {
   exam_id: string;
   mission_id: string;
   cefr: CefrBand;
   band_index: number;
   title: string;
-  listening_voice_note_de: string;
-  listening_question_en: string;
-  listening_options: string[];
-  reading_doc_title: string;
-  reading_clauses_de: string[];
-  writing_prompt_en: string;
-  required_target_words: string[];
 }
 
 export interface BossExamGradeResponse {
@@ -204,6 +255,8 @@ export interface BossExamGradeResponse {
   /** One line per exam section. */
   feedback: string[];
   next_recommended_mission: string;
+  corrected_de: string;
+  corrected_en: string;
 }
 
 export interface SealVerdict {
@@ -213,6 +266,9 @@ export interface SealVerdict {
   mission_passed: boolean;
   unlocked_next_missions: string[];
   feedback_en: string;
+  paragraph_en: string;
+  corrected_de: string;
+  corrected_en: string;
 }
 
 export interface RevisionItem {
@@ -224,6 +280,19 @@ export interface RevisionItem {
   fsrs_recall_prob: number;
   due_iso: string | null;
   audio_clip_id: string | null;
+  note_en: string;
+  /** German lines with their English, such as an example or a corrected sentence. */
+  lines: [string, string][];
+  emoji: string;
+  mission_id: string;
+  mission_title: string;
+}
+
+/** Something new about Germany for each day. Null until written stories are installed. */
+export interface DailyInsights {
+  day: string;
+  culture: InsightCard | null;
+  psychology: InsightCard | null;
 }
 
 export interface HealthState {
@@ -269,6 +338,8 @@ export const api = {
 
   getBoard: (): Promise<BoardState> => requestJson<BoardState>('/api/board'),
 
+  getDaily: (): Promise<DailyInsights> => requestJson<DailyInsights>('/api/daily'),
+
   listBandMissions: (band: CefrBand, track: MissionTrack): Promise<MissionHistorySummary[]> =>
     requestJson<MissionHistorySummary[]>(`/api/missions/${band}/${track}`),
 
@@ -301,7 +372,7 @@ export const api = {
     }),
 
   searchRevision: (q: string, category: string, onlyDue: boolean): Promise<RevisionItem[]> => {
-    const params = new URLSearchParams({ q, category, only_due: String(onlyDue), limit: '60' });
+    const params = new URLSearchParams({ q, category, only_due: String(onlyDue), limit: '2000' });
     return requestJson<RevisionItem[]>(`/api/revision?${params.toString()}`);
   },
 

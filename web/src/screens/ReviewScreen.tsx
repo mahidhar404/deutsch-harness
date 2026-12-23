@@ -3,10 +3,10 @@
 import { useEffect, useState } from 'react';
 import { api, type BoardState, type HealthState, type MissionPublic, type RevisionItem } from '../lib/api';
 import { useApp } from '../lib/app';
-import { cleanTip, objectFor } from '../lib/content';
+import { cleanTip, cleanTitle, objectFor } from '../lib/content';
 import { playSfx } from '../lib/sound';
 import { Bruno } from '../art/Bruno';
-import { ObjectArt } from '../art/Objects';
+import { Picture } from '../art/Objects';
 import { Icon, type IconName } from '../ui/Icon';
 import { BrunoSays, German, Notice, Progress, Speak } from '../ui/kit';
 
@@ -20,6 +20,15 @@ const NAMES: Record<RevisionItem['category'], string> = {
   word: 'Word', trick: 'Trick', listening: 'Listening', reading: 'Reading', writing: 'Writing', paragraph: 'Text',
 };
 const DECK = 10;
+/** Rows added each time, so hundreds of saved items stay quick to scroll. */
+const PAGE = 24;
+
+const EMPTY_TEXT: Record<Category, string> = {
+  all: 'Finish a mission and all of it lands here.', word: 'Open a mission to collect its ten words.', trick: 'Open a mission to collect its tricks.',
+  listening: 'Voicemails and voice notes from your missions land here.', reading: 'Letters and forms land here when you finish a mission.',
+  writing: 'Every message you send in a conversation lands here.', paragraph: 'The text you write at the end of a mission lands here.',
+};
+const CATEGORY_EMOJI: Record<RevisionItem['category'], string> = { word: '', trick: '🧩', listening: '🎧', reading: '📄', writing: '💬', paragraph: '✍️' };
 
 const artFor = (item: RevisionItem) => (item.category === 'word' ? objectFor(`${item.german_text} ${item.english_summary}`) : 'book');
 
@@ -37,6 +46,7 @@ export function ReviewScreen({ board, health, mission, streak, onReplay, onNext 
   const [query, setQuery] = useState('');
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<Category>('all');
+  const [visible, setVisible] = useState(PAGE);
   const [dueOnly, setDueOnly] = useState(false);
   const [items, setItems] = useState<RevisionItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -52,6 +62,7 @@ export function ReviewScreen({ board, health, mission, streak, onReplay, onNext 
   useEffect(() => {
     let live = true;
     setError(null);
+    setVisible(PAGE);
     api
       .searchRevision(search, category, dueOnly)
       .then((res) => { if (live) setItems(res); })
@@ -141,16 +152,18 @@ export function ReviewScreen({ board, health, mission, streak, onReplay, onNext 
         {error && <Notice icon="x" tone="coral"><p>Your collection did not load. {error}</p><button type="button" className="btn btn-white" onClick={() => setRetry((n) => n + 1)}>Try again</button></Notice>}
         {!items && !error && <p className="muted">Loading…</p>}
         {items?.length === 0 && !error && (
-          <BrunoSays mood={dueOnly ? 'cheer' : 'think'}>{dueOnly ? 'Nothing is due right now. Nice work!' : search ? `Nothing matches “${search}”.` : 'Nothing here yet. Finish a mission to fill this part.'}</BrunoSays>
+          <BrunoSays mood={dueOnly ? 'cheer' : 'think'}>{dueOnly ? 'Nothing is due right now. Nice work!' : search ? `Nothing matches “${search}”.` : EMPTY_TEXT[category]}</BrunoSays>
         )}
         <ul className="items">
-          {items?.map((item) => (
+          {items?.slice(0, visible).map((item) => (
             <li key={item.item_id} className="item">
-              <ObjectArt name={artFor(item)} />
+              <Picture emoji={item.emoji || CATEGORY_EMOJI[item.category]} name={artFor(item)} />
               <div className="item-text">
-                <small className="muted">{NAMES[item.category]} · {item.cefr}</small>
+                <small className="muted">{NAMES[item.category]} · {item.cefr}{item.mission_title && ` · ${cleanTitle(item.mission_title)}`}</small>
                 <German text={item.german_text} />
-                <p>{cleanTip(item.english_summary)}</p>
+                <p className="item-en">{cleanTip(item.english_summary)}</p>
+                {item.lines.map(([de, en]) => <p key={de} className="item-line"><German text={de} /><small>{en}</small></p>)}
+                {item.note_en && <p>{cleanTip(item.note_en)}</p>}
                 <Progress value={item.fsrs_recall_prob * 100} label={`Chance you remember it: ${Math.round(item.fsrs_recall_prob * 100)}%`} tone={item.fsrs_recall_prob >= 0.85 ? 'leaf' : item.fsrs_recall_prob >= 0.6 ? 'sun' : 'coral'} />
               </div>
               <div className="item-actions">
@@ -161,6 +174,7 @@ export function ReviewScreen({ board, health, mission, streak, onReplay, onNext 
             </li>
           ))}
         </ul>
+        {items && items.length > visible && <button type="button" className="btn btn-white" onClick={() => setVisible((n) => n + PAGE)}>Show more ({items.length - visible} left)</button>}
       </section>
 
       <div className="row center">
@@ -211,7 +225,7 @@ function Deck({ cards, busy, onGrade, onClose }: { cards: RevisionItem[]; busy: 
       <div className="lesson-body">
         <h1>{flipped ? 'Did you know it?' : after ? 'How do these fit together?' : 'What does this mean?'}</h1>
         <button type="button" key={card.item_id} className={`flash ${flipped ? 'is-flipped' : ''}`} aria-label={flipped ? 'Show the front' : 'Show the answer'} onClick={() => { playSfx('pop'); setFlipped((f) => !f); }}>
-          {flipped ? <><ObjectArt name={artFor(card)} />{after && <German text={after} className="de-big" />}<span className="flash-en">{cleanTip(card.english_summary)}</span></> : <span className="flash-front"><German text={front} className="de-big" /><small>Tap to flip</small></span>}
+          {flipped ? <><Picture emoji={card.emoji || CATEGORY_EMOJI[card.category]} name={artFor(card)} />{after && <German text={after} className="de-big" />}<span className="flash-en">{cleanTip(card.english_summary)}</span>{card.lines[0] && <span className="flash-line"><German text={card.lines[0][0]} /><small>{card.lines[0][1]}</small></span>}</> : <span className="flash-front"><German text={front} className="de-big" /><small>Tap to flip</small></span>}
         </button>
         {(flipped || !after) && <Speak text={after ?? card.german_text} voice="npc_female_eva" label="Listen" />}
         <div className="row center">

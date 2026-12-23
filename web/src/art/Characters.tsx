@@ -1,6 +1,8 @@
 /** The illustrated cast. Every campaign character has a fixed look; new names get a stable one. */
 
 import type { JSX } from 'react';
+import type { NpcGender } from '../lib/api';
+import { genderOf } from '../lib/content';
 
 export type Mood =
   | 'neutral' | 'strict' | 'skeptical' | 'warming' | 'sweet' | 'offended' | 'convinced' | 'sad';
@@ -34,14 +36,35 @@ const CAST: Record<string, Look> = {
   'Tobias Richter': { skin: '#B47A52', shade: '#985F3A', hair: 'buzz', hairColor: '#241814', top: '#E9463F', topDark: '#C42F2A', bg: '#DDF7D2', extras: ['headband'] },
 };
 
-const SPARES = Object.values(CAST);
+const SKINS = [['#FAD3B8', '#EDB594'], ['#F2C19C', '#DDA077'], ['#E8B48F', '#D09468'], ['#C98B62', '#AE7049'], ['#8E5A3C', '#74462C']] as const;
+const HAIR_COLORS = ['#2B1D1A', '#5B3A29', '#C4662B', '#F2B53B', '#4A2440', '#20161A'] as const;
+const TOPS = [
+  ['#7A5AD6', '#5F41B8', '#E4DBFF'], ['#17A398', '#0F7F77', '#CDF3EC'], ['#F2697E', '#D64D64', '#FFE1E8'], ['#2F7FD1', '#2164AB', '#D5E9FF'],
+  ['#FF8A3D', '#E36D20', '#FFE3CC'], ['#3CB65F', '#2A9449', '#D7F5DB'], ['#33415F', '#232E47', '#FFE0C2'], ['#E9463F', '#C42F2A', '#FFD9D3'],
+] as const;
+const HAIR_BY_GENDER = { f: ['bob', 'long', 'ponytail', 'bun', 'curly'], m: ['short', 'slick', 'buzz', 'curly', 'bald'] } as const;
+const EXTRAS_BY_GENDER = {
+  f: [[], ['glasses'], ['pearls'], ['lanyard'], ['scarf'], ['glasses', 'pearls'], ['hood']],
+  m: [[], ['beard'], ['glasses'], ['moustache'], ['tie'], ['glasses', 'beard'], ['hood']],
+} as const satisfies Record<'f' | 'm', readonly (readonly Extra[])[]>;
 
-export function lookFor(name: string): Look {
+/** Main characters are drawn by hand. Everyone else gets a stable look built from their name. */
+export function lookFor(name: string, gender?: NpcGender): Look {
   const known = CAST[name];
   if (known) return known;
   let h = 7;
-  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 9973;
-  return SPARES[h % SPARES.length] as Look;
+  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 1000003;
+  const take = <T,>(list: readonly T[]): T => {
+    const item = list[h % list.length] as T;
+    h = Math.floor(h / list.length) + 7919 * (h % 13);
+    return item;
+  };
+  const g = genderOf(name, gender);
+  const [skin, shade] = take(SKINS);
+  const [top, topDark, bg] = take(TOPS);
+  const hair = take<Hair>(HAIR_BY_GENDER[g]);
+  const old = hair === 'bun' || hair === 'bald';
+  return { skin, shade, top, topDark, bg, hair, hairColor: old ? '#B9BFD0' : take(HAIR_COLORS), extras: take<readonly Extra[]>(EXTRAS_BY_GENDER[g]) };
 }
 
 const has = (look: Look, extra: Extra): boolean => look.extras.includes(extra);
@@ -146,6 +169,7 @@ function faceFor(mood: Mood): Face {
 
 interface CharacterProps {
   name: string;
+  gender?: NpcGender;
   mood?: Mood;
   talking?: boolean;
   /** Draw a coloured disc behind the character. */
@@ -153,8 +177,8 @@ interface CharacterProps {
   className?: string;
 }
 
-export function Character({ name, mood = 'neutral', talking = false, disc = false, className }: CharacterProps) {
-  const look = lookFor(name);
+export function Character({ name, gender, mood = 'neutral', talking = false, disc = false, className }: CharacterProps) {
+  const look = lookFor(name, gender);
   const face = faceFor(mood);
   const clip = `disc-${name.replace(/[^a-z]/gi, '')}`;
   const figure = (

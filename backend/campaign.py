@@ -324,6 +324,7 @@ class MissionHistorySummary:
     title_de: str = ""
     chapter: str = ""
     city: str = ""
+    place_en: str = ""
     scene_key: str = ""
     npc_name: str = ""
     npc_gender: str = ""

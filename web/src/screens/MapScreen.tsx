@@ -2,14 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { api, type BoardState, type CefrBand, type MissionHistorySummary, type MissionTrack } from '../lib/api';
-import { BAND_INFO, BANDS, cityFor, cleanTitle, sceneFor } from '../lib/content';
+import { BAND_INFO, BANDS, cleanTitle, placeOf } from '../lib/content';
 import { usePersisted } from '../lib/storage';
 import { playSfx } from '../lib/sound';
 import { Bruno } from '../art/Bruno';
-import { ObjectArt } from '../art/Objects';
+import { Picture } from '../art/Objects';
 import { CityBadge, SceneArt } from '../art/Scenes';
 import { Icon } from '../ui/Icon';
-import { BrunoSays, Modal, Notice, Progress } from '../ui/kit';
+import { Insight, useDaily } from '../ui/insight';
+import { BrunoSays, German, Modal, Notice, Progress } from '../ui/kit';
 
 const CHAPTER = 5;
 /** Horizontal sway of the path, in percent of its width. */
@@ -18,12 +19,13 @@ const ROW = 152;
 
 interface MapScreenProps {
   board: BoardState;
-  customIds: readonly string[];
+  /** Goes up when the learner makes a mission, so the list loads again. */
+  created: number;
   onOpen: (missionId: string) => void;
   onCoCreate: () => void;
 }
 
-export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenProps) {
+export function MapScreen({ board, created, onOpen, onCoCreate }: MapScreenProps) {
   const [band, setBand] = usePersisted<CefrBand>('map:band', board.active_cefr);
   const [track, setTrack] = usePersisted<MissionTrack>('map:track', 'core_sequential');
   const [rows, setRows] = useState<MissionHistorySummary[] | null>(null);
@@ -31,6 +33,7 @@ export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenPro
   const [retry, setRetry] = useState(0);
   const [picked, setPicked] = useState<MissionHistorySummary | null>(null);
   const [next, setNext] = useState<MissionHistorySummary | null>(null);
+  const daily = useDaily();
   const currentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -42,7 +45,7 @@ export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenPro
       .then((res) => { if (live) setRows(res); })
       .catch((err: unknown) => { if (live) setError(err instanceof Error ? err.message : 'The missions did not load.'); });
     return () => { live = false; };
-  }, [band, track, retry, board.completed_count, customIds.length]);
+  }, [band, track, retry, board.completed_count, created]);
 
   useEffect(() => {
     let live = true;
@@ -58,8 +61,9 @@ export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenPro
     if (rows && board.completed_count > 0) currentRef.current?.scrollIntoView({ block: 'center' });
   }, [rows, board.completed_count]);
 
-  const isOpen = (r: MissionHistorySummary) => r.status !== 'locked' || customIds.includes(r.mission_id);
+  const isOpen = (r: MissionHistorySummary) => r.status !== 'locked';
   const current = rows?.find((r) => r.mission_id === board.recommended_mission_id) ?? rows?.find((r) => isOpen(r) && r.status !== 'completed');
+  const own = track === 'custom';
   const chapters: MissionHistorySummary[][] = [];
   rows?.forEach((r, i) => {
     if (i % CHAPTER === 0) chapters.push([]);
@@ -83,7 +87,7 @@ export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenPro
           <div>
             <h1>{BAND_INFO[band].name}</h1>
             <p>{BAND_INFO[band].blurb}</p>
-            {rows && <div className="world-progress"><Progress value={(done / Math.max(1, rows.length)) * 100} label={`${band} missions finished`} tone="sun" /><span>{done} of {rows.length}</span></div>}
+            {rows && !own && <div className="world-progress"><Progress value={(done / Math.max(1, rows.length)) * 100} label={`${band} missions finished`} tone="sun" /><span>{done} of {rows.length}</span></div>}
           </div>
           <div className="world-art"><CityBadge city={(['hamburg', 'berlin', 'muenchen', 'koeln', 'dresden', 'frankfurt'] as const)[BANDS.indexOf(band)] ?? null} /></div>
         </header>
@@ -91,6 +95,7 @@ export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenPro
         <div className="segmented" role="group" aria-label="Track">
           <button type="button" aria-pressed={track === 'core_sequential'} onClick={() => setTrack('core_sequential')}>Main story</button>
           <button type="button" aria-pressed={track === 'revision'} onClick={() => setTrack('revision')}>Extra practice</button>
+          <button type="button" aria-pressed={own} onClick={() => setTrack('custom')}>My missions</button>
         </div>
 
         {error && (
@@ -100,7 +105,10 @@ export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenPro
           </Notice>
         )}
         {!rows && !error && <div className="loading"><Bruno mood="think" /><p>Unfolding the map…</p></div>}
-        {rows && !rows.some(isOpen) && (
+        {own && rows?.length === 0 && (
+          <BrunoSays mood="wave"><p>You haven’t made a mission yet. Tell me what you need German for, and I’ll turn it into one.</p><button type="button" className="btn btn-sun" onClick={onCoCreate}><Icon name="wand" /> Create a mission</button></BrunoSays>
+        )}
+        {rows && !own && !rows.some(isOpen) && (
           <BrunoSays mood="think">
             {track === 'revision'
               ? 'These open up as you finish missions in the main story.'
@@ -110,12 +118,12 @@ export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenPro
 
         {chapters.map((chapter, c) => (
           <section key={chapter[0]?.mission_id} className="chapter">
-            <h2><span>Chapter {c + 1}</span>{chapter.filter((r) => r.status === 'completed').length}/{chapter.length}</h2>
+            <h2><span>{own ? 'Made by you' : `Chapter ${c + 1}`}{!own && chapterName(chapter) && <small> {chapterName(chapter)}</small>}</span>{chapter.filter((r) => r.status === 'completed').length}/{chapter.length}</h2>
             <div className="path" style={{ height: chapter.length * ROW }}>
               <svg className="path-line" viewBox={`0 0 100 ${chapter.length * ROW}`} preserveAspectRatio="none" aria-hidden="true">
                 <path d={pathLine(chapter.length, c % 2 === 1)} />
               </svg>
-              <CityBadge city={cityFor(chapter[1]?.title ?? '')?.key ?? null} className={`path-city ${c % 2 ? 'on-right' : 'on-left'}`} />
+              <CityBadge city={chapter[0] ? placeOf(chapter[0]).city : null} className={`path-city ${c % 2 ? 'on-right' : 'on-left'}`} />
               {chapter.map((row, i) => {
                 const open = isOpen(row);
                 const boss = (row.band_index % CHAPTER) === 0 && track === 'core_sequential';
@@ -130,12 +138,12 @@ export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenPro
                       aria-label={`${row.mission_id}: ${title}${boss ? ', boss exam' : ''}${row.status === 'completed' ? ', finished' : open ? '' : ', locked'}`}
                       onClick={() => { playSfx(open ? 'pop' : 'tap'); setPicked(row); }}
                     >
-                      <ObjectArt name={sceneFor(row.title).object} />
+                      <Picture emoji={row.emoji} name={placeOf(row).object} />
                       {row.status === 'completed' && <span className="node-badge badge-done"><Icon name="check" size={16} /></span>}
                       {!open && <span className="node-badge badge-lock"><Icon name="lock" size={14} /></span>}
                       {boss && <span className="node-crown"><Icon name="crown" size={26} /></span>}
                     </button>
-                    <span className="node-label">{title.replace(/ in \S+$/, '')}</span>
+                    <span className="node-label">{title.replace(/ in \S+$/, '')}{row.title_de && <small lang="de">{row.title_de}</small>}</span>
                   </div>
                 );
               })}
@@ -147,10 +155,11 @@ export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenPro
       <aside className="map-side">
         {next && (
           <article className="continue-card">
-            <SceneArt scene={sceneFor(next.title).scene} city={cityFor(next.title)?.key ?? null} />
+            <SceneArt scene={placeOf(next).scene} city={placeOf(next).city} />
             <div>
               <p className="muted">Up next · {next.mission_id}</p>
-              <h2>{cleanTitle(next.title)}</h2>
+              <div><h2>{cleanTitle(next.title)}</h2>{next.title_de && <German text={next.title_de} className="title-de" />}</div>
+              {next.story_en && <p>{next.story_en}</p>}
               <button type="button" className="btn btn-sun btn-wide" onClick={() => onOpen(next.mission_id)}>Let’s go <Icon name="arrow" /></button>
             </div>
           </article>
@@ -160,6 +169,7 @@ export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenPro
           <p>{toBoss === 1 ? 'It’s your very next mission. Good luck!' : `${toBoss - 1} more ${toBoss === 2 ? 'mission' : 'missions'}, then a boss exam.`}</p>
           <div className="pips" aria-hidden="true">{Array.from({ length: CHAPTER }, (_, i) => <i key={i} className={i < CHAPTER - toBoss ? 'is-on' : ''} />)}</div>
         </article>
+        {daily?.culture && <article className="card card-sky"><h2><Icon name="bulb" /> Today in Germany</h2><Insight card={daily.culture} /></article>}
         <article className="card card-grape">
           <h2><Icon name="wand" /> Make your own</h2>
           <p>Describe a real situation you need German for, and it becomes a mission.</p>
@@ -169,9 +179,10 @@ export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenPro
 
       {picked && (
         <Modal title={cleanTitle(picked.title)} onClose={() => setPicked(null)}>
-          <SceneArt className="modal-scene" scene={sceneFor(picked.title).scene} city={cityFor(picked.title)?.key ?? null} />
+          <SceneArt className="modal-scene" scene={placeOf(picked).scene} city={placeOf(picked).city} />
           {isOpen(picked) ? (
             <>
+              {picked.story_en && <p>{picked.title_de && <German text={picked.title_de} className="title-de" />} {picked.story_en}</p>}
               <p>
                 {picked.status === 'completed'
                   ? `Finished ${picked.completed_runs === 1 ? 'once' : `${picked.completed_runs} times`}.${picked.fsrs_recall_pct !== null ? ` You probably still remember about ${Math.round(picked.fsrs_recall_pct)}% of it.` : ''}`
@@ -191,6 +202,9 @@ export function MapScreen({ board, customIds, onOpen, onCoCreate }: MapScreenPro
     </div>
   );
 }
+
+/** Written chapters have a name. Template missions only repeat the level, which is no help here. */
+const chapterName = (rows: MissionHistorySummary[]): string => (rows[0]?.story_en ? rows[0].chapter : '');
 
 const sway = (i: number, flip: boolean): number => (SWAY[i % SWAY.length] ?? 0) * (flip ? -1 : 1);
 
