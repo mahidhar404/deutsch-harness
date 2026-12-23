@@ -89,6 +89,7 @@ class EndpointConfig:
     base_url: str
     thinking_level: ThinkingLevel | None = None
     default_max_tokens: int = DEFAULT_TURN_MAX_TOKENS
+    thinking_off: bool = False
     max_transport_retries: int = DEFAULT_TRANSPORT_RETRIES
     backoff_base_s: float = DEFAULT_BACKOFF_BASE_S
 
@@ -339,6 +340,8 @@ class OpenAICompatibleClient:
         }
         if self._config.thinking_level is not None:
             body["reasoning_effort"] = self._config.thinking_level
+        elif self._config.thinking_off:
+            body["reasoning_effort"] = "none"
         return body
 
     def _post_once(self, body: dict[str, Any], timeout_s: float) -> tuple[str, int, int]:
@@ -493,6 +496,8 @@ class OllamaClient(OpenAICompatibleClient):
             model_id=model_id,
             base_url=base_url,
             thinking_level=None,
+            # A local model can spend its whole token budget thinking and never answer.
+            thinking_off=True,
             default_max_tokens=DEFAULT_TURN_MAX_TOKENS,
         )
         super().__init__(

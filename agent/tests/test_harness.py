@@ -442,3 +442,15 @@ def test_layer2_security_and_failfast_regressions(tmp_path: Path) -> None:
     with pytest.raises(AllProvidersFailedError):
         strict_router.complete_json(system_prompt="s", user_prompt="u", schema_name="NpcReply")
     assert strict_router.provider_tier == "vertex_ai"
+
+
+def test_ollama_answers_without_thinking_so_it_cannot_run_out_of_tokens() -> None:
+    sent: list[dict[str, object]] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
+
+    client = OllamaClient(http_client=httpx.Client(transport=httpx.MockTransport(answer)))
+    client.complete_json(system_prompt="s", user_prompt="u", schema_name="NpcReply")
+    assert sent[0]["reasoning_effort"] == "none"

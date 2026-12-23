@@ -106,7 +106,7 @@ export function openerOf(m: MissionPublic): { de: string; en: string } {
 }
 
 /** "A1 #01 [Core]: WG Room Negotiation in Hamburg" becomes "WG Room Negotiation in Hamburg". */
-export const cleanTitle = (title: string): string => title.replace(/^[^:]*\]:\s*/, '');
+export const cleanTitle = (title: string): string => title.replace(/^[^:]*\]:\s*/, '').replace(/\s*\(#\d+\)$/, '');
 
 /** Drop internal tags such as "[A1 Hamburg]" and "during wg room negotiation in Hamburg". */
 export function cleanTip(text: string): string {

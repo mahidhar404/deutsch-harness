@@ -297,10 +297,16 @@ class MissionService:
                 "latency_ms": telemetry.latency_ms,
                 "input_tokens": telemetry.input_tokens,
                 "output_tokens": telemetry.output_tokens,
-                "error": telemetry.error or "",
+                "error": telemetry.error or self._failover_note(),
             },
         )
         self._store.append("model_calls", rec)
+
+    def _failover_note(self) -> str:
+        """Say which provider failed before the one that answered, so a fallback leaves a trace."""
+        if not isinstance(self._primary_client, FailoverModelRouter):
+            return ""
+        return "; ".join(f"{who}: {why}" for who, why in self._primary_client.last_failures)[:500]
 
     def get_ledger(self) -> SkillLedger:
         return replay_ledger(self._store)
@@ -655,13 +661,15 @@ class MissionService:
         tone_ok = data.tone_ok and rules.tone_slip is None
         thin = is_real_message(text_de, mission.cefr, last_line)
         earned: tuple[int, ...] = ()
-        if tone_ok and thin is None and data.status != "rose":
+        if tone_ok and thin is None:
             claims = [(g.goal - 1, g.evidence_de) for g in data.goals_met]
             earned = confirmed_goals(claims, text_de, progress)
         matched = tone_ok and data.tone_matched_bonus
         why = rules.note_en if rules.tone_slip else data.explanation_en
+        # English never gets this far, so a "rose" here is the judge being too hard on real German.
+        slip = data.status != "green" and bool(data.correction_de)
         return JudgedTurn(
-            status="amber" if data.status == "green" and not tone_ok else data.status,
+            status="amber" if slip or not tone_ok else "green",
             earned=earned,
             tone_ok=tone_ok,
             missing_en="" if earned else (thin or data.still_missing_en),
