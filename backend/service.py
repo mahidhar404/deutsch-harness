@@ -216,7 +216,7 @@ def build_default_model_router() -> FailoverModelRouter:
         providers.append(
             DeepSeekClient(
                 api_key=deepseek_key,
-                model_id=os.environ.get("DEEPSEEK_MODEL", "deepseek-chat"),
+                model_id=os.environ.get("DEEPSEEK_MODEL", "deepseek-flash"),
             )
         )
 

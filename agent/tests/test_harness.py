@@ -444,16 +444,17 @@ def test_layer2_security_and_failfast_regressions(tmp_path: Path) -> None:
     assert strict_router.provider_tier == "vertex_ai"
 
 
-def test_ollama_answers_without_thinking_so_it_cannot_run_out_of_tokens() -> None:
+def test_live_models_answer_without_thinking_so_they_cannot_run_out_of_tokens() -> None:
     sent: list[dict[str, object]] = []
 
     def answer(request: httpx.Request) -> httpx.Response:
         sent.append(json.loads(request.content))
         return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
 
-    client = OllamaClient(http_client=httpx.Client(transport=httpx.MockTransport(answer)))
-    client.complete_json(system_prompt="s", user_prompt="u", schema_name="NpcReply")
-    assert sent[0]["reasoning_effort"] == "none"
+    http = httpx.Client(transport=httpx.MockTransport(answer))
+    for client in (OllamaClient(http_client=http), DeepSeekClient(api_key="k", http_client=http)):
+        client.complete_json(system_prompt="s", user_prompt="u", schema_name="NpcReply")
+    assert [body["reasoning_effort"] for body in sent] == ["none", "none"]
 
 
 def test_coach_answer_with_nulls_is_accepted_first_time() -> None:

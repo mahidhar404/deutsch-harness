@@ -2,7 +2,7 @@
 
 Routing priority:
 1. Vertex AI (`google/gemini-4-hydrogen`, `thinking_level="high"` via `reasoning_effort`)
-2. DeepSeek API (`deepseek-chat` / `deepseek-flash`)
+2. DeepSeek API (`deepseek-flash`; `deepseek-chat` was retired in July 2026)
 3. Local Ollama (`gemma4:12b-mlx`)
 4. Explicit Offline Backup Cache (`offline_backup_cache`) — ONLY if all live providers fail.
 
@@ -467,7 +467,7 @@ class DeepSeekClient(OpenAICompatibleClient):
         self,
         *,
         api_key: str,
-        model_id: str = "deepseek-chat",
+        model_id: str = "deepseek-flash",
         base_url: str = "https://api.deepseek.com",
         http_client: httpx.Client | None = None,
         sleep_fn: SleepFn = time.sleep,
@@ -479,6 +479,8 @@ class DeepSeekClient(OpenAICompatibleClient):
             model_id=model_id,
             base_url=base_url,
             thinking_level=None,
+            # DeepSeek thinks by default, which makes a live reply slow and can use up its tokens.
+            thinking_off=True,
             default_max_tokens=DEFAULT_TURN_MAX_TOKENS,
         )
         super().__init__(
