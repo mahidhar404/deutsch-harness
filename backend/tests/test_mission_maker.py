@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,7 @@ from fastapi.testclient import TestClient
 from agent.models import FailoverModelRouter, OllamaClient
 from agent.story_parts import StoryCore, StoryWords
 from agent.stub import StubModelClient
+from backend import cli
 from backend.config import fold
 from backend.mission_maker import (
     PRACTICE_KEYS,
@@ -113,6 +115,33 @@ def test_the_learner_switches_ai_and_the_choice_survives_a_restart(isolated_chro
     made = client.post("/api/ai", json={"provider": "vertex_ai"}).json()
     assert made["active"] == "vertex_ai"
     assert client.post("/api/ai", json={"provider": "ollama_local"}).status_code == 422
+
+
+def test_google_is_the_default_when_both_keys_are_there(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    credentials = tmp_path / "key.json"
+    credentials.write_text("{}", encoding="utf-8")
+    monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "test-only")
+    monkeypatch.setenv("GOOGLE_APPLICATION_CREDENTIALS", str(credentials))
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "test-only")
+    router = build_default_model_router()
+    assert router.first_choice == "vertex_ai"
+    assert "deepseek_api" in {p.provider_tier for p in router.providers}
+
+
+def test_serve_reads_the_keys_but_a_shell_value_wins(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / ".env").write_text("DEEPSEEK_API_KEY=file\nDEEPSEEK_MODEL=file\n", encoding="utf-8")
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    monkeypatch.setattr(cli, "run_server", lambda port: None)  # noqa: ARG005
+    monkeypatch.setenv("DEEPSEEK_MODEL", "shell")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "")
+    monkeypatch.delenv("DEEPSEEK_API_KEY")
+    assert cli.main(["serve"]) == 0
+    assert os.environ["DEEPSEEK_API_KEY"] == "file"
+    assert os.environ["DEEPSEEK_MODEL"] == "shell"
 
 
 def test_a_local_model_never_joins_by_itself(monkeypatch: pytest.MonkeyPatch) -> None:
