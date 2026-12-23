@@ -305,6 +305,57 @@ def test_co_create_builds_a_playable_mission(isolated_chroma: Path, tmp_path: Pa
     assert client.get("/api/mission/A2-001").status_code == 200
 
 
+def test_create_teaches_its_own_practice_only_after_a_clean_check(
+    isolated_chroma: Path, tmp_path: Path
+) -> None:
+    """The first practice set is sent back with the checker's reason, the second one is used."""
+    raw = load_stories()["A1-001"]
+    finish = ["interruption", "voicemail", "listening", "reading", "writing", "viewers"]
+    core = ["title_de", "city", "place_en", "scene", "npc", "story_en", "opener", "goals"]
+    chunks = [{"de": "Das Handy", "en": "The phone"}, {"de": "ist", "en": "is"}]
+    chunks.append({"de": "kaputt.", "en": "broken."})
+    practice = {
+        **{k: raw[k] for k in ("tricks", "pattern", "blunder")},
+        "lego": {"chunks": chunks, "target_en": "The phone is broken."},
+    }
+    npc = [
+        {**{k: raw[k] for k in core}, "title_en": "My Broken Phone"},
+        {"words": raw["words"], "picture_prompt_en": raw["picture_prompt_en"]},
+        {k: raw[k] for k in (*finish, "lukas_psychology", "culture")},
+        practice,
+        practice,
+    ]
+    checks = [{"problems": ["tricks.0.bad is correct German"]}, {"problems": []}]
+    client = _client(
+        Store(isolated_chroma),
+        tmp_path,
+        [json.dumps(p, ensure_ascii=False) for p in npc],
+        [json.dumps(c) for c in checks],
+    )
+    body = {"scenario_pitch": "My new phone is broken", "cefr": "A1"}
+    assert client.post("/api/missions/co-create", json=body).status_code == 200
+    packet = client.get("/api/mission/MY-001").json()["playground"]
+    assert "kaputt" in json.dumps(packet["lego_exercises"], ensure_ascii=False)
+
+
+@pytest.mark.parametrize(("wrong", "status"), [(False, "green"), (True, "amber")])
+def test_a_correction_needs_a_second_opinion(
+    isolated_chroma: Path, tmp_path: Path, wrong: bool, status: str
+) -> None:
+    flagged = json.loads(_coach())
+    flagged |= {"status": "amber", "span": "schön", "correction_de": "Das Wetter ist gut."}
+    second = {"reason_en": "Checked.", "original_is_wrong": wrong}
+    client = _client(
+        Store(isolated_chroma),
+        tmp_path,
+        [_npc("Aha.")],
+        [json.dumps(flagged), json.dumps(second)],
+    )
+    said = _say(client, "Guten Tag, das Wetter ist heute schön.")
+    assert said["status"] == status
+    assert bool(said["correction_de"]) is wrong
+
+
 def test_e6_6_co_create_refuses_offline_faking(isolated_chroma: Path, tmp_path: Path) -> None:
     """Anti-fake invariant: Co-Create returns HTTP 503 when only offline backup is configured."""
     store = Store(isolated_chroma)

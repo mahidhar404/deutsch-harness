@@ -11,6 +11,7 @@ from typing import Any, Literal, Self
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+SHORTEST_STEM = 2
 SceneKey = Literal[
     "flat",
     "train",
@@ -52,7 +53,9 @@ class StoryGoal(BaseModel):
     @model_validator(mode="after")
     def _example_passes(self) -> Self:
         said = self.example.de.casefold()
-        usable = [g for g in self.must_include if any(s and s.casefold() in said for s in g)]
+        # "an" is in "kann" and "dann", so such a short stem would let almost anything pass.
+        groups = [[s for s in g if len(s) > SHORTEST_STEM] for g in self.must_include]
+        usable = [g for g in groups if any(s and s.casefold() in said for s in g)]
         if not usable:
             msg = "must_include does not match the goal's own example"
             raise ValueError(msg)
@@ -94,6 +97,48 @@ class StoryWords(BaseModel):
             msg = "the ten words must all be different"
             raise ValueError(msg)
         return words
+
+
+class StoryTrick(BaseModel):
+    trigger: Line = Field(description="Two pieces joined with ' + ', such as 'mit + der Bus'")
+    snapped: Line
+    why_en: str = Field(min_length=5)
+    good: Line
+    bad: Line
+
+
+class StoryPattern(BaseModel):
+    label_en: str = Field(min_length=3)
+    template: Line = Field(description="Both languages contain ___ exactly once")
+    options: list[Line] = Field(min_length=3, max_length=3)
+
+    @model_validator(mode="after")
+    def _has_slot(self) -> Self:
+        if "___" not in self.template.de or "___" not in self.template.en:
+            msg = "template needs ___ in both languages"
+            raise ValueError(msg)
+        return self
+
+
+class StoryLego(BaseModel):
+    chunks: list[Line] = Field(min_length=3, max_length=6)
+    target_en: str = Field(min_length=3)
+
+
+class StoryBlunder(BaseModel):
+    wrong: Line
+    right: Line
+    reaction: Line
+    why_en: str = Field(min_length=5)
+
+
+class StoryPractice(BaseModel):
+    """The practice before the conversation. It is taught only after a second check."""
+
+    tricks: list[StoryTrick] = Field(min_length=2, max_length=2)
+    pattern: StoryPattern
+    lego: StoryLego
+    blunder: StoryBlunder
 
 
 class StoryListening(Line):
@@ -155,6 +200,26 @@ STORY_PARTS: tuple[tuple[str, type[BaseModel], str], ...] = (
         "viewer chat lines",
     ),
 )
+
+
+PRACTICE_ABOUT = (
+    "the practice for this story: two tricks about word order, articles or fixed phrases that the "
+    "goals need (`good` is right and `bad` has a real mistake), one sentence pattern whose options "
+    "are only the missing words without a full stop, one useful sentence cut into 3 to 6 blocks, "
+    "and one blunder that is correct German in the wrong tone"
+)
+
+
+def as_practice(part: StoryPractice) -> dict[str, Any]:
+    """Bring an AI-written practice set into the agreed story format."""
+    raw = part.model_dump()
+    chunks = raw["lego"]["chunks"]
+    target = {"de": " ".join(c["de"] for c in chunks), "en": raw["lego"]["target_en"]}
+    return {
+        **raw,
+        "tricks": [{**t, "rule_id": "OTHER"} for t in raw["tricks"]],
+        "lego": {"en": target["en"], "chunks": chunks, "target": target},
+    }
 
 
 def merge_parts(parts: dict[str, dict[str, Any]], practice: dict[str, Any]) -> dict[str, Any]:

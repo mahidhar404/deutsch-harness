@@ -24,6 +24,8 @@ from agent.contracts import (
     ModelClient,
     NpcReply,
     NpcToneState,
+    PracticeReview,
+    SlipCheck,
     ValidationRequest,
     WritingReview,
 )
@@ -53,6 +55,8 @@ class MissionHarness:
         self._coach_prompt = load_instruction("streamer_coach", instructions_dir)
         self._writing_prompt = load_instruction("writing_judge", instructions_dir)
         self._story_prompt = load_instruction("story_writer", instructions_dir)
+        self._slip_prompt = load_instruction("slip_checker", instructions_dir)
+        self._practice_prompt = load_instruction("practice_checker", instructions_dir)
 
     @property
     def npc_prompt_hash(self) -> str:
@@ -136,6 +140,35 @@ class MissionHarness:
             system_prompt=self._writing_prompt.content,
             user_prompt=user_prompt,
             thinking_level=self._coach_client.thinking_level,
+        )
+        return self._validator.generate_validated(client=self._coach_client, request=request)
+
+    def check_slip(self, *, text_de: str, correction_de: str, why_en: str) -> Answer[SlipCheck]:
+        """Ask in a fresh context whether a correction is needed at all."""
+        request = ValidationRequest(
+            schema=SlipCheck,
+            system_prompt=self._slip_prompt.content,
+            user_prompt="\n\n".join(
+                [
+                    wrap_untrusted("learner_input", text_de),
+                    wrap_untrusted("proposed_correction", f"{correction_de}\n{why_en}"),
+                ]
+            ),
+            thinking_level=self._coach_client.thinking_level,
+        )
+        return self._validator.generate_validated(client=self._coach_client, request=request)
+
+    def check_practice(self, *, story: str, practice: str) -> Answer[PracticeReview]:
+        """List what is wrong with an AI-written practice set, in a fresh context."""
+        request = ValidationRequest(
+            schema=PracticeReview,
+            system_prompt=self._practice_prompt.content,
+            user_prompt="\n\n".join(
+                [wrap_untrusted("story", story), wrap_untrusted("practice", practice)]
+            ),
+            thinking_level=self._coach_client.thinking_level,
+            max_tokens=DEFAULT_MISSION_GEN_MAX_TOKENS,
+            timeout_s=STORY_TIMEOUT_S,
         )
         return self._validator.generate_validated(client=self._coach_client, request=request)
 

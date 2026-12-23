@@ -34,7 +34,7 @@ from pydantic import BaseModel, Field, field_validator
 TurnStatus = Literal["green", "amber", "rose"]
 NpcToneState = Literal["strict_sie", "sweet_du"]
 ProviderTier = Literal["vertex_ai", "deepseek_api", "ollama_local", "offline_backup_cache", "stub"]
-ThinkingLevel = Literal["low", "medium", "high", "xhigh"]
+ThinkingLevel = Literal["minimal", "low", "medium", "high", "xhigh"]
 
 DEFAULT_VERTEX_MODEL = "google/gemini-4-hydrogen"
 DEFAULT_VERTEX_THINKING_LEVEL: ThinkingLevel = "high"
@@ -114,6 +114,19 @@ class WritingReview(BaseModel):
     corrected_de: str | None = None
     corrected_en: str | None = None
     feedback_en: str = Field(min_length=1)
+
+
+class SlipCheck(BaseModel):
+    """Second opinion on a correction, so the learner is never told that good German is wrong."""
+
+    reason_en: str = Field(min_length=1)
+    original_is_wrong: bool
+
+
+class PracticeReview(BaseModel):
+    """Everything that is wrong with an AI-written practice set. Empty means it can be taught."""
+
+    problems: list[str] = Field(default_factory=list, max_length=12)
 
 
 class MissionGateVerdict(BaseModel):

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -20,9 +21,11 @@ from typing import Any, Literal, cast
 from agent.contracts import (
     DEFAULT_VERTEX_MODEL,
     DEFAULT_VERTEX_THINKING_LEVEL,
+    Answer,
     ModelClient,
     ModelTelemetry,
     ProviderTier,
+    SlipCheck,
     ThinkingLevel,
 )
 from agent.harness import MissionHarness
@@ -35,7 +38,13 @@ from agent.models import (
     VertexOptions,
     VertexTokenCache,
 )
-from agent.story_parts import STORY_PARTS, merge_parts
+from agent.story_parts import (
+    PRACTICE_ABOUT,
+    STORY_PARTS,
+    StoryPractice,
+    as_practice,
+    merge_parts,
+)
 from agent.structured import StructuredValidationError
 from backend.campaign import CefrBand, MissionBlueprint, MissionHistorySummary, MissionTrack
 from backend.config import DEFAULT_OLLAMA_URL, ENV_LOCAL_AI, fold
@@ -94,6 +103,7 @@ AI_NAMES: dict[ProviderTier, str] = {
     "vertex_ai": "Google Vertex",
     "ollama_local": "Local AI",
 }
+PRACTICE_TRIES = 2
 AI_CHOICE_FILE = "ai_choice.txt"
 
 
@@ -196,7 +206,7 @@ def build_default_model_router() -> FailoverModelRouter:
         raw_level = os.environ.get("VERTEX_THINKING_LEVEL", DEFAULT_VERTEX_THINKING_LEVEL)
         level: ThinkingLevel = (
             raw_level
-            if raw_level in ("low", "medium", "high", "xhigh")
+            if raw_level in ("minimal", "low", "medium", "high", "xhigh")
             else DEFAULT_VERTEX_THINKING_LEVEL
         )
         providers.append(
@@ -651,10 +661,44 @@ class MissionService:
         rules = judge_by_rules(req.learner_text, mission, progress, last_line)
         judged = self._judge_with_ai(mission, req.learner_text, progress, rules, last_line)
         turn = judged or self._judge_without_ai(mission, progress, rules)
-        reply = self._reply_with_ai(mission, req.learner_text, progress, turn) if judged else None
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            # The reply does not depend on the correction, so both can be worked on at once.
+            check = (
+                pool.submit(self._ask_slip, req.learner_text, turn) if turn.correction_de else None
+            )
+            reply = (
+                self._reply_with_ai(mission, req.learner_text, progress, turn) if judged else None
+            )
+            turn = self._settle_slip(mission, turn, check.result() if check else None)
         if reply is None:
             reply = self._scripted_reply(mission, progress, turn)
         return self._save_turn(mission, req.learner_text, turn, reply)
+
+    def _ask_slip(self, text_de: str, turn: JudgedTurn) -> Answer[SlipCheck] | None:
+        try:
+            return self._harness.check_slip(
+                text_de=text_de, correction_de=turn.correction_de, why_en=turn.why_en
+            )
+        except StructuredValidationError:
+            return None
+
+    def _settle_slip(
+        self, mission: MissionBlueprint, turn: JudgedTurn, check: Answer[SlipCheck] | None
+    ) -> JudgedTurn:
+        """Drop a correction when a second look finds the learner's German to be right."""
+        if check is None:
+            return turn
+        self._log_telemetry("slip_check", mission.mission_id, check.telemetry)
+        if check.telemetry.provider == OFFLINE_TIER or check.data.original_is_wrong:
+            return turn
+        return replace(
+            turn,
+            status="green" if turn.tone_ok else turn.status,
+            why_en="" if turn.tone_ok else turn.why_en,
+            correction_de="",
+            span="",
+            rule_id="NONE",
+        )
 
     def _judge_with_ai(
         self,
@@ -1108,7 +1152,9 @@ class MissionService:
             parts[key] = ans.data.model_dump()
 
         parts["words"]["words"] = finish_words(parts["words"]["words"])
-        practice = practice_from_library(parts["core"], parts["words"]["words"], cefr)
+        practice = self._write_practice(parts, context) or practice_from_library(
+            parts["core"], parts["words"]["words"], cefr
+        )
         number = 1 + len(self._custom_records())
         draft = blueprint_from_story(
             merge_parts(parts, practice),
@@ -1133,6 +1179,39 @@ class MissionService:
             "lifecycle_state": published.lifecycle_state,
             "content_hash": published.content_hash,
         }
+
+    def _write_practice(
+        self, parts: dict[str, dict[str, Any]], context: str
+    ) -> dict[str, Any] | None:
+        """Practice that fits the story, if a second check finds nothing wrong. Otherwise None."""
+        if self._primary_client.provider_tier == "ollama_local":
+            return None  # The small local model taught wrong German here.
+        story = json.dumps([parts["core"], parts["words"]], ensure_ascii=False)
+        problems: list[str] = []
+        for _ in range(PRACTICE_TRIES):
+            fixes = f"\nAvoid these problems of the last version: {problems}" if problems else ""
+            try:
+                ans = self._harness.write_story_part(
+                    schema=StoryPractice,
+                    part=PRACTICE_ABOUT,
+                    context=f"{context}\nThe story so far: {story}{fixes}",
+                    content_check=part_problem,
+                )
+                self._log_telemetry("co_create_mission", "practice", ans.telemetry)
+                practice = as_practice(ans.data)
+                review = self._harness.check_practice(
+                    story=story, practice=json.dumps(practice, ensure_ascii=False)
+                )
+            except StructuredValidationError as exc:
+                self._log_telemetry("co_create_mission", "practice", exc.telemetry)
+                return None
+            self._log_telemetry("co_create_mission", "practice_check", review.telemetry)
+            if OFFLINE_TIER in (ans.telemetry.provider, review.telemetry.provider):
+                return None
+            problems = review.data.problems
+            if not problems:
+                return practice
+        return None
 
     def _custom_records(self) -> list[Record]:
         recs = self._store.list_records("story")
