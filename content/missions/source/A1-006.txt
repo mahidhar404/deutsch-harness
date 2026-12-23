@@ -147,7 +147,7 @@ K Paper goes into the blue bin. | Papier = Paper / kommt = goes / in die blaue T
 H CSI Altona, erste Folge. = CSI Altona, episode one. | Ich hatte Angst um die Pizza. = I was worried about the pizza. | Ihr Enkel tut mir leid. = I feel sorry for her grandson. | 1989! Erna ist auf dem Foto, oder? = 1989! Erna is in the photo, isn't she?
 
 ## A1-010 | Schalter vier | office | Hamburg | Registration office, counter 4
-N Frau Keller | f | Sie | Clerk with four stamps and no patience for missing papers. Rewards anyone who comes prepared.
+N Frau Rahimi | f | Sie | Clerk with four stamps and no patience for missing papers. Rewards anyone who comes prepared.
 S Without this appointment you do not exist in Germany: no tax number, no bank account, no library card. Your number is called at 11:57 and the office closes at 12:00. And at the counter next to you, a man in a grey coat is asking for your address.
 O Nummer zweiundvierzig? Guten Tag. Was kann ich für Sie tun? = Number forty-two? Hello. What can I do for you?
 G Explain politely why you are here | Polite greeting and the reason: registering an address or a new flat. Only "Anmeldung!" is an order, not a request. | Guten Tag, ich möchte mich bitte anmelden. = Hello, I would like to register, please.
@@ -181,4 +181,4 @@ R Checkliste für die Anmeldung = Registration checklist | Ausweis oder Pass = I
 Y Write to the office: you have moved, give your new address, and ask for an appointment. | Adresse, Termin | Guten Tag, ich wohne jetzt in Hamburg. Meine neue Adresse ist Große Straße 12. Ich brauche bitte einen Termin. = Hello, I live in Hamburg now. My new address is Große Straße 12. I need an appointment, please.
 E Say what you need | Ich brauche ___. = I need ___. | einen Termin = an appointment; ein Formular = a form; eine Bestätigung = a confirmation
 K I am registering today. | Ich = I / melde mich = am registering / heute = today / an. = (completes "register")
-H Drei Minuten! Das ist ein Actionfilm. = Three minutes! This is an action film. | Frau Keller stempelt wie eine Trommlerin. = Ms Keller stamps like a drummer. | Datenschutz, die stärkste Waffe Deutschlands! = Data protection, Germany's strongest weapon! | Der graue Mantel ist sauer. = The grey coat is annoyed.
+H Drei Minuten! Das ist ein Actionfilm. = Three minutes! This is an action film. | Frau Rahimi stempelt wie eine Trommlerin. = Ms Rahimi stamps like a drummer. | Datenschutz, die stärkste Waffe Deutschlands! = Data protection, Germany's strongest weapon! | Der graue Mantel ist sauer. = The grey coat is annoyed.

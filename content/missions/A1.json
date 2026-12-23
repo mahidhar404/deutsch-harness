@@ -4076,7 +4076,7 @@
    }
   ],
   "npc": {
-   "name": "Frau Keller",
+   "name": "Frau Rahimi",
    "gender": "f",
    "persona_en": "Clerk with four stamps and no patience for missing papers. Rewards anyone who comes prepared.",
    "tone": "strict_sie"
@@ -4205,8 +4205,8 @@
     "en": "Three minutes! This is an action film."
    },
    {
-    "de": "Frau Keller stempelt wie eine Trommlerin.",
-    "en": "Ms Keller stamps like a drummer."
+    "de": "Frau Rahimi stempelt wie eine Trommlerin.",
+    "en": "Ms Rahimi stamps like a drummer."
    },
    {
     "de": "Datenschutz, die stärkste Waffe Deutschlands!",
@@ -8803,7 +8803,7 @@
    }
   ],
   "npc": {
-   "name": "Dr. Hoffmann",
+   "name": "Dr. Haddad",
    "gender": "m",
    "persona_en": "Pharmacist on night duty behind a tiny window. Precise, patient, allergic to the word \"irgendwas\".",
    "tone": "strict_sie"
@@ -9216,7 +9216,7 @@
    }
   ],
   "npc": {
-   "name": "Frau Krüger",
+   "name": "Frau Petrović",
    "gender": "f",
    "persona_en": "Receptionist who rules eleven chairs and one toy train. Notices everything.",
    "tone": "strict_sie"
@@ -9644,7 +9644,7 @@
    }
   ],
   "npc": {
-   "name": "Nina Becker",
+   "name": "Nina Boateng",
    "gender": "f",
    "persona_en": "Trainer with a whistle, a laugh like a siren and one sacred rule.",
    "tone": "sweet_du"
@@ -15213,7 +15213,7 @@
    }
   ],
   "npc": {
-   "name": "Jonas Pohl",
+   "name": "Jonas Mensah",
    "gender": "m",
    "persona_en": "Forgetful medical student wearing your jacket and wondering why there is a brass key in the pocket.",
    "tone": "sweet_du"
@@ -16127,13 +16127,13 @@
    "en": "Go away, you swan! That's my ice cream!"
   },
   "listening": {
-   "de": "Hallo, hier ist Jupp Schmitz aus Köln! Ich habe Ihre Nummer von Mira. Kommen Sie im Januar nach Köln, ich zeige Ihnen etwas. Aber erzählen Sie es nicht dem Mann im grauen Mantel.",
-   "en": "Hello, this is Jupp Schmitz from Cologne! I have your number from Mira. Come to Cologne in January, I'll show you something. But don't tell the man in the grey coat.",
-   "question_en": "When should you come to Cologne?",
+   "de": "Hallo, hier ist Jupp Schmitz aus Köln! Ich habe Ihre Nummer von Mira. Im November komme ich nach Hamburg, ich bringe etwas mit. Aber erzählen Sie es nicht dem Mann im grauen Mantel.",
+   "en": "Hello, this is Jupp Schmitz from Cologne! I have your number from Mira. I'm coming to Hamburg in November, and I'm bringing something with me. But don't tell the man in the grey coat.",
+   "question_en": "When is Jupp coming to Hamburg?",
    "options": [
     "In June",
     "Tomorrow",
-    "In January"
+    "In November"
    ],
    "correct_index": 2
   },
@@ -17103,8 +17103,8 @@
     "en": "Wrong time for Seidel! Claasen, you fox!"
    },
    {
-    "de": "Köln, wir kommen!",
-    "en": "Cologne, here we come!"
+    "de": "Die Kiste! Ich will wissen, was in der Kiste ist!",
+    "en": "The box! I want to know what's in the box!"
    }
   ]
  },
@@ -20449,12 +20449,12 @@
    }
   ],
   "npc": {
-   "name": "Frau Schulte",
+   "name": "Frau Tran",
    "gender": "f",
    "persona_en": "Post clerk with half-moon glasses, a scale that never lies, and a weakness for old stamps.",
    "tone": "strict_sie"
   },
-  "story_en": "An envelope with a red stamp is in your letterbox: \"Nachricht vom Amtsgericht\". Lukas says \"You're going to prison!\" and Aylin says \"Read it first!\" At the counter Frau Schulte explains what the red stamp means, and then she notices that your other letter, the one to Cologne, has a stamp worth more than the whole counter.",
+  "story_en": "An envelope with a red stamp is in your letterbox: \"Nachricht vom Amtsgericht\". Lukas says \"You're going to prison!\" and Aylin says \"Read it first!\" At the counter Frau Tran explains what it means: the building is being sold. Only your second letter can still help. It has to reach Jupp in Cologne by tomorrow, and it has a stamp on it that is worth more than the whole counter.",
   "opener": {
    "de": "Guten Tag. Nehmen Sie bitte Platz, äh, stehen Sie ruhig. Was haben Sie da?",
    "en": "Hello. Please take a seat, er, stay standing. What have you got there?"
@@ -20484,12 +20484,12 @@
    "en": "I would like to send this carpet to Iceland, please."
   },
   "listening": {
-   "de": "Guten Tag, hier ist die Post. Ihr Brief nach Köln ist angekommen. Herr Schmitz hat unterschrieben. Er hat auch etwas für Sie mitgegeben, es kommt am Samstag.",
-   "en": "Hello, this is the post office. Your letter to Cologne has arrived. Mr Schmitz signed for it. He also gave us something for you, it will arrive on Saturday.",
+   "de": "Guten Tag, hier ist die Post. Ihr Brief nach Köln ist angekommen. Herr Schmitz hat unterschrieben. Er sagt, er kommt am Samstag nach Hamburg. Mit einer Kiste.",
+   "en": "Hello, this is the post office. Your letter to Cologne has arrived. Mr Schmitz signed for it. He says he's coming to Hamburg on Saturday. With a box.",
    "question_en": "What happens on Saturday?",
    "options": [
     "The post office is closed",
-    "Something from Jupp arrives",
+    "Jupp comes with a box",
     "You go to court"
    ],
    "correct_index": 1
@@ -20516,14 +20516,14 @@
    "trap_index": 0
   },
   "writing": {
-   "prompt_en": "Write to Jupp in Cologne: who you are, what is happening to the building, and when you are coming.",
+   "prompt_en": "Write to Jupp in Cologne: who you are, what is happening to the building, and ask him to come.",
    "required_words": [
     "Haus",
     "Köln"
    ],
    "reference": {
-    "de": "Lieber Herr Schmitz, ich wohne bei Erna im Haus. Ein Dr. Adler kauft jetzt das Haus. Das ist wichtig! Ich komme im Januar nach Köln.",
-    "en": "Dear Mr Schmitz, I live in Erna's building. A Dr Adler is buying the building now. This is important! I am coming to Cologne in January."
+    "de": "Lieber Herr Schmitz, ich wohne bei Erna im Haus. Ein Dr. Adler kauft jetzt das Haus. Bitte kommen Sie aus Köln, und bringen Sie die Kiste mit! Es ist wichtig.",
+    "en": "Dear Mr Schmitz, I live in Erna's building. A Dr Adler is buying the building now. Please come from Cologne and bring the box! It is important."
    }
   },
   "pattern": {
@@ -20578,8 +20578,8 @@
     "en": "The house on the stamp. That house is EVERYWHERE!"
    },
    {
-    "de": "Frau Schulte liebt diese Marke mehr als ihren Mann.",
-    "en": "Ms Schulte loves that stamp more than her husband."
+    "de": "Frau Tran liebt diese Marke mehr als ihren Mann.",
+    "en": "Ms Tran loves that stamp more than her husband."
    },
    {
     "de": "Adler kauft das Haus. Mir wird schlecht.",
@@ -20897,7 +20897,7 @@
    "persona_en": "Lukas, who planned to be cool about you leaving and has already failed twice.",
    "tone": "sweet_du"
   },
-  "story_en": "You are moving to Cologne tomorrow: new job, new clues, and Jupp is waiting. Lukas has invited you for one last fish roll, and he cannot say what he wants to say, so he talks about remoulade. Tell him what he means to you, or this evening ends with a sauce discussion.",
+  "story_en": "Tomorrow you are leaving Hamburg: there is a new job waiting for you in another city. Lukas has invited you for one last fish roll, and he cannot say what he wants to say, so he talks about remoulade. Tell him what he means to you, or this evening ends with a sauce discussion.",
   "opener": {
    "de": "Also, mit oder ohne Zwiebeln? Das ist jetzt wirklich die wichtigste Frage.",
    "en": "So, with or without onions? That really is the most important question right now."
@@ -21134,8 +21134,8 @@
      "en": "Dr Adler is waiting downstairs. He is paying a million more than everyone else. Why are you looking at me like that?"
     },
     "npc_yes": {
-     "de": "Erna? ... Herr Wagner! Sagen Sie dem Herrn, das Haus ist nicht mehr zu verkaufen. Und Sie, laufen Sie, Ihr Zug!",
-     "en": "Erna? ... Mr Wagner! Tell the gentleman the building is no longer for sale. And you, run, your train!"
+     "de": "Erna? ... Herr Wagner! Sagen Sie dem Herrn, das Haus ist nicht mehr zu verkaufen. Und holen Sie Erna. Sie soll das Bild sehen!",
+     "en": "Erna? ... Mr Wagner! Tell the gentleman the building is no longer for sale. And fetch Erna. She must see the painting!"
     },
     "npc_push": {
      "de": "Eine Million ist ein guter Grund. Haben Sie einen besseren?",
@@ -21333,7 +21333,7 @@
    "persona_en": "Frau Weber with a checklist, a sad smile and a decision to make about her house.",
    "tone": "strict_sie"
   },
-  "story_en": "In ninety minutes your train leaves for Cologne. Frau Weber checks every corner of the empty room, because of the deposit. Then Dr. Adler's car stops outside: he is here to sign, and he wants to see the wall behind the wardrobe. You have one conversation to get your deposit back, save the wall, and show how far your German has come.",
+  "story_en": "SEASON FINALE. In ninety minutes your train leaves. Frau Weber checks every corner of the empty room, because of the deposit. Then Dr. Adler's car stops outside: he is here to sign, and he wants to see the wall behind the wardrobe. Jupp is on the stairs with the wooden box, and Erna has the key. You have one conversation to get your deposit back, save the blue house, and show how far your German has come.",
   "opener": {
    "de": "Guten Morgen. So leer war das Zimmer lange nicht. Fangen wir an?",
    "en": "Good morning. The room has not been this empty for a long time. Shall we begin?"
@@ -21363,13 +21363,13 @@
    "en": "Good morning. My name is Dr Adler. Is the wall still there?"
   },
   "listening": {
-   "de": "Hier ist Erna. Ich stehe am Fenster und winke. Kannst du mich sehen? Gib Jupp den Schlüssel, aber nur ihm. Und jetzt weine ich nicht. Das ist der Wind.",
-   "en": "This is Erna. I'm standing at the window and waving. Can you see me? Give Jupp the key, but only him. And I'm not crying now. That's the wind.",
-   "question_en": "What should you do with the key?",
+   "de": "Hier ist Erna. Wir stehen alle vor der Wand: Jupp, Claasen und ich. Die Kiste war leer. Nur ein Zettel: „Das Bild ist an der Wand. Niemand kann es stehlen.“ Und jetzt klingelt es. Unten steht eine Frau mit blauer Farbe an den Händen. Marlene!",
+   "en": "This is Erna. We're all standing in front of the wall: Jupp, Claasen and I. The box was empty. Only a note: \"The painting is on the wall. Nobody can steal it.\" And now the bell is ringing. Downstairs there's a woman with blue paint on her hands. Marlene!",
+   "question_en": "Where was the painting all the time?",
    "options": [
-    "Give it only to Jupp",
-    "Leave it with Frau Weber",
-    "Throw it into the harbour"
+    "On the wall of your room",
+    "In the box in Cologne",
+    "In Claasen's boat"
    ],
    "correct_index": 0
   },
@@ -21395,14 +21395,14 @@
    "trap_index": 2
   },
   "writing": {
-   "prompt_en": "Write Frau Weber a goodbye letter: thank her, name one thing you learned in Hamburg, and give your new city.",
+   "prompt_en": "Write Frau Weber a goodbye letter: thank her, name one thing you learned in Hamburg, and say what the wall means to you.",
    "required_words": [
     "danke",
-    "Köln"
+    "Wand"
    ],
    "reference": {
-    "de": "Liebe Frau Weber, ich danke Ihnen für das Jahr in Ihrem Haus. Ich habe viel Deutsch gelernt und gute Freunde gefunden. Ich wohne jetzt in Köln. Danke, dass Sie die Wand gerettet haben!",
-    "en": "Dear Ms Weber, I thank you for the year in your building. I have learned a lot of German and found good friends. I live in Cologne now. Thank you for saving the wall!"
+    "de": "Liebe Frau Weber, ich danke Ihnen für das Jahr in Ihrem Haus. Ich habe viel Deutsch gelernt und gute Freunde gefunden. Danke, dass Sie die Wand gerettet haben! Das blaue Haus gehört zu Hamburg.",
+    "en": "Dear Ms Weber, I thank you for the year in your building. I have learned a lot of German and found good friends. Thank you for saving the wall! The blue house belongs to Hamburg."
    }
   },
   "pattern": {
@@ -21449,16 +21449,16 @@
   },
   "viewers": [
    {
-    "de": "STAFFELFINALE!",
-    "en": "SEASON FINALE!"
+    "de": "MARLENE STEHT UNTEN! STAFFELFINALE!",
+    "en": "MARLENE IS DOWNSTAIRS! SEASON FINALE!"
    },
    {
     "de": "„Das Haus ist nicht mehr zu verkaufen.“ ICH SCHREIE.",
     "en": "\"The building is no longer for sale.\" I'M SCREAMING."
    },
    {
-    "de": "„Das ist der Wind.“ Natürlich, Erna.",
-    "en": "\"That's the wind.\" Of course, Erna."
+    "de": "Das Bild war IMMER in deinem Zimmer!",
+    "en": "The painting was ALWAYS in your room!"
    },
    {
     "de": "Von „Koffer weg“ zu DIESEM Gespräch. Wow.",

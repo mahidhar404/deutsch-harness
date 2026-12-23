@@ -1,5 +1,5 @@
 ## A1-021 | Husten um neun | clinic | Hamburg | Night pharmacy in Altona, 9 p.m.
-N Dr. Hoffmann | m | Sie | Pharmacist on night duty behind a tiny window. Precise, patient, allergic to the word "irgendwas".
+N Dr. Haddad | m | Sie | Pharmacist on night duty behind a tiny window. Precise, patient, allergic to the word "irgendwas".
 S You ran after a train in the rain, and now you sound like a seal. Only one pharmacy is open tonight, and it serves customers through a window the size of a letter. Describe exactly what hurts, or you go home with foot cream.
 O Guten Abend. Nachtdienst. Was haben Sie für Beschwerden? = Good evening. Night duty. What symptoms do you have?
 G Greet him politely and say that you are ill | Polite greeting and a statement of being ill, in formal style. Coughing into the window is not a sentence. | Guten Abend. Ich bin krank und brauche Hilfe. = Good evening. I am ill and need help.
@@ -36,7 +36,7 @@ K Take one tablet after eating. | Nehmen Sie = Take / eine Tablette = one tablet
 H Ein Fenster so groß wie ein Brief! = A window as big as a letter! | Seehund-Husten, ich lache und fühle mich schlecht. = Seal cough, I'm laughing and I feel bad. | „Irgendwas“ ist kein Organ. Ich drucke das auf ein T-Shirt. = "Something" is not an organ. I'm printing that on a T-shirt. | Der graue Mantel hat dir den Regen geschickt. = The grey coat sent you the rain.
 
 ## A1-022 | Das Gesetz im Wartezimmer | clinic | Hamburg | Waiting room of a doctor's practice
-N Frau Krüger | f | Sie | Receptionist who rules eleven chairs and one toy train. Notices everything.
+N Frau Petrović | f | Sie | Receptionist who rules eleven chairs and one toy train. Notices everything.
 S You walk into the waiting room, say nothing, and eleven people stare at you. There is a secret law here, and you have just broken it. Fix the mistake, find out who is last in line, and swap places with a child who feels worse than you.
 O Guten Tag. Sind Sie zum ersten Mal bei uns? = Hello. Is this your first time with us?
 G Greet the room and the receptionist the way everyone expects | A greeting such as Guten Tag or Guten Morgen, said politely. Sitting down in silence is exactly the broken law. | Guten Tag zusammen! Ja, ich bin zum ersten Mal hier. = Hello everyone! Yes, this is my first time here.
@@ -73,7 +73,7 @@ K The child can go first. | Das Kind = The child / kann = can / zuerst = first /
 H Elf Menschen, ein Blick. Gruselig. = Eleven people, one stare. Creepy. | Die Zeitschrift von 2019 ist ein Klassiker. = The magazine from 2019 is a classic. | Guten Tag gesagt, Level geschafft. = Said "Guten Tag", level complete. | Der kleine Junge bekommt mein Herz. = That little boy gets my heart.
 
 ## A1-023 | Der Handtuch-Skandal | hallway | Hamburg | A gym in Altona
-N Nina Becker | f | du | Trainer with a whistle, a laugh like a siren and one sacred rule.
+N Nina Boateng | f | du | Trainer with a whistle, a laugh like a siren and one sacred rule.
 S First training session, first alarm. You sit down on a machine, Nina's whistle screams, and the whole gym goes quiet: you have no towel. Behind the desk she also has a lost property box, and inside it lies a grey glove you have seen before.
 O Stopp! Ohne Handtuch geht hier gar nichts! = Stop! Nothing happens here without a towel!
 G Apologise casually and ask to borrow a towel | An informal sorry plus a request for a towel. Arguing about the rule does not get you one. | Oh, tut mir leid! Kannst du mir ein Handtuch geben? = Oh, sorry! Can you give me a towel?
