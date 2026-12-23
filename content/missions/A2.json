@@ -8823,5 +8823,4475 @@
     "en": "\"By Monday.\" Got a date, boss defeated!"
    }
   ]
+ },
+ {
+  "mission_id": "A2-021",
+  "cefr": "A2",
+  "chapter": "Carnival",
+  "chapter_index": 5,
+  "title_en": "The Costume Crisis",
+  "title_de": "Die Kostümkrise",
+  "city": "Köln",
+  "place_en": "Costume shop, the day before carnival starts",
+  "scene": "bakery",
+  "goals": [
+   {
+    "goal_en": "Tell her what kind of costume you need and what for",
+    "pass_if_en": "At least two wishes, for example warm, with pockets, not scratchy, and du. \"Irgendein Kostüm\" makes you half of a horse.",
+    "example": {
+     "de": "Ich brauche etwas Warmes mit großen Taschen, weil ich auf einem Wagen stehe.",
+     "en": "I need something warm with big pockets because I'll be standing on a float."
+    },
+    "npc_ask": {
+     "de": "Also, Schätzchen, was brauchst du? Süß, gruselig oder verrückt?",
+     "en": "So, sweetheart, what do you need? Cute, scary or crazy?"
+    },
+    "npc_yes": {
+     "de": "Auf einem Wagen! Bei Jupp? Dann brauchst du drei Lagen Unterwäsche und Humor.",
+     "en": "On a float! With Jupp? Then you need three layers of underwear and a sense of humour."
+    },
+    "npc_push": {
+     "de": "„Irgendwas“ ist gerade als Pferd weggegangen. Von hinten.",
+     "en": "\"Anything\" has just left as a horse. The rear end."
+    },
+    "must_include": [
+     [
+      "brauche",
+      "suche",
+      "möchte",
+      "will",
+      "hätte"
+     ],
+     [
+      "warm",
+      "tasche",
+      "groß",
+      "bequem",
+      "wagen",
+      "umzug",
+      "verrückt",
+      "lustig",
+      "leicht",
+      "karneval"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Say what you really think of her suggestion",
+    "pass_if_en": "An honest opinion with a reason, still friendly. A polite \"schön\" and you'll be a sausage for five days.",
+    "example": {
+     "de": "Die Wurst ist lustig, aber ich kann darin nicht laufen.",
+     "en": "The sausage is funny, but I can't walk in it."
+    },
+    "npc_ask": {
+     "de": "Hier! Eine Wurst mit Senf. Na, was sagst du?",
+     "en": "Here! A sausage with mustard. Well, what do you say?"
+    },
+    "npc_yes": {
+     "de": "Haha, stimmt, du würdest umfallen. Dann ... der Leuchtturm! Mit echtem Licht oben drauf!",
+     "en": "Haha, true, you'd fall over. Then ... the lighthouse! With a real light on top!"
+    },
+    "npc_push": {
+     "de": "Du guckst komisch. Sag's ruhig, ich habe schon alles gehört.",
+     "en": "You're looking odd. Go on, say it, I've heard it all before."
+    },
+    "must_include": [
+     [
+      "aber",
+      "leider",
+      "gefällt",
+      "finde",
+      "lieber",
+      "nicht",
+      "weil"
+     ],
+     [
+      "lustig",
+      "laufen",
+      "eng",
+      "groß",
+      "wurst",
+      "sitzen",
+      "peinlich",
+      "warm",
+      "schwer",
+      "klein",
+      "anders",
+      "kalt"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Bargain cheerfully for a lower price or an extra",
+    "pass_if_en": "A friendly reason plus a wish. Slamming down money breaks her heart.",
+    "example": {
+     "de": "Der Leuchtturm hat ein kleines Loch. Bekomme ich die Mütze dazu?",
+     "en": "The lighthouse has a small hole. Do I get the hat with it?"
+    },
+    "npc_ask": {
+     "de": "Der Leuchtturm kostet fünfzig. Er ist ja fast neu. Also, seit 1994.",
+     "en": "The lighthouse is fifty. It's nearly new. Well, since 1994."
+    },
+    "npc_yes": {
+     "de": "Du kannst ja handeln wie eine Kölnerin! Dreißig, und die Schminke schenke ich dir.",
+     "en": "You can haggle like a real Cologne woman! Thirty, and the make-up is on me."
+    },
+    "npc_push": {
+     "de": "Kein Wort zum Preis? Kind, wir sind doch keine Bank!",
+     "en": "Not a word about the price? Child, we're not a bank!"
+    },
+    "must_include": [
+     [
+      "preis",
+      "euro",
+      "billiger",
+      "rabatt",
+      "teuer",
+      "dazu",
+      "geschenkt",
+      "bekomme",
+      "weniger"
+     ],
+     [
+      "loch",
+      "alt",
+      "gebraucht",
+      "mütze",
+      "schminke",
+      "student",
+      "30",
+      "35",
+      "40",
+      "dreißig",
+      "vierzig",
+      "leih",
+      "bitte"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "das Kostüm",
+    "en": "the costume",
+    "phonetic": "kos-TUEM",
+    "emoji": "🎭",
+    "sentence": {
+     "de": "Ohne Kostüm darfst du nicht mit.",
+     "en": "You can't come along without a costume."
+    }
+   },
+   {
+    "de": "der Leuchtturm",
+    "en": "the lighthouse",
+    "phonetic": "LOYKHT-toorm",
+    "emoji": "🗼",
+    "sentence": {
+     "de": "Ich gehe als Leuchtturm.",
+     "en": "I'm going as a lighthouse."
+    }
+   },
+   {
+    "de": "die Perücke",
+    "en": "the wig",
+    "phonetic": "peh-RUEK-eh",
+    "emoji": "💇",
+    "sentence": {
+     "de": "Die Perücke ist pink und kratzt.",
+     "en": "The wig is pink and scratchy."
+    }
+   },
+   {
+    "de": "die Schminke",
+    "en": "the make-up",
+    "phonetic": "SHMIN-keh",
+    "emoji": "💄",
+    "sentence": {
+     "de": "Die Schminke hält bis Mittwoch.",
+     "en": "The make-up lasts until Wednesday."
+    }
+   },
+   {
+    "de": "die Umkleidekabine",
+    "en": "the changing room",
+    "phonetic": "OOM-kly-deh-kah-bee-neh",
+    "emoji": "🚪",
+    "sentence": {
+     "de": "In der Umkleidekabine steckt ein Pferd fest.",
+     "en": "A horse is stuck in the changing room."
+    }
+   },
+   {
+    "de": "verrückt",
+    "en": "crazy",
+    "phonetic": "fehr-RUEKT",
+    "emoji": "🤪",
+    "sentence": {
+     "de": "Morgen ist die ganze Stadt verrückt.",
+     "en": "Tomorrow the whole city is crazy."
+    }
+   },
+   {
+    "de": "die Hexe",
+    "en": "the witch",
+    "phonetic": "HEK-seh",
+    "emoji": "🧙‍♀️",
+    "sentence": {
+     "de": "Die Hexe kauft einen neuen Besen.",
+     "en": "The witch is buying a new broom."
+    }
+   },
+   {
+    "de": "der Flügel",
+    "en": "the wing",
+    "phonetic": "FLUE-gel",
+    "emoji": "🪽",
+    "sentence": {
+     "de": "Ein Flügel vom Engel ist kaputt.",
+     "en": "One of the angel's wings is broken."
+    }
+   },
+   {
+    "de": "der Ritter",
+    "en": "the knight",
+    "phonetic": "RIT-er",
+    "emoji": "🛡️",
+    "sentence": {
+     "de": "Der Ritter kann sich nicht setzen.",
+     "en": "The knight can't sit down."
+    }
+   },
+   {
+    "de": "albern",
+    "en": "silly",
+    "phonetic": "AHL-bern",
+    "emoji": "😜",
+    "sentence": {
+     "de": "Heute darf man albern sein.",
+     "en": "Today you are allowed to be silly."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "etwas + warm",
+     "en": "something + warm"
+    },
+    "snapped": {
+     "de": "etwas Warmes",
+     "en": "something warm"
+    },
+    "why_en": "After \"etwas\" the describing word dresses up: capital letter and -es at the end.",
+    "good": {
+     "de": "Ich suche etwas Neues.",
+     "en": "I'm looking for something new."
+    },
+    "bad": {
+     "de": "Ich suche etwas neu.",
+     "en": "I'm looking for something new. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "als + ich + Leuchtturm",
+     "en": "as + lighthouse"
+    },
+    "snapped": {
+     "de": "als Leuchtturm",
+     "en": "as a lighthouse"
+    },
+    "why_en": "For costumes and jobs, \"als\" needs no \"ein\".",
+    "good": {
+     "de": "Er geht als Fischbrötchen.",
+     "en": "He's going as a fish roll."
+    },
+    "bad": {
+     "de": "Er geht wie ein Fischbrötchen.",
+     "en": "He's going as a fish roll. (this says he walks like one)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Permission to be silly",
+    "text_en": "For a few days the serious accountant is a pirate and tells you his life story. Play along, and you will meet people who are invisible for the rest of the year."
+   },
+   {
+    "title": "Honest and light",
+    "text_en": "Say the \"aber\" with a smile. In Cologne a joke carries more truth than a frown."
+   }
+  ],
+  "culture": [
+   {
+    "title": "The fifth season",
+    "text_en": "In Cologne, carnival opens on 11 November at 11:11 and reaches its peak in the days before Ash Wednesday. Locals call it the fifth season of the year."
+   },
+   {
+    "title": "Three royals",
+    "text_en": "Cologne's carnival is ruled by a prince, a farmer and a maiden. By tradition all three are played by men."
+   }
+  ],
+  "npc": {
+   "name": "Bärbel",
+   "gender": "f",
+   "persona_en": "Costume seller in Cologne for 41 years. Says du to everybody, including the bishop.",
+   "tone": "sweet_du"
+  },
+  "story_en": "Tomorrow the whole city goes mad, and Jupp has one rule: nobody gets on his float without a costume. The shop is nearly empty. Lukas is already standing at the till dressed as a fish roll. Bärbel has three costumes left, and you have twenty minutes to become somebody who can hide a drawing.",
+  "opener": {
+   "de": "Endlich! Ich dachte schon, du willst als Mensch gehen.",
+   "en": "Finally! I was beginning to think you wanted to go as a human being."
+  },
+  "picture_prompt_en": "An almost empty costume shop: a cheerful seller with make-up brushes holding a lighthouse costume with a glowing lamp, a customer peeking out of the changing room in a crazy pink wig, a friend at the till dressed as a fish roll, a witch choosing a broom, a knight who cannot sit down, a broken angel's wing hanging from the ceiling and a silly sausage costume rejected on the floor.",
+  "voicemail": {
+   "de": "Handle! Bärbel ist traurig, wenn niemand handelt.",
+   "en": "Haggle! Bärbel is sad when nobody haggles."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Das ist ja furchtbar hässlich.",
+    "en": "That is really horribly ugly."
+   },
+   "right": {
+    "de": "Das ist verrückt! Aber hast du auch etwas mit Taschen?",
+    "en": "That's crazy! But do you also have something with pockets?"
+   },
+   "reaction": {
+    "de": "Das hat meine Mutter genäht.",
+    "en": "My mother sewed that."
+   },
+   "why_en": "Every costume in this shop has a mother. Say what you need, not what you hate."
+  },
+  "interruption": {
+   "de": "Hilfe! Ich stecke im Pferd fest!",
+   "en": "Help! I'm stuck in the horse!"
+  },
+  "listening": {
+   "de": "Hier ist Lukas. Ich bin jetzt offiziell ein Fischbrötchen, und in der Bahn wollte mich ein Kind essen. Morgen um acht bei Jupp. Zieh die warmen Socken an!",
+   "en": "Lukas here. I'm now officially a fish roll, and a child on the tram wanted to eat me. Tomorrow at eight at Jupp's. Wear the warm socks!",
+   "question_en": "What happened on the tram?",
+   "options": [
+    "Lukas lost his costume",
+    "A child wanted to eat him",
+    "He met Jupp"
+   ],
+   "correct_index": 1
+  },
+  "reading": {
+   "title": {
+    "de": "Schild im Kostümladen",
+    "en": "Sign in the costume shop"
+   },
+   "clauses": [
+    {
+     "de": "Drachen bitte draußen anbinden",
+     "en": "Please tie up dragons outside"
+    },
+    {
+     "de": "Alle Kostüme nur bis Mittwoch",
+     "en": "All costumes only until Wednesday"
+    },
+    {
+     "de": "Schminke zum halben Preis",
+     "en": "Make-up at half price"
+    }
+   ],
+   "trap_index": 0
+  },
+  "writing": {
+   "prompt_en": "Write to Erna: describe your costume and explain why you chose it.",
+   "required_words": [
+    "Leuchtturm",
+    "weil"
+   ],
+   "reference": {
+    "de": "Liebe Erna, morgen gehe ich als Leuchtturm! Ich habe das Kostüm gewählt, weil es große Taschen hat und weil es mich an Hamburg erinnert. Oben ist sogar ein Licht!",
+    "en": "Dear Erna, tomorrow I'm going as a lighthouse! I chose the costume because it has big pockets and because it reminds me of Hamburg. There's even a light on top!"
+   }
+  },
+  "pattern": {
+   "label_en": "Say what you're dressed as",
+   "template": {
+    "de": "Ich gehe als ___.",
+    "en": "I'm going as a ___."
+   },
+   "options": [
+    {
+     "de": "Leuchtturm",
+     "en": "lighthouse"
+    },
+    {
+     "de": "Ritter",
+     "en": "knight"
+    },
+    {
+     "de": "Hexe",
+     "en": "witch"
+    }
+   ]
+  },
+  "lego": {
+   "en": "I need something warm with big pockets.",
+   "chunks": [
+    {
+     "de": "Ich brauche",
+     "en": "I need"
+    },
+    {
+     "de": "etwas Warmes",
+     "en": "something warm"
+    },
+    {
+     "de": "mit",
+     "en": "with"
+    },
+    {
+     "de": "großen Taschen.",
+     "en": "big pockets."
+    }
+   ],
+   "target": {
+    "de": "Ich brauche etwas Warmes mit großen Taschen.",
+    "en": "I need something warm with big pockets."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Als Pferd weggegangen. VON HINTEN.",
+    "en": "Left as a horse. THE REAR END."
+   },
+   {
+    "de": "Ein Hamburger Leuchtturm in Köln! Kultur!",
+    "en": "A Hamburg lighthouse in Cologne! Culture!"
+   },
+   {
+    "de": "Lukas ist ein Fischbrötchen. Wie immer.",
+    "en": "Lukas is a fish roll. As always."
+   },
+   {
+    "de": "Dreißig Euro mit Schminke. Verhandlungsprofi!",
+    "en": "Thirty euros with make-up. Negotiation pro!"
+   }
+  ]
+ },
+ {
+  "mission_id": "A2-022",
+  "cefr": "A2",
+  "chapter": "Carnival",
+  "chapter_index": 5,
+  "title_en": "Cut-Tie Thursday",
+  "title_de": "Der Krawatten-Donnerstag",
+  "city": "Köln",
+  "place_en": "Print shop, 11:11 a.m., scissors everywhere",
+  "scene": "office",
+  "goals": [
+   {
+    "goal_en": "Stop her respectfully without spoiling her fun",
+    "pass_if_en": "Polite and playful, Sie form. Grabbing the scissors of a queen is treason.",
+    "example": {
+     "de": "Majestät, einen Moment bitte! Sie sehen wunderbar aus, aber diese Krawatte ist besonders.",
+     "en": "Your Majesty, one moment please! You look wonderful, but this tie is special."
+    },
+    "npc_ask": {
+     "de": "Sie stehen vor meiner Schere. Das ist mutig.",
+     "en": "You're standing in front of my scissors. That's brave."
+    },
+    "npc_yes": {
+     "de": "Majestät! So nennt mich hier sonst keiner. Sprechen Sie schnell.",
+     "en": "Your Majesty! Nobody else calls me that here. Speak quickly."
+    },
+    "npc_push": {
+     "de": "Weg da, oder ich schneide Ihren Schal!",
+     "en": "Move, or I'll cut your scarf!"
+    },
+    "must_include": [
+     [
+      "moment",
+      "bitte",
+      "warten",
+      "stopp",
+      "halt",
+      "majestät",
+      "königin",
+      "entschuldig"
+     ],
+     [
+      "krawatte",
+      "besonder",
+      "nicht diese",
+      "alt",
+      "aber"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Explain the story behind the tie",
+    "pass_if_en": "Whose it was and why it matters, in the past. \"Die ist teuer\" makes the scissors open wider.",
+    "example": {
+     "de": "Sie hat seinem Großvater gehört. Er hat sie im Krieg nicht verloren.",
+     "en": "It belonged to his grandfather. He didn't lose it in the war."
+    },
+    "npc_ask": {
+     "de": "Eine Krawatte ist eine Krawatte. Schnipp, schnapp.",
+     "en": "A tie is a tie. Snip, snap."
+    },
+    "npc_yes": {
+     "de": "Vom alten Kolb? Der mir 1998 den ersten Kaffee gemacht hat? ... Oh. Gut, dass Sie das sagen.",
+     "en": "Old Kolb's? The one who made me my first coffee in 1998? ... Oh. Good that you told me."
+    },
+    "npc_push": {
+     "de": "Alle Männer sagen heute, dass ihre Krawatte besonders ist.",
+     "en": "All men say today that their tie is special."
+    },
+    "must_include": [
+     [
+      "großvater",
+      "opa",
+      "familie",
+      "erbstück",
+      "gehört",
+      "alt",
+      "1931",
+      "krieg"
+     ],
+     [
+      "hat",
+      "war",
+      "gehört",
+      "erinner",
+      "verloren",
+      "geschenk",
+      "bekommen",
+      "trägt"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Suggest something else she can cut or do instead",
+    "pass_if_en": "A fun replacement for her tradition. A victory without a prize is no victory.",
+    "example": {
+     "de": "Schneiden Sie doch meine Krawatte ab! Ich habe extra eine aus Papier gedruckt.",
+     "en": "Cut off my tie instead! I've printed a paper one specially."
+    },
+    "npc_ask": {
+     "de": "Aber eine Königin kommt nicht mit leeren Händen zurück!",
+     "en": "But a queen doesn't return empty-handed!"
+    },
+    "npc_yes": {
+     "de": "Aus Papier! Mit meinem Gesicht drauf! Schnipp! Das ist die schönste von allen. Ein Küsschen, nach altem Brauch.",
+     "en": "Made of paper! With my face on it! Snip! That's the most beautiful of all. A little kiss, as tradition demands."
+    },
+    "npc_push": {
+     "de": "Zehn Krawatten waren der Plan. Ich habe neun. Rechnen kann ich.",
+     "en": "Ten ties was the plan. I have nine. I can do sums."
+    },
+    "must_include": [
+     [
+      "schneiden",
+      "nehmen",
+      "statt",
+      "lieber",
+      "dafür",
+      "meine",
+      "doch",
+      "könnten",
+      "vorschlag"
+     ],
+     [
+      "papier",
+      "schal",
+      "sven",
+      "krawatte",
+      "band",
+      "tanzen",
+      "foto",
+      "kuchen",
+      "andere",
+      "socke"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "die Krawatte",
+    "en": "the tie",
+    "phonetic": "krah-VAH-teh",
+    "emoji": "👔",
+    "sentence": {
+     "de": "Seine Krawatte ist von 1931.",
+     "en": "His tie is from 1931."
+    }
+   },
+   {
+    "de": "abschneiden",
+    "en": "to cut off",
+    "phonetic": "AHP-shny-den",
+    "emoji": "✂️",
+    "sentence": {
+     "de": "Heute darf sie jede Krawatte abschneiden.",
+     "en": "Today she may cut off every tie."
+    }
+   },
+   {
+    "de": "der Großvater",
+    "en": "the grandfather",
+    "phonetic": "GROHSS-fah-ter",
+    "emoji": "👴",
+    "sentence": {
+     "de": "Sein Großvater war auch Drucker.",
+     "en": "His grandfather was a printer too."
+    }
+   },
+   {
+    "de": "das Erbstück",
+    "en": "the heirloom",
+    "phonetic": "EHRP-shtuek",
+    "emoji": "🏺",
+    "sentence": {
+     "de": "Das ist ein altes Erbstück.",
+     "en": "That is an old heirloom."
+    }
+   },
+   {
+    "de": "der Brauch",
+    "en": "the custom",
+    "phonetic": "browkh",
+    "emoji": "🎎",
+    "sentence": {
+     "de": "Das ist ein alter Brauch in Köln.",
+     "en": "That is an old custom in Cologne."
+    }
+   },
+   {
+    "de": "das Rathaus",
+    "en": "the town hall",
+    "phonetic": "RAHT-howss",
+    "emoji": "🏛️",
+    "sentence": {
+     "de": "Die Frauen stürmen heute das Rathaus.",
+     "en": "Today the women storm the town hall."
+    }
+   },
+   {
+    "de": "das Konfetti",
+    "en": "the confetti",
+    "phonetic": "kon-FET-ee",
+    "emoji": "🎊",
+    "sentence": {
+     "de": "Überall liegt Konfetti.",
+     "en": "There's confetti everywhere."
+    }
+   },
+   {
+    "de": "der Kuss",
+    "en": "the kiss",
+    "phonetic": "koos",
+    "emoji": "💋",
+    "sentence": {
+     "de": "Für die Krawatte bekommt er einen Kuss.",
+     "en": "He gets a kiss for the tie."
+    }
+   },
+   {
+    "de": "die Polonaise",
+    "en": "the conga line",
+    "phonetic": "poh-loh-NAY-zeh",
+    "emoji": "🚂",
+    "sentence": {
+     "de": "Eine Polonaise zieht durch das Büro.",
+     "en": "A conga line is moving through the office."
+    }
+   },
+   {
+    "de": "die Kapelle",
+    "en": "the brass band",
+    "phonetic": "kah-PEL-eh",
+    "emoji": "🥁",
+    "sentence": {
+     "de": "Unten spielt schon die Kapelle.",
+     "en": "The band is already playing downstairs."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "gehören: ihm + die Krawatte",
+     "en": "to belong: him + the tie"
+    },
+    "snapped": {
+     "de": "Die Krawatte gehört ihm.",
+     "en": "The tie belongs to him."
+    },
+    "why_en": "Belonging points at a person in the \"to him\" form: ihm, ihr, mir.",
+    "good": {
+     "de": "Das Haus gehört mir.",
+     "en": "The house belongs to me."
+    },
+    "bad": {
+     "de": "Das Haus gehört mich.",
+     "en": "The house belongs to me. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "doch + a request",
+     "en": "softener + request"
+    },
+    "snapped": {
+     "de": "Nehmen Sie doch meine!",
+     "en": "Go on, take mine!"
+    },
+    "why_en": "A small \"doch\" turns an order into a friendly nudge.",
+    "good": {
+     "de": "Setzen Sie sich doch!",
+     "en": "Do sit down!"
+    },
+    "bad": {
+     "de": "Setzen Sie sich aber!",
+     "en": "Do sit down! (wrong little word)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Playing along gives you power",
+    "text_en": "You can't stop a game from outside. Call her \"Majestät\" and you are inside the game, and there you may ask for almost anything. Rules inside a joke are still rules, but they can be bent with humour."
+   },
+   {
+    "title": "Trade, don't forbid",
+    "text_en": "Every \"nicht das\" needs a \"nimm lieber das\". People let go faster when they already have something in the other hand."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Women's carnival",
+    "text_en": "On the Thursday before Rose Monday, \"Weiberfastnacht\", women in the Rhineland cut off men's ties. The men get a little kiss in return. The custom goes back to washerwomen in Beuel near Bonn in 1824."
+   },
+   {
+    "title": "The magic number",
+    "text_en": "Celebrations start at 11:11. Eleven is the fool's number in the Rhineland carnival."
+   }
+  ],
+  "npc": {
+   "name": "Frau Kessler",
+   "gender": "f",
+   "persona_en": "The strict bookkeeper, today dressed as a queen with enormous scissors. Rules are rules, and today's rule is chaos.",
+   "tone": "strict_sie"
+  },
+  "story_en": "On this Thursday women rule Cologne and cut off men's ties. Frau Kessler has already collected nine. Now she is marching towards Herr Kolb, who for some reason is wearing his grandfather's silk tie from 1931, the only thing that survived the war. He is on the phone and sees nothing. You have thirty seconds and no scissors.",
+  "opener": {
+   "de": "Aus dem Weg! Heute regieren die Frauen. Und dort hängt Nummer zehn.",
+   "en": "Out of the way! Today women rule. And there hangs number ten."
+  },
+  "picture_prompt_en": "An office gone wild: a strict bookkeeper as a queen with giant scissors about to cut off a tie, nine tie ends pinned to her cape, an unaware boss on the phone wearing an old silk heirloom tie beneath a black-and-white portrait of his grandfather, a colleague stepping between them with a printed paper tie, a conga line, confetti, a red kiss mark on a cheek, and through the window the town hall with a brass band keeping the old custom.",
+  "voicemail": {
+   "de": "Nenn sie Majestät. Heute ist sie nicht die Buchhaltung, heute ist sie der Staat.",
+   "en": "Call her Your Majesty. Today she isn't accounting, today she is the state."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Hören Sie auf, das ist kindisch!",
+    "en": "Stop it, that's childish!"
+   },
+   "right": {
+    "de": "Majestät, nehmen Sie lieber meine!",
+    "en": "Your Majesty, do take mine instead!"
+   },
+   "reaction": {
+    "de": "Kindisch? Sven, halten Sie die Person fest!",
+    "en": "Childish? Sven, hold that person!"
+   },
+   "why_en": "During carnival the only childish person is the one who doesn't play."
+  },
+  "interruption": {
+   "de": "Kölle ... Alaaf! Kölle ... Alaaf!",
+   "en": "Cologne ... Alaaf! Cologne ... Alaaf!"
+  },
+  "listening": {
+   "de": "Kolb hier. Ich habe erst eben verstanden, was passiert ist. Diese Krawatte war das Einzige, was mein Großvater aus dem Haus getragen hat. Danke. Und morgen dürfen Sie eine Stunde später kommen.",
+   "en": "Kolb here. I've only just understood what happened. That tie was the only thing my grandfather carried out of the house. Thank you. And tomorrow you may come in an hour later.",
+   "question_en": "What does Herr Kolb give you as thanks?",
+   "options": [
+    "The tie",
+    "A pay rise",
+    "An hour off in the morning"
+   ],
+   "correct_index": 2
+  },
+  "reading": {
+   "title": {
+    "de": "Aushang der Königin",
+    "en": "Notice from the queen"
+   },
+   "clauses": [
+    {
+     "de": "Ab 11.11 Uhr regieren die Frauen.",
+     "en": "From 11:11 women rule."
+    },
+    {
+     "de": "Wer lacht, muss die Steuer machen.",
+     "en": "Anyone who laughs has to do the taxes."
+    },
+    {
+     "de": "Jede Krawatte ist in Gefahr.",
+     "en": "Every tie is in danger."
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Explain this crazy day to a friend in your home country: what happens, why, and what you did.",
+   "required_words": [
+    "Krawatte",
+    "Brauch"
+   ],
+   "reference": {
+    "de": "Heute war ein verrückter Tag. In Köln gibt es einen alten Brauch: Frauen schneiden Männern die Krawatte ab. Ich habe die Krawatte von meinem Chef gerettet, weil sie seinem Großvater gehört hat.",
+    "en": "Today was a crazy day. There is an old custom in Cologne: women cut off men's ties. I saved my boss's tie because it belonged to his grandfather."
+   }
+  },
+  "pattern": {
+   "label_en": "Say who something belongs to",
+   "template": {
+    "de": "Die Krawatte gehört ___.",
+    "en": "The tie belongs to ___."
+   },
+   "options": [
+    {
+     "de": "ihm",
+     "en": "him"
+    },
+    {
+     "de": "meinem Chef",
+     "en": "my boss"
+    },
+    {
+     "de": "der Familie",
+     "en": "the family"
+    }
+   ]
+  },
+  "lego": {
+   "en": "It belonged to his grandfather.",
+   "chunks": [
+    {
+     "de": "Sie hat",
+     "en": "It has"
+    },
+    {
+     "de": "seinem Großvater",
+     "en": "to his grandfather"
+    },
+    {
+     "de": "gehört.",
+     "en": "belonged."
+    }
+   ],
+   "target": {
+    "de": "Sie hat seinem Großvater gehört.",
+    "en": "It belonged to his grandfather."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Frau Kessler mit RIESENSCHERE. Mein Albtraum.",
+    "en": "Frau Kessler with GIANT SCISSORS. My nightmare."
+   },
+   {
+    "de": "Eine Papierkrawatte mit ihrem Gesicht! Genie!",
+    "en": "A paper tie with her face on it! Genius!"
+   },
+   {
+    "de": "Der Opa. Der Kaffee. Ich bin fertig.",
+    "en": "Grandpa. The coffee. I'm done for."
+   },
+   {
+    "de": "Sven, versteck deine Krawatte!",
+    "en": "Sven, hide your tie!"
+   }
+  ]
+ },
+ {
+  "mission_id": "A2-023",
+  "cefr": "A2",
+  "chapter": "Carnival",
+  "chapter_index": 5,
+  "title_en": "Sweets From the Float",
+  "title_de": "Süßes vom Wagen",
+  "city": "Köln",
+  "place_en": "On top of Jupp's float, Rose Monday",
+  "scene": "street",
+  "goals": [
+   {
+    "goal_en": "Shout back what you still have and what you need",
+    "pass_if_en": "Short, clear, du, with a quantity or thing. A quiet \"Hm\" is lost between two tubas.",
+    "example": {
+     "de": "Ich habe noch zwei Kartons Bonbons, aber keine Schokolade mehr!",
+     "en": "I still have two boxes of sweets but no more chocolate!"
+    },
+    "npc_ask": {
+     "de": "WAT? Ich hör nix! Lauter!",
+     "en": "WHAT? I can't hear a thing! Louder!"
+    },
+    "npc_yes": {
+     "de": "Zwei Kartons! Dat reicht bis zum Dom! Und wirf hoch, nicht auf die Nasen!",
+     "en": "Two boxes! That'll last to the cathedral! And throw high, not at the noses!"
+    },
+    "npc_push": {
+     "de": "Lauter, du Leuchtturm! Hier spielt Musik!",
+     "en": "Louder, you lighthouse! There's music playing here!"
+    },
+    "must_include": [
+     [
+      "habe",
+      "brauche",
+      "gib",
+      "fehlt",
+      "noch",
+      "leer"
+     ],
+     [
+      "bonbon",
+      "schokolade",
+      "karton",
+      "kamelle",
+      "süß",
+      "pralinen",
+      "tüte",
+      "kiste",
+      "mehr"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Warn him about the pirate and describe him",
+    "pass_if_en": "Who, where, and what is suspicious. \"Da ist einer\" describes one million people.",
+    "example": {
+     "de": "Jupp, der Pirat rechts neben dem Traktor trägt einen grauen Mantel!",
+     "en": "Jupp, the pirate on the right next to the tractor is wearing a grey coat!"
+    },
+    "npc_ask": {
+     "de": "Wat guckst du so komisch?",
+     "en": "Why are you looking so funny?"
+    },
+    "npc_yes": {
+     "de": "Ein grauer Mantel! Dat is er! Seit drei Tagen läuft der mir nach. Bleib beim Narren!",
+     "en": "A grey coat! That's him! He's been following me for three days. Stay with the fool!"
+    },
+    "npc_push": {
+     "de": "Wo denn? Hier sind zwanzigtausend Piraten!",
+     "en": "Where? There are twenty thousand pirates here!"
+    },
+    "must_include": [
+     [
+      "pirat",
+      "mann",
+      "seidel",
+      "jemand",
+      "kostüm"
+     ],
+     [
+      "mantel",
+      "grau",
+      "rechts",
+      "links",
+      "neben",
+      "hinter",
+      "traktor",
+      "folgt",
+      "klettert",
+      "gefährlich",
+      "kommt",
+      "vorsicht"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Tell him your plan for keeping the figure safe",
+    "pass_if_en": "A concrete plan with wenn or a role for each person. Simply hoping rolls off the float at the next corner.",
+    "example": {
+     "de": "Wenn er hochkommt, werfe ich alle Bonbons auf ihn. Und du fährst schneller!",
+     "en": "If he climbs up, I'll throw all the sweets at him. And you drive faster!"
+    },
+    "npc_ask": {
+     "de": "Er klettert! Wat machen wir?",
+     "en": "He's climbing! What do we do?"
+    },
+    "npc_yes": {
+     "de": "HAHA! Volltreffer! Er sitzt in der Pferdekutsche von der Prinzengarde! Alaaf, Herr Seidel!",
+     "en": "HAHA! Bull's eye! He's sitting in the horse carriage of the Prince's Guard! Alaaf, Herr Seidel!"
+    },
+    "npc_push": {
+     "de": "Schnell! Sag wat! Mir fällt nix ein!",
+     "en": "Quick! Say something! I can't think of anything!"
+    },
+    "must_include": [
+     [
+      "wenn",
+      "ich",
+      "wir",
+      "du"
+     ],
+     [
+      "werfe",
+      "halte",
+      "schneller",
+      "fahr",
+      "rufe",
+      "polizei",
+      "verstecke",
+      "bleibe",
+      "schütz",
+      "bonbons",
+      "festhalten",
+      "stoppe"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "das Bonbon",
+    "en": "the sweet, the candy",
+    "phonetic": "bong-BONG",
+    "emoji": "🍬",
+    "sentence": {
+     "de": "Ein Bonbon trifft den Piraten.",
+     "en": "A sweet hits the pirate."
+    }
+   },
+   {
+    "de": "die Menge",
+    "en": "the crowd",
+    "phonetic": "MENG-eh",
+    "emoji": "👥",
+    "sentence": {
+     "de": "Die Menge schreit „Kamelle!“.",
+     "en": "The crowd shouts \"Kamelle!\"."
+    }
+   },
+   {
+    "de": "die Maske",
+    "en": "the mask",
+    "phonetic": "MAHS-keh",
+    "emoji": "🎭",
+    "sentence": {
+     "de": "Hinter der Maske erkenne ich ihn.",
+     "en": "I recognise him behind the mask."
+    }
+   },
+   {
+    "de": "der Traktor",
+    "en": "the tractor",
+    "phonetic": "TRAHK-tor",
+    "emoji": "🚜",
+    "sentence": {
+     "de": "Der Traktor fährt ganz langsam.",
+     "en": "The tractor drives very slowly."
+    }
+   },
+   {
+    "de": "jubeln",
+    "en": "to cheer",
+    "phonetic": "YOO-beln",
+    "emoji": "🙌",
+    "sentence": {
+     "de": "Alle Leute jubeln uns zu.",
+     "en": "All the people are cheering for us."
+    }
+   },
+   {
+    "de": "die Praline",
+    "en": "the praline",
+    "phonetic": "prah-LEE-neh",
+    "emoji": "🍫",
+    "sentence": {
+     "de": "Die beste Praline behält Jupp.",
+     "en": "Jupp keeps the best praline."
+    }
+   },
+   {
+    "de": "klettern",
+    "en": "to climb",
+    "phonetic": "KLET-ern",
+    "emoji": "🪜",
+    "sentence": {
+     "de": "Er will auf den Wagen klettern.",
+     "en": "He wants to climb onto the float."
+    }
+   },
+   {
+    "de": "der Narr",
+    "en": "the fool, the jester",
+    "phonetic": "nahr",
+    "emoji": "🃏",
+    "sentence": {
+     "de": "Im Kopf vom Narren ist ein Geheimnis.",
+     "en": "There is a secret in the fool's head."
+    }
+   },
+   {
+    "de": "das Geländer",
+    "en": "the railing",
+    "phonetic": "geh-LEN-der",
+    "emoji": "🚧",
+    "sentence": {
+     "de": "Halt dich am Geländer fest!",
+     "en": "Hold on to the railing!"
+    }
+   },
+   {
+    "de": "die Kutsche",
+    "en": "the carriage",
+    "phonetic": "KOOT-sheh",
+    "emoji": "🐎",
+    "sentence": {
+     "de": "Seidel landet in einer Kutsche.",
+     "en": "Seidel lands in a carriage."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "PREP_TWOWAY_DIR",
+    "trigger": {
+     "de": "auf + der Wagen (climbing up)",
+     "en": "onto + the float"
+    },
+    "snapped": {
+     "de": "auf den Wagen",
+     "en": "onto the float"
+    },
+    "why_en": "He's not up there yet, he's moving. So \"den\". When he stands there: \"auf dem Wagen\".",
+    "good": {
+     "de": "Er klettert auf den Wagen.",
+     "en": "He climbs onto the float."
+    },
+    "bad": {
+     "de": "Er klettert auf dem Wagen.",
+     "en": "He climbs onto the float. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "keine ... mehr",
+     "en": "no more ..."
+    },
+    "snapped": {
+     "de": "keine Schokolade mehr",
+     "en": "no more chocolate"
+    },
+    "why_en": "\"Kein\" and \"mehr\" hug the thing you've run out of.",
+    "good": {
+     "de": "Ich habe keine Bonbons mehr.",
+     "en": "I have no more sweets."
+    },
+    "bad": {
+     "de": "Ich habe nicht mehr Bonbons.",
+     "en": "I have no more sweets. (this says: not more than someone else)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Loud is not rude",
+    "text_en": "In noise, German gets short: thing, place, action. \"Pirat! Rechts! Grauer Mantel!\" is perfect communication. Save the lovely long sentences for the evening."
+   },
+   {
+    "title": "Fear hides behind jokes",
+    "text_en": "When Jupp jokes in danger, he isn't careless. He's keeping everyone calm, including himself."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Kamelle!",
+    "text_en": "People on the Cologne floats throw tonnes of sweets, chocolate and small bouquets on Rose Monday. You call \"Kamelle!\" for sweets and \"Strüßjer!\" for flowers. Bring a bag, and never bend down in front of a wheel."
+   },
+   {
+    "title": "Political floats",
+    "text_en": "Many floats make fun of politicians with huge papier-mâché figures. The ones from Düsseldorf are especially famous and stay secret until the morning of the parade."
+   }
+  ],
+  "npc": {
+   "name": "Jupp",
+   "gender": "m",
+   "persona_en": "70, float builder in a red wig, sees everything from up there. Talks loudly over the band.",
+   "tone": "sweet_du"
+  },
+  "story_en": "One million people, one tractor, and you are a lighthouse four metres above the ground. The great papier-mâché fool in the middle of the float carries the sketch in his hollow head. While you throw sweets, you notice a \"pirate\" pushing closer and closer. Under his pirate coat you can see something grey. And Jupp can hear almost nothing.",
+  "opener": {
+   "de": "Alaaf! Links werfen, rechts werfen, und immer lächeln! Haste noch Kamelle?",
+   "en": "Alaaf! Throw to the left, throw to the right, and keep smiling! Have you still got sweets?"
+  },
+  "picture_prompt_en": "A carnival parade from above: a decorated float pulled by a tractor with a giant papier-mâché fool or jester in the middle, a person in a lighthouse costume at the railing throwing sweets and a praline into a crowd that starts to cheer, an old man in a red wig shouting, a pirate with a mask and a grey coat trying to climb up, a horse carriage right behind, and the cathedral in the background.",
+  "voicemail": {
+   "de": "Wirf in Bögen, nicht in Gesichter! Und behalte den Piraten im Auge.",
+   "en": "Throw in arcs, not into faces! And keep an eye on the pirate."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Halt endlich an, das ist zu gefährlich!",
+    "en": "Stop now, this is too dangerous!"
+   },
+   "right": {
+    "de": "Fahr weiter, ich passe auf den Narren auf!",
+    "en": "Keep driving, I'll look after the fool!"
+   },
+   "reaction": {
+    "de": "Anhalten? Hinter uns kommen noch achtzig Wagen, Jung!",
+    "en": "Stop? There are another eighty floats behind us, kid!"
+   },
+   "why_en": "A parade can't stop. In a moving situation, offer an action, not a brake."
+  },
+  "interruption": {
+   "de": "KAMELLE! KAMELLE! HIER! HIEEER!",
+   "en": "SWEETS! SWEETS! HERE! HEEERE!"
+  },
+  "listening": {
+   "de": "Mira hier, live vom Rosenmontag! Neben mir steht ein Pirat und zieht sich Bonbons aus den Haaren. Er möchte nichts sagen. Aber er hat leise gefragt, wo die Wagen nachts stehen.",
+   "en": "Mira here, live from Rose Monday! Next to me is a pirate pulling sweets out of his hair. He doesn't want to say anything. But he quietly asked where the floats are kept at night.",
+   "question_en": "What did the pirate ask?",
+   "options": [
+    "Where the floats are kept at night",
+    "Who threw the sweets",
+    "When the parade ends"
+   ],
+   "correct_index": 0
+  },
+  "reading": {
+   "title": {
+    "de": "Regeln für den Wagen",
+    "en": "Rules for the float"
+   },
+   "clauses": [
+    {
+     "de": "Immer festhalten",
+     "en": "Always hold on"
+    },
+    {
+     "de": "Dem Traktor jede Stunde ein Bonbon geben",
+     "en": "Give the tractor a sweet every hour"
+    },
+    {
+     "de": "Nicht auf Menschen zielen",
+     "en": "Don't aim at people"
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Write a radio message for Mira's show: describe what you see from the float with three details.",
+   "required_words": [
+    "Menge",
+    "Bonbons"
+   ],
+   "reference": {
+    "de": "Ich stehe als Leuchtturm auf dem Wagen. Unter mir ist eine riesige Menge, und alle rufen „Kamelle!“. Wir werfen Bonbons, die Kapelle spielt, und ein Pirat hat gerade seinen Hut verloren.",
+    "en": "I'm standing on the float as a lighthouse. Below me is a huge crowd, and everybody is shouting \"Kamelle!\". We're throwing sweets, the band is playing, and a pirate has just lost his hat."
+   }
+  },
+  "pattern": {
+   "label_en": "Say you've run out",
+   "template": {
+    "de": "Ich habe keine ___ mehr!",
+    "en": "I have no more ___!"
+   },
+   "options": [
+    {
+     "de": "Bonbons",
+     "en": "sweets"
+    },
+    {
+     "de": "Schokolade",
+     "en": "chocolate"
+    },
+    {
+     "de": "Zeit",
+     "en": "time"
+    }
+   ]
+  },
+  "lego": {
+   "en": "If he climbs up, I'll throw sweets.",
+   "chunks": [
+    {
+     "de": "Wenn er",
+     "en": "If he"
+    },
+    {
+     "de": "hochklettert,",
+     "en": "climbs up"
+    },
+    {
+     "de": "werfe ich",
+     "en": "I'll throw"
+    },
+    {
+     "de": "Bonbons.",
+     "en": "sweets."
+    }
+   ],
+   "target": {
+    "de": "Wenn er hochklettert, werfe ich Bonbons.",
+    "en": "If he climbs up, I'll throw sweets."
+   }
+  },
+  "viewers": [
+   {
+    "de": "VOLLTREFFER! Eins zu null für den Leuchtturm!",
+    "en": "BULL'S EYE! One nil to the lighthouse!"
+   },
+   {
+    "de": "Seidel in der Kutsche der Prinzengarde! Stilvoll!",
+    "en": "Seidel in the Prince's Guard carriage! Stylish!"
+   },
+   {
+    "de": "KAMELLE! Entschuldigung, automatisch.",
+    "en": "SWEETS! Sorry, automatic."
+   },
+   {
+    "de": "Wo stehen die Wagen nachts? Nein! Nein nein nein!",
+    "en": "Where are the floats at night? No! No no no!"
+   }
+  ]
+ },
+ {
+  "mission_id": "A2-024",
+  "cefr": "A2",
+  "chapter": "Carnival",
+  "chapter_index": 5,
+  "title_en": "Lost in the Crowd",
+  "title_de": "Verloren in der Menge",
+  "city": "Köln",
+  "place_en": "Behind the grandstand, noise everywhere",
+  "scene": "street",
+  "goals": [
+   {
+    "goal_en": "Calm her down, get to her level and tell her who you are",
+    "pass_if_en": "Warm, simple words in du form. Long sentences and \"Wo sind deine Erziehungsberechtigten?\" make her cry.",
+    "example": {
+     "de": "Hallo, kleiner Marienkäfer! Keine Angst, ich bleibe bei dir, bis dein Papa kommt.",
+     "en": "Hello, little ladybird! Don't be scared, I'll stay with you until your daddy comes."
+    },
+    "npc_ask": {
+     "de": "Ich weine gar nicht. Das ist nur die Schminke.",
+     "en": "I'm not crying at all. It's only the make-up."
+    },
+    "npc_yes": {
+     "de": "Okay. Du hast ein Licht auf dem Kopf. Dann kann Papa uns sehen!",
+     "en": "Okay. You have a light on your head. Then daddy can see us!"
+    },
+    "npc_push": {
+     "de": "Schnief ... Ich will zu meinem Papa.",
+     "en": "Sniff ... I want my daddy."
+    },
+    "must_include": [
+     [
+      "keine angst",
+      "hallo",
+      "helfe",
+      "bleibe",
+      "finden",
+      "gemeinsam",
+      "zusammen",
+      "alles gut",
+      "warte"
+     ],
+     [
+      "papa",
+      "du",
+      "dir",
+      "dein",
+      "dich",
+      "heiße",
+      "bin"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Ask her two things that will help you find her father",
+    "pass_if_en": "What he looks like, what he's wearing, where they last were. \"Wo ist er?\" is exactly what she doesn't know.",
+    "example": {
+     "de": "Was hat dein Papa heute an? Und wo habt ihr zuletzt gestanden?",
+     "en": "What is your daddy wearing today? And where were you last standing?"
+    },
+    "npc_ask": {
+     "de": "Papa ist einfach ... Papa. Er riecht nach Pommes.",
+     "en": "Daddy is just ... daddy. He smells of chips."
+    },
+    "npc_yes": {
+     "de": "Er ist ein Zebra! Und wir waren beim großen Brunnen mit den Pferden.",
+     "en": "He's a zebra! And we were at the big fountain with the horses."
+    },
+    "npc_push": {
+     "de": "Ich weiß nicht, wo er ist! Sonst wäre er ja nicht weg!",
+     "en": "I don't know where he is! Otherwise he wouldn't be gone!"
+    },
+    "must_include": [
+     [
+      "an",
+      "kostüm",
+      "aussieht",
+      "sieht",
+      "trägt",
+      "groß",
+      "heißt",
+      "haare",
+      "farbe"
+     ],
+     [
+      "wo",
+      "zuletzt",
+      "gestanden",
+      "gewesen",
+      "wart",
+      "telefon",
+      "nummer",
+      "platz",
+      "?"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Tell her step by step what you'll do together now",
+    "pass_if_en": "Two clear steps she can understand. Running off and leaving her alone fails this mission instantly.",
+    "example": {
+     "de": "Zuerst gehen wir zu der Polizistin da vorne. Dann suchen wir ein Zebra am Brunnen!",
+     "en": "First we go to the police officer over there. Then we look for a zebra at the fountain!"
+    },
+    "npc_ask": {
+     "de": "Und jetzt? Mir ist kalt an den Flügeln.",
+     "en": "And now? My wings are cold."
+    },
+    "npc_yes": {
+     "de": "Ein Zebra! DA! PAPAAA! ... Du, Leuchtturm? Der Pirat hat dem großen Clown den Kopf geklaut. Er ist zu den Müllautos gerannt.",
+     "en": "A zebra! THERE! DADDYYY! ... Hey, lighthouse? The pirate stole the big clown's head. He ran to the rubbish trucks."
+    },
+    "npc_push": {
+     "de": "Gehst du jetzt weg? Bitte nicht.",
+     "en": "Are you leaving now? Please don't."
+    },
+    "must_include": [
+     [
+      "zuerst",
+      "erst",
+      "jetzt",
+      "dann",
+      "danach",
+      "wir",
+      "zusammen"
+     ],
+     [
+      "polizei",
+      "polizistin",
+      "brunnen",
+      "zebra",
+      "suchen",
+      "gehen",
+      "rufen",
+      "fragen",
+      "hand",
+      "warten",
+      "schulter"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "der Marienkäfer",
+    "en": "the ladybird",
+    "phonetic": "mah-REE-en-kay-fer",
+    "emoji": "🐞",
+    "sentence": {
+     "de": "Der Marienkäfer hat kalte Flügel.",
+     "en": "The ladybird has cold wings."
+    }
+   },
+   {
+    "de": "sich verlaufen",
+    "en": "to get lost",
+    "phonetic": "zikh fehr-LOW-fen",
+    "emoji": "🧭",
+    "sentence": {
+     "de": "In der Menge kann man sich leicht verlaufen.",
+     "en": "It's easy to get lost in the crowd."
+    }
+   },
+   {
+    "de": "die Träne",
+    "en": "the tear",
+    "phonetic": "TRAY-neh",
+    "emoji": "💧",
+    "sentence": {
+     "de": "Eine Träne läuft durch die Schminke.",
+     "en": "A tear runs through the make-up."
+    }
+   },
+   {
+    "de": "der Punkt",
+    "en": "the dot",
+    "phonetic": "poonkt",
+    "emoji": "⚫",
+    "sentence": {
+     "de": "Auf ihrem Rücken ist ein schwarzer Punkt.",
+     "en": "There is a black dot on her back."
+    }
+   },
+   {
+    "de": "die Schulter",
+    "en": "the shoulder",
+    "phonetic": "SHOOL-ter",
+    "emoji": "🤷",
+    "sentence": {
+     "de": "Setz dich auf meine Schulter!",
+     "en": "Sit on my shoulder!"
+    }
+   },
+   {
+    "de": "der Treffpunkt",
+    "en": "the meeting point",
+    "phonetic": "TREF-poonkt",
+    "emoji": "📍",
+    "sentence": {
+     "de": "Der Treffpunkt ist am Brunnen.",
+     "en": "The meeting point is at the fountain."
+    }
+   },
+   {
+    "de": "der Lautsprecher",
+    "en": "the loudspeaker",
+    "phonetic": "LOWT-shpreh-kher",
+    "emoji": "📢",
+    "sentence": {
+     "de": "Der Lautsprecher funktioniert nicht.",
+     "en": "The loudspeaker isn't working."
+    }
+   },
+   {
+    "de": "das Zebra",
+    "en": "the zebra",
+    "phonetic": "TSAY-brah",
+    "emoji": "🦓",
+    "sentence": {
+     "de": "Mein Papa ist ein Zebra.",
+     "en": "My daddy is a zebra."
+    }
+   },
+   {
+    "de": "der Brunnen",
+    "en": "the fountain",
+    "phonetic": "BROON-en",
+    "emoji": "⛲",
+    "sentence": {
+     "de": "Am Brunnen stehen zwei Pferde.",
+     "en": "There are two horses at the fountain."
+    }
+   },
+   {
+    "de": "beschreiben",
+    "en": "to describe",
+    "phonetic": "beh-SHRY-ben",
+    "emoji": "🗒️",
+    "sentence": {
+     "de": "Kannst du deinen Papa beschreiben?",
+     "en": "Can you describe your daddy?"
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "PREP_DAT_FIXED",
+    "trigger": {
+     "de": "zu + mein Papa",
+     "en": "to + my daddy"
+    },
+    "snapped": {
+     "de": "zu meinem Papa",
+     "en": "to my daddy"
+    },
+    "why_en": "\"Zu\" never changes its mind: \"mein\" becomes \"meinem\", \"die\" becomes \"der\".",
+    "good": {
+     "de": "Wir gehen zu der Polizistin.",
+     "en": "We're going to the police officer."
+    },
+    "bad": {
+     "de": "Wir gehen zu die Polizistin.",
+     "en": "We're going to the police officer. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "anhaben: was + du",
+     "en": "to have on: what + you"
+    },
+    "snapped": {
+     "de": "Was hast du an?",
+     "en": "What are you wearing?"
+    },
+    "why_en": "\"Anhaben\" splits: \"hast\" at the front, a tiny \"an\" at the back door.",
+    "good": {
+     "de": "Er hat ein Kostüm an.",
+     "en": "He's wearing a costume."
+    },
+    "bad": {
+     "de": "Er anhat ein Kostüm.",
+     "en": "He's wearing a costume. (wrong order)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Eyes at the same height",
+    "text_en": "Kneel down, say your name, say what happens next. Children don't need big promises, they need the next step. It works just as well with frightened adults."
+   },
+   {
+    "title": "Kids are witnesses",
+    "text_en": "A child tells you what nobody else noticed. Listen to the end, even when it sounds impossible."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Lost children",
+    "text_en": "At big German events, police and first-aiders look after lost children at fixed points. Many parents write their phone number on the child's wristband. Tell a child: \"Stay where you are, I'll find you.\""
+   },
+   {
+    "title": "The lucky ladybird",
+    "text_en": "In Germany the ladybird is a symbol of good luck, together with chimney sweeps, pigs and four-leaf clovers."
+   }
+  ],
+  "npc": {
+   "name": "Frieda",
+   "gender": "f",
+   "persona_en": "Six years old, dressed as a ladybird, trying very hard not to cry. Notices everything.",
+   "tone": "sweet_du"
+  },
+  "story_en": "After the parade you find a small ladybird sitting alone on a crate of lemonade. She has lost her father in the crowd. The loudspeaker is broken, her phone number is on a wristband she lost, and it's getting cold. While you help her, she says a sentence that makes your heart stop: \"The pirate took the clown's head.\"",
+  "opener": {
+   "de": "Ich darf nicht mit Fremden reden. Außer mit Leuchttürmen, glaube ich.",
+   "en": "I'm not allowed to talk to strangers. Except lighthouses, I think."
+  },
+  "picture_prompt_en": "A crowded square at dusk after the parade: a little girl in a ladybird costume with black dots and one tear sitting on a person's shoulder, the person dressed as a lighthouse whose lamp shines over the crowd, a broken loudspeaker on a pole, a meeting point sign beside a stone fountain, a worried man in a zebra costume pushing through, a child drawing in the air to describe him, and far behind a pirate who got lost running with a huge papier-mâché head under his arm.",
+  "voicemail": {
+   "de": "Knie dich hin und mach das Licht an. Licht hilft immer.",
+   "en": "Kneel down and switch the light on. Light always helps."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Wo sind deine Eltern?! Das ist ja unverantwortlich!",
+    "en": "Where are your parents?! That is irresponsible!"
+   },
+   "right": {
+    "de": "Wir finden deinen Papa. Zusammen.",
+    "en": "We'll find your daddy. Together."
+   },
+   "reaction": {
+    "de": "Uäääh!",
+    "en": "Waaah!"
+   },
+   "why_en": "A child hears only the angry tone. First safety, then questions, and never blame."
+  },
+  "interruption": {
+   "de": "Achtung, Achtung! Kr-kr-krrr ... Marien ... krrr ...",
+   "en": "Attention, attention! Kr-kr-krrr ... lady ... krrr ..."
+  },
+  "listening": {
+   "de": "Hallo, hier ist das Zebra. Also, Friedas Vater. Sie erzählt nur noch vom Leuchtturm. Und sie sagt, der Pirat hatte Angst: Er hat den Kopf hinter die Müllwagen am Rhein geworfen.",
+   "en": "Hello, this is the zebra. I mean, Frieda's father. She talks of nothing but the lighthouse. And she says the pirate was scared: he threw the head behind the rubbish trucks by the Rhine.",
+   "question_en": "Where is the head now, according to Frieda?",
+   "options": [
+    "In the pirate's flat",
+    "At the fountain",
+    "Behind the rubbish trucks by the Rhine"
+   ],
+   "correct_index": 2
+  },
+  "reading": {
+   "title": {
+    "de": "Hinweis für Eltern",
+    "en": "Advice for parents"
+   },
+   "clauses": [
+    {
+     "de": "Kinder bitte vor dem Fest nummerieren",
+     "en": "Please number children before the festival"
+    },
+    {
+     "de": "Treffpunkt: der große Brunnen",
+     "en": "Meeting point: the big fountain"
+    },
+    {
+     "de": "Nummer auf das Armband schreiben",
+     "en": "Write the number on the wristband"
+    }
+   ],
+   "trap_index": 0
+  },
+  "writing": {
+   "prompt_en": "Write a search announcement for the loudspeaker: who is lost, what she is wearing, and where she is waiting.",
+   "required_words": [
+    "Marienkäfer",
+    "Brunnen"
+   ],
+   "reference": {
+    "de": "Achtung! Ein kleiner Marienkäfer sucht sein Zebra. Frieda ist sechs Jahre alt und trägt ein rotes Kostüm mit schwarzen Punkten. Sie wartet mit einem Leuchtturm am Brunnen.",
+    "en": "Attention! A little ladybird is looking for her zebra. Frieda is six years old and is wearing a red costume with black dots. She is waiting with a lighthouse at the fountain."
+   }
+  },
+  "pattern": {
+   "label_en": "Promise to stay",
+   "template": {
+    "de": "Ich bleibe bei dir, bis ___.",
+    "en": "I'll stay with you until ___."
+   },
+   "options": [
+    {
+     "de": "dein Papa kommt",
+     "en": "your daddy comes"
+    },
+    {
+     "de": "es besser ist",
+     "en": "it's better"
+    },
+    {
+     "de": "wir ihn finden",
+     "en": "we find him"
+    }
+   ]
+  },
+  "lego": {
+   "en": "What is your daddy wearing today?",
+   "chunks": [
+    {
+     "de": "Was",
+     "en": "What"
+    },
+    {
+     "de": "hat",
+     "en": "has"
+    },
+    {
+     "de": "dein Papa",
+     "en": "your daddy"
+    },
+    {
+     "de": "heute an?",
+     "en": "on today?"
+    }
+   ],
+   "target": {
+    "de": "Was hat dein Papa heute an?",
+    "en": "What is your daddy wearing today?"
+   }
+  },
+  "viewers": [
+   {
+    "de": "„Außer mit Leuchttürmen.“ Mein Herz ist geschmolzen.",
+    "en": "\"Except lighthouses.\" My heart has melted."
+   },
+   {
+    "de": "Papa ist ein ZEBRA und riecht nach Pommes.",
+    "en": "Daddy is a ZEBRA and smells of chips."
+   },
+   {
+    "de": "Frieda ist die beste Zeugin der Serie.",
+    "en": "Frieda is the best witness of the whole show."
+   },
+   {
+    "de": "Der Kopf! Der Kopf ist beim MÜLL! LAUF!",
+    "en": "The head! The head is in the RUBBISH! RUN!"
+   }
+  ]
+ },
+ {
+  "mission_id": "A2-025",
+  "cefr": "A2",
+  "chapter": "Carnival",
+  "chapter_index": 5,
+  "title_en": "The Morning After Carnival",
+  "title_de": "Der Morgen nach dem Karneval",
+  "city": "Köln",
+  "place_en": "Ash Wednesday, 6 a.m., rubbish trucks on the Rhine",
+  "scene": "street",
+  "goals": [
+   {
+    "goal_en": "Get her attention respectfully and recognise how hard she has worked",
+    "pass_if_en": "Polite, tired-friendly, Sie form, with a word about her work. Climbing onto the truck ends with a siren.",
+    "example": {
+     "de": "Guten Morgen. Entschuldigen Sie bitte, Sie hatten sicher eine schwere Nacht.",
+     "en": "Good morning. Please excuse me, you surely had a hard night."
+    },
+    "npc_ask": {
+     "de": "Ich habe noch vier Minuten Arbeit und dann drei Tage Schlaf.",
+     "en": "I've four minutes of work left and then three days of sleep."
+    },
+    "npc_yes": {
+     "de": "Drei Nächte. 320 Tonnen. Und Sie sind heute der erste Mensch, der „Guten Morgen“ sagt. Was ist denn?",
+     "en": "Three nights. 320 tonnes. And you're the first one to say \"good morning\". What is it, then?"
+    },
+    "npc_push": {
+     "de": "Runter da! Sonst rufe ich die Zentrale.",
+     "en": "Get down! Or I'll call the control room."
+    },
+    "must_include": [
+     [
+      "guten morgen",
+      "entschuldig",
+      "bitte",
+      "verzeih"
+     ],
+     [
+      "arbeit",
+      "nacht",
+      "müde",
+      "schwer",
+      "danke",
+      "schlaf",
+      "minute",
+      "moment",
+      "geschafft",
+      "stadt"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Explain precisely what you're looking for and why it matters",
+    "pass_if_en": "The head, what's in it, and for whom. \"Da ist was drin\" could mean 320 tonnes of things.",
+    "example": {
+     "de": "Ich suche den großen Kopf, weil darin eine Zeichnung von einer alten Freundin ist.",
+     "en": "I'm looking for the big head because there's a drawing by an old friend in it."
+    },
+    "npc_ask": {
+     "de": "Hier liegen vierzig Köpfe, zwei Pferde und ein halber Bundeskanzler.",
+     "en": "There are forty heads here, two horses and half a chancellor."
+    },
+    "npc_yes": {
+     "de": "Der Narr mit den blauen Augen? Den wollte ich gerade ... Mein Hebel ist schon halb unten.",
+     "en": "The fool with the blue eyes? I was just about to ... My lever is already halfway down."
+    },
+    "npc_push": {
+     "de": "Müll ist Müll. Noch zwei Minuten.",
+     "en": "Rubbish is rubbish. Two more minutes."
+    },
+    "must_include": [
+     [
+      "kopf",
+      "figur",
+      "narr",
+      "clown"
+     ],
+     [
+      "zeichnung",
+      "bild",
+      "skizze",
+      "papier",
+      "drin",
+      "versteckt",
+      "freund",
+      "jupp",
+      "wichtig",
+      "weil",
+      "alt"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Convince her to stop the press for a moment",
+    "pass_if_en": "A concrete, safe suggestion plus something in return. Begging louder than the engine doesn't work.",
+    "example": {
+     "de": "Könnten Sie die Presse kurz stoppen? Ich hole den Kopf heraus und bringe Ihnen Kaffee und Brötchen.",
+     "en": "Could you stop the press briefly? I'll get the head out and bring you coffee and rolls."
+    },
+    "npc_ask": {
+     "de": "Noch eine Minute. Meine Schicht ist gleich zu Ende.",
+     "en": "One more minute. My shift is about to end."
+    },
+    "npc_yes": {
+     "de": "Klack. Presse aus. Fünf Minuten, mit Handschuhen! ... Mein Gott, da ist wirklich ein Bild. Und was sind das für komische Buchstaben am Rand?",
+     "en": "Clack. Press off. Five minutes, with gloves! ... My goodness, there really is a picture. And what are those strange letters on the edge?"
+    },
+    "npc_push": {
+     "de": "Bitten ist nett. Aber was genau soll ich tun?",
+     "en": "Begging is nice. But what exactly should I do?"
+    },
+    "must_include": [
+     [
+      "könnten",
+      "bitte",
+      "würden",
+      "können",
+      "dürfte"
+     ],
+     [
+      "stopp",
+      "halten",
+      "warten",
+      "anhalten",
+      "ausmachen",
+      "presse",
+      "minute",
+      "hebel"
+     ],
+     [
+      "kaffee",
+      "brötchen",
+      "hole",
+      "helfe",
+      "dafür",
+      "schnell",
+      "handschuh",
+      "heraus"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "der Müllwagen",
+    "en": "the rubbish truck",
+    "phonetic": "MUEL-vah-gen",
+    "emoji": "🚛",
+    "sentence": {
+     "de": "Der Müllwagen fährt um sechs.",
+     "en": "The rubbish truck leaves at six."
+    }
+   },
+   {
+    "de": "der Besen",
+    "en": "the broom",
+    "phonetic": "BAY-zen",
+    "emoji": "🧹",
+    "sentence": {
+     "de": "Hundert Männer kommen mit dem Besen.",
+     "en": "A hundred men come with the broom."
+    }
+   },
+   {
+    "de": "die Asche",
+    "en": "the ash",
+    "phonetic": "AH-sheh",
+    "emoji": "⚱️",
+    "sentence": {
+     "de": "Auf ihrer Stirn ist ein Kreuz aus Asche.",
+     "en": "On her forehead is a cross made of ash."
+    }
+   },
+   {
+    "de": "retten",
+    "en": "to save, to rescue",
+    "phonetic": "RET-en",
+    "emoji": "🛟",
+    "sentence": {
+     "de": "Wir müssen die Zeichnung retten!",
+     "en": "We have to save the drawing!"
+    }
+   },
+   {
+    "de": "die Skizze",
+    "en": "the sketch",
+    "phonetic": "SKIT-seh",
+    "emoji": "✍️",
+    "sentence": {
+     "de": "Die Skizze zeigt ein blaues Haus.",
+     "en": "The sketch shows a blue house."
+    }
+   },
+   {
+    "de": "die Rückseite",
+    "en": "the back, the reverse",
+    "phonetic": "RUEK-zy-teh",
+    "emoji": "🔙",
+    "sentence": {
+     "de": "Auf der Rückseite stehen Buchstaben.",
+     "en": "There are letters on the back."
+    }
+   },
+   {
+    "de": "die Presse",
+    "en": "the press (machine)",
+    "phonetic": "PRES-eh",
+    "emoji": "🗜️",
+    "sentence": {
+     "de": "Die Presse macht alles flach.",
+     "en": "The press makes everything flat."
+    }
+   },
+   {
+    "de": "der Hebel",
+    "en": "the lever",
+    "phonetic": "HAY-bel",
+    "emoji": "🕹️",
+    "sentence": {
+     "de": "Ziehen Sie nicht den Hebel!",
+     "en": "Don't pull the lever!"
+    }
+   },
+   {
+    "de": "der Kater",
+    "en": "the hangover",
+    "phonetic": "KAH-ter",
+    "emoji": "😵",
+    "sentence": {
+     "de": "Ganz Köln hat heute einen Kater.",
+     "en": "All of Cologne has a hangover today."
+    }
+   },
+   {
+    "de": "die Scherbe",
+    "en": "the shard (of glass)",
+    "phonetic": "SHEHR-beh",
+    "emoji": "🍾",
+    "sentence": {
+     "de": "Auf der Straße liegt eine Scherbe neben der anderen.",
+     "en": "There's one shard after another on the street."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "Sie könnten",
+     "en": "you could"
+    },
+    "snapped": {
+     "de": "Könnten Sie ...?",
+     "en": "Could you ...?"
+    },
+    "why_en": "Put it in front and it becomes the politest key on your ring. It opens trucks, offices and hearts.",
+    "good": {
+     "de": "Könnten Sie kurz warten?",
+     "en": "Could you wait a moment?"
+    },
+    "bad": {
+     "de": "Können Sie warten kurz?",
+     "en": "Could you wait a moment? (less polite, and wrong order)"
+    }
+   },
+   {
+    "rule_id": "PREP_DAT_FIXED",
+    "trigger": {
+     "de": "nach + der Karneval",
+     "en": "after + the carnival"
+    },
+    "snapped": {
+     "de": "nach dem Karneval",
+     "en": "after carnival"
+    },
+    "why_en": "\"Nach\" for time takes \"dem\" and \"der\". Everything after the party is quieter, even the little words.",
+    "good": {
+     "de": "Nach der Party schlafe ich.",
+     "en": "After the party I sleep."
+    },
+    "bad": {
+     "de": "Nach die Party schlafe ich.",
+     "en": "After the party I sleep. (wrong form)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "See the person behind the job",
+    "text_en": "After a festival nobody notices the people who clean up. One honest sentence about their night opens doors that \"Es ist ein Notfall!\" doesn't. Respect first, request second."
+   },
+   {
+    "title": "Ask for a pause, not a miracle",
+    "text_en": "\"Könnten Sie kurz stoppen?\" is a small yes. Small yeses save big things."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Ash Wednesday",
+    "text_en": "\"Am Aschermittwoch ist alles vorbei\", on Ash Wednesday everything is over, is a famous carnival song. Many people in Cologne then go to church for an ash cross and eat fish."
+   },
+   {
+    "title": "The poor Nubbel",
+    "text_en": "On the last night of carnival a straw man called \"Nubbel\" is burned in front of the pubs. He is blamed for all the sins of the past days."
+   }
+  ],
+  "npc": {
+   "name": "Frau Klein",
+   "gender": "f",
+   "persona_en": "Driver of the last rubbish truck of carnival. Three nights without sleep, 320 tonnes behind her, zero patience.",
+   "tone": "strict_sie"
+  },
+  "story_en": "BOSS MISSION. Grey sky, grey faces, grey ash crosses on foreheads. On the back of the last rubbish truck lies the huge head of the fool, with Marlene's sketch inside. In four minutes Frau Klein will pull the lever and the press will turn it into a pancake. Her shift ends right after that. You are still a lighthouse.",
+  "opener": {
+   "de": "Gehen Sie von meinem Wagen weg. Karneval ist vorbei, Leuchtturm.",
+   "en": "Step away from my truck. Carnival is over, lighthouse."
+  },
+  "picture_prompt_en": "Grey dawn by the river after carnival: a tired rubbish truck driver with a cross of ash on her forehead and one hand on a big lever, the huge head of a papier-mâché fool under the steel press, a person still in a lighthouse costume running to save it with gloves on, a sketch of a blue house sliding out with mysterious letters on the back, a man with a broom, a carpet of glass with one shining shard, and a pirate with a hangover asleep on a bench.",
+  "voicemail": {
+   "de": "Sag „Guten Morgen“, bevor du „Bitte“ sagst. Sie hat drei Nächte nichts Nettes gehört.",
+   "en": "Say \"good morning\" before you say \"please\". She hasn't heard anything kind for three nights."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "HALT! Das dürfen Sie nicht!",
+    "en": "STOP! You're not allowed to do that!"
+   },
+   "right": {
+    "de": "Bitte warten Sie, da ist etwas Wichtiges drin.",
+    "en": "Please wait, there's something important in there."
+   },
+   "reaction": {
+    "de": "Nicht dürfen? Ich habe hier den Hebel.",
+    "en": "Not allowed? I'm the one with the lever."
+   },
+   "why_en": "Orders make a tired person stubborn. Tell her what she'd be destroying, and she'll stop on her own."
+  },
+  "interruption": {
+   "de": "Piep! Piep! Piep! Achtung, der Wagen fährt rückwärts!",
+   "en": "Beep! Beep! Beep! Attention, vehicle reversing!"
+  },
+  "listening": {
+   "de": "Jupp hier. Du hast sie! Ich habe geheult wie ein Baby. Aber die Buchstaben am Rand kann ich auch nicht lesen. Das ist Druckersprache, von hinten nach vorne. Nur eine konnte das: Renate. Und die wohnt in Leipzig.",
+   "en": "Jupp here. You've got it! I cried like a baby. But I can't read the letters on the edge either. It's printers' language, back to front. Only one person could do that: Renate. And she lives in Leipzig.",
+   "question_en": "Who can read the letters?",
+   "options": [
+    "Jupp himself",
+    "Renate in Leipzig",
+    "Frau Klein"
+   ],
+   "correct_index": 1
+  },
+  "reading": {
+   "title": {
+    "de": "Funkspruch der Zentrale",
+    "en": "Radio message from control"
+   },
+   "clauses": [
+    {
+     "de": "Alle Wagen bis sechs Uhr zurück",
+     "en": "All trucks back by six"
+    },
+    {
+     "de": "Bundeskanzler bitte in die Biotonne",
+     "en": "Please put the chancellor in the organic waste bin"
+    },
+    {
+     "de": "Wertsachen sofort melden",
+     "en": "Report valuables at once"
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Write in your diary about this night: what you found, who helped you, and what the next question is.",
+   "required_words": [
+    "Skizze",
+    "gerettet"
+   ],
+   "reference": {
+    "de": "Heute Morgen habe ich die Skizze gerettet. Frau Klein hat die Presse gestoppt, weil ich ihr Kaffee versprochen habe. Aber was bedeuten die Buchstaben? Ich muss nach Leipzig.",
+    "en": "This morning I saved the sketch. Frau Klein stopped the press because I promised her coffee. But what do the letters mean? I have to go to Leipzig."
+   }
+  },
+  "pattern": {
+   "label_en": "Ask politely for a pause",
+   "template": {
+    "de": "Könnten Sie ___?",
+    "en": "Could you ___?"
+   },
+   "options": [
+    {
+     "de": "kurz warten",
+     "en": "wait a moment"
+    },
+    {
+     "de": "die Presse stoppen",
+     "en": "stop the press"
+    },
+    {
+     "de": "mir helfen",
+     "en": "help me"
+    }
+   ]
+  },
+  "lego": {
+   "en": "There's a drawing inside it.",
+   "chunks": [
+    {
+     "de": "Darin",
+     "en": "Inside it"
+    },
+    {
+     "de": "ist",
+     "en": "is"
+    },
+    {
+     "de": "eine",
+     "en": "a"
+    },
+    {
+     "de": "Zeichnung.",
+     "en": "drawing."
+    }
+   ],
+   "target": {
+    "de": "Darin ist eine Zeichnung.",
+    "en": "There's a drawing inside it."
+   }
+  },
+  "viewers": [
+   {
+    "de": "EINE MINUTE! ICH KANN NICHT HINSEHEN!",
+    "en": "ONE MINUTE! I CAN'T LOOK!"
+   },
+   {
+    "de": "Ein halber Bundeskanzler, hahaha!",
+    "en": "Half a chancellor, hahaha!"
+   },
+   {
+    "de": "Frau Klein ist die wahre Heldin von Köln.",
+    "en": "Frau Klein is the true heroine of Cologne."
+   },
+   {
+    "de": "LEIPZIG! Die Reise geht weiter!",
+    "en": "LEIPZIG! The journey goes on!"
+   }
+  ]
+ },
+ {
+  "mission_id": "A2-026",
+  "cefr": "A2",
+  "chapter": "Taking care",
+  "chapter_index": 6,
+  "title_en": "The Twisted Ankle",
+  "title_de": "Der verstauchte Knöchel",
+  "city": "Köln",
+  "place_en": "Orthopaedic practice, foot on a chair",
+  "scene": "clinic",
+  "goals": [
+   {
+    "goal_en": "Tell her how the accident happened, in the right order",
+    "pass_if_en": "At least two steps in the past. \"Es tut weh\" is written on your face already.",
+    "example": {
+     "de": "Ich bin vom Müllwagen gesprungen und dann auf einer Flasche ausgerutscht.",
+     "en": "I jumped off the rubbish truck and then slipped on a bottle."
+    },
+    "npc_ask": {
+     "de": "Heute hatte ich schon zwei Piraten und einen Hasen. Und Sie?",
+     "en": "I've already had two pirates and a rabbit today. And you?"
+    },
+    "npc_yes": {
+     "de": "Von einem Müllwagen. Das ist neu. Der Hase ist nur vom Stuhl gefallen.",
+     "en": "Off a rubbish truck. That's new. The rabbit only fell off a chair."
+    },
+    "npc_push": {
+     "de": "Dass es wehtut, sehe ich. Wie ist es passiert?",
+     "en": "I can see that it hurts. How did it happen?"
+    },
+    "must_include": [
+     [
+      "bin",
+      "habe",
+      "war"
+     ],
+     [
+      "gesprungen",
+      "gefallen",
+      "gerutscht",
+      "gestolpert",
+      "gelaufen",
+      "getreten",
+      "umgeknickt"
+     ],
+     [
+      "dann",
+      "und",
+      "als",
+      "flasche",
+      "wagen",
+      "treppe"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Say exactly where and when it hurts",
+    "pass_if_en": "Place plus movement. \"Überall\" makes her take an X-ray of your head.",
+    "example": {
+     "de": "Es tut hier außen weh, wenn ich auftrete.",
+     "en": "It hurts here on the outside when I put weight on it."
+    },
+    "npc_ask": {
+     "de": "Ich drücke jetzt. Wo genau tut es weh?",
+     "en": "I'm going to press now. Where exactly does it hurt?"
+    },
+    "npc_yes": {
+     "de": "Außen und beim Auftreten. Gut, nichts gebrochen, nur verstaucht. Das ist die schönste Orange des Tages.",
+     "en": "On the outside and when you step on it. Good, nothing broken, only sprained. It's the prettiest orange of the day."
+    },
+    "npc_push": {
+     "de": "„Überall“ gibt es bei Füßen nicht.",
+     "en": "There's no \"everywhere\" with feet."
+    },
+    "must_include": [
+     [
+      "hier",
+      "außen",
+      "innen",
+      "links",
+      "rechts",
+      "vorne",
+      "hinten",
+      "knöchel",
+      "oben",
+      "da",
+      "seite"
+     ],
+     [
+      "wenn",
+      "beim",
+      "auftrete",
+      "laufe",
+      "drücken",
+      "bewege",
+      "stehe",
+      "immer"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Ask what you're allowed to do and what you should avoid",
+    "pass_if_en": "A concrete question about work, stairs or sport. Leaving without asking means dancing on Sunday and tears on Monday.",
+    "example": {
+     "de": "Darf ich am Montag arbeiten, oder soll ich zu Hause bleiben?",
+     "en": "May I work on Monday, or should I stay at home?"
+    },
+    "npc_ask": {
+     "de": "Noch neunzig Sekunden. Haben Sie Fragen?",
+     "en": "Ninety more seconds. Do you have any questions?"
+    },
+    "npc_yes": {
+     "de": "Arbeiten nur im Sitzen, Treppen langsam, tanzen erst im April. Und bitte keine Müllwagen mehr.",
+     "en": "Work only sitting down, stairs slowly, dancing not until April. And no more rubbish trucks, please."
+    },
+    "npc_push": {
+     "de": "Keine Fragen? Dann sehe ich Sie nächste Woche wieder. Mit einer Melone.",
+     "en": "No questions? Then I'll see you again next week. With a melon."
+    },
+    "must_include": [
+     [
+      "darf",
+      "soll",
+      "kann",
+      "muss",
+      "wie lange",
+      "wann"
+     ],
+     [
+      "arbeiten",
+      "treppe",
+      "laufen",
+      "sport",
+      "tanzen",
+      "fahrrad",
+      "kühlen",
+      "stehen",
+      "duschen",
+      "montag"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "der Knöchel",
+    "en": "the ankle",
+    "phonetic": "KNUH-khel",
+    "emoji": "🦶",
+    "sentence": {
+     "de": "Mein Knöchel ist ganz blau.",
+     "en": "My ankle is all blue."
+    }
+   },
+   {
+    "de": "die Krücke",
+    "en": "the crutch",
+    "phonetic": "KRUEK-eh",
+    "emoji": "🩼",
+    "sentence": {
+     "de": "Mit einer Krücke geht es besser.",
+     "en": "It's easier with a crutch."
+    }
+   },
+   {
+    "de": "geschwollen",
+    "en": "swollen",
+    "phonetic": "geh-SHVOL-en",
+    "emoji": "🍊",
+    "sentence": {
+     "de": "Der Fuß ist stark geschwollen.",
+     "en": "The foot is badly swollen."
+    }
+   },
+   {
+    "de": "die Stufe",
+    "en": "the step (of a staircase)",
+    "phonetic": "SHTOO-feh",
+    "emoji": "🪜",
+    "sentence": {
+     "de": "Bis zu mir sind es 84 Stufen. Jede Stufe tut weh.",
+     "en": "It's 84 steps up to my flat. Every step hurts."
+    }
+   },
+   {
+    "de": "der Verband",
+    "en": "the bandage",
+    "phonetic": "fehr-BAHNT",
+    "emoji": "🩹",
+    "sentence": {
+     "de": "Der Verband muss fest sein.",
+     "en": "The bandage must be tight."
+    }
+   },
+   {
+    "de": "das Röntgenbild",
+    "en": "the X-ray image",
+    "phonetic": "RUHNT-gen-bilt",
+    "emoji": "🩻",
+    "sentence": {
+     "de": "Auf dem Röntgenbild sieht man nichts.",
+     "en": "You can't see anything on the X-ray."
+    }
+   },
+   {
+    "de": "kühlen",
+    "en": "to cool",
+    "phonetic": "KUE-len",
+    "emoji": "🧊",
+    "sentence": {
+     "de": "Sie müssen den Fuß kühlen.",
+     "en": "You have to cool the foot."
+    }
+   },
+   {
+    "de": "stolpern",
+    "en": "to stumble, to trip",
+    "phonetic": "SHTOL-pern",
+    "emoji": "🤸",
+    "sentence": {
+     "de": "Ich wollte nicht stolpern.",
+     "en": "I didn't mean to trip."
+    }
+   },
+   {
+    "de": "die Salbe",
+    "en": "the ointment",
+    "phonetic": "ZAHL-beh",
+    "emoji": "🧴",
+    "sentence": {
+     "de": "Die Salbe riecht nach Kräutern.",
+     "en": "The ointment smells of herbs."
+    }
+   },
+   {
+    "de": "gebrochen",
+    "en": "broken (bone)",
+    "phonetic": "geh-BROKH-en",
+    "emoji": "🦴",
+    "sentence": {
+     "de": "Zum Glück ist nichts gebrochen.",
+     "en": "Luckily nothing is broken."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "ich bin + springen",
+     "en": "I am + jump"
+    },
+    "snapped": {
+     "de": "Ich bin gesprungen.",
+     "en": "I jumped."
+    },
+    "why_en": "Moving from A to B takes \"bin\", not \"habe\". Jump, fall, run, go: all \"bin\".",
+    "good": {
+     "de": "Ich bin gefallen.",
+     "en": "I fell."
+    },
+    "bad": {
+     "de": "Ich habe gefallen.",
+     "en": "I fell. (wrong helper)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "es tut weh, wenn",
+     "en": "it hurts when"
+    },
+    "snapped": {
+     "de": "Es tut weh, wenn ich laufe.",
+     "en": "It hurts when I walk."
+    },
+    "why_en": "\"Wehtun\" splits into \"tut ... weh\", and the \"wenn\" part puts \"laufe\" at the end.",
+    "good": {
+     "de": "Es tut weh, wenn ich sitze.",
+     "en": "It hurts when I sit."
+    },
+    "bad": {
+     "de": "Es wehtut, wenn ich sitze.",
+     "en": "It hurts when I sit. (wrong order)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Exact pain gets exact help",
+    "text_en": "German doctors like pain with an address: where, since when, during which movement. It isn't cold. The better your description, the faster she can take your worry away."
+   },
+   {
+    "title": "Use the last minute",
+    "text_en": "When a busy person asks \"Noch Fragen?\", have one ready. It shows you will follow the advice."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Röntgen, not X-ray",
+    "text_en": "X-rays are called \"Röntgenstrahlen\" in German after Wilhelm Conrad Röntgen, who discovered them in Würzburg in 1895. One of the first pictures showed his wife's hand with her ring."
+   },
+   {
+    "title": "Specialists",
+    "text_en": "In Germany you may go directly to many specialists. Some, though, want a referral from your GP, the \"Überweisung\"."
+   }
+  ],
+  "npc": {
+   "name": "Dr. Behrens",
+   "gender": "f",
+   "persona_en": "Orthopaedist, fast and precise, has treated eleven carnival victims since breakfast.",
+   "tone": "strict_sie"
+  },
+  "story_en": "When you jumped off the rubbish truck with the sketch, you landed on a glass bottle. Now your ankle has the size of an orange and the colour of a plum. You need to work on Monday, you live on the fourth floor, and Dr. Behrens has exactly six minutes per foot.",
+  "opener": {
+   "de": "Guten Tag. Lassen Sie mich raten: Karneval. Als was?",
+   "en": "Hello. Let me guess: carnival. Dressed as what?"
+  },
+  "picture_prompt_en": "An orthopaedic treatment room: a swollen blue-orange ankle resting on a chair with a pack of ice to cool it, a quick doctor winding a white bandage, a glowing X-ray on the wall showing no broken bone, a tube of green ointment, one crutch leaning on a lighthouse costume, a pirate and a rabbit waiting outside, and a thought bubble with an endless staircase whose first step makes someone trip.",
+  "voicemail": {
+   "de": "Sag nicht „überall“. Beim letzten Mal wollte sie meinen Kopf röntgen.",
+   "en": "Don't say \"everywhere\". Last time she wanted to X-ray my head."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Können Sie das schnell machen, ich muss arbeiten?",
+    "en": "Can you do this fast, I have to work?"
+   },
+   "right": {
+    "de": "Was muss ich tun, damit es gut heilt?",
+    "en": "What do I have to do so that it heals well?"
+   },
+   "reaction": {
+    "de": "Schnell war schon der Sprung. Jetzt kommt langsam.",
+    "en": "The jump was quick. Now comes slow."
+   },
+   "why_en": "Healing has its own clock. Ask what helps, and she'll even tell you how to get back to work."
+  },
+  "interruption": {
+   "de": "Frau Doktor, der Hase ist wieder vom Stuhl gefallen!",
+   "en": "Doctor, the rabbit has fallen off the chair again!"
+  },
+  "listening": {
+   "de": "Hier ist Aylin. Ich habe dein Foto gesehen. Hochlegen, kühlen, nicht jammern! Und wenn die Zehen kalt werden, ist der Verband zu fest. Dann sofort aufmachen, ja?",
+   "en": "Aylin here. I saw your photo. Put it up, cool it, no moaning! And if your toes get cold, the bandage is too tight. Then open it at once, okay?",
+   "question_en": "When should you open the bandage?",
+   "options": [
+    "When your toes get cold",
+    "When you go to bed",
+    "When it smells"
+   ],
+   "correct_index": 0
+  },
+  "reading": {
+   "title": {
+    "de": "Merkblatt für den Fuß",
+    "en": "Information sheet for the foot"
+   },
+   "clauses": [
+    {
+     "de": "Mit dem Fuß jeden Abend reden",
+     "en": "Talk to the foot every evening"
+    },
+    {
+     "de": "Dreimal am Tag kühlen",
+     "en": "Cool three times a day"
+    },
+    {
+     "de": "Zwei Wochen kein Sport",
+     "en": "No sport for two weeks"
+    }
+   ],
+   "trap_index": 0
+  },
+  "writing": {
+   "prompt_en": "Write to Herr Kolb: what happened, what the doctor said, and what work you can still do.",
+   "required_words": [
+    "Knöchel",
+    "sitzen"
+   ],
+   "reference": {
+    "de": "Sehr geehrter Herr Kolb, ich habe mir den Knöchel verstaucht. Die Ärztin sagt, ich darf arbeiten, aber ich muss sitzen. Ich kann gern Telefon und E-Mails übernehmen.",
+    "en": "Dear Mr Kolb, I have sprained my ankle. The doctor says I may work, but I have to sit. I'm happy to take over the phone and emails."
+   }
+  },
+  "pattern": {
+   "label_en": "Say when it hurts",
+   "template": {
+    "de": "Es tut weh, wenn ich ___.",
+    "en": "It hurts when I ___."
+   },
+   "options": [
+    {
+     "de": "laufe",
+     "en": "walk"
+    },
+    {
+     "de": "auftrete",
+     "en": "put weight on it"
+    },
+    {
+     "de": "Treppen steige",
+     "en": "climb stairs"
+    }
+   ]
+  },
+  "lego": {
+   "en": "I jumped off the truck.",
+   "chunks": [
+    {
+     "de": "Ich",
+     "en": "I"
+    },
+    {
+     "de": "bin",
+     "en": "am"
+    },
+    {
+     "de": "vom Wagen",
+     "en": "off the truck"
+    },
+    {
+     "de": "gesprungen.",
+     "en": "jumped."
+    }
+   ],
+   "target": {
+    "de": "Ich bin vom Wagen gesprungen.",
+    "en": "I jumped off the truck."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Zwei Piraten, ein Hase und ein Leuchtturm beim Arzt.",
+    "en": "Two pirates, a rabbit and a lighthouse at the doctor's."
+   },
+   {
+    "de": "Die schönste Orange des Tages!",
+    "en": "The prettiest orange of the day!"
+   },
+   {
+    "de": "84 Stufen. Beileid.",
+    "en": "84 steps. Condolences."
+   },
+   {
+    "de": "Tanzen erst im April? Grausam!",
+    "en": "No dancing until April? Cruel!"
+   }
+  ]
+ },
+ {
+  "mission_id": "A2-027",
+  "cefr": "A2",
+  "chapter": "Taking care",
+  "chapter_index": 6,
+  "title_en": "The Vaccination Booklet",
+  "title_de": "Der verschwundene Impfpass",
+  "city": "Köln",
+  "place_en": "Reception of a GP practice, 7:58 a.m.",
+  "scene": "clinic",
+  "goals": [
+   {
+    "goal_en": "Explain that the booklet is missing and where it might be",
+    "pass_if_en": "Polite, with a real guess. A shrug doesn't count as a medical document.",
+    "example": {
+     "de": "Guten Morgen. Meine Karte habe ich, aber der Impfpass ist leider noch in einem Umzugskarton.",
+     "en": "Good morning. I have my card, but the vaccination booklet is unfortunately still in a moving box."
+    },
+    "npc_ask": {
+     "de": "Das kleine gelbe Heft. Alle haben es, niemand findet es.",
+     "en": "The little yellow booklet. Everybody has it, nobody can find it."
+    },
+    "npc_yes": {
+     "de": "Im Umzugskarton! Letzte Woche war einer im Backofen. Kein Problem, wir finden einen Weg.",
+     "en": "In a moving box! Last week there was one in an oven. No problem, we'll find a way."
+    },
+    "npc_push": {
+     "de": "Und das bedeutet? Ja oder nein?",
+     "en": "And that means? Yes or no?"
+    },
+    "must_include": [
+     [
+      "impfpass",
+      "heft",
+      "pass",
+      "ausweis",
+      "buch"
+     ],
+     [
+      "verloren",
+      "umzug",
+      "karton",
+      "hamburg",
+      "finde",
+      "vergessen",
+      "weiß nicht",
+      "suche",
+      "zu hause",
+      "fehlt"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Describe the wound: what happened and when",
+    "pass_if_en": "Nail, hand and time. \"Aua\" is not enough for the computer.",
+    "example": {
+     "de": "Gestern Morgen habe ich mich an einem rostigen Nagel verletzt.",
+     "en": "Yesterday morning I injured myself on a rusty nail."
+    },
+    "npc_ask": {
+     "de": "Und warum sind Sie heute hier?",
+     "en": "And why are you here today?"
+    },
+    "npc_yes": {
+     "de": "Rostig? Dann ist es gut, dass Sie gleich gekommen sind. Zeigen Sie mal. Ein Pflaster mit Dinosauriern, sehr schön.",
+     "en": "Rusty? Then it's good that you came straight away. Let me see. A plaster with dinosaurs, very nice."
+    },
+    "npc_push": {
+     "de": "Ich muss etwas in das Feld schreiben. „Aua“ geht nicht.",
+     "en": "I have to write something in the box. \"Ouch\" won't work."
+    },
+    "must_include": [
+     [
+      "nagel",
+      "hand",
+      "finger",
+      "wunde",
+      "verletzt",
+      "gestochen",
+      "blut"
+     ],
+     [
+      "gestern",
+      "heute",
+      "morgen",
+      "vor",
+      "stunden",
+      "mittwoch",
+      "abend"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Ask how to get your old vaccination records or a new booklet",
+    "pass_if_en": "A practical question with a next step. Hoping that the cat will bring it is not a next step.",
+    "example": {
+     "de": "Kann meine Ärztin in Hamburg die Daten schicken, oder bekomme ich einen neuen Pass?",
+     "en": "Can my doctor in Hamburg send the data, or will I get a new booklet?"
+    },
+    "npc_ask": {
+     "de": "Heute bekommen Sie die Spritze. Aber was machen wir mit den alten Impfungen?",
+     "en": "Today you'll get the jab. But what do we do about your old vaccinations?"
+    },
+    "npc_yes": {
+     "de": "Beides! Ich rufe in Hamburg an, und hier ist schon ein neues gelbes Heft. Bitte nicht in den Backofen legen.",
+     "en": "Both! I'll call Hamburg, and here is a new yellow booklet already. Please don't put it in the oven."
+    },
+    "npc_push": {
+     "de": "Ohne Daten beginnen wir bei null. Das sind viele Spritzen.",
+     "en": "Without data we start from zero. That's a lot of jabs."
+    },
+    "must_include": [
+     [
+      "kann",
+      "können",
+      "könnten",
+      "wie",
+      "bekomme",
+      "gibt es"
+     ],
+     [
+      "ärztin",
+      "hamburg",
+      "daten",
+      "schicken",
+      "anrufen",
+      "neu",
+      "kopie",
+      "praxis",
+      "mail",
+      "pass",
+      "computer"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "der Impfpass",
+    "en": "the vaccination booklet",
+    "phonetic": "IMPF-pahss",
+    "emoji": "📒",
+    "sentence": {
+     "de": "Mein Impfpass ist gelb und sehr alt.",
+     "en": "My vaccination booklet is yellow and very old."
+    }
+   },
+   {
+    "de": "die Impfung",
+    "en": "the vaccination",
+    "phonetic": "IMP-foong",
+    "emoji": "💉",
+    "sentence": {
+     "de": "Die Impfung dauert nur eine Sekunde.",
+     "en": "The vaccination only takes a second."
+    }
+   },
+   {
+    "de": "die Spritze",
+    "en": "the injection, the syringe",
+    "phonetic": "SHPRIT-seh",
+    "emoji": "🪡",
+    "sentence": {
+     "de": "Vor der Spritze schaue ich weg.",
+     "en": "I look away before the injection."
+    }
+   },
+   {
+    "de": "der Nagel",
+    "en": "the nail",
+    "phonetic": "NAH-gel",
+    "emoji": "📌",
+    "sentence": {
+     "de": "Der Nagel war alt und rostig.",
+     "en": "The nail was old and rusty."
+    }
+   },
+   {
+    "de": "die Wunde",
+    "en": "the wound",
+    "phonetic": "VOON-deh",
+    "emoji": "🩸",
+    "sentence": {
+     "de": "Die Wunde ist klein, aber tief.",
+     "en": "The wound is small but deep."
+    }
+   },
+   {
+    "de": "der Schutz",
+    "en": "the protection",
+    "phonetic": "shoots",
+    "emoji": "🛡️",
+    "sentence": {
+     "de": "Der Schutz hält zehn Jahre.",
+     "en": "The protection lasts ten years."
+    }
+   },
+   {
+    "de": "der Oberarm",
+    "en": "the upper arm",
+    "phonetic": "OH-ber-arm",
+    "emoji": "💪",
+    "sentence": {
+     "de": "Die Spritze kommt in den Oberarm.",
+     "en": "The injection goes into the upper arm."
+    }
+   },
+   {
+    "de": "die Versichertenkarte",
+    "en": "the health insurance card",
+    "phonetic": "fehr-ZIKH-er-ten-kar-teh",
+    "emoji": "💳",
+    "sentence": {
+     "de": "Die Versichertenkarte ist gültig.",
+     "en": "The health insurance card is valid."
+    }
+   },
+   {
+    "de": "das Aquarium",
+    "en": "the aquarium",
+    "phonetic": "ah-KVAH-ree-oom",
+    "emoji": "🐠",
+    "sentence": {
+     "de": "Das Aquarium beruhigt die Patienten.",
+     "en": "The aquarium calms the patients."
+    }
+   },
+   {
+    "de": "das Pflaster",
+    "en": "the plaster",
+    "phonetic": "PFLAHS-ter",
+    "emoji": "🦕",
+    "sentence": {
+     "de": "Ich hätte gern das Pflaster mit Dinosauriern.",
+     "en": "I'd like the plaster with dinosaurs."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "ich + verletzen + mich",
+     "en": "I + injure + myself"
+    },
+    "snapped": {
+     "de": "Ich habe mich verletzt.",
+     "en": "I injured myself."
+    },
+    "why_en": "When you do it to yourself, German wants the little \"mich\" to prove it.",
+    "good": {
+     "de": "Ich habe mich geschnitten.",
+     "en": "I cut myself."
+    },
+    "bad": {
+     "de": "Ich habe geschnitten.",
+     "en": "I cut myself. (missing piece)"
+    }
+   },
+   {
+    "rule_id": "PREP_DAT_FIXED",
+    "trigger": {
+     "de": "vor + ein Tag",
+     "en": "ago + one day"
+    },
+    "snapped": {
+     "de": "vor einem Tag",
+     "en": "one day ago"
+    },
+    "why_en": "\"Vor\" plus a time means \"ago\", and it stands in front, not behind.",
+    "good": {
+     "de": "Vor zwei Wochen war ich krank.",
+     "en": "Two weeks ago I was ill."
+    },
+    "bad": {
+     "de": "Zwei Wochen vor war ich krank.",
+     "en": "Two weeks ago I was ill. (wrong order)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Gatekeepers are helpers",
+    "text_en": "The person at reception decides how your morning goes. Say good morning, use the name on the badge, and explain in two sentences. You will be amazed at what suddenly becomes possible."
+   },
+   {
+    "title": "Not knowing is fine",
+    "text_en": "\"Das weiß ich leider nicht mehr\" is better than an invented date. In medicine a wrong guess is worse than a gap."
+   }
+  ],
+  "culture": [
+   {
+    "title": "The yellow booklet",
+    "text_en": "Many Germans keep a paper vaccination booklet all their life, the yellow \"Impfpass\". Doctors recommend refreshing the tetanus jab every ten years."
+   },
+   {
+    "title": "Be on time, bring a book",
+    "text_en": "Even with an appointment you may wait at the doctor's. It's normal to greet the whole waiting room with \"Guten Morgen\" and then stay silent."
+   }
+  ],
+  "npc": {
+   "name": "Herr Nguyen",
+   "gender": "m",
+   "persona_en": "Medical assistant who manages 80 patients, 3 phones and 1 aquarium with a smile that gets thinner by the hour.",
+   "tone": "strict_sie"
+  },
+  "story_en": "There was also a rusty nail in the fool's head, and it went straight through your glove. \"When was your last tetanus jab?\" asks Herr Nguyen. You have no idea. Your little yellow vaccination booklet is in one of eleven moving boxes, or in Hamburg, or in the cat. Behind you 14 people are coughing.",
+  "opener": {
+   "de": "Guten Morgen! Ihre Karte, bitte. Und Ihren Impfpass, wenn Sie ihn dabeihaben.",
+   "en": "Good morning! Your card, please. And your vaccination booklet, if you have it with you."
+  },
+  "picture_prompt_en": "A busy practice reception: a smiling medical assistant with three phones, a patient showing a small wound on the hand and an injection being prepared for the upper arm, a dinosaur plaster, a rusty nail in a glass, a health insurance card in the reader, an aquarium with a fish that seems to cough, a new yellow vaccination booklet beside a shield symbol for protection, and an enormous tower of moving boxes in a thought bubble.",
+  "voicemail": {
+   "de": "Schau das Aquarium an, wenn die Spritze kommt. Der dicke Fisch heißt Doktor.",
+   "en": "Look at the aquarium when the jab comes. The fat fish is called Doctor."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Das müssen Sie doch im Computer haben!",
+    "en": "You must have that in your computer!"
+   },
+   "right": {
+    "de": "Wie können wir das herausfinden?",
+    "en": "How can we find that out?"
+   },
+   "reaction": {
+    "de": "Mein Computer weiß nicht einmal, wo mein Kaffee ist.",
+    "en": "My computer doesn't even know where my coffee is."
+   },
+   "why_en": "\"Sie müssen doch\" puts the fault on his desk. \"Wir\" makes it a shared puzzle."
+  },
+  "interruption": {
+   "de": "Hust! Hust! Hatschi!",
+   "en": "Cough! Cough! Atishoo!"
+  },
+  "listening": {
+   "de": "Guten Tag, Praxis Dr. Yildiz aus Hamburg. Wir haben Ihre Daten gefunden: Tetanus, letzte Impfung vor zwölf Jahren. Wir schicken alles heute noch nach Köln. Und viele Grüße von Frau Doktor!",
+   "en": "Hello, Dr Yildiz's practice in Hamburg. We've found your data: tetanus, last vaccination twelve years ago. We'll send everything to Cologne today. And greetings from the doctor!",
+   "question_en": "When was your last tetanus jab?",
+   "options": [
+    "Two years ago",
+    "Ten years ago",
+    "Twelve years ago"
+   ],
+   "correct_index": 2
+  },
+  "reading": {
+   "title": {
+    "de": "Schild an der Anmeldung",
+    "en": "Sign at reception"
+   },
+   "clauses": [
+    {
+     "de": "Bitte die Karte bereithalten",
+     "en": "Please have your card ready"
+    },
+    {
+     "de": "Fische dürfen keine Rezepte schreiben.",
+     "en": "Fish are not allowed to write prescriptions."
+    },
+    {
+     "de": "Impfung ohne Termin: 8 bis 10 Uhr",
+     "en": "Vaccination without appointment: 8 to 10"
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Write an email to Dr. Yildiz's practice in Hamburg: who you are, what you need, and why.",
+   "required_words": [
+    "Impfung",
+    "schicken"
+   ],
+   "reference": {
+    "de": "Guten Tag, ich war früher in Ihrer Praxis und wohne jetzt in Köln. Mein Impfpass ist weg. Könnten Sie mir bitte schicken, welche Impfung ich wann bekommen habe? Vielen Dank!",
+    "en": "Hello, I used to come to your practice and now live in Cologne. My vaccination booklet is gone. Could you please send me which vaccination I had and when? Many thanks!"
+   }
+  },
+  "pattern": {
+   "label_en": "Say how long ago it was",
+   "template": {
+    "de": "Das war vor ___.",
+    "en": "That was ___ ago."
+   },
+   "options": [
+    {
+     "de": "zwei Tagen",
+     "en": "two days"
+    },
+    {
+     "de": "einem Jahr",
+     "en": "a year"
+    },
+    {
+     "de": "zwölf Jahren",
+     "en": "twelve years"
+    }
+   ]
+  },
+  "lego": {
+   "en": "I injured myself on a nail.",
+   "chunks": [
+    {
+     "de": "Ich",
+     "en": "I"
+    },
+    {
+     "de": "habe mich",
+     "en": "have myself"
+    },
+    {
+     "de": "an einem Nagel",
+     "en": "on a nail"
+    },
+    {
+     "de": "verletzt.",
+     "en": "injured."
+    }
+   ],
+   "target": {
+    "de": "Ich habe mich an einem Nagel verletzt.",
+    "en": "I injured myself on a nail."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Impfpass im Backofen. Fragen über Fragen.",
+    "en": "Vaccination booklet in the oven. So many questions."
+   },
+   {
+    "de": "DINOPFLASTER!",
+    "en": "DINO PLASTER!"
+   },
+   {
+    "de": "Der Fisch heißt Doktor, ich vertraue ihm.",
+    "en": "The fish is called Doctor, I trust him."
+   },
+   {
+    "de": "Die Katze hat den Pass. Die Katze hat ALLES.",
+    "en": "The cat has the booklet. The cat has EVERYTHING."
+   }
+  ]
+ },
+ {
+  "mission_id": "A2-028",
+  "cefr": "A2",
+  "chapter": "Taking care",
+  "chapter_index": 6,
+  "title_en": "The Back Pain Course",
+  "title_de": "Der Rückenkurs",
+  "city": "Köln",
+  "place_en": "Gym hall, squeaky floor, nine yoga mats",
+  "scene": "heating",
+  "goals": [
+   {
+    "goal_en": "React with humour and apologise to the group",
+    "pass_if_en": "Laugh at yourself and say sorry in du or ihr form. Denying it doesn't work, there are nine witnesses.",
+    "example": {
+     "de": "Oje, habe ich geschnarcht? Tut mir leid, Leute! Deine Stimme ist einfach zu schön.",
+     "en": "Oh dear, did I snore? Sorry, everyone! Your voice is just too beautiful."
+    },
+    "npc_ask": {
+     "de": "Du hast uns gerade ein kleines Konzert gegeben.",
+     "en": "You've just given us a little concert."
+    },
+    "npc_yes": {
+     "de": "Das ist das schönste Lob, das ich je bekommen habe. Die Dame links hat mitgesummt.",
+     "en": "That's the nicest compliment I've ever had. The lady on the left hummed along."
+    },
+    "npc_push": {
+     "de": "Keine Sorge, wir haben nur ein Video gemacht. Kleiner Witz.",
+     "en": "Don't worry, we only made a video. Just joking."
+    },
+    "must_include": [
+     [
+      "leid",
+      "entschuldig",
+      "sorry",
+      "peinlich",
+      "oje",
+      "ups"
+     ],
+     [
+      "geschnarcht",
+      "geschlafen",
+      "eingeschlafen",
+      "müde",
+      "stimme",
+      "laut",
+      "schön",
+      "ruhig",
+      "schnarche"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Tell him what your back problem is and where it comes from",
+    "pass_if_en": "Place plus cause from daily life. \"Rücken\" alone is what all nine said.",
+    "example": {
+     "de": "Mein Rücken tut unten weh, weil ich beim Umzug schwere Kisten getragen habe.",
+     "en": "My lower back hurts because I carried heavy boxes during the move."
+    },
+    "npc_ask": {
+     "de": "Du bist krumm wie eine Banane. Was machst du den ganzen Tag?",
+     "en": "You're as bent as a banana. What do you do all day?"
+    },
+    "npc_yes": {
+     "de": "Schwere Kisten! Und sicher aus dem Rücken gehoben, nicht aus den Knien. Klassiker.",
+     "en": "Heavy boxes! And lifted from the back, I bet, not the knees. A classic."
+    },
+    "npc_push": {
+     "de": "Rücken haben hier alle. Erzähl mir mehr.",
+     "en": "Everyone here has a back. Tell me more."
+    },
+    "must_include": [
+     [
+      "unten",
+      "oben",
+      "schulter",
+      "nacken",
+      "links",
+      "rechts",
+      "rücken",
+      "mitte"
+     ],
+     [
+      "weil",
+      "vom",
+      "seit",
+      "beim",
+      "umzug",
+      "kisten",
+      "arbeit",
+      "sitzen",
+      "computer",
+      "stehe",
+      "maschine",
+      "getragen"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Ask if you're doing the exercise right and what to change",
+    "pass_if_en": "Describes a movement and asks for feedback. Copying the lady on the left hurts, she is 82 and made of rubber.",
+    "example": {
+     "de": "Mache ich das so richtig? Soll ich die Knie weiter beugen?",
+     "en": "Am I doing this right? Should I bend my knees more?"
+    },
+    "npc_ask": {
+     "de": "Alle in die Knie! Und du ... hm, was wird das?",
+     "en": "Everyone bend your knees! And you ... hm, what is that going to be?"
+    },
+    "npc_yes": {
+     "de": "Besser! Knie über die Füße, Rücken gerade. Siehst du? So hebt man ein Sofa.",
+     "en": "Better! Knees over the feet, back straight. See? That's how you lift a sofa."
+    },
+    "npc_push": {
+     "de": "Du siehst aus wie ein Klappstuhl. Frag ruhig!",
+     "en": "You look like a folding chair. Feel free to ask!"
+    },
+    "must_include": [
+     [
+      "richtig",
+      "so",
+      "falsch",
+      "mache ich",
+      "gut so",
+      "stimmt"
+     ],
+     [
+      "knie",
+      "rücken",
+      "arme",
+      "beine",
+      "füße",
+      "tiefer",
+      "höher",
+      "gerade",
+      "atmen",
+      "langsam",
+      "beugen"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "die Matte",
+    "en": "the mat",
+    "phonetic": "MAH-teh",
+    "emoji": "🧘",
+    "sentence": {
+     "de": "Jeder bekommt eine Matte.",
+     "en": "Everyone gets a mat."
+    }
+   },
+   {
+    "de": "dehnen",
+    "en": "to stretch",
+    "phonetic": "DAY-nen",
+    "emoji": "🤸",
+    "sentence": {
+     "de": "Wir dehnen jetzt die Beine.",
+     "en": "We're now stretching our legs."
+    }
+   },
+   {
+    "de": "der Muskel",
+    "en": "the muscle",
+    "phonetic": "MOOS-kel",
+    "emoji": "💪",
+    "sentence": {
+     "de": "Jeder Muskel tut mir weh.",
+     "en": "Every muscle hurts."
+    }
+   },
+   {
+    "de": "der Ball",
+    "en": "the ball",
+    "phonetic": "bahl",
+    "emoji": "🏐",
+    "sentence": {
+     "de": "Setz dich auf den großen Ball!",
+     "en": "Sit on the big ball!"
+    }
+   },
+   {
+    "de": "das Knie",
+    "en": "the knee",
+    "phonetic": "knee",
+    "emoji": "🦵",
+    "sentence": {
+     "de": "Heb immer aus den Knien! Das Knie bleibt vorn.",
+     "en": "Always lift from the knees! The knee stays in front."
+    }
+   },
+   {
+    "de": "atmen",
+    "en": "to breathe",
+    "phonetic": "AHT-men",
+    "emoji": "🌬️",
+    "sentence": {
+     "de": "Vergiss nicht zu atmen!",
+     "en": "Don't forget to breathe!"
+    }
+   },
+   {
+    "de": "steif",
+    "en": "stiff",
+    "phonetic": "shtife",
+    "emoji": "🪵",
+    "sentence": {
+     "de": "Morgens bin ich steif wie ein Brett.",
+     "en": "In the morning I'm as stiff as a board."
+    }
+   },
+   {
+    "de": "heben",
+    "en": "to lift",
+    "phonetic": "HAY-ben",
+    "emoji": "📦",
+    "sentence": {
+     "de": "So hebt man richtig. Schweres soll man nie allein heben.",
+     "en": "That's how you lift properly. You should never lift heavy things alone."
+    }
+   },
+   {
+    "de": "schnarchen",
+    "en": "to snore",
+    "phonetic": "SHNAR-khen",
+    "emoji": "😴",
+    "sentence": {
+     "de": "Wer schnarcht, ist entspannt. Schnarchen ist kein Problem.",
+     "en": "If you snore, you're relaxed. Snoring is no problem."
+    }
+   },
+   {
+    "de": "krumm",
+    "en": "crooked, bent",
+    "phonetic": "kroom",
+    "emoji": "🍌",
+    "sentence": {
+     "de": "Sitz nicht so krumm!",
+     "en": "Don't sit so bent over!"
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "PREP_DAT_FIXED",
+    "trigger": {
+     "de": "bei + der Umzug",
+     "en": "during + the move"
+    },
+    "snapped": {
+     "de": "beim Umzug",
+     "en": "during the move"
+    },
+    "why_en": "\"Beim\" plus an activity means \"while doing it\".",
+    "good": {
+     "de": "Ich habe mich beim Sport verletzt.",
+     "en": "I got hurt doing sport."
+    },
+    "bad": {
+     "de": "Ich habe mich bei den Sport verletzt.",
+     "en": "I got hurt doing sport. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "PREP_DAT_FIXED",
+    "trigger": {
+     "de": "aus + die Knie",
+     "en": "from + the knees"
+    },
+    "snapped": {
+     "de": "aus den Knien",
+     "en": "from the knees"
+    },
+    "why_en": "With more than one, \"aus\" makes \"die\" into \"den\", and the word collects an extra -n.",
+    "good": {
+     "de": "Er kommt mit den Kindern.",
+     "en": "He's coming with the children."
+    },
+    "bad": {
+     "de": "Er kommt mit den Kinder.",
+     "en": "He's coming with the children. (missing n)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Laugh first",
+    "text_en": "If you laugh about your own slip before anyone else does, it turns into a gift for the group. Embarrassment needs silence to grow. Break the silence and you have nine new friends."
+   },
+   {
+    "title": "Ask for correction",
+    "text_en": "\"Mache ich das richtig?\" is a compliment to a teacher. It says: I trust your eye."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Prevention pays",
+    "text_en": "German health insurers often pay a large part of certified courses for back, yoga or stress. The condition is usually that you attend at least 80 percent of the lessons."
+   },
+   {
+    "title": "The gymnastics father",
+    "text_en": "Friedrich Ludwig Jahn opened Germany's first public gymnastics ground in Berlin in 1811. Many sports clubs still carry \"Turnverein\" in their name."
+   }
+  ],
+  "npc": {
+   "name": "Rolf",
+   "gender": "m",
+   "persona_en": "Course leader, former wrestler with a velvet voice. Can tell from your shoulders what you're hiding.",
+   "tone": "sweet_du"
+  },
+  "story_en": "Carrying boxes, hunching over Berta and one sofa on the fourth floor: your back sounds like a door in a horror film. Your health insurance pays for a back course if you attend eight times. But in the first lesson, during the relaxation exercise, you fall asleep. And snore. In front of nine people.",
+  "opener": {
+   "de": "... und langsam wieder wach werden. Ja, du da hinten. Guten Morgen!",
+   "en": "... and slowly wake up again. Yes, you at the back. Good morning!"
+  },
+  "picture_prompt_en": "A gym hall during a back course: a muscular former wrestler with a gentle smile, nine people on colourful mats who try to stretch and breathe, one participant snoring under a blanket with musical notes, a stiff man like a wooden board, a flexible old lady with one knee behind her ear, someone balancing on a big ball, a poster showing how to lift a box with every muscle marked, and a crooked banana with a face drawn on the whiteboard.",
+  "voicemail": {
+   "de": "Such dir einen Platz hinten. Beim ersten Mal schlafen alle ein.",
+   "en": "Find a place at the back. Everyone falls asleep the first time."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Ich habe nicht geschlafen!",
+    "en": "I wasn't asleep!"
+   },
+   "right": {
+    "de": "Das war die beste Übung bis jetzt!",
+    "en": "That was the best exercise so far!"
+   },
+   "reaction": {
+    "de": "Du hast „noch fünf Minuten, Mama“ gesagt.",
+    "en": "You said \"five more minutes, mum\"."
+   },
+   "why_en": "Denying something everyone heard makes the room awkward. A joke makes it warm."
+  },
+  "interruption": {
+   "de": "Knack! ... Oh, das war mein Rücken.",
+   "en": "Crack! ... Oh, that was my back."
+  },
+  "listening": {
+   "de": "Rolf hier. Nächste Woche üben wir Tragen. Bring bitte etwas Schweres mit, aber nichts Lebendiges. Letztes Jahr hat jemand seinen Bruder mitgebracht.",
+   "en": "Rolf here. Next week we're practising carrying. Please bring something heavy, but nothing alive. Last year somebody brought their brother.",
+   "question_en": "What should you bring next week?",
+   "options": [
+    "Your brother",
+    "Something heavy",
+    "A blanket"
+   ],
+   "correct_index": 1
+  },
+  "reading": {
+   "title": {
+    "de": "Kursregeln",
+    "en": "Course rules"
+   },
+   "clauses": [
+    {
+     "de": "Bequeme Kleidung tragen",
+     "en": "Wear comfortable clothes"
+    },
+    {
+     "de": "Leise schnarchen, bitte nur in C-Dur",
+     "en": "Snore quietly, in C major only please"
+    },
+    {
+     "de": "Achtmal kommen, dann zahlt die Kasse",
+     "en": "Come eight times, then the insurer pays"
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Text Lukas about your first lesson: what was embarrassing and what you learned about lifting.",
+   "required_words": [
+    "Rücken",
+    "Knie"
+   ],
+   "reference": {
+    "de": "Lukas, ich habe im Rückenkurs geschnarcht! Alle haben gelacht, und ich auch. Jetzt weiß ich: Man hebt aus den Knien und nicht aus dem Rücken. Nächstes Sofa: kein Problem!",
+    "en": "Lukas, I snored in the back course! Everyone laughed, and so did I. Now I know: you lift from the knees and not from the back. Next sofa: no problem!"
+   }
+  },
+  "pattern": {
+   "label_en": "Say when it happened",
+   "template": {
+    "de": "Ich habe mich ___ verletzt.",
+    "en": "I got hurt ___."
+   },
+   "options": [
+    {
+     "de": "beim Umzug",
+     "en": "during the move"
+    },
+    {
+     "de": "beim Sport",
+     "en": "doing sport"
+    },
+    {
+     "de": "bei der Arbeit",
+     "en": "at work"
+    }
+   ]
+  },
+  "lego": {
+   "en": "Am I doing this right?",
+   "chunks": [
+    {
+     "de": "Mache",
+     "en": "Do"
+    },
+    {
+     "de": "ich",
+     "en": "I"
+    },
+    {
+     "de": "das so",
+     "en": "this like that"
+    },
+    {
+     "de": "richtig?",
+     "en": "right?"
+    }
+   ],
+   "target": {
+    "de": "Mache ich das so richtig?",
+    "en": "Am I doing this right?"
+   }
+  },
+  "viewers": [
+   {
+    "de": "„Noch fünf Minuten, Mama.“ ICH BIN DAS.",
+    "en": "\"Five more minutes, mum.\" THAT'S ME."
+   },
+   {
+    "de": "Rolf soll mir Hörbücher vorlesen.",
+    "en": "Rolf should read me audiobooks."
+   },
+   {
+    "de": "Die 82-Jährige ist aus Gummi!",
+    "en": "The 82-year-old is made of rubber!"
+   },
+   {
+    "de": "Klappstuhl! Hahaha!",
+    "en": "Folding chair! Hahaha!"
+   }
+  ]
+ },
+ {
+  "mission_id": "A2-029",
+  "cefr": "A2",
+  "chapter": "Taking care",
+  "chapter_index": 6,
+  "title_en": "Night in the Emergency Room",
+  "title_de": "Nacht in der Notaufnahme",
+  "city": "Köln",
+  "place_en": "Hospital A&E, 2:47 a.m.",
+  "scene": "clinic",
+  "goals": [
+   {
+    "goal_en": "Say who you are and what happened tonight",
+    "pass_if_en": "Your relation to Jupp, plus time and symptoms. Tears are fine, but he needs facts too.",
+    "example": {
+     "de": "Ich bin mit ihm befreundet. Um zwei hat er angerufen, weil seine Brust gebrannt hat.",
+     "en": "I'm a friend of his. He called at two because his chest was burning."
+    },
+    "npc_ask": {
+     "de": "Wer sind Sie, und seit wann hat er Schmerzen?",
+     "en": "Who are you, and since when has he been in pain?"
+    },
+    "npc_yes": {
+     "de": "Seit zwei Uhr, die Brust. Danke, das ist klar. Sie machen das sehr gut.",
+     "en": "Since two o'clock, his chest. Thank you, that's clear. You're doing very well."
+    },
+    "npc_push": {
+     "de": "Atmen Sie einmal tief ein. Ich brauche nur Fakten. Wer, wann, was.",
+     "en": "Take one deep breath. I only need facts. Who, when, what."
+    },
+    "must_include": [
+     [
+      "freund",
+      "nachbar",
+      "bekannt",
+      "kenne",
+      "jupp",
+      "bin"
+     ],
+     [
+      "zwei",
+      "uhr",
+      "nacht",
+      "angerufen",
+      "abend",
+      "plötzlich",
+      "stunde"
+     ],
+     [
+      "brust",
+      "schmerz",
+      "brennt",
+      "gebrannt",
+      "herz",
+      "weh",
+      "luft"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Answer his question about medicine, food and illnesses honestly",
+    "pass_if_en": "What you know and what you don't. A made-up allergy is dangerous.",
+    "example": {
+     "de": "Medikamente kenne ich nicht. Aber er hat gestern Abend vierzehn Krapfen gegessen.",
+     "en": "I don't know about medication. But he ate fourteen doughnuts yesterday evening."
+    },
+    "npc_ask": {
+     "de": "Nimmt er Medikamente? Hat er heute etwas Besonderes gegessen?",
+     "en": "Does he take any medication? Did he eat anything special today?"
+    },
+    "npc_yes": {
+     "de": "Vierzehn? Mit Eierlikör? ... Einen Moment, das sage ich sofort der Ärztin. Das ist wichtiger, als Sie denken.",
+     "en": "Fourteen? With egg liqueur? ... One moment, I'll tell the doctor straight away. That's more important than you think."
+    },
+    "npc_push": {
+     "de": "Bitte raten Sie nicht. „Weiß ich nicht“ ist auch eine Antwort.",
+     "en": "Please don't guess. \"I don't know\" is an answer too."
+    },
+    "must_include": [
+     [
+      "medikament",
+      "tablette",
+      "allergie",
+      "krank",
+      "weiß ich nicht",
+      "weiß nicht",
+      "kenne"
+     ],
+     [
+      "gegessen",
+      "krapfen",
+      "bier",
+      "getrunken",
+      "gestern",
+      "fett",
+      "abend",
+      "nimmt",
+      "herz"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Ask how he is and whether you may see him",
+    "pass_if_en": "A caring, polite question. Storming the swing door wakes up security.",
+    "example": {
+     "de": "Wie geht es ihm jetzt? Darf ich kurz zu ihm?",
+     "en": "How is he now? May I see him briefly?"
+    },
+    "npc_ask": {
+     "de": "Die Ärztin ist noch bei ihm. Das kann etwas dauern.",
+     "en": "The doctor is still with him. That may take a while."
+    },
+    "npc_yes": {
+     "de": "Sein Herz ist gesund wie bei einem Pferd. Es war der Magen! Gehen Sie rein, er singt schon wieder. Und hier, ein Keks für Sie.",
+     "en": "His heart is as healthy as a horse's. It was his stomach! Go in, he's singing again. And here, a biscuit for you."
+    },
+    "npc_push": {
+     "de": "Sie sind ganz blass. Möchten Sie etwas fragen?",
+     "en": "You are quite pale. Would you like to ask something?"
+    },
+    "must_include": [
+     [
+      "wie",
+      "geht",
+      "schlimm",
+      "gefährlich",
+      "besser"
+     ],
+     [
+      "darf",
+      "kann",
+      "könnte",
+      "dürfte"
+     ],
+     [
+      "ihm",
+      "jupp",
+      "zu ihm",
+      "sehen",
+      "rein",
+      "besuchen",
+      "warten",
+      "herz"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "die Notaufnahme",
+    "en": "A&E, the emergency room",
+    "phonetic": "NOHT-owf-nah-meh",
+    "emoji": "🏥",
+    "sentence": {
+     "de": "Die Notaufnahme ist immer offen.",
+     "en": "The emergency room is always open."
+    }
+   },
+   {
+    "de": "der Krankenpfleger",
+    "en": "the (male) nurse",
+    "phonetic": "KRAHN-ken-pflay-ger",
+    "emoji": "🧑‍⚕️",
+    "sentence": {
+     "de": "Der Krankenpfleger ist sehr ruhig.",
+     "en": "The nurse is very calm."
+    }
+   },
+   {
+    "de": "die Brust",
+    "en": "the chest",
+    "phonetic": "broost",
+    "emoji": "🫁",
+    "sentence": {
+     "de": "Seine Brust hat gebrannt.",
+     "en": "His chest was burning."
+    }
+   },
+   {
+    "de": "der Schmerz",
+    "en": "the pain",
+    "phonetic": "shmehrts",
+    "emoji": "⚡",
+    "sentence": {
+     "de": "Der Schmerz ist plötzlich gekommen.",
+     "en": "The pain came suddenly."
+    }
+   },
+   {
+    "de": "der Blutdruck",
+    "en": "the blood pressure",
+    "phonetic": "BLOOT-drook",
+    "emoji": "🩺",
+    "sentence": {
+     "de": "Sein Blutdruck ist wieder normal.",
+     "en": "His blood pressure is normal again."
+    }
+   },
+   {
+    "de": "der Krapfen",
+    "en": "the doughnut",
+    "phonetic": "KRAHP-fen",
+    "emoji": "🍩",
+    "sentence": {
+     "de": "Ein Krapfen ist gut, vierzehn sind zu viel.",
+     "en": "One doughnut is good, fourteen are too many."
+    }
+   },
+   {
+    "de": "das Wartezimmer",
+    "en": "the waiting room",
+    "phonetic": "VAR-teh-tsim-er",
+    "emoji": "🪑",
+    "sentence": {
+     "de": "Das Wartezimmer ist nachts sehr hell.",
+     "en": "The waiting room is very bright at night."
+    }
+   },
+   {
+    "de": "die Allergie",
+    "en": "the allergy",
+    "phonetic": "ah-ler-GEE",
+    "emoji": "🥜",
+    "sentence": {
+     "de": "Haben Sie eine Allergie?",
+     "en": "Do you have an allergy?"
+    }
+   },
+   {
+    "de": "das Medikament",
+    "en": "the medicine",
+    "phonetic": "meh-dee-kah-MENT",
+    "emoji": "💊",
+    "sentence": {
+     "de": "Welches Medikament nimmt er?",
+     "en": "Which medicine does he take?"
+    }
+   },
+   {
+    "de": "der Magen",
+    "en": "the stomach",
+    "phonetic": "MAH-gen",
+    "emoji": "🫃",
+    "sentence": {
+     "de": "Es war nur der Magen.",
+     "en": "It was only his stomach."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "ihm / ihn",
+     "en": "to him / him"
+    },
+    "snapped": {
+     "de": "Wie geht es ihm?",
+     "en": "How is he?"
+    },
+    "why_en": "\"It goes to him\": wellbeing always arrives at someone. That's why \"ihm\" and not \"er\".",
+    "good": {
+     "de": "Es geht ihr gut.",
+     "en": "She's well."
+    },
+    "bad": {
+     "de": "Sie geht gut.",
+     "en": "She's well. (this says she walks well)"
+    }
+   },
+   {
+    "rule_id": "PREP_DAT_FIXED",
+    "trigger": {
+     "de": "zu + er",
+     "en": "to + him"
+    },
+    "snapped": {
+     "de": "zu ihm",
+     "en": "to him"
+    },
+    "why_en": "Visiting a person is \"zu\", never \"nach\" or \"an\".",
+    "good": {
+     "de": "Darf ich zu ihr?",
+     "en": "May I see her?"
+    },
+    "bad": {
+     "de": "Darf ich nach ihr?",
+     "en": "May I see her? (wrong word)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Facts are a form of love",
+    "text_en": "In an emergency, \"um zwei Uhr, die Brust, vierzehn Krapfen\" helps more than \"Er ist so ein guter Mensch\". Give the facts, and leave the feelings for the biscuit afterwards."
+   },
+   {
+    "title": "Loud jokes, quiet fear",
+    "text_en": "Many people of Jupp's age would rather joke than say \"Ich habe Angst\". Hear the joke, and hold the hand."
+   }
+  ],
+  "culture": [
+   {
+    "title": "112 or 116117",
+    "text_en": "For danger to life call 112, it works free of charge all over Europe. For problems that can't wait until the morning but aren't life-threatening, call 116117, the medical on-call service."
+   },
+   {
+    "title": "Fourteen names for one doughnut",
+    "text_en": "The jam doughnut is called \"Berliner\" in much of Germany, \"Krapfen\" in the south, and \"Pfannkuchen\" in Berlin itself."
+   }
+  ],
+  "npc": {
+   "name": "Pfleger Okafor",
+   "gender": "m",
+   "persona_en": "Night nurse with calm hands, checks facts before feelings, hides biscuits for relatives.",
+   "tone": "strict_sie"
+  },
+  "story_en": "Jupp called at two in the morning: \"My chest. It's burning.\" Aylin shouted instructions down the phone and the ambulance was there in six minutes. Now Jupp is behind a swing door, joking so loudly that everyone knows how scared he is. Nurse Okafor needs information, and you're the only person here who knows Jupp.",
+  "opener": {
+   "de": "Sind Sie mit Herrn Schmitz gekommen? Ich brauche ein paar Angaben. Setzen Sie sich, bitte.",
+   "en": "Did you come with Mr Schmitz? I need some information. Please sit down."
+  },
+  "picture_prompt_en": "A bright emergency waiting room at night: a calm male nurse with a clipboard offering a biscuit, a worried friend twisting a scarf, a clock at 2:47, through a round window an old man in a red carnival wig on a bed with a blood pressure cuff on his arm and a hand on his chest, singing, a box of doughnuts with one single doughnut left, a medicine tray, an allergy form, and a poster of a stomach.",
+  "voicemail": {
+   "de": "Kurze Sätze. Uhrzeit, Symptom, Essen. Du kannst das. Ich bleibe am Handy.",
+   "en": "Short sentences. Time, symptom, food. You can do this. I'll stay on the phone."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Warum macht denn hier keiner was?!",
+    "en": "Why is nobody doing anything here?!"
+   },
+   "right": {
+    "de": "Können Sie mir sagen, was jetzt passiert?",
+    "en": "Can you tell me what happens now?"
+   },
+   "reaction": {
+    "de": "Drei Leute machen gerade etwas. Bei Ihrem Freund.",
+    "en": "Three people are doing something right now. For your friend."
+   },
+   "why_en": "Fear often sounds like an accusation. Turn it into a question, and you'll get an answer and a biscuit."
+  },
+  "interruption": {
+   "de": "Pfleger! Ist noch ein Krapfen da?",
+   "en": "Nurse! Is there another doughnut?"
+  },
+  "listening": {
+   "de": "Hier ist Jupp. Ja, ich lebe! Die Ärztin sagt: kein Krapfen mehr bis Ostern. Hör zu: Als ich da lag, habe ich gedacht, ich muss dir noch alles über Renate erzählen. Komm morgen, und bring Zwieback.",
+   "en": "Jupp here. Yes, I'm alive! The doctor says: no more doughnuts until Easter. Listen: when I was lying there, I thought I still have to tell you everything about Renate. Come tomorrow, and bring rusks.",
+   "question_en": "Why does Jupp want you to visit?",
+   "options": [
+    "To tell you about Renate",
+    "To bring doughnuts",
+    "To carry his bag home"
+   ],
+   "correct_index": 0
+  },
+  "reading": {
+   "title": {
+    "de": "Fragen in der Notaufnahme",
+    "en": "Questions in A&E"
+   },
+   "clauses": [
+    {
+     "de": "Seit wann haben Sie Schmerzen?",
+     "en": "Since when have you had pain?"
+    },
+    {
+     "de": "Welche Farbe hat Ihr Lieblingskrapfen?",
+     "en": "What colour is your favourite doughnut?"
+    },
+    {
+     "de": "Nehmen Sie Medikamente?",
+     "en": "Do you take any medicine?"
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Write to Erna at four in the morning: what happened to Jupp, how he is now, and how you feel.",
+   "required_words": [
+    "Herz",
+    "besser"
+   ],
+   "reference": {
+    "de": "Liebe Erna, Jupp war heute Nacht im Krankenhaus. Wir hatten alle Angst um sein Herz. Aber es war nur der Magen, und jetzt geht es ihm schon viel besser. Ich bin müde und sehr froh.",
+    "en": "Dear Erna, Jupp was in hospital last night. We were all afraid for his heart. But it was only his stomach, and now he is much better. I'm tired and very happy."
+   }
+  },
+  "pattern": {
+   "label_en": "Ask how somebody is",
+   "template": {
+    "de": "Wie geht es ___?",
+    "en": "How is/are ___?"
+   },
+   "options": [
+    {
+     "de": "ihm",
+     "en": "he"
+    },
+    {
+     "de": "Ihrer Mutter",
+     "en": "your mother"
+    },
+    {
+     "de": "den Kindern",
+     "en": "the children"
+    }
+   ]
+  },
+  "lego": {
+   "en": "May I see him briefly?",
+   "chunks": [
+    {
+     "de": "Darf",
+     "en": "May"
+    },
+    {
+     "de": "ich",
+     "en": "I"
+    },
+    {
+     "de": "kurz",
+     "en": "briefly"
+    },
+    {
+     "de": "zu ihm?",
+     "en": "to him?"
+    }
+   ],
+   "target": {
+    "de": "Darf ich kurz zu ihm?",
+    "en": "May I see him briefly?"
+   }
+  },
+  "viewers": [
+   {
+    "de": "VIERZEHN KRAPFEN. Jupp! Mensch!",
+    "en": "FOURTEEN DOUGHNUTS. Jupp! Man!"
+   },
+   {
+    "de": "Ich habe kurz nicht geatmet.",
+    "en": "I stopped breathing for a moment."
+   },
+   {
+    "de": "Pfleger Okafor und sein Keks. Engel gibt es.",
+    "en": "Nurse Okafor and his biscuit. Angels exist."
+   },
+   {
+    "de": "Er singt schon wieder. ALAAF, Jupp!",
+    "en": "He's singing again. ALAAF, Jupp!"
+   }
+  ]
+ },
+ {
+  "mission_id": "A2-030",
+  "cefr": "A2",
+  "chapter": "Taking care",
+  "chapter_index": 6,
+  "title_en": "The Insurance Call",
+  "title_de": "Der Anruf bei der Versicherung",
+  "city": "Köln",
+  "place_en": "Kitchen table, a letter with a big number",
+  "scene": "office",
+  "goals": [
+   {
+    "goal_en": "Say who you are, for whom you are calling and that you're allowed to",
+    "pass_if_en": "Polite, with Jupp's name and the permission. Without it, data protection hangs up on you.",
+    "example": {
+     "de": "Guten Tag, ich rufe für Herrn Schmitz an. Ich habe eine Vollmacht von ihm.",
+     "en": "Hello, I'm calling on behalf of Mr Schmitz. I have a power of attorney from him."
+    },
+    "npc_ask": {
+     "de": "Über Patienten darf ich nur mit Patienten sprechen.",
+     "en": "I may only speak about patients with patients."
+    },
+    "npc_yes": {
+     "de": "Mit Vollmacht. Gut vorbereitet. Dann öffne ich jetzt die Akte.",
+     "en": "With a power of attorney. Well prepared. Then I'll open the file now."
+    },
+    "npc_push": {
+     "de": "Ich höre einen Namen, aber keine Erlaubnis.",
+     "en": "I hear a name but no permission."
+    },
+    "must_include": [
+     [
+      "für",
+      "schmitz",
+      "jupp",
+      "freund",
+      "im namen",
+      "herrn"
+     ],
+     [
+      "vollmacht",
+      "erlaubnis",
+      "darf",
+      "unterschrift",
+      "unterschrieben",
+      "erlaubt"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Argue why that night was an emergency",
+    "pass_if_en": "Facts of the night: symptom, age, what nobody could know. \"Das ist unfair\" is a feeling, not a reason.",
+    "example": {
+     "de": "Er ist siebzig und hatte starke Schmerzen in der Brust. Niemand konnte wissen, dass es der Magen war.",
+     "en": "He is seventy and had severe chest pain. Nobody could know that it was his stomach."
+    },
+    "npc_ask": {
+     "de": "In der Akte steht „Magen“. Ein Magen fährt mit dem Taxi.",
+     "en": "The file says \"stomach\". A stomach takes a taxi."
+    },
+    "npc_yes": {
+     "de": "Schmerzen in der Brust, mit siebzig ... Ja. Da hätte ich auch 112 gerufen. Das steht hier nirgends!",
+     "en": "Chest pain, at seventy ... Yes. I'd have called 112 too. That isn't written anywhere here!"
+    },
+    "npc_push": {
+     "de": "Das verstehe ich. Aber ich brauche einen Grund für mein Formular.",
+     "en": "I understand that. But I need a reason for my form."
+    },
+    "must_include": [
+     [
+      "brust",
+      "herz",
+      "schmerz",
+      "luft",
+      "brannte",
+      "angst"
+     ],
+     [
+      "siebzig",
+      "70",
+      "alt",
+      "nacht",
+      "niemand",
+      "wusste",
+      "konnte",
+      "wissen",
+      "gefährlich",
+      "112",
+      "notfall",
+      "sofort"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Lodge an objection before the deadline and get it confirmed",
+    "pass_if_en": "Says \"Widerspruch\" or \"nicht einverstanden\", plus how and when you'll send it. After four o'clock the letter wins.",
+    "example": {
+     "de": "Ich möchte Widerspruch einlegen. Kann ich ihn sofort per E-Mail schicken?",
+     "en": "I'd like to lodge an objection. Can I send it by email right away?"
+    },
+    "npc_ask": {
+     "de": "Die Frist endet heute um sechzehn Uhr. In elf Minuten.",
+     "en": "The deadline ends today at four. In eleven minutes."
+    },
+    "npc_yes": {
+     "de": "Per E-Mail, ja. Ich bleibe am Telefon ... Da ist er. 15:58 Uhr. Eingang bestätigt. Und ganz privat: Grüßen Sie Herrn Schmitz. Keine Krapfen mehr.",
+     "en": "By email, yes. I'll stay on the line ... There it is. 3:58 p.m. Receipt confirmed. And privately: give Mr Schmitz my regards. No more doughnuts."
+    },
+    "npc_push": {
+     "de": "Reden hilft hier nicht mehr. Es gibt ein Wort dafür. Kennen Sie es?",
+     "en": "Talking won't help any more. There is a word for it. Do you know it?"
+    },
+    "must_include": [
+     [
+      "widerspruch",
+      "widersprechen",
+      "nicht einverstanden",
+      "einspruch"
+     ],
+     [
+      "mail",
+      "schicken",
+      "sende",
+      "heute",
+      "sofort",
+      "schriftlich",
+      "frist",
+      "bestätig",
+      "brief",
+      "jetzt"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "die Versicherung",
+    "en": "the insurance",
+    "phonetic": "fehr-ZIKH-er-oong",
+    "emoji": "📑",
+    "sentence": {
+     "de": "Die Versicherung will nicht zahlen.",
+     "en": "The insurance doesn't want to pay."
+    }
+   },
+   {
+    "de": "der Krankenwagen",
+    "en": "the ambulance",
+    "phonetic": "KRAHN-ken-vah-gen",
+    "emoji": "🚑",
+    "sentence": {
+     "de": "Der Krankenwagen war in sechs Minuten da.",
+     "en": "The ambulance was there in six minutes."
+    }
+   },
+   {
+    "de": "die Kosten",
+    "en": "the costs",
+    "phonetic": "KOS-ten",
+    "emoji": "💸",
+    "sentence": {
+     "de": "Die Kosten sind sehr hoch.",
+     "en": "The costs are very high."
+    }
+   },
+   {
+    "de": "der Widerspruch",
+    "en": "the objection",
+    "phonetic": "VEE-der-shprookh",
+    "emoji": "✊",
+    "sentence": {
+     "de": "Ich schreibe heute einen Widerspruch.",
+     "en": "I'm writing an objection today."
+    }
+   },
+   {
+    "de": "die Frist",
+    "en": "the deadline",
+    "phonetic": "frist",
+    "emoji": "⏳",
+    "sentence": {
+     "de": "Die Frist endet um vier.",
+     "en": "The deadline ends at four."
+    }
+   },
+   {
+    "de": "ablehnen",
+    "en": "to reject",
+    "phonetic": "AHP-lay-nen",
+    "emoji": "🚫",
+    "sentence": {
+     "de": "Sie können das nicht einfach ablehnen.",
+     "en": "You can't simply reject that."
+    }
+   },
+   {
+    "de": "der Betrag",
+    "en": "the amount",
+    "phonetic": "beh-TRAHK",
+    "emoji": "🔢",
+    "sentence": {
+     "de": "Der Betrag steht unten rechts.",
+     "en": "The amount is at the bottom right."
+    }
+   },
+   {
+    "de": "der Notfall",
+    "en": "the emergency",
+    "phonetic": "NOHT-fahl",
+    "emoji": "🆘",
+    "sentence": {
+     "de": "Das war ein echter Notfall.",
+     "en": "That was a real emergency."
+    }
+   },
+   {
+    "de": "die Vollmacht",
+    "en": "the power of attorney",
+    "phonetic": "FOL-mahkht",
+    "emoji": "📝",
+    "sentence": {
+     "de": "Mit Vollmacht darf ich für ihn sprechen.",
+     "en": "With a power of attorney I may speak for him."
+    }
+   },
+   {
+    "de": "die Akte",
+    "en": "the file",
+    "phonetic": "AHK-teh",
+    "emoji": "📁",
+    "sentence": {
+     "de": "In der Akte fehlt etwas.",
+     "en": "Something is missing in the file."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "PREP_ACC_FIXED",
+    "trigger": {
+     "de": "für + er",
+     "en": "for + him"
+    },
+    "snapped": {
+     "de": "für ihn",
+     "en": "for him"
+    },
+    "why_en": "\"Für\" always chooses \"ihn, sie, mich\". Never \"ihm\".",
+    "good": {
+     "de": "Ich rufe für ihn an.",
+     "en": "I'm calling on his behalf."
+    },
+    "bad": {
+     "de": "Ich rufe für ihm an.",
+     "en": "I'm calling on his behalf. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "konnte",
+     "en": "could (was able to)"
+    },
+    "snapped": {
+     "de": "Niemand konnte das wissen.",
+     "en": "Nobody could know that."
+    },
+    "why_en": "\"Konnte\" is \"kann\" in yesterday's clothes: no dots, no -t for ich and er.",
+    "good": {
+     "de": "Ich konnte nicht schlafen.",
+     "en": "I couldn't sleep."
+    },
+    "bad": {
+     "de": "Ich könnte nicht schlafen.",
+     "en": "I couldn't sleep. (this means: I wouldn't be able to)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "The magic word",
+    "text_en": "German offices run on words that switch something on. \"Ich bin unzufrieden\" is heard and forgotten. \"Ich lege Widerspruch ein\" starts a process that someone must answer. Learn the switch, stay polite, and press it in time."
+   },
+   {
+    "title": "She isn't the rule",
+    "text_en": "The clerk didn't write the rule. Give her the fact that's missing in her file, and she can finally say yes."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Objection",
+    "text_en": "Against many official decisions in Germany you can lodge a \"Widerspruch\", usually within one month. A short signed letter is enough to begin with. You can send the reasons later."
+   },
+   {
+    "title": "Everyone is insured",
+    "text_en": "Health insurance is compulsory in Germany. The first public one was introduced in 1883 under Chancellor Otto von Bismarck."
+   }
+  ],
+  "npc": {
+   "name": "Frau Stein",
+   "gender": "f",
+   "persona_en": "Case handler at Rheinland-Direkt insurance. Knows every paragraph, and is bound by them like everyone else.",
+   "tone": "strict_sie"
+  },
+  "story_en": "BOSS MISSION. The insurance refuses to pay for Jupp's ambulance: 847 euros, because \"a stomach is not an emergency\". Jupp wants to sell his tools to pay for it. You have his signed permission, a letter with a deadline that ends today, and one phone call before the office closes at four. It's 3:41.",
+  "opener": {
+   "de": "Rheinland-Direkt, Stein. Sie rufen wegen des Falls Schmitz an? Der ist abgelehnt.",
+   "en": "Rheinland-Direkt, Stein. You're calling about the Schmitz case? That has been rejected."
+  },
+  "picture_prompt_en": "A tense kitchen at 3:41 p.m.: a person on the phone with a letter showing the amount 847 euros and the red word REJECTED, a signed power of attorney, a laptop with an email called OBJECTION ready to send, an hourglass for the deadline, a photo of an ambulance in front of an old workshop, an old man in the doorway hugging his toolbox, and in a bubble an insurance clerk reading a thick file about costs and emergencies.",
+  "voicemail": {
+   "de": "Sag das Wort! W-I-D-E-R-S-P-R-U-C-H! Und schau auf die Uhr!",
+   "en": "Say the word! O-B-J-E-C-T-I-O-N! And look at the clock!"
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Sie wollen einen alten Mann ruinieren!",
+    "en": "You want to ruin an old man!"
+   },
+   "right": {
+    "de": "Ich glaube, in der Akte fehlt eine wichtige Information.",
+    "en": "I think an important piece of information is missing in the file."
+   },
+   "reaction": {
+    "de": "Ich möchte um vier nach Hause. Mehr will ich nicht.",
+    "en": "I want to go home at four. That's all I want."
+   },
+   "why_en": "Accusing her closes the file. Adding a fact opens it again."
+  },
+  "interruption": {
+   "de": "Ich verkaufe die Bohrmaschine! Kein Wort mehr!",
+   "en": "I'm selling the drill! Not another word!"
+  },
+  "listening": {
+   "de": "Stein, Rheinland-Direkt. Ich habe eine gute Nachricht: Wir übernehmen den ganzen Betrag, 847 Euro. Meine Mutter ist auch siebzig. Alles Gute für Herrn Schmitz.",
+   "en": "Stein, Rheinland-Direkt. I have good news: we'll cover the whole amount, 847 euros. My mother is seventy too. All the best to Mr Schmitz.",
+   "question_en": "What does the insurance do now?",
+   "options": [
+    "It pays half",
+    "It asks for more papers",
+    "It pays everything"
+   ],
+   "correct_index": 2
+  },
+  "reading": {
+   "title": {
+    "de": "Brief der Versicherung",
+    "en": "Letter from the insurance"
+   },
+   "clauses": [
+    {
+     "de": "Ihr Antrag ist abgelehnt.",
+     "en": "Your request has been rejected."
+    },
+    {
+     "de": "Frist für den Widerspruch: heute, 16 Uhr",
+     "en": "Deadline for the objection: today, 4 p.m."
+    },
+    {
+     "de": "Bitte essen Sie diesen Brief.",
+     "en": "Please eat this letter."
+    }
+   ],
+   "trap_index": 2
+  },
+  "writing": {
+   "prompt_en": "Write the objection for Jupp: say that you disagree, give the reason and ask for a new decision.",
+   "required_words": [
+    "Widerspruch",
+    "Notfall"
+   ],
+   "reference": {
+    "de": "Sehr geehrte Damen und Herren, hiermit lege ich Widerspruch ein. Es war ein Notfall: Herr Schmitz ist siebzig und hatte starke Schmerzen in der Brust. Bitte prüfen Sie den Fall noch einmal. Mit freundlichen Grüßen",
+    "en": "Dear Sir or Madam, I hereby lodge an objection. It was an emergency: Mr Schmitz is seventy and had severe chest pain. Please check the case again. Kind regards"
+   }
+  },
+  "pattern": {
+   "label_en": "Speak for somebody",
+   "template": {
+    "de": "Ich rufe für ___ an.",
+    "en": "I'm calling for ___."
+   },
+   "options": [
+    {
+     "de": "ihn",
+     "en": "him"
+    },
+    {
+     "de": "Herrn Schmitz",
+     "en": "Mr Schmitz"
+    },
+    {
+     "de": "meine Mutter",
+     "en": "my mother"
+    }
+   ]
+  },
+  "lego": {
+   "en": "I'd like to lodge an objection.",
+   "chunks": [
+    {
+     "de": "Ich möchte",
+     "en": "I'd like"
+    },
+    {
+     "de": "Widerspruch",
+     "en": "an objection"
+    },
+    {
+     "de": "einlegen.",
+     "en": "to lodge."
+    }
+   ],
+   "target": {
+    "de": "Ich möchte Widerspruch einlegen.",
+    "en": "I'd like to lodge an objection."
+   }
+  },
+  "viewers": [
+   {
+    "de": "15:58 UHR! ZWEI MINUTEN! MEIN PULS!",
+    "en": "3:58! TWO MINUTES! MY PULSE!"
+   },
+   {
+    "de": "„Ein Magen fährt mit dem Taxi.“ Bitte was?!",
+    "en": "\"A stomach takes a taxi.\" Excuse me?!"
+   },
+   {
+    "de": "Jupp, stell die Bohrmaschine wieder hin!",
+    "en": "Jupp, put the drill back down!"
+   },
+   {
+    "de": "Widerspruch. Das stärkste Wort Deutschlands.",
+    "en": "Widerspruch. The strongest word in Germany."
+   }
+  ]
  }
 ]
