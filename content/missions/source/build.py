@@ -135,7 +135,10 @@ for b in('A1','A2','B1','B2','C1','C2'):
 open('heads.txt','w').write('\n'.join(f'{v}\t{k}' for k,v in heads.items()))
 done=set(open('lt_done.txt',encoding='utf-8').read().split('\n')) if os.path.exists('lt_done.txt') else set()
 open('lt.tsv','w',encoding='utf-8').write('\n'.join(f'{a}\t{b}' for a,b in lt if b not in done))
-print(len(ms),'missions',len(heads),'words;',len(errs),'errors',len(warn),'warnings')
+print(len(ms),'missions',len(heads),'words;',len(errs),'errors',len(warn),'warnings (new ones shown once)')
 print('correct',collections.Counter(m['listening']['correct_index'] for m in ms if 'listening' in m),'trap',collections.Counter(m['reading']['trap_index'] for m in ms if 'reading' in m))
 for e in errs: print('E',e)
-for e in warn: print('W',e)
+ack=set(open('ack.txt',encoding='utf-8').read().split('\n')) if os.path.exists('ack.txt') else set()
+for e in warn:
+    if e not in ack: print('W',e)
+open('ack.txt','a',encoding='utf-8').write('\n'.join(e for e in warn if e not in ack)+'\n')
