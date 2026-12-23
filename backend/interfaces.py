@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, Protocol
 
+RevisionCategory = Literal["word", "trick", "listening", "reading", "writing", "paragraph"]
 VoiceProfile = Literal["npc_female_eva", "npc_male_thorsten", "learner_de"]
 
 
@@ -53,6 +54,11 @@ class TurnResponse:
     correction_de: str | None = None
     explanation_en: str | None = None
     rule_id: str = "NONE"
+    goals_met: tuple[bool, ...] = ()
+    new_goals: tuple[int, ...] = ()
+    tone_ok: bool = True
+    learner_en: str = ""
+    still_missing_en: str = ""
 
 
 @dataclass(frozen=True)
@@ -75,6 +81,9 @@ class SealVerdict:
     mission_passed: bool
     unlocked_next_missions: tuple[str, ...]
     feedback_en: str
+    paragraph_en: str = ""
+    corrected_de: str = ""
+    corrected_en: str = ""
 
 
 class SpeechSynthesizerProtocol(Protocol):
@@ -101,6 +110,11 @@ class LedgerRevisionItem:
     fsrs_recall_prob: float
     due_iso: str | None
     audio_clip_id: str | None = None
+    note_en: str = ""
+    lines: tuple[tuple[str, str], ...] = ()
+    emoji: str = ""
+    mission_id: str = ""
+    mission_title: str = ""
 
 
 @dataclass(frozen=True)

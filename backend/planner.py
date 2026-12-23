@@ -29,7 +29,7 @@ from backend.seed_campaign import (
     MISSIONS_PER_BAND,
     mission_from_record,
 )
-from backend.store import Store
+from backend.store import Record, Store
 
 
 def _boss_id(band: CefrBand, idx: int) -> str:
@@ -158,6 +158,20 @@ class MissionPlanner:
         return replace(mission.playground, word_cards=ordered_cards)
 
 
+def card_details(rec: Record | None) -> dict[str, str]:
+    """The story details a mission card on the map shows, read from the stored mission."""
+    if rec is None:
+        return {}
+    raw = json.loads(str(rec.metadata["payload"]))
+    words = raw["playground"]["word_cards"]
+    keys = ("title_de", "city", "scene_key", "npc_name", "npc_gender", "story_en")
+    return {
+        **{key: str(raw.get(key, "")) for key in keys},
+        "chapter": str(raw.get("arc_name", "")),
+        "emoji": str(words[0].get("emoji", "")) if words else "",
+    }
+
+
 class MissionNavigator:
     """Top-bar mission switcher allowing forward play & revisiting completed missions."""
 
@@ -223,6 +237,7 @@ class MissionNavigator:
                     status=status,
                     fsrs_recall_pct=recall_pct if status == "completed" else None,
                     completed_runs=runs,
+                    **card_details(rec),  # pyright: ignore[reportArgumentType]
                 )
             )
         return rows

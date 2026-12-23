@@ -41,6 +41,9 @@ PUBLIC_EXAM_KEYS: frozenset[str] = frozenset(
         "listening_options",
         "reading_doc_title",
         "reading_clauses_de",
+        "listening_voice_note_en",
+        "reading_doc_title_en",
+        "reading_clauses_en",
         "writing_prompt_en",
         "required_target_words",
     }

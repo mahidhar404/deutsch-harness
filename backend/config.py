@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434"
 DEFAULT_GEMMA_URL = "http://127.0.0.1:8081/v1"
 ENV_CHROMA_DIR = "DEUTSCH_HARNESS_CHROMA_DIR"
+ENV_NO_LOCAL_AI = "DEUTSCH_HARNESS_NO_LOCAL_AI"
 
 
 @dataclass(frozen=True)

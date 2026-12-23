@@ -1,0 +1,4221 @@
+[
+ {
+  "mission_id": "A1-001",
+  "cefr": "A1",
+  "chapter": "Landing day",
+  "chapter_index": 1,
+  "title_en": "The Swapped Suitcase",
+  "title_de": "Der vertauschte Koffer",
+  "city": "Hamburg",
+  "place_en": "Hamburg Airport, lost luggage desk",
+  "scene": "street",
+  "goals": [
+   {
+    "goal_en": "Greet Frau Lindner and stay formal with her",
+    "pass_if_en": "Uses a greeting and the polite Sie or Ihnen, never du. Only \"Hallo\" plus a list of words is not enough.",
+    "example": {
+     "de": "Guten Abend, können Sie mir bitte helfen?",
+     "en": "Good evening, can you please help me?"
+    },
+    "npc_ask": {
+     "de": "Entschuldigung, die Kasse ist schon zu. Was möchten Sie?",
+     "en": "Sorry, the till is already closed. What would you like?"
+    },
+    "npc_yes": {
+     "de": "Na gut. Sie sind höflich, das ist heute selten.",
+     "en": "All right. You are polite, that is rare today."
+    },
+    "npc_push": {
+     "de": "Einen Moment. Sprechen Sie so mit allen Leuten?",
+     "en": "One moment. Do you talk to everyone like that?"
+    },
+    "must_include": [
+     [
+      "helf",
+      "hilf",
+      "bitte",
+      "entschuldig",
+      "guten"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Say that this suitcase is not yours, and describe your own",
+    "pass_if_en": "A full sentence says the bag is not theirs, and another gives a colour, size or feature of their own bag. \"Koffer weg\" alone fails.",
+    "example": {
+     "de": "Das ist nicht mein Koffer. Mein Koffer ist blau und sehr alt.",
+     "en": "That is not my suitcase. My suitcase is blue and very old."
+    },
+    "npc_ask": {
+     "de": "Hier steht ein Koffer. Ist das nicht Ihr Koffer?",
+     "en": "There is a suitcase here. Isn't that your suitcase?"
+    },
+    "npc_yes": {
+     "de": "Ach! Dann haben wir zwei blaue Koffer in Hamburg.",
+     "en": "Oh! Then we have two blue suitcases in Hamburg."
+    },
+    "npc_push": {
+     "de": "Ich verstehe nicht. Ist das Ihr Koffer oder nicht? Und wie sieht Ihr Koffer aus?",
+     "en": "I don't understand. Is this your suitcase or not? And what does your suitcase look like?"
+    },
+    "must_include": [
+     [
+      "nicht",
+      "falsch",
+      "kein"
+     ],
+     [
+      "blau",
+      "rot",
+      "grün",
+      "schwarz",
+      "grau",
+      "braun",
+      "gelb",
+      "weiß",
+      "groß",
+      "klein",
+      "alt",
+      "neu",
+      "schwer"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Name one strange thing you found inside",
+    "pass_if_en": "Mentions the key, the beer mat or the photo in a German sentence. Talking only about being tired or upset does not count.",
+    "example": {
+     "de": "In der Tasche sind ein Foto und ein Schlüssel.",
+     "en": "In the bag there are a photo and a key."
+    },
+    "npc_ask": {
+     "de": "Und was ist in diesem Koffer?",
+     "en": "And what is in this suitcase?"
+    },
+    "npc_yes": {
+     "de": "Ein Foto von 1989? Merkwürdig. Das melde ich sofort.",
+     "en": "A photo from 1989? Strange. I will report that right away."
+    },
+    "npc_push": {
+     "de": "Das hilft mir nicht. Was genau liegt im Koffer?",
+     "en": "That does not help me. What exactly is in the suitcase?"
+    },
+    "must_include": [
+     [
+      "schlüssel",
+      "foto",
+      "bild",
+      "bierdeckel",
+      "telefonnummer",
+      "nummer"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "der Koffer",
+    "en": "the suitcase",
+    "phonetic": "KOFF-er",
+    "emoji": "🧳",
+    "sentence": {
+     "de": "Mein Koffer ist blau.",
+     "en": "My suitcase is blue."
+    }
+   },
+   {
+    "de": "der Flughafen",
+    "en": "the airport",
+    "phonetic": "FLOOK-hah-fen",
+    "emoji": "🛬",
+    "sentence": {
+     "de": "Der Flughafen ist heute sehr voll.",
+     "en": "The airport is very busy today."
+    }
+   },
+   {
+    "de": "der Schlüssel",
+    "en": "the key",
+    "phonetic": "SHLUES-el",
+    "emoji": "🔑",
+    "sentence": {
+     "de": "Der Schlüssel ist alt und schwer.",
+     "en": "The key is old and heavy."
+    }
+   },
+   {
+    "de": "das Foto",
+    "en": "the photo",
+    "phonetic": "FOH-toh",
+    "emoji": "📷",
+    "sentence": {
+     "de": "Auf dem Foto sind fünf Freunde.",
+     "en": "There are five friends in the photo."
+    }
+   },
+   {
+    "de": "die Tasche",
+    "en": "the bag",
+    "phonetic": "TAH-sheh",
+    "emoji": "👜",
+    "sentence": {
+     "de": "Die Tasche gehört mir.",
+     "en": "The bag belongs to me."
+    }
+   },
+   {
+    "de": "der Pass",
+    "en": "the passport",
+    "phonetic": "pahss",
+    "emoji": "🛂",
+    "sentence": {
+     "de": "Hier ist mein Pass.",
+     "en": "Here is my passport."
+    }
+   },
+   {
+    "de": "der Name",
+    "en": "the name",
+    "phonetic": "NAH-meh",
+    "emoji": "🏷️",
+    "sentence": {
+     "de": "Mein Name steht auf dem Zettel.",
+     "en": "My name is on the slip."
+    }
+   },
+   {
+    "de": "blau",
+    "en": "blue",
+    "phonetic": "blow (like \"now\")",
+    "emoji": "🔵",
+    "sentence": {
+     "de": "Der Koffer hier ist auch blau.",
+     "en": "The suitcase here is blue too."
+    }
+   },
+   {
+    "de": "suchen",
+    "en": "to look for",
+    "phonetic": "ZOO-khen",
+    "emoji": "🔍",
+    "sentence": {
+     "de": "Ich suche meinen Koffer.",
+     "en": "I am looking for my suitcase."
+    }
+   },
+   {
+    "de": "helfen",
+    "en": "to help",
+    "phonetic": "HEL-fen",
+    "emoji": "🆘",
+    "sentence": {
+     "de": "Können Sie mir helfen?",
+     "en": "Can you help me?"
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "ART_ACC_MASC",
+    "trigger": {
+     "de": "ich suche + der Koffer",
+     "en": "I look for + the suitcase"
+    },
+    "snapped": {
+     "de": "ich suche den Koffer",
+     "en": "I am looking for the suitcase"
+    },
+    "why_en": "When you look for, need or have a \"der\" thing, \"der\" turns into \"den\". The word \"die\" and the word \"das\" stay as they are.",
+    "good": {
+     "de": "Ich suche den Schlüssel.",
+     "en": "I am looking for the key."
+    },
+    "bad": {
+     "de": "Ich suche der Schlüssel.",
+     "en": "I am looking for the key. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "PREP_TWOWAY_LOC",
+    "trigger": {
+     "de": "in + der Koffer",
+     "en": "in + the suitcase"
+    },
+    "snapped": {
+     "de": "im Koffer",
+     "en": "in the suitcase"
+    },
+    "why_en": "When something is lying still inside a \"der\" or \"das\" thing, \"in dem\" melts into \"im\".",
+    "good": {
+     "de": "Das Foto ist im Koffer.",
+     "en": "The photo is in the suitcase."
+    },
+    "bad": {
+     "de": "Das Foto ist in der Koffer.",
+     "en": "The photo is in the suitcase. (wrong form)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Direct is a form of respect",
+    "text_en": "\"Was ist passiert?\" can sound cold, but it is not an attack. Many people in Germany get to the point first and show warmth by solving your problem. Answer the question directly and the mood softens fast."
+   },
+   {
+    "title": "Facts calm people",
+    "text_en": "A colour, a size and a number help a tired clerk more than ten apologies."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Your first word in the north",
+    "text_en": "In Hamburg people say \"Moin\" at any hour, even at midnight. One \"Moin\" is enough. Locals like to joke that \"Moin Moin\" is already chatting."
+   },
+   {
+    "title": "A harbour with a city around it",
+    "text_en": "Hamburg has one of the largest ports in Europe, although the open sea is about 100 kilometres away."
+   }
+  ],
+  "npc": {
+   "name": "Frau Lindner",
+   "gender": "f",
+   "persona_en": "Luggage clerk on hour nine of her shift. Correct, tired, and fair to anyone who stays polite.",
+   "tone": "strict_sie"
+  },
+  "story_en": "You land in Hamburg, open your blue suitcase, and nothing inside is yours. There is a brass key, a beer mat with a phone number, and an old photo of five friends. You have ten minutes before Frau Lindner closes the desk. Convince her that the bag was swapped.",
+  "opener": {
+   "de": "Guten Abend. Ich schließe in zehn Minuten. Was ist passiert?",
+   "en": "Good evening. I am closing in ten minutes. What happened?"
+  },
+  "picture_prompt_en": "An airport luggage desk at night: a clerk ready to help, a blue suitcase lying open, a brass key and an old photo inside it, a traveller looking for a name tag, a passport and a shoulder bag on the counter, planes behind the glass.",
+  "voicemail": {
+   "de": "Bleib ruhig und sag „Sie“. Dann sucht sie wirklich.",
+   "en": "Stay calm and say \"Sie\". Then she really searches."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Hey du, wo ist mein Koffer?",
+    "en": "Hey you, where is my suitcase?"
+   },
+   "right": {
+    "de": "Entschuldigung, ich suche meinen Koffer.",
+    "en": "Excuse me, I am looking for my suitcase."
+   },
+   "reaction": {
+    "de": "Wie bitte? Kennen wir uns?",
+    "en": "Excuse me? Do we know each other?"
+   },
+   "why_en": "\"Hey du\" to someone at work sounds rude. \"Entschuldigung\" opens the same door politely."
+  },
+  "interruption": {
+   "de": "Entschuldigung, ist das hier der Ausgang?",
+   "en": "Excuse me, is this the exit?"
+  },
+  "listening": {
+   "de": "Guten Tag, hier ist der Flughafen Hamburg. Ihr Koffer ist da. Bitte kommen Sie morgen um neun Uhr zu Schalter drei.",
+   "en": "Hello, this is Hamburg Airport. Your suitcase is here. Please come to counter three tomorrow at nine.",
+   "question_en": "Where do you have to go tomorrow?",
+   "options": [
+    "Counter nine at three",
+    "Counter three at nine",
+    "The police at nine"
+   ],
+   "correct_index": 1
+  },
+  "reading": {
+   "title": {
+    "de": "Formular: Gepäck verloren",
+    "en": "Form: lost luggage"
+   },
+   "clauses": [
+    {
+     "de": "Farbe: blau",
+     "en": "Colour: blue"
+    },
+    {
+     "de": "Inhalt: 40 Paar Schuhe",
+     "en": "Contents: 40 pairs of shoes"
+    },
+    {
+     "de": "Flughafen: Hamburg",
+     "en": "Airport: Hamburg"
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Write to the airport: this is not your suitcase, describe yours, and ask for help.",
+   "required_words": [
+    "Koffer",
+    "helfen"
+   ],
+   "reference": {
+    "de": "Guten Tag, ich habe den falschen Koffer. Mein Koffer ist blau und klein. Können Sie mir bitte helfen?",
+    "en": "Hello, I have the wrong suitcase. My suitcase is blue and small. Can you please help me?"
+   }
+  },
+  "pattern": {
+   "label_en": "Say what you are looking for",
+   "template": {
+    "de": "Ich suche ___.",
+    "en": "I am looking for ___."
+   },
+   "options": [
+    {
+     "de": "meinen Koffer",
+     "en": "my suitcase"
+    },
+    {
+     "de": "meinen Pass",
+     "en": "my passport"
+    },
+    {
+     "de": "meine Tasche",
+     "en": "my bag"
+    }
+   ]
+  },
+  "lego": {
+   "en": "My suitcase is blue and very old.",
+   "chunks": [
+    {
+     "de": "Mein Koffer",
+     "en": "My suitcase"
+    },
+    {
+     "de": "ist",
+     "en": "is"
+    },
+    {
+     "de": "blau",
+     "en": "blue"
+    },
+    {
+     "de": "und sehr alt.",
+     "en": "and very old."
+    }
+   ],
+   "target": {
+    "de": "Mein Koffer ist blau und sehr alt.",
+    "en": "My suitcase is blue and very old."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Zehn Minuten! Der Koffer tickt!",
+    "en": "Ten minutes! The suitcase is ticking!"
+   },
+   {
+    "de": "Wer hat 1989 noch ein Foto gedruckt? Alle!",
+    "en": "Who still printed photos in 1989? Everyone!"
+   },
+   {
+    "de": "Frau Lindner braucht Urlaub.",
+    "en": "Ms Lindner needs a holiday."
+   },
+   {
+    "de": "Der Schlüssel! Das wird groß.",
+    "en": "The key! This is going to be big."
+   }
+  ]
+ },
+ {
+  "mission_id": "A1-002",
+  "cefr": "A1",
+  "chapter": "Landing day",
+  "chapter_index": 1,
+  "title_en": "One Ticket, Three Zones",
+  "title_de": "Ein Ticket, drei Zonen",
+  "city": "Hamburg",
+  "place_en": "Ticket machine at the airport S-Bahn station",
+  "scene": "train",
+  "goals": [
+   {
+    "goal_en": "Answer Lukas in a friendly, informal way",
+    "pass_if_en": "Uses du, dir or dich or a relaxed greeting such as Hi or Moin. Formal Sie misses the tone he set.",
+    "example": {
+     "de": "Moin! Kannst du mir kurz helfen?",
+     "en": "Hi! Can you help me for a moment?"
+    },
+    "npc_ask": {
+     "de": "Moin, ich bin Lukas. Brauchst du Hilfe?",
+     "en": "Hi, I'm Lukas. Do you need help?"
+    },
+    "npc_yes": {
+     "de": "Klar! Ich helfe immer, auch wenn mich keiner fragt.",
+     "en": "Sure! I always help, even when nobody asks me."
+    },
+    "npc_push": {
+     "de": "Hm? Sag einfach, was du brauchst.",
+     "en": "Hm? Just say what you need."
+    },
+    "must_include": [
+     [
+      "helf",
+      "hilf",
+      "bitte",
+      "moin",
+      "hallo",
+      "hi",
+      "hey"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Tell him where you want to go and that you need one ticket",
+    "pass_if_en": "Names a destination in Hamburg and says one ticket in a real sentence. A lone place name is not enough.",
+    "example": {
+     "de": "Ich möchte zum Hauptbahnhof. Ich brauche eine Fahrkarte.",
+     "en": "I want to go to the main station. I need one ticket."
+    },
+    "npc_ask": {
+     "de": "Okay, wohin fährst du?",
+     "en": "Okay, where are you going?"
+    },
+    "npc_yes": {
+     "de": "Super, da muss ich auch hin! Mein Fahrrad ist nämlich kaputt.",
+     "en": "Great, I have to go there too! You see, my bike is broken."
+    },
+    "npc_push": {
+     "de": "Hamburg ist groß. Wie heißt der Ort, und was kaufst du?",
+     "en": "Hamburg is big. What is the place called, and what are you buying?"
+    },
+    "must_include": [
+     [
+      "bahnhof",
+      "altona",
+      "pauli",
+      "zentrum",
+      "hafen",
+      "stadt",
+      "hotel",
+      "hostel"
+     ],
+     [
+      "karte",
+      "ticket"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Explain the problem: your card does not work",
+    "pass_if_en": "Says that the card fails or that they need another way to pay. Saying only \"Problem\" is too vague.",
+    "example": {
+     "de": "Meine Karte geht nicht. Kann ich bar bezahlen?",
+     "en": "My card doesn't work. Can I pay cash?"
+    },
+    "npc_ask": {
+     "de": "Und warum bezahlst du nicht?",
+     "en": "And why aren't you paying?"
+    },
+    "npc_yes": {
+     "de": "Oh nein. Hier, nimm fünf Euro. Du kaufst mir morgen ein Eis.",
+     "en": "Oh no. Here, take five euros. You buy me an ice cream tomorrow."
+    },
+    "npc_push": {
+     "de": "Der Zug kommt gleich! Was ist das Problem?",
+     "en": "The train is coming any second! What is the problem?"
+    },
+    "must_include": [
+     [
+      "karte",
+      "geld",
+      "bar",
+      "automat"
+     ],
+     [
+      "nicht",
+      "kein",
+      "kaputt",
+      "kann ich"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "die Fahrkarte",
+    "en": "the ticket",
+    "phonetic": "FAR-kar-teh",
+    "emoji": "🎫",
+    "sentence": {
+     "de": "Die Fahrkarte kostet nicht viel.",
+     "en": "The ticket does not cost much."
+    }
+   },
+   {
+    "de": "der Automat",
+    "en": "the machine",
+    "phonetic": "ow-toh-MAHT",
+    "emoji": "🏧",
+    "sentence": {
+     "de": "Der Automat ist kaputt.",
+     "en": "The machine is broken."
+    }
+   },
+   {
+    "de": "der Zug",
+    "en": "the train",
+    "phonetic": "tsook",
+    "emoji": "🚆",
+    "sentence": {
+     "de": "Der Zug kommt in sechs Minuten.",
+     "en": "The train comes in six minutes."
+    }
+   },
+   {
+    "de": "der Bahnhof",
+    "en": "the station",
+    "phonetic": "BAHN-hohf",
+    "emoji": "🚉",
+    "sentence": {
+     "de": "Der Bahnhof ist unten.",
+     "en": "The station is downstairs."
+    }
+   },
+   {
+    "de": "die Karte",
+    "en": "the card",
+    "phonetic": "KAR-teh",
+    "emoji": "💳",
+    "sentence": {
+     "de": "Meine Karte funktioniert nicht.",
+     "en": "My card does not work."
+    }
+   },
+   {
+    "de": "das Geld",
+    "en": "the money",
+    "phonetic": "gelt",
+    "emoji": "💶",
+    "sentence": {
+     "de": "Ich habe nur wenig Geld dabei.",
+     "en": "I only have a little money with me."
+    }
+   },
+   {
+    "de": "das Gleis",
+    "en": "the platform",
+    "phonetic": "glice",
+    "emoji": "🛤️",
+    "sentence": {
+     "de": "Der Zug fährt von Gleis zwei.",
+     "en": "The train leaves from platform two."
+    }
+   },
+   {
+    "de": "drücken",
+    "en": "to press",
+    "phonetic": "DRUEK-en",
+    "emoji": "👆",
+    "sentence": {
+     "de": "Du musst hier drücken.",
+     "en": "You have to press here."
+    }
+   },
+   {
+    "de": "kaufen",
+    "en": "to buy",
+    "phonetic": "KOW-fen",
+    "emoji": "🛒",
+    "sentence": {
+     "de": "Ich möchte eine Fahrkarte kaufen.",
+     "en": "I would like to buy a ticket."
+    }
+   },
+   {
+    "de": "schnell",
+    "en": "fast",
+    "phonetic": "shnell",
+    "emoji": "🐇",
+    "sentence": {
+     "de": "Komm, wir müssen schnell sein!",
+     "en": "Come on, we have to be fast!"
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "PREP_CONTRACTION",
+    "trigger": {
+     "de": "zu + dem Bahnhof",
+     "en": "to + the station"
+    },
+    "snapped": {
+     "de": "zum Bahnhof",
+     "en": "to the station"
+    },
+    "why_en": "\"Zu dem\" is almost always squeezed into one short beat: \"zum\". With a \"die\" place, \"zu der\" becomes \"zur\".",
+    "good": {
+     "de": "Ich muss zum Bahnhof.",
+     "en": "I have to go to the station."
+    },
+    "bad": {
+     "de": "Ich muss zu der Bahnhof.",
+     "en": "I have to go to the station. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "ich möchte + kaufen + Karte",
+     "en": "I would like + buy + ticket"
+    },
+    "snapped": {
+     "de": "Ich möchte eine Karte kaufen.",
+     "en": "I would like to buy a ticket."
+    },
+    "why_en": "\"Möchte\" takes the second seat. The action word waits politely at the very end.",
+    "good": {
+     "de": "Ich möchte zwei Karten kaufen.",
+     "en": "I would like to buy two tickets."
+    },
+    "bad": {
+     "de": "Ich möchte kaufen zwei Karten.",
+     "en": "I would like to buy two tickets. (wrong order)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "The favour that starts a friendship",
+    "text_en": "People tend to like someone more after they have helped that person. Asking Lukas for one small, clear thing is not a burden. It gives him a reason to be on your side."
+   },
+   {
+    "title": "Clear beats clever",
+    "text_en": "\"Kannst du mir helfen?\" gets a yes far more often than a long story."
+   }
+  ],
+  "culture": [
+   {
+    "title": "No barriers, real checks",
+    "text_en": "Most German stations have no gates, so you can walk straight onto the train. Inspectors in normal clothes check later, and a missing ticket usually costs 60 euros."
+   },
+   {
+    "title": "One ticket, many wheels",
+    "text_en": "A Hamburg HVV ticket works on trains, buses and even the harbour ferries."
+   }
+  ],
+  "npc": {
+   "name": "Lukas Meier",
+   "gender": "m",
+   "persona_en": "Bike courier with a huge backpack and a bigger mouth. Helps first and asks questions later.",
+   "tone": "sweet_du"
+  },
+  "story_en": "The ticket machine speaks only German, your card fails twice, and the next train leaves in six minutes. A courier in a yellow helmet is waiting behind you. This is Lukas, and today decides whether you two become friends.",
+  "opener": {
+   "de": "Na, die Maschine mag dich nicht, oder? Wohin musst du?",
+   "en": "Well, the machine doesn't like you, does it? Where do you need to go?"
+  },
+  "picture_prompt_en": "An underground station platform: a broken ticket machine with a paper ticket half out, a hand about to press a button, a bank card and some money to buy the ticket, a courier in a yellow helmet waving, and a fast red train arriving.",
+  "voicemail": {
+   "de": "Frag Lukas nach dem Weg, nicht nach seinem Helm. Der Helm dauert eine Stunde.",
+   "en": "Ask Lukas for the way, not about his helmet. The helmet takes an hour."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Geben Sie mir Ihr Geld!",
+    "en": "Give me your money!"
+   },
+   "right": {
+    "de": "Kannst du mir bitte helfen? Meine Karte geht nicht.",
+    "en": "Can you please help me? My card doesn't work."
+   },
+   "reaction": {
+    "de": "Äh, ist das ein Überfall?",
+    "en": "Uh, is this a robbery?"
+   },
+   "why_en": "A bare command sounds like a threat. \"Kannst du ... bitte?\" sounds like a person he wants to help."
+  },
+  "interruption": {
+   "de": "Vorsicht an Gleis zwei, der Zug fährt ein!",
+   "en": "Careful on platform two, the train is arriving!"
+  },
+  "listening": {
+   "de": "Hi, hier ist Lukas vom Bahnhof. Nimm die S1 bis zum Hauptbahnhof. Dann nimmst du die U3.",
+   "en": "Hi, this is Lukas from the station. Take the S1 to the main station. Then you take the U3.",
+   "question_en": "What do you take first?",
+   "options": [
+    "The S1",
+    "The U3",
+    "The bus"
+   ],
+   "correct_index": 0
+  },
+  "reading": {
+   "title": {
+    "de": "Fahrplan am Flughafen",
+    "en": "Timetable at the airport"
+   },
+   "clauses": [
+    {
+     "de": "Die S1 fährt heute nach Paris.",
+     "en": "The S1 goes to Paris today."
+    },
+    {
+     "de": "Die S1 fährt alle zehn Minuten.",
+     "en": "The S1 runs every ten minutes."
+    },
+    {
+     "de": "Fahrkarten gibt es am Automaten.",
+     "en": "Tickets are available at the machine."
+    }
+   ],
+   "trap_index": 0
+  },
+  "writing": {
+   "prompt_en": "Text Lukas: thank him, say where you are now and that you have your ticket.",
+   "required_words": [
+    "Fahrkarte",
+    "danke"
+   ],
+   "reference": {
+    "de": "Hi Lukas, danke für deine Hilfe! Ich habe die Fahrkarte und sitze jetzt im Zug.",
+    "en": "Hi Lukas, thanks for your help! I have the ticket and I am sitting on the train now."
+   }
+  },
+  "pattern": {
+   "label_en": "Say what you would like to buy",
+   "template": {
+    "de": "Ich möchte ___ kaufen.",
+    "en": "I would like to buy ___."
+   },
+   "options": [
+    {
+     "de": "eine Fahrkarte",
+     "en": "a ticket"
+    },
+    {
+     "de": "zwei Karten",
+     "en": "two tickets"
+    },
+    {
+     "de": "ein Wasser",
+     "en": "a water"
+    }
+   ]
+  },
+  "lego": {
+   "en": "The train leaves from platform two.",
+   "chunks": [
+    {
+     "de": "Der Zug",
+     "en": "The train"
+    },
+    {
+     "de": "fährt",
+     "en": "leaves"
+    },
+    {
+     "de": "von Gleis zwei.",
+     "en": "from platform two."
+    }
+   ],
+   "target": {
+    "de": "Der Zug fährt von Gleis zwei.",
+    "en": "The train leaves from platform two."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Noch sechs Minuten. Ich schwitze.",
+    "en": "Six more minutes. I'm sweating."
+   },
+   {
+    "de": "Der Helm bleibt im Bahnhof auf dem Kopf?",
+    "en": "The helmet stays on inside the station?"
+   },
+   {
+    "de": "Fünf Euro sind jetzt eine Freundschaft.",
+    "en": "Five euros are now a friendship."
+   },
+   {
+    "de": "Der Automat gewinnt 2 zu 0.",
+    "en": "The machine is winning 2 nil."
+   }
+  ]
+ },
+ {
+  "mission_id": "A1-003",
+  "cefr": "A1",
+  "chapter": "Landing day",
+  "chapter_index": 1,
+  "title_en": "The Hostel Key at Midnight",
+  "title_de": "Der Schlüssel um Mitternacht",
+  "city": "Hamburg",
+  "place_en": "Reception of a small hostel in St. Pauli",
+  "scene": "hallway",
+  "goals": [
+   {
+    "goal_en": "Introduce yourself politely with your name and where you come from",
+    "pass_if_en": "Gives a name and a country or city in full sentences and stays with Sie. One word such as \"India\" does not pass.",
+    "example": {
+     "de": "Guten Abend, ich heiße Sam und ich komme aus Indien.",
+     "en": "Good evening, my name is Sam and I come from India."
+    },
+    "npc_ask": {
+     "de": "Wer sind Sie, bitte?",
+     "en": "Who are you, please?"
+    },
+    "npc_yes": {
+     "de": "Freut mich. Ich bin Herr Yilmaz, und das ist mein Krimi.",
+     "en": "Pleased to meet you. I am Mr Yilmaz, and this is my crime novel."
+    },
+    "npc_push": {
+     "de": "Das ist kein Name. Wer sind Sie, und woher kommen Sie?",
+     "en": "That is not a name. Who are you, and where do you come from?"
+    },
+    "must_include": [
+     [
+      "heiße",
+      "name",
+      "ich bin"
+     ],
+     [
+      "komme",
+      "aus"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Ask for the last free bed for two nights",
+    "pass_if_en": "Asks for a bed or room and states the number of nights. Saying only \"schlafen\" lacks the request.",
+    "example": {
+     "de": "Haben Sie noch ein Bett frei? Ich bleibe zwei Nächte.",
+     "en": "Do you still have a bed free? I am staying two nights."
+    },
+    "npc_ask": {
+     "de": "Aha. Und was möchten Sie jetzt?",
+     "en": "I see. And what would you like now?"
+    },
+    "npc_yes": {
+     "de": "Sie haben Glück. Ein Bett ist noch frei, Nummer sieben.",
+     "en": "You are lucky. One bed is still free, number seven."
+    },
+    "npc_push": {
+     "de": "Möchten Sie einen Kaffee oder ein Bett? Und für wie lange?",
+     "en": "Would you like a coffee or a bed? And for how long?"
+    },
+    "must_include": [
+     [
+      "bett",
+      "zimmer",
+      "platz"
+     ],
+     [
+      "nacht",
+      "nächte",
+      "tag"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Tell him about the man in the grey coat outside",
+    "pass_if_en": "Mentions a man, the coat or the colour grey, and where he is. A general \"ich habe Angst\" without a detail is not enough.",
+    "example": {
+     "de": "Draußen steht ein Mann. Sein Mantel ist grau.",
+     "en": "There is a man standing outside. His coat is grey."
+    },
+    "npc_ask": {
+     "de": "Warum schauen Sie immer zur Tür?",
+     "en": "Why do you keep looking at the door?"
+    },
+    "npc_yes": {
+     "de": "Ein grauer Mantel? Wie in meinem Buch! Ich schließe sofort ab.",
+     "en": "A grey coat? Just like in my book! I am locking up right now."
+    },
+    "npc_push": {
+     "de": "Wer ist da draußen? Was sehen Sie genau?",
+     "en": "Who is out there? What exactly do you see?"
+    },
+    "must_include": [
+     [
+      "mann",
+      "mantel",
+      "person",
+      "jemand"
+     ],
+     [
+      "grau",
+      "draußen",
+      "tür",
+      "straße",
+      "wartet",
+      "steht"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "das Bett",
+    "en": "the bed",
+    "phonetic": "bet",
+    "emoji": "🛏️",
+    "sentence": {
+     "de": "Das Bett ist klein, aber sauber.",
+     "en": "The bed is small but clean."
+    }
+   },
+   {
+    "de": "die Nacht",
+    "en": "the night",
+    "phonetic": "nahkht",
+    "emoji": "🌙",
+    "sentence": {
+     "de": "Ich bleibe eine Nacht.",
+     "en": "I am staying one night."
+    }
+   },
+   {
+    "de": "die Tür",
+    "en": "the door",
+    "phonetic": "tuer",
+    "emoji": "🚪",
+    "sentence": {
+     "de": "Die Tür ist schon zu.",
+     "en": "The door is already closed."
+    }
+   },
+   {
+    "de": "der Computer",
+    "en": "the computer",
+    "phonetic": "kom-PYOO-ter",
+    "emoji": "💻",
+    "sentence": {
+     "de": "Der Computer findet meinen Namen nicht.",
+     "en": "The computer does not find my name."
+    }
+   },
+   {
+    "de": "der Mantel",
+    "en": "the coat",
+    "phonetic": "MAHN-tel",
+    "emoji": "🧥",
+    "sentence": {
+     "de": "Der Mantel ist lang und grau.",
+     "en": "The coat is long and grey."
+    }
+   },
+   {
+    "de": "der Mann",
+    "en": "the man",
+    "phonetic": "mahn",
+    "emoji": "🧍",
+    "sentence": {
+     "de": "Der Mann wartet draußen.",
+     "en": "The man is waiting outside."
+    }
+   },
+   {
+    "de": "die Dusche",
+    "en": "the shower",
+    "phonetic": "DOO-sheh",
+    "emoji": "🚿",
+    "sentence": {
+     "de": "Die Dusche ist im Flur links.",
+     "en": "The shower is in the corridor on the left."
+    }
+   },
+   {
+    "de": "das Buch",
+    "en": "the book",
+    "phonetic": "bookh",
+    "emoji": "📖",
+    "sentence": {
+     "de": "Er liest ein Buch.",
+     "en": "He is reading a book."
+    }
+   },
+   {
+    "de": "müde",
+    "en": "tired",
+    "phonetic": "MUE-deh",
+    "emoji": "😴",
+    "sentence": {
+     "de": "Ich bin sehr müde.",
+     "en": "I am very tired."
+    }
+   },
+   {
+    "de": "schlafen",
+    "en": "to sleep",
+    "phonetic": "SHLAH-fen",
+    "emoji": "🛌",
+    "sentence": {
+     "de": "Ich möchte jetzt schlafen.",
+     "en": "I would like to sleep now."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "ART_GENDER",
+    "trigger": {
+     "de": "-ung, -heit, -keit",
+     "en": "word endings"
+    },
+    "snapped": {
+     "de": "die Reservierung",
+     "en": "the reservation"
+    },
+    "why_en": "Words that end in \"-ung\" are always \"die\" words. One glance at the ending and you know.",
+    "good": {
+     "de": "Die Reservierung ist weg.",
+     "en": "The reservation is gone."
+    },
+    "bad": {
+     "de": "Der Reservierung ist weg.",
+     "en": "The reservation is gone. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "ich + bin or habe",
+     "en": "I + am or have"
+    },
+    "snapped": {
+     "de": "Ich bin müde. Ich habe Hunger.",
+     "en": "I am tired. I am hungry."
+    },
+    "why_en": "Tired is something you are. Hunger is something you have. German keeps the two apart.",
+    "good": {
+     "de": "Ich habe Hunger und Durst.",
+     "en": "I am hungry and thirsty."
+    },
+    "bad": {
+     "de": "Ich bin Hunger.",
+     "en": "I am hungry. (wrong word)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Rules feel like safety",
+    "text_en": "At midnight Herr Yilmaz does not distrust you, he protects his house. When you give your name and details before he asks twice, you show that you respect the rule, and he relaxes."
+   },
+   {
+    "title": "Honest beats perfect",
+    "text_en": "\"Mein Deutsch ist neu, aber ich lerne\" is a sentence almost nobody can be angry at."
+   }
+  ],
+  "culture": [
+   {
+    "title": "St. Pauli at night",
+    "text_en": "St. Pauli is Hamburg's old harbour district. Its famous street, the Reeperbahn, takes its name from the rope makers who once worked there for the ships."
+   },
+   {
+    "title": "The form at check-in",
+    "text_en": "Hotels in Germany often ask foreign guests to fill in a short registration form with name, address and passport number."
+   }
+  ],
+  "npc": {
+   "name": "Herr Yilmaz",
+   "gender": "m",
+   "persona_en": "Night porter who reads crime novels and trusts nobody after midnight. Melts when people are honest.",
+   "tone": "strict_sie"
+  },
+  "story_en": "It is 23:58 and your booking has vanished from the computer. Outside, a man in a grey coat is watching the door. Herr Yilmaz has one free bed left and wants to know exactly who you are before you get it.",
+  "opener": {
+   "de": "Guten Abend. Hier steht kein Name. Haben Sie eine Reservierung?",
+   "en": "Good evening. There is no name here. Do you have a reservation?"
+  },
+  "picture_prompt_en": "A small hostel reception at night: a porter with a crime book beside an old computer, a tired traveller who wants to sleep, one free bed visible through an open door, a sign for the shower, and a man in a long grey coat outside the window.",
+  "voicemail": {
+   "de": "Er fragt dreimal nach dem Namen. Sag ihn dreimal freundlich.",
+   "en": "He asks for your name three times. Say it kindly three times."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Gib mir ein Bett, ich bin müde!",
+    "en": "Give me a bed, I am tired!"
+   },
+   "right": {
+    "de": "Haben Sie bitte noch ein Bett frei?",
+    "en": "Do you still have a bed free, please?"
+   },
+   "reaction": {
+    "de": "Langsam, langsam. Wer sind Sie denn?",
+    "en": "Slowly, slowly. Who are you, then?"
+   },
+   "why_en": "Ask before you demand. \"Haben Sie bitte noch ...?\" gives him the power to say yes."
+  },
+  "interruption": {
+   "de": "Psst! Hier schlafen Leute!",
+   "en": "Shh! People are sleeping here!"
+  },
+  "listening": {
+   "de": "Hier ist die Rezeption. Das Frühstück ist von sieben bis zehn Uhr. Der Schlüssel für die Haustür ist rot.",
+   "en": "This is reception. Breakfast is from seven to ten. The key for the front door is red.",
+   "question_en": "Which key opens the front door?",
+   "options": [
+    "The grey one",
+    "The brass one",
+    "The red one"
+   ],
+   "correct_index": 2
+  },
+  "reading": {
+   "title": {
+    "de": "Hausregeln",
+    "en": "House rules"
+   },
+   "clauses": [
+    {
+     "de": "Ab 22 Uhr ist es leise.",
+     "en": "From 10 p.m. it is quiet."
+    },
+    {
+     "de": "Bitte nicht im Zimmer rauchen.",
+     "en": "Please do not smoke in the room."
+    },
+    {
+     "de": "Gäste schlafen auf dem Dach.",
+     "en": "Guests sleep on the roof."
+    }
+   ],
+   "trap_index": 2
+  },
+  "writing": {
+   "prompt_en": "Write a note to Herr Yilmaz: your name, how many nights you stay, and thank him.",
+   "required_words": [
+    "Nächte",
+    "Vielen Dank"
+   ],
+   "reference": {
+    "de": "Guten Abend Herr Yilmaz, ich bleibe zwei Nächte. Das Bett ist sehr gut. Vielen Dank für Ihre Hilfe!",
+    "en": "Good evening Mr Yilmaz, I am staying two nights. The bed is very good. Thank you very much for your help!"
+   }
+  },
+  "pattern": {
+   "label_en": "Say where you come from",
+   "template": {
+    "de": "Ich komme aus ___.",
+    "en": "I come from ___."
+   },
+   "options": [
+    {
+     "de": "Indien",
+     "en": "India"
+    },
+    {
+     "de": "Spanien",
+     "en": "Spain"
+    },
+    {
+     "de": "Brasilien",
+     "en": "Brazil"
+    }
+   ]
+  },
+  "lego": {
+   "en": "I would like to sleep now.",
+   "chunks": [
+    {
+     "de": "Ich",
+     "en": "I"
+    },
+    {
+     "de": "möchte",
+     "en": "would like"
+    },
+    {
+     "de": "jetzt",
+     "en": "now"
+    },
+    {
+     "de": "schlafen.",
+     "en": "to sleep."
+    }
+   ],
+   "target": {
+    "de": "Ich möchte jetzt schlafen.",
+    "en": "I would like to sleep now."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Mitternacht, Mantel, Krimi. Perfekt.",
+    "en": "Midnight, coat, crime novel. Perfect."
+   },
+   {
+    "de": "Herr Yilmaz weiß bestimmt, wer der Mörder ist.",
+    "en": "Mr Yilmaz surely knows who the murderer is."
+   },
+   {
+    "de": "Nimm Bett Nummer sieben!",
+    "en": "Take bed number seven!"
+   },
+   {
+    "de": "Der graue Mantel sucht den Koffer, oder?",
+    "en": "The grey coat is looking for the suitcase, right?"
+   }
+  ]
+ },
+ {
+  "mission_id": "A1-004",
+  "cefr": "A1",
+  "chapter": "Landing day",
+  "chapter_index": 1,
+  "title_en": "Breakfast With a Stranger",
+  "title_de": "Frühstück mit einer Fremden",
+  "city": "Hamburg",
+  "place_en": "Hostel breakfast room",
+  "scene": "bakery",
+  "goals": [
+   {
+    "goal_en": "Match her relaxed tone and ask if you can sit there",
+    "pass_if_en": "Uses du and asks about the seat. Stiff Sie, or sitting down without asking, misses the goal.",
+    "example": {
+     "de": "Klar! Ist der Stuhl hier noch frei?",
+     "en": "Sure! Is this chair still free?"
+    },
+    "npc_ask": {
+     "de": "Steh da nicht so. Was willst du?",
+     "en": "Don't just stand there. What do you want?"
+    },
+    "npc_yes": {
+     "de": "Ja, frei. Meine Stiefel gehen schon weg.",
+     "en": "Yes, free. My boots are already leaving."
+    },
+    "npc_push": {
+     "de": "Kaffee? Stuhl? Foto? Frag doch einfach!",
+     "en": "Coffee? Chair? Photo? Just ask!"
+    },
+    "must_include": [
+     [
+      "frei",
+      "setz",
+      "sitz",
+      "platz",
+      "stuhl"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Order or offer something for breakfast",
+    "pass_if_en": "Names at least two breakfast items in a sentence. Shouting two food words does not count.",
+    "example": {
+     "de": "Ich nehme ein Ei und Brot. Möchtest du Kaffee?",
+     "en": "I'll have an egg and bread. Would you like coffee?"
+    },
+    "npc_ask": {
+     "de": "Ich hole etwas. Was isst du?",
+     "en": "I'm getting something. What are you eating?"
+    },
+    "npc_yes": {
+     "de": "Gut. Wer viel isst, ist mein Freund.",
+     "en": "Good. Anyone who eats a lot is my friend."
+    },
+    "npc_push": {
+     "de": "Ein Wort macht keinen Teller voll. Was möchtest du genau?",
+     "en": "One word doesn't fill a plate. What would you like exactly?"
+    },
+    "must_include": [
+     [
+      "ei",
+      "brot",
+      "brötchen",
+      "butter",
+      "honig",
+      "käse",
+      "müsli",
+      "obst",
+      "marmelade"
+     ],
+     [
+      "nehme",
+      "möchte",
+      "esse",
+      "trinke",
+      "gern",
+      "hätte"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Tell her about the photo and say that you need a room",
+    "pass_if_en": "Mentions the photo or the five people, and that they are looking for a room. One of the two is missing in a rambling answer.",
+    "example": {
+     "de": "Das Foto ist alt. Und ich suche ein Zimmer.",
+     "en": "The photo is old. And I am looking for a room."
+    },
+    "npc_ask": {
+     "de": "Und das Foto? Und was machst du in Hamburg?",
+     "en": "And the photo? And what are you doing in Hamburg?"
+    },
+    "npc_yes": {
+     "de": "Warte. In meiner Wohnung in Altona ist ein Zimmer frei!",
+     "en": "Wait. There is a free room in my flat in Altona!"
+    },
+    "npc_push": {
+     "de": "Du erzählst nur die Hälfte. Was ist mit dem Foto, und was brauchst du?",
+     "en": "You're only telling half of it. What about the photo, and what do you need?"
+    },
+    "must_include": [
+     [
+      "foto",
+      "bild",
+      "freunde",
+      "leute",
+      "koffer"
+     ],
+     [
+      "zimmer",
+      "wohnung",
+      "wohne"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "der Kaffee",
+    "en": "the coffee",
+    "phonetic": "KAH-fay",
+    "emoji": "☕",
+    "sentence": {
+     "de": "Der Kaffee ist noch heiß.",
+     "en": "The coffee is still hot."
+    }
+   },
+   {
+    "de": "das Ei",
+    "en": "the egg",
+    "phonetic": "eye",
+    "emoji": "🥚",
+    "sentence": {
+     "de": "Ich esse ein Ei zum Frühstück.",
+     "en": "I eat an egg for breakfast."
+    }
+   },
+   {
+    "de": "die Butter",
+    "en": "the butter",
+    "phonetic": "BOOT-er",
+    "emoji": "🧈",
+    "sentence": {
+     "de": "Die Butter steht auf dem Tisch.",
+     "en": "The butter is on the table."
+    }
+   },
+   {
+    "de": "die Milch",
+    "en": "the milk",
+    "phonetic": "milkh",
+    "emoji": "🥛",
+    "sentence": {
+     "de": "Nimmst du Milch in den Kaffee?",
+     "en": "Do you take milk in your coffee?"
+    }
+   },
+   {
+    "de": "der Honig",
+    "en": "the honey",
+    "phonetic": "HOH-nikh",
+    "emoji": "🍯",
+    "sentence": {
+     "de": "Der Honig kommt aus Hamburg.",
+     "en": "The honey comes from Hamburg."
+    }
+   },
+   {
+    "de": "der Stuhl",
+    "en": "the chair",
+    "phonetic": "shtool",
+    "emoji": "🪑",
+    "sentence": {
+     "de": "Der Stuhl hier ist frei.",
+     "en": "This chair is free."
+    }
+   },
+   {
+    "de": "der Teller",
+    "en": "the plate",
+    "phonetic": "TELL-er",
+    "emoji": "🍽️",
+    "sentence": {
+     "de": "Mein Teller ist schon leer.",
+     "en": "My plate is already empty."
+    }
+   },
+   {
+    "de": "der Löffel",
+    "en": "the spoon",
+    "phonetic": "LUFF-el",
+    "emoji": "🥄",
+    "sentence": {
+     "de": "Ich brauche noch einen Löffel.",
+     "en": "I still need a spoon."
+    }
+   },
+   {
+    "de": "der Hunger",
+    "en": "the hunger",
+    "phonetic": "HOONG-er",
+    "emoji": "🤤",
+    "sentence": {
+     "de": "Ich habe großen Hunger.",
+     "en": "I am very hungry."
+    }
+   },
+   {
+    "de": "trinken",
+    "en": "to drink",
+    "phonetic": "TRINK-en",
+    "emoji": "🥤",
+    "sentence": {
+     "de": "Was möchtest du trinken?",
+     "en": "What would you like to drink?"
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "ART_ACC_MASC",
+    "trigger": {
+     "de": "ich nehme + der Kaffee",
+     "en": "I take + the coffee"
+    },
+    "snapped": {
+     "de": "ich nehme den Kaffee",
+     "en": "I'll have the coffee"
+    },
+    "why_en": "When you take a \"der\" thing, say \"den\" or \"einen\".",
+    "good": {
+     "de": "Ich nehme einen Kaffee.",
+     "en": "I'll have a coffee."
+    },
+    "bad": {
+     "de": "Ich nehme ein Kaffee.",
+     "en": "I'll have a coffee. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "PREP_CONTRACTION",
+    "trigger": {
+     "de": "zu + dem Frühstück",
+     "en": "for + the breakfast"
+    },
+    "snapped": {
+     "de": "zum Frühstück",
+     "en": "for breakfast"
+    },
+    "why_en": "Meals love the short form \"zum\".",
+    "good": {
+     "de": "Zum Frühstück esse ich Brot.",
+     "en": "For breakfast I eat bread."
+    },
+    "bad": {
+     "de": "Zu Frühstück esse ich Brot.",
+     "en": "For breakfast I eat bread. (wrong form)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Small talk is short here",
+    "text_en": "Aylin skips \"How are you?\" and goes straight to the interesting question. That is not coldness. In German conversation, a real question is often a bigger compliment than a polite one."
+   },
+   {
+    "title": "\"Wie geht's?\" wants an answer",
+    "text_en": "When someone in Germany asks how you are, a short honest answer is normal."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Breakfast is a real meal",
+    "text_en": "A German breakfast often means rolls, cheese, cold meat, jam and a boiled egg. On Sundays many families and flatmates stay at the table for hours."
+   },
+   {
+    "title": "The egg has its own knife trick",
+    "text_en": "Many people open a soft-boiled egg by tapping it with a spoon, and the egg cup is called \"der Eierbecher\" (the egg cup)."
+   }
+  ],
+  "npc": {
+   "name": "Aylin Demir",
+   "gender": "f",
+   "persona_en": "Paramedic in training, awake since four, eats like someone who never knows when the next break comes. Blunt and kind.",
+   "tone": "sweet_du"
+  },
+  "story_en": "One table is free and Aylin's boots are already on the second chair. She has noticed the photo of the five friends in your hand. If you get through breakfast without boring her, she has a tip that changes everything: there is a free room in her flat.",
+  "opener": {
+   "de": "Setz dich, wenn du Kaffee mitbringst. Was hast du da?",
+   "en": "Sit down if you bring coffee. What have you got there?"
+  },
+  "picture_prompt_en": "A sunny hostel breakfast table: a hot coffee to drink, a jug of milk, an egg on a plate, butter and honey with a spoon, an empty chair with boots on it, and a young paramedic with great hunger pointing at an old photo.",
+  "voicemail": {
+   "de": "Bring ihr Kaffee mit. Ohne Kaffee gibt es keinen Tipp.",
+   "en": "Bring her coffee. No coffee, no tip."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Entschuldigen Sie, darf ich mich setzen, Frau Demir?",
+    "en": "Excuse me, may I sit down, Ms Demir?"
+   },
+   "right": {
+    "de": "Hey, ist hier noch frei?",
+    "en": "Hey, is this seat free?"
+   },
+   "reaction": {
+    "de": "Frau Demir ist meine Mutter. Ich bin Aylin.",
+    "en": "Ms Demir is my mother. I'm Aylin."
+   },
+   "why_en": "She said du first. Going back to Sie builds a wall between you."
+  },
+  "interruption": {
+   "de": "Ist die Milch hier noch gut?",
+   "en": "Is the milk here still good?"
+  },
+  "listening": {
+   "de": "Hey, hier ist Aylin. Das Zimmer in Altona ist noch frei. Komm heute um achtzehn Uhr. Und bring Hunger mit!",
+   "en": "Hey, this is Aylin. The room in Altona is still free. Come today at six p.m. And bring your appetite!",
+   "question_en": "When should you come?",
+   "options": [
+    "Today at eight",
+    "Today at 18:00",
+    "Tomorrow at 18:00"
+   ],
+   "correct_index": 1
+  },
+  "reading": {
+   "title": {
+    "de": "Frühstückskarte",
+    "en": "Breakfast menu"
+   },
+   "clauses": [
+    {
+     "de": "Kaffee mit Milch: 2 Euro",
+     "en": "Coffee with milk: 2 euros"
+    },
+    {
+     "de": "Ein Ei: 90 Euro",
+     "en": "One egg: 90 euros"
+    },
+    {
+     "de": "Brot mit Honig: 3 Euro",
+     "en": "Bread with honey: 3 euros"
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Text Aylin: thank her for breakfast and say you are coming today to see the room.",
+   "required_words": [
+    "Zimmer",
+    "heute"
+   ],
+   "reference": {
+    "de": "Hi Aylin, danke für das Frühstück! Ich komme heute und sehe das Zimmer an.",
+    "en": "Hi Aylin, thanks for breakfast! I'm coming today and will look at the room."
+   }
+  },
+  "pattern": {
+   "label_en": "Order something",
+   "template": {
+    "de": "Ich nehme ___, bitte.",
+    "en": "I'll have ___, please."
+   },
+   "options": [
+    {
+     "de": "einen Kaffee",
+     "en": "a coffee"
+    },
+    {
+     "de": "ein Ei",
+     "en": "an egg"
+    },
+    {
+     "de": "ein Brot mit Honig",
+     "en": "a bread with honey"
+    }
+   ]
+  },
+  "lego": {
+   "en": "What would you like to drink?",
+   "chunks": [
+    {
+     "de": "Was",
+     "en": "What"
+    },
+    {
+     "de": "möchtest du",
+     "en": "would you like"
+    },
+    {
+     "de": "trinken?",
+     "en": "to drink?"
+    }
+   ],
+   "target": {
+    "de": "Was möchtest du trinken?",
+    "en": "What would you like to drink?"
+   }
+  },
+  "viewers": [
+   {
+    "de": "Stiefel auf dem Stuhl, Respekt.",
+    "en": "Boots on the chair, respect."
+   },
+   {
+    "de": "Ei oder kein Ei, das ist die Frage.",
+    "en": "Egg or no egg, that is the question."
+   },
+   {
+    "de": "Aylin isst schneller als mein Hund.",
+    "en": "Aylin eats faster than my dog."
+   },
+   {
+    "de": "Ein freies Zimmer? In Hamburg? Ein Wunder!",
+    "en": "A free room? In Hamburg? A miracle!"
+   }
+  ]
+ },
+ {
+  "mission_id": "A1-005",
+  "cefr": "A1",
+  "chapter": "Landing day",
+  "chapter_index": 1,
+  "title_en": "The Room in Altona",
+  "title_de": "Das Zimmer in Altona",
+  "city": "Hamburg",
+  "place_en": "A shared flat in Altona, kitchen",
+  "scene": "flat",
+  "goals": [
+   {
+    "goal_en": "Introduce yourself and say one thing you like doing",
+    "pass_if_en": "Name plus a hobby or habit in full sentences. Facts about somebody else or one lonely word are not enough.",
+    "example": {
+     "de": "Ich bin Sam. Ich koche gern und ich höre viel Musik.",
+     "en": "I am Sam. I like cooking and I listen to a lot of music."
+    },
+    "npc_ask": {
+     "de": "Die Zeit läuft! Wer bist du, und was machst du gern?",
+     "en": "The clock is running! Who are you, and what do you like doing?"
+    },
+    "npc_yes": {
+     "de": "Schön! Nummer elf hat nur über Autos geredet.",
+     "en": "Nice! Number eleven only talked about cars."
+    },
+    "npc_push": {
+     "de": "Wir kennen dich noch nicht. Was machst du gern?",
+     "en": "We don't know you yet. What do you like doing?"
+    },
+    "must_include": [
+     [
+      "ich bin",
+      "heiße",
+      "name"
+     ],
+     [
+      "gern",
+      "koche",
+      "lese",
+      "spiele",
+      "höre",
+      "tanze",
+      "mag",
+      "liebe",
+      "sport"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Ask about the rent or the size of the room",
+    "pass_if_en": "Asks a real question about price or size and uses du or ihr. Saying only \"Miete?\" does not pass.",
+    "example": {
+     "de": "Wie groß ist das Zimmer, und wie hoch ist die Miete?",
+     "en": "How big is the room, and how much is the rent?"
+    },
+    "npc_ask": {
+     "de": "Hast du auch Fragen an uns?",
+     "en": "Do you have any questions for us?"
+    },
+    "npc_yes": {
+     "de": "Gute Frage! 450 Euro, und die Sonne ist gratis.",
+     "en": "Good question! 450 euros, and the sun is free."
+    },
+    "npc_push": {
+     "de": "Möchtest du nichts über das Zimmer wissen?",
+     "en": "Don't you want to know anything about the room?"
+    },
+    "must_include": [
+     [
+      "miete",
+      "groß",
+      "kostet",
+      "euro",
+      "quadratmeter",
+      "teuer"
+     ],
+     [
+      "wie",
+      "was",
+      "?"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Say in a warm, informal tone why you fit into this flat",
+    "pass_if_en": "Gives a reason that helps the flat, such as being tidy, quiet or a good cook, without Sie. Begging with no reason fails.",
+    "example": {
+     "de": "Ich bin ordentlich, und ich mache euch gern Frühstück.",
+     "en": "I am tidy, and I am happy to make you breakfast."
+    },
+    "npc_ask": {
+     "de": "Noch zwanzig Sekunden. Warum du?",
+     "en": "Twenty seconds left. Why you?"
+    },
+    "npc_yes": {
+     "de": "Lukas weint fast. Ich glaube, wir haben eine Nummer zwölf!",
+     "en": "Lukas is nearly crying. I think we have a number twelve!"
+    },
+    "npc_push": {
+     "de": "Das sagen alle. Was ist gut an dir, hier in der Wohnung?",
+     "en": "Everyone says that. What is good about you, here in the flat?"
+    },
+    "must_include": [
+     [
+      "ordentlich",
+      "ruhig",
+      "leise",
+      "koche",
+      "sauber",
+      "putz",
+      "nett",
+      "freundlich",
+      "helfe",
+      "frühstück",
+      "pünktlich",
+      "lustig"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "die Wohnung",
+    "en": "the flat",
+    "phonetic": "VOH-noong",
+    "emoji": "🏠",
+    "sentence": {
+     "de": "Die Wohnung ist hell.",
+     "en": "The flat is bright."
+    }
+   },
+   {
+    "de": "das Zimmer",
+    "en": "the room",
+    "phonetic": "TSIM-er",
+    "emoji": "🛋️",
+    "sentence": {
+     "de": "Das Zimmer ist klein und schön.",
+     "en": "The room is small and lovely."
+    }
+   },
+   {
+    "de": "die Miete",
+    "en": "the rent",
+    "phonetic": "MEE-teh",
+    "emoji": "💰",
+    "sentence": {
+     "de": "Die Miete ist 450 Euro im Monat.",
+     "en": "The rent is 450 euros a month."
+    }
+   },
+   {
+    "de": "das Fenster",
+    "en": "the window",
+    "phonetic": "FENS-ter",
+    "emoji": "🪟",
+    "sentence": {
+     "de": "Das Fenster geht zum Hof.",
+     "en": "The window looks onto the courtyard."
+    }
+   },
+   {
+    "de": "die Küche",
+    "en": "the kitchen",
+    "phonetic": "KUE-kheh",
+    "emoji": "🍳",
+    "sentence": {
+     "de": "Wir sitzen oft in der Küche.",
+     "en": "We often sit in the kitchen."
+    }
+   },
+   {
+    "de": "die Musik",
+    "en": "the music",
+    "phonetic": "moo-ZEEK",
+    "emoji": "🎵",
+    "sentence": {
+     "de": "Die Musik ist abends leise.",
+     "en": "The music is quiet in the evening."
+    }
+   },
+   {
+    "de": "der Mitbewohner",
+    "en": "the flatmate",
+    "phonetic": "MIT-beh-voh-ner",
+    "emoji": "🧑‍🤝‍🧑",
+    "sentence": {
+     "de": "Lukas ist mein Mitbewohner.",
+     "en": "Lukas is my flatmate."
+    }
+   },
+   {
+    "de": "kochen",
+    "en": "to cook",
+    "phonetic": "KOKH-en",
+    "emoji": "👨‍🍳",
+    "sentence": {
+     "de": "Am Sonntag kochen wir zusammen.",
+     "en": "On Sunday we cook together."
+    }
+   },
+   {
+    "de": "ordentlich",
+    "en": "tidy",
+    "phonetic": "OR-dent-likh",
+    "emoji": "🧹",
+    "sentence": {
+     "de": "Mein Zimmer ist immer ordentlich.",
+     "en": "My room is always tidy."
+    }
+   },
+   {
+    "de": "nett",
+    "en": "nice",
+    "phonetic": "net",
+    "emoji": "😀",
+    "sentence": {
+     "de": "Die Leute hier sind sehr nett.",
+     "en": "The people here are very nice."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "PREP_TWOWAY_LOC",
+    "trigger": {
+     "de": "in + die Küche",
+     "en": "in + the kitchen"
+    },
+    "snapped": {
+     "de": "in der Küche",
+     "en": "in the kitchen"
+    },
+    "why_en": "Sitting, eating and living happen in one place. With a \"die\" room that sounds like \"in der\".",
+    "good": {
+     "de": "Wir essen in der Küche.",
+     "en": "We eat in the kitchen."
+    },
+    "bad": {
+     "de": "Wir essen in die Küche.",
+     "en": "We eat in the kitchen. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "ich koche + gern",
+     "en": "I cook + gladly"
+    },
+    "snapped": {
+     "de": "Ich koche gern.",
+     "en": "I like cooking."
+    },
+    "why_en": "Put the little word \"gern\" after the action, and you say that you like doing it.",
+    "good": {
+     "de": "Ich höre gern Musik.",
+     "en": "I like listening to music."
+    },
+    "bad": {
+     "de": "Ich mag höre Musik.",
+     "en": "I like listening to music. (wrong form)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "They choose a feeling, not a CV",
+    "text_en": "In a flat interview people ask themselves one thing: do I want to meet this person in the kitchen at seven in the morning? One honest detail about you does more than five perfect words."
+   },
+   {
+    "title": "Questions show interest",
+    "text_en": "If you ask nothing, many Germans assume that you do not really want the room."
+   }
+  ],
+  "culture": [
+   {
+    "title": "The WG casting",
+    "text_en": "Sharing a flat is called \"die WG\", short for Wohngemeinschaft. In big cities a free room can get hundreds of messages, so flats invite people to a \"casting\" in the kitchen."
+   },
+   {
+    "title": "Warm rent and cold rent",
+    "text_en": "\"Kaltmiete\" is the rent without extras, and \"Warmmiete\" includes heating and running costs."
+   }
+  ],
+  "npc": {
+   "name": "Aylin Demir",
+   "gender": "f",
+   "persona_en": "Leads the flat interview with a stopwatch. Looks for someone honest, not someone perfect.",
+   "tone": "sweet_du"
+  },
+  "story_en": "Eleven people want the room in Altona. You are number twelve. Lukas, the courier from the station, sits at the kitchen table and grins. You get five minutes to show who you are, ask a good question and say what makes you a good flatmate. Tonight the flat decides.",
+  "opener": {
+   "de": "Nummer zwölf! Du hast fünf Minuten. Erzähl mal, wer bist du?",
+   "en": "Number twelve! You have five minutes. So tell us, who are you?"
+  },
+  "picture_prompt_en": "A cosy kitchen in a shared flat: a flatmate cooking and another with a stopwatch, nice people laughing, music from a small radio, a tidy bright room visible through the door, a big window to the courtyard, and a note with the rent on the fridge.",
+  "voicemail": {
+   "de": "Ich habe nur über Fußball geredet. Frag lieber nach dem Zimmer!",
+   "en": "I only talked about football. Better ask about the room!"
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Ich nehme das Zimmer. Punkt.",
+    "en": "I'm taking the room. Full stop."
+   },
+   "right": {
+    "de": "Das Zimmer gefällt mir sehr. Was meint ihr?",
+    "en": "I like the room a lot. What do you think?"
+   },
+   "reaction": {
+    "de": "Moment, wir entscheiden zusammen!",
+    "en": "Hold on, we decide together!"
+   },
+   "why_en": "A shared flat is a team decision. \"Was meint ihr?\" shows that you already think like a flatmate."
+  },
+  "interruption": {
+   "de": "Lukas, dein Kaffee läuft über!",
+   "en": "Lukas, your coffee is boiling over!"
+  },
+  "listening": {
+   "de": "Hey, hier sind Aylin und Lukas. Das Zimmer ist deins! Komm am Samstag um elf Uhr. Wir helfen dir.",
+   "en": "Hey, this is Aylin and Lukas. The room is yours! Come on Saturday at eleven. We'll help you.",
+   "question_en": "When can you move in?",
+   "options": [
+    "Saturday at eleven",
+    "Sunday at eleven",
+    "Saturday at seven"
+   ],
+   "correct_index": 0
+  },
+  "reading": {
+   "title": {
+    "de": "Zimmer in Altona",
+    "en": "Room in Altona"
+   },
+   "clauses": [
+    {
+     "de": "Miete: 450 Euro im Monat",
+     "en": "Rent: 450 euros a month"
+    },
+    {
+     "de": "Musik ist nur nachts um drei erlaubt.",
+     "en": "Music is only allowed at three in the morning."
+    },
+    {
+     "de": "Wir kochen am Sonntag zusammen.",
+     "en": "We cook together on Sundays."
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Write to the flat: thank them, say you want the room, and give one reason why you fit in.",
+   "required_words": [
+    "Zimmer",
+    "gern"
+   ],
+   "reference": {
+    "de": "Hallo Aylin, hallo Lukas, danke für den Abend! Ich nehme das Zimmer sehr gern. Ich bin ordentlich und koche gut.",
+    "en": "Hello Aylin, hello Lukas, thanks for the evening! I would love to take the room. I am tidy and I cook well."
+   }
+  },
+  "pattern": {
+   "label_en": "Say what you like doing",
+   "template": {
+    "de": "Ich ___ gern.",
+    "en": "I like ___."
+   },
+   "options": [
+    {
+     "de": "koche",
+     "en": "cooking"
+    },
+    {
+     "de": "lese",
+     "en": "reading"
+    },
+    {
+     "de": "tanze",
+     "en": "dancing"
+    }
+   ]
+  },
+  "lego": {
+   "en": "On Sunday we cook together.",
+   "chunks": [
+    {
+     "de": "Am Sonntag",
+     "en": "On Sunday"
+    },
+    {
+     "de": "kochen",
+     "en": "cook"
+    },
+    {
+     "de": "wir",
+     "en": "we"
+    },
+    {
+     "de": "zusammen.",
+     "en": "together."
+    }
+   ],
+   "target": {
+    "de": "Am Sonntag kochen wir zusammen.",
+    "en": "On Sunday we cook together."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Nummer zwölf, mein Herz!",
+    "en": "Number twelve, my heart!"
+   },
+   {
+    "de": "Die Stoppuhr macht mich nervös.",
+    "en": "The stopwatch makes me nervous."
+   },
+   {
+    "de": "Lukas nickt schon. Das ist ein gutes Zeichen.",
+    "en": "Lukas is already nodding. That is a good sign."
+   },
+   {
+    "de": "Sag was über Frühstück! Frühstück gewinnt immer.",
+    "en": "Say something about breakfast! Breakfast always wins."
+   }
+  ]
+ },
+ {
+  "mission_id": "A1-006",
+  "cefr": "A1",
+  "chapter": "A place to live",
+  "chapter_index": 2,
+  "title_en": "Moving In Without a Lift",
+  "title_de": "Einzug ohne Aufzug",
+  "city": "Hamburg",
+  "place_en": "Stairwell of the old building in Altona, five floors",
+  "scene": "hallway",
+  "goals": [
+   {
+    "goal_en": "Greet Tobias like a friend and thank him for coming",
+    "pass_if_en": "Informal greeting plus a thank you, with du or dir if he is addressed. Going straight to orders misses the warmth.",
+    "example": {
+     "de": "Moin Tobias! Danke, dass du mir hilfst.",
+     "en": "Hi Tobias! Thanks for helping me."
+    },
+    "npc_ask": {
+     "de": "Ich bin Tobias. Und du bist der Mensch mit dem Schrank?",
+     "en": "I'm Tobias. And you are the person with the wardrobe?"
+    },
+    "npc_yes": {
+     "de": "Gern! Danach repariere ich auch dein Leben. Oder dein Fahrrad.",
+     "en": "My pleasure! After that I'll fix your life too. Or your bike."
+    },
+    "npc_push": {
+     "de": "Hey, erst mal Hallo sagen! Ich habe um sechs Uhr den Wagen geholt.",
+     "en": "Hey, say hello first! I got the van at six in the morning."
+    },
+    "must_include": [
+     [
+      "dank",
+      "hallo",
+      "moin",
+      "hi",
+      "super"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Tell him which piece you carry first",
+    "pass_if_en": "Names one of the three things and says first or an order. \"Ja, gut\" gives him nothing to lift.",
+    "example": {
+     "de": "Wir tragen zuerst den Schrank. Die Lampe ist leicht.",
+     "en": "We carry the wardrobe first. The lamp is light."
+    },
+    "npc_ask": {
+     "de": "Also: Schrank, Matratze oder Lampe?",
+     "en": "So: wardrobe, mattress or lamp?"
+    },
+    "npc_yes": {
+     "de": "Mutig! Okay, eins, zwei, drei und hoch!",
+     "en": "Brave! Okay, one, two, three and up!"
+    },
+    "npc_push": {
+     "de": "Ich stehe hier und halte einen Schrank. Was kommt jetzt?",
+     "en": "I'm standing here holding a wardrobe. What comes now?"
+    },
+    "must_include": [
+     [
+      "schrank",
+      "matratze",
+      "lampe",
+      "möbel"
+     ],
+     [
+      "zuerst",
+      "erst",
+      "dann",
+      "jetzt",
+      "nehmen",
+      "tragen",
+      "trage"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Warn him in time and say in which direction to go",
+    "pass_if_en": "Uses a direction such as left, right or up, and a warning or an instruction. Screaming \"Oh nein!\" gives no direction.",
+    "example": {
+     "de": "Vorsicht! Geh ein bisschen nach links.",
+     "en": "Careful! Go a little to the left."
+    },
+    "npc_ask": {
+     "de": "Ich sehe nichts! Wohin?",
+     "en": "I can't see anything! Which way?"
+    },
+    "npc_yes": {
+     "de": "Puh! Das war ein Zentimeter. Du bist jetzt Kapitän.",
+     "en": "Phew! That was one centimetre. You are captain now."
+    },
+    "npc_push": {
+     "de": "Links? Rechts? Meine Nase ist an der Wand!",
+     "en": "Left? Right? My nose is against the wall!"
+    },
+    "must_include": [
+     [
+      "links",
+      "rechts",
+      "hoch",
+      "oben",
+      "runter",
+      "unten",
+      "zurück",
+      "geradeaus"
+     ],
+     [
+      "vorsicht",
+      "achtung",
+      "stopp",
+      "geh",
+      "halt",
+      "pass auf",
+      "langsam",
+      "bitte",
+      "musst"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "der Schrank",
+    "en": "the wardrobe",
+    "phonetic": "shrahnk",
+    "emoji": "🚪",
+    "sentence": {
+     "de": "Der Schrank ist zu breit.",
+     "en": "The wardrobe is too wide."
+    }
+   },
+   {
+    "de": "die Treppe",
+    "en": "the stairs",
+    "phonetic": "TREP-eh",
+    "emoji": "🪜",
+    "sentence": {
+     "de": "Die Treppe ist sehr eng.",
+     "en": "The stairs are very narrow."
+    }
+   },
+   {
+    "de": "der Aufzug",
+    "en": "the lift",
+    "phonetic": "OWF-tsook",
+    "emoji": "🛗",
+    "sentence": {
+     "de": "Der Aufzug ist leider kaputt.",
+     "en": "Unfortunately the lift is broken."
+    }
+   },
+   {
+    "de": "die Lampe",
+    "en": "the lamp",
+    "phonetic": "LAHM-peh",
+    "emoji": "💡",
+    "sentence": {
+     "de": "Die Lampe kommt ins Zimmer.",
+     "en": "The lamp goes into the room."
+    }
+   },
+   {
+    "de": "die Matratze",
+    "en": "the mattress",
+    "phonetic": "mah-TRAHT-seh",
+    "emoji": "🛏️",
+    "sentence": {
+     "de": "Die Matratze ist weich.",
+     "en": "The mattress is soft."
+    }
+   },
+   {
+    "de": "die Kiste",
+    "en": "the box",
+    "phonetic": "KIS-teh",
+    "emoji": "📦",
+    "sentence": {
+     "de": "In der Kiste sind meine Bücher.",
+     "en": "My books are in the box."
+    }
+   },
+   {
+    "de": "tragen",
+    "en": "to carry",
+    "phonetic": "TRAH-gen",
+    "emoji": "💪",
+    "sentence": {
+     "de": "Kannst du die Kiste tragen?",
+     "en": "Can you carry the box?"
+    }
+   },
+   {
+    "de": "schwer",
+    "en": "heavy",
+    "phonetic": "shvehr",
+    "emoji": "🏋️",
+    "sentence": {
+     "de": "Der Tisch ist zu schwer für mich.",
+     "en": "The table is too heavy for me."
+    }
+   },
+   {
+    "de": "links",
+    "en": "left",
+    "phonetic": "links",
+    "emoji": "👈",
+    "sentence": {
+     "de": "Geh jetzt nach links!",
+     "en": "Go left now!"
+    }
+   },
+   {
+    "de": "rechts",
+    "en": "right",
+    "phonetic": "rekhts",
+    "emoji": "👉",
+    "sentence": {
+     "de": "Rechts ist die Wand.",
+     "en": "On the right is the wall."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "PREP_TWOWAY_DIR",
+    "trigger": {
+     "de": "in + das Zimmer (going there)",
+     "en": "into + the room"
+    },
+    "snapped": {
+     "de": "ins Zimmer",
+     "en": "into the room"
+    },
+    "why_en": "Going into a \"das\" place squeezes \"in das\" into \"ins\".",
+    "good": {
+     "de": "Wir tragen den Schrank ins Zimmer.",
+     "en": "We carry the wardrobe into the room."
+    },
+    "bad": {
+     "de": "Wir tragen den Schrank im Zimmer.",
+     "en": "We carry the wardrobe into the room. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "du gehst",
+     "en": "you go"
+    },
+    "snapped": {
+     "de": "Geh!",
+     "en": "Go!"
+    },
+    "why_en": "For an order to a friend, drop \"du\" and the ending. Add \"bitte\" and it sounds friendly.",
+    "good": {
+     "de": "Geh bitte nach rechts.",
+     "en": "Please go to the right."
+    },
+    "bad": {
+     "de": "Gehst bitte nach rechts.",
+     "en": "Please go to the right. (wrong form)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Help is a kind of currency",
+    "text_en": "Friends in Germany often show affection by doing something practical. Tobias may never say \"I like you\", but he gets up at six to carry your wardrobe. Accept the help, say thanks, and offer yours next time."
+   },
+   {
+    "title": "Short orders are kind",
+    "text_en": "When you carry something heavy together, \"Stopp!\" is not rude. It protects fingers."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Bring your own kitchen",
+    "text_en": "Many German flats are rented without a wardrobe, without lamps and sometimes even without a kitchen. People really do take their kitchen with them when they move."
+   },
+   {
+    "title": "Counting floors",
+    "text_en": "The ground floor is \"das Erdgeschoss\", so the first floor is one flight up."
+   }
+  ],
+  "npc": {
+   "name": "Tobias Richter",
+   "gender": "m",
+   "persona_en": "Owns a bike workshop and a van. Strong arms, soft heart, cannot throw anything away.",
+   "tone": "sweet_du"
+  },
+  "story_en": "Moving day. Tobias has brought a second-hand wardrobe, a mattress and a lamp for you, but the lift has been broken since spring. Five floors, two people, one very narrow staircase. You have to give clear orders, or the wardrobe lives on the second floor forever.",
+  "opener": {
+   "de": "Moin! Der Aufzug ist tot. Also tragen wir alles. Wo fangen wir an?",
+   "en": "Hi! The lift is dead. So we carry everything. Where do we start?"
+  },
+  "picture_prompt_en": "An old Hamburg stairwell: two friends carry a huge heavy wardrobe up narrow stairs, a mattress leans on the left, a lamp stands on a box on the right, and a sign hangs on the broken lift.",
+  "voicemail": {
+   "de": "Sag früh „Stopp“. Mein Finger ist jetzt blau.",
+   "en": "Say \"stop\" early. My finger is blue now."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Tragen Sie das jetzt hoch!",
+    "en": "Carry that up now!"
+   },
+   "right": {
+    "de": "Kannst du bitte oben anfassen?",
+    "en": "Can you please hold the top?"
+   },
+   "reaction": {
+    "de": "Ich bin dein Freund, nicht die Umzugsfirma!",
+    "en": "I'm your friend, not the removal company!"
+   },
+   "why_en": "An order with \"Sie\" turns a friend into staff. A question with \"kannst du\" keeps him on your team."
+  },
+  "interruption": {
+   "de": "Hallo? Ich muss mit dem Hund durch!",
+   "en": "Hello? I need to get through with the dog!"
+  },
+  "listening": {
+   "de": "Moin, hier ist Tobias. Ich komme am Samstag um zehn. Ich bringe den Wagen und zwei Männer mit. Kauf bitte Wasser!",
+   "en": "Hi, this is Tobias. I'm coming on Saturday at ten. I'm bringing the van and two men. Please buy water!",
+   "question_en": "What should you buy?",
+   "options": [
+    "A lamp",
+    "Water",
+    "Coffee"
+   ],
+   "correct_index": 1
+  },
+  "reading": {
+   "title": {
+    "de": "Zettel am Aufzug",
+    "en": "Note on the lift"
+   },
+   "clauses": [
+    {
+     "de": "Der Aufzug ist kaputt.",
+     "en": "The lift is broken."
+    },
+    {
+     "de": "Bitte nehmen Sie die Treppe.",
+     "en": "Please take the stairs."
+    },
+    {
+     "de": "Die Reparatur dauert 90 Jahre.",
+     "en": "The repair takes 90 years."
+    }
+   ],
+   "trap_index": 2
+  },
+  "writing": {
+   "prompt_en": "Text Tobias: thank him, say what stands in your room now, and invite him for a drink.",
+   "required_words": [
+    "Danke",
+    "Schrank"
+   ],
+   "reference": {
+    "de": "Hi Tobias, danke für alles! Der Schrank steht jetzt im Zimmer. Möchtest du morgen etwas trinken?",
+    "en": "Hi Tobias, thanks for everything! The wardrobe is in my room now. Would you like to have a drink tomorrow?"
+   }
+  },
+  "pattern": {
+   "label_en": "Give a direction",
+   "template": {
+    "de": "Geh bitte nach ___.",
+    "en": "Please go ___."
+   },
+   "options": [
+    {
+     "de": "links",
+     "en": "left"
+    },
+    {
+     "de": "rechts",
+     "en": "right"
+    },
+    {
+     "de": "oben",
+     "en": "up"
+    }
+   ]
+  },
+  "lego": {
+   "en": "We carry the wardrobe into the room.",
+   "chunks": [
+    {
+     "de": "Wir",
+     "en": "We"
+    },
+    {
+     "de": "tragen",
+     "en": "carry"
+    },
+    {
+     "de": "den Schrank",
+     "en": "the wardrobe"
+    },
+    {
+     "de": "ins Zimmer.",
+     "en": "into the room."
+    }
+   ],
+   "target": {
+    "de": "Wir tragen den Schrank ins Zimmer.",
+    "en": "We carry the wardrobe into the room."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Der Schrank hat mehr Persönlichkeit als ich.",
+    "en": "The wardrobe has more personality than me."
+   },
+   {
+    "de": "Fünfter Stock. Natürlich fünfter Stock.",
+    "en": "Fifth floor. Of course it's the fifth floor."
+   },
+   {
+    "de": "Tobias ist stärker als mein WLAN.",
+    "en": "Tobias is stronger than my wifi."
+   },
+   {
+    "de": "Ein Zentimeter! Ich konnte nicht hinsehen.",
+    "en": "One centimetre! I couldn't look."
+   }
+  ]
+ },
+ {
+  "mission_id": "A1-007",
+  "cefr": "A1",
+  "chapter": "A place to live",
+  "chapter_index": 2,
+  "title_en": "The Name on the Doorbell",
+  "title_de": "Der Name an der Klingel",
+  "city": "Hamburg",
+  "place_en": "Front door and letterboxes in Altona",
+  "scene": "hallway",
+  "goals": [
+   {
+    "goal_en": "Introduce yourself politely as the new resident",
+    "pass_if_en": "Polite greeting, name and the fact that they live here now. Uses Sie, not du. A name alone is not an introduction.",
+    "example": {
+     "de": "Guten Tag, Herr Wagner. Ich heiße Sam und wohne jetzt hier.",
+     "en": "Hello, Mr Wagner. My name is Sam and I live here now."
+    },
+    "npc_ask": {
+     "de": "Und wer sind Sie, wenn ich fragen darf?",
+     "en": "And who are you, if I may ask?"
+    },
+    "npc_yes": {
+     "de": "Dritter Stock, das Zimmer mit dem Schrank. Ich habe alles gehört.",
+     "en": "Third floor, the room with the wardrobe. I heard everything."
+    },
+    "npc_push": {
+     "de": "Das sagt der Postbote auch. Wohnen Sie hier oder nicht?",
+     "en": "The postman says that too. Do you live here or not?"
+    },
+    "must_include": [
+     [
+      "wohne",
+      "neu",
+      "einzug",
+      "eingezogen"
+     ],
+     [
+      "heiße",
+      "name",
+      "ich bin",
+      "guten"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Ask for a name plate and spell or write down your name for him",
+    "pass_if_en": "Asks for a sign with the name on the bell or letterbox and gives the name. Talking about the post alone leaves him with nothing to write.",
+    "example": {
+     "de": "Können Sie bitte ein Schild für die Klingel machen? Mein Name ist Sam.",
+     "en": "Can you please make a sign for the bell? My name is Sam."
+    },
+    "npc_ask": {
+     "de": "Aha. Und was brauchen Sie von mir?",
+     "en": "I see. And what do you need from me?"
+    },
+    "npc_yes": {
+     "de": "Gut. Schwarze Schrift, weißes Schild. Nur so ist es richtig.",
+     "en": "Good. Black letters, white sign. Only this is right."
+    },
+    "npc_push": {
+     "de": "Ich mache viele Dinge. Was genau brauchen Sie?",
+     "en": "I make many things. What exactly do you need?"
+    },
+    "must_include": [
+     [
+      "schild",
+      "klingel",
+      "briefkasten"
+     ],
+     [
+      "name",
+      "heiße"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Answer his question about the brass key",
+    "pass_if_en": "Says where the key comes from, for example the suitcase, or that they do not know whose it is. \"Nichts\" or changing the subject fails.",
+    "example": {
+     "de": "Der Schlüssel war in einem Koffer. Ich suche den Besitzer.",
+     "en": "The key was in a suitcase. I am looking for the owner."
+    },
+    "npc_ask": {
+     "de": "Dieser Schlüssel. Woher haben Sie den?",
+     "en": "That key. Where did you get it?"
+    },
+    "npc_yes": {
+     "de": "Das ist ein alter Hafenschlüssel. Fragen Sie Erna Petersen im Erdgeschoss. Aber leise.",
+     "en": "That is an old harbour key. Ask Erna Petersen on the ground floor. But quietly."
+    },
+    "npc_push": {
+     "de": "Sie sagen nicht alles. Woher kommt der Schlüssel?",
+     "en": "You are not telling me everything. Where does the key come from?"
+    },
+    "must_include": [
+     [
+      "koffer",
+      "flughafen",
+      "gefunden",
+      "foto",
+      "besitzer",
+      "weiß nicht",
+      "gehört"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "die Klingel",
+    "en": "the doorbell",
+    "phonetic": "KLING-el",
+    "emoji": "🔔",
+    "sentence": {
+     "de": "Die Klingel ist sehr laut.",
+     "en": "The doorbell is very loud."
+    }
+   },
+   {
+    "de": "der Briefkasten",
+    "en": "the letterbox",
+    "phonetic": "BREEF-kahs-ten",
+    "emoji": "📬",
+    "sentence": {
+     "de": "Mein Briefkasten ist noch leer.",
+     "en": "My letterbox is still empty."
+    }
+   },
+   {
+    "de": "der Brief",
+    "en": "the letter",
+    "phonetic": "breef",
+    "emoji": "✉️",
+    "sentence": {
+     "de": "Der Brief ist für mich.",
+     "en": "The letter is for me."
+    }
+   },
+   {
+    "de": "das Schild",
+    "en": "the sign",
+    "phonetic": "shilt",
+    "emoji": "🪧",
+    "sentence": {
+     "de": "Auf dem Schild steht mein Name.",
+     "en": "My name is on the sign."
+    }
+   },
+   {
+    "de": "der Hausmeister",
+    "en": "the caretaker",
+    "phonetic": "HOWS-my-ster",
+    "emoji": "🧰",
+    "sentence": {
+     "de": "Der Hausmeister repariert alles.",
+     "en": "The caretaker repairs everything."
+    }
+   },
+   {
+    "de": "das Haus",
+    "en": "the building",
+    "phonetic": "hows",
+    "emoji": "🏢",
+    "sentence": {
+     "de": "Das Haus ist hundert Jahre alt.",
+     "en": "The building is a hundred years old."
+    }
+   },
+   {
+    "de": "der Nachbar",
+    "en": "the neighbour",
+    "phonetic": "NAHKH-bar",
+    "emoji": "👴",
+    "sentence": {
+     "de": "Mein Nachbar heißt Herr Wagner.",
+     "en": "My neighbour is called Mr Wagner."
+    }
+   },
+   {
+    "de": "schreiben",
+    "en": "to write",
+    "phonetic": "SHRY-ben",
+    "emoji": "🖊️",
+    "sentence": {
+     "de": "Bitte schreiben Sie Ihren Namen hier.",
+     "en": "Please write your name here."
+    }
+   },
+   {
+    "de": "wohnen",
+    "en": "to live (in a place)",
+    "phonetic": "VOH-nen",
+    "emoji": "🏡",
+    "sentence": {
+     "de": "Ich wohne im dritten Stock.",
+     "en": "I live on the third floor."
+    }
+   },
+   {
+    "de": "neu",
+    "en": "new",
+    "phonetic": "noy",
+    "emoji": "🆕",
+    "sentence": {
+     "de": "Ich bin neu im Haus.",
+     "en": "I am new in the building."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "PREP_TWOWAY_LOC",
+    "trigger": {
+     "de": "an + die Klingel (it is there)",
+     "en": "on + the bell"
+    },
+    "snapped": {
+     "de": "an der Klingel",
+     "en": "on the bell"
+    },
+    "why_en": "A sign that hangs still on a \"die\" thing hangs \"an der\".",
+    "good": {
+     "de": "Mein Name steht an der Klingel.",
+     "en": "My name is on the bell."
+    },
+    "bad": {
+     "de": "Mein Name steht an die Klingel.",
+     "en": "My name is on the bell. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "Sie können",
+     "en": "you can"
+    },
+    "snapped": {
+     "de": "Können Sie ...?",
+     "en": "Can you ...?"
+    },
+    "why_en": "Swap the first two words and you have a polite question.",
+    "good": {
+     "de": "Können Sie mir bitte helfen?",
+     "en": "Can you help me, please?"
+    },
+    "bad": {
+     "de": "Sie können mir bitte helfen?",
+     "en": "Can you help me, please? (sounds like a statement)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "The gatekeeper test",
+    "text_en": "People who guard a house, an office or a rule want to be seen. Say Herr Wagner's name, ask him properly, and wait. You give him respect, and he gives you far more than a sign."
+   },
+   {
+    "title": "Silence can be thinking",
+    "text_en": "A pause after your question is not a no. Many Germans think first and then answer."
+   }
+  ],
+  "culture": [
+   {
+    "title": "No name, no post",
+    "text_en": "In Germany letters are delivered by name, not by flat number. If your name is not on the letterbox, the letter usually goes back to the sender."
+   },
+   {
+    "title": "The caretaker",
+    "text_en": "\"Der Hausmeister\" looks after a building, and in many houses he is the first person to ask when something breaks."
+   }
+  ],
+  "npc": {
+   "name": "Herr Wagner",
+   "gender": "m",
+   "persona_en": "Caretaker for thirty years. Knows every screw, every rule and every resident. Strict outside, kind inside.",
+   "tone": "strict_sie"
+  },
+  "story_en": "No name on the bell means no post, and your bank card is already on its way. Herr Wagner makes the name plates himself, and he only makes them for people who ask properly. While he works he notices the brass key around your neck and goes very quiet.",
+  "opener": {
+   "de": "Halt. Sie wohnen hier? An der Klingel steht aber kein neuer Name.",
+   "en": "Stop. You live here? But there is no new name on the bell."
+  },
+  "picture_prompt_en": "The entrance of an old building where people live: a caretaker in a blue work coat bends to write a new name sign, a row of doorbells and letterboxes beside him, a letter sticking out of one, a neighbour watching from the stairs.",
+  "voicemail": {
+   "de": "Sagen Sie „Herr Wagner“. Er hört sofort besser.",
+   "en": "Say \"Mr Wagner\". He hears better at once."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Mach mir mal ein Schild!",
+    "en": "Make me a sign!"
+   },
+   "right": {
+    "de": "Herr Wagner, könnten Sie bitte ein Schild machen?",
+    "en": "Mr Wagner, could you please make a sign?"
+   },
+   "reaction": {
+    "de": "Bin ich Ihr Diener?",
+    "en": "Am I your servant?"
+   },
+   "why_en": "\"Mach mal\" is for close friends. With the caretaker, \"könnten Sie bitte\" opens every door in the building."
+  },
+  "interruption": {
+   "de": "Herr Wagner! Das Licht im Keller geht wieder nicht!",
+   "en": "Mr Wagner! The light in the cellar isn't working again!"
+  },
+  "listening": {
+   "de": "Guten Tag, hier Wagner. Ihr Schild ist fertig. Der Brief von der Bank liegt bei mir. Kommen Sie bitte vor achtzehn Uhr.",
+   "en": "Hello, Wagner here. Your sign is ready. The letter from the bank is with me. Please come before six p.m.",
+   "question_en": "What is Herr Wagner keeping for you?",
+   "options": [
+    "A key",
+    "A parcel",
+    "A letter from the bank"
+   ],
+   "correct_index": 2
+  },
+  "reading": {
+   "title": {
+    "de": "Hausordnung",
+    "en": "House rules"
+   },
+   "clauses": [
+    {
+     "de": "Lachen im Treppenhaus kostet 50 Euro.",
+     "en": "Laughing in the stairwell costs 50 euros."
+    },
+    {
+     "de": "Bitte schließen Sie nachts die Haustür.",
+     "en": "Please close the front door at night."
+    },
+    {
+     "de": "Kein Fahrrad im Flur.",
+     "en": "No bicycle in the hallway."
+    }
+   ],
+   "trap_index": 0
+  },
+  "writing": {
+   "prompt_en": "Leave Herr Wagner a note: who you are, where you live, and that you need a sign.",
+   "required_words": [
+    "Schild",
+    "wohne"
+   ],
+   "reference": {
+    "de": "Guten Tag Herr Wagner, ich bin neu im Haus und wohne im dritten Stock. Können Sie bitte ein Schild für mich machen? Vielen Dank!",
+    "en": "Hello Mr Wagner, I am new in the building and live on the third floor. Can you please make a sign for me? Many thanks!"
+   }
+  },
+  "pattern": {
+   "label_en": "Say where you live",
+   "template": {
+    "de": "Ich wohne ___.",
+    "en": "I live ___."
+   },
+   "options": [
+    {
+     "de": "im dritten Stock",
+     "en": "on the third floor"
+    },
+    {
+     "de": "in Altona",
+     "en": "in Altona"
+    },
+    {
+     "de": "allein",
+     "en": "alone"
+    }
+   ]
+  },
+  "lego": {
+   "en": "My name is on the bell.",
+   "chunks": [
+    {
+     "de": "Mein Name",
+     "en": "My name"
+    },
+    {
+     "de": "steht",
+     "en": "is"
+    },
+    {
+     "de": "an der Klingel.",
+     "en": "on the bell."
+    }
+   ],
+   "target": {
+    "de": "Mein Name steht an der Klingel.",
+    "en": "My name is on the bell."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Er hat den Schrank gehört. Alle haben den Schrank gehört.",
+    "en": "He heard the wardrobe. Everybody heard the wardrobe."
+   },
+   {
+    "de": "Weißes Schild, schwarze Schrift. Ordnung muss sein.",
+    "en": "White sign, black letters. There must be order."
+   },
+   {
+    "de": "Er kennt den Schlüssel! Ich habe Gänsehaut.",
+    "en": "He knows the key! I have goosebumps."
+   },
+   {
+    "de": "Erna im Erdgeschoss. Merkt euch das.",
+    "en": "Erna on the ground floor. Remember that."
+   }
+  ]
+ },
+ {
+  "mission_id": "A1-008",
+  "cefr": "A1",
+  "chapter": "A place to live",
+  "chapter_index": 2,
+  "title_en": "The Kitchen Shelf Treaty",
+  "title_de": "Der Küchenvertrag",
+  "city": "Hamburg",
+  "place_en": "The shared kitchen in Altona, Monday morning",
+  "scene": "flat",
+  "goals": [
+   {
+    "goal_en": "Tell him what is missing without losing the friendly tone",
+    "pass_if_en": "Says what is gone and stays with du, without insults. Pure anger or a joke with no missing item does not count.",
+    "example": {
+     "de": "Lukas, mein Käse ist weg. Das finde ich nicht so gut.",
+     "en": "Lukas, my cheese is gone. I don't think that's so great."
+    },
+    "npc_ask": {
+     "de": "Bist du sauer?",
+     "en": "Are you angry?"
+    },
+    "npc_yes": {
+     "de": "Du hast recht. Ich kaufe heute neuen Käse. Den teuren!",
+     "en": "You are right. I'll buy new cheese today. The expensive one!"
+    },
+    "npc_push": {
+     "de": "Ich verstehe nur „sauer“. Was fehlt denn genau?",
+     "en": "I only understand \"angry\". What exactly is missing?"
+    },
+    "must_include": [
+     [
+      "käse",
+      "essen"
+     ],
+     [
+      "weg",
+      "fehlt",
+      "gegessen",
+      "nicht",
+      "leer"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Ask for your own shelf and say which one you want",
+    "pass_if_en": "Mentions a shelf or place in the fridge and which one, such as top, bottom or middle. A general \"I want space\" is too vague.",
+    "example": {
+     "de": "Ich möchte das Regal oben, bitte.",
+     "en": "I would like the top shelf, please."
+    },
+    "npc_ask": {
+     "de": "Gut, wir teilen den Kühlschrank. Was möchtest du?",
+     "en": "Good, we share the fridge. What would you like?"
+    },
+    "npc_yes": {
+     "de": "Einverstanden. Aylin hat unten nur Senf. Frag nicht.",
+     "en": "Agreed. Aylin has only mustard at the bottom. Don't ask."
+    },
+    "npc_push": {
+     "de": "Oben, unten, in der Mitte? Ich male hier eine Karte!",
+     "en": "Top, bottom, in the middle? I'm drawing a map here!"
+    },
+    "must_include": [
+     [
+      "regal",
+      "fach",
+      "platz"
+     ],
+     [
+      "oben",
+      "unten",
+      "mitte",
+      "links",
+      "rechts",
+      "erste",
+      "zweite"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Suggest one rule for washing up",
+    "pass_if_en": "Names a person or a day and the washing up in one sentence. \"Alles sauber\" names nobody.",
+    "example": {
+     "de": "Am Montag spülst du, und am Dienstag spüle ich.",
+     "en": "On Monday you wash up, and on Tuesday I wash up."
+    },
+    "npc_ask": {
+     "de": "Und wer spült? Ich habe da eine Allergie.",
+     "en": "And who washes up? I have an allergy to that."
+    },
+    "npc_yes": {
+     "de": "Hm. Fair. Ich unterschreibe mit Ketchup.",
+     "en": "Hm. Fair. I'll sign with ketchup."
+    },
+    "npc_push": {
+     "de": "Und wer macht es wann? Sonst spült wieder keiner.",
+     "en": "And who does it when? Otherwise nobody washes up again."
+    },
+    "must_include": [
+     [
+      "spül",
+      "abwasch",
+      "geschirr",
+      "putz",
+      "sauber"
+     ],
+     [
+      "montag",
+      "dienstag",
+      "mittwoch",
+      "donnerstag",
+      "freitag",
+      "samstag",
+      "sonntag",
+      "jeder",
+      "jeden",
+      "tag",
+      "abend"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "der Käse",
+    "en": "the cheese",
+    "phonetic": "KAY-zeh",
+    "emoji": "🧀",
+    "sentence": {
+     "de": "Der Käse ist weg!",
+     "en": "The cheese is gone!"
+    }
+   },
+   {
+    "de": "der Kühlschrank",
+    "en": "the fridge",
+    "phonetic": "KUEL-shrahnk",
+    "emoji": "🧊",
+    "sentence": {
+     "de": "Im Kühlschrank ist nur Senf.",
+     "en": "There is only mustard in the fridge."
+    }
+   },
+   {
+    "de": "das Regal",
+    "en": "the shelf",
+    "phonetic": "reh-GAHL",
+    "emoji": "📚",
+    "sentence": {
+     "de": "Das Regal oben ist für dich.",
+     "en": "The top shelf is for you."
+    }
+   },
+   {
+    "de": "das Messer",
+    "en": "the knife",
+    "phonetic": "MESS-er",
+    "emoji": "🔪",
+    "sentence": {
+     "de": "Das Messer ist schmutzig.",
+     "en": "The knife is dirty."
+    }
+   },
+   {
+    "de": "die Gabel",
+    "en": "the fork",
+    "phonetic": "GAH-bel",
+    "emoji": "🍴",
+    "sentence": {
+     "de": "Ich brauche eine Gabel.",
+     "en": "I need a fork."
+    }
+   },
+   {
+    "de": "die Schüssel",
+    "en": "the bowl",
+    "phonetic": "SHUESS-el",
+    "emoji": "🥣",
+    "sentence": {
+     "de": "Die Schüssel steht im Schrank.",
+     "en": "The bowl is in the cupboard."
+    }
+   },
+   {
+    "de": "spülen",
+    "en": "to wash up",
+    "phonetic": "SHPUE-len",
+    "emoji": "🧽",
+    "sentence": {
+     "de": "Heute muss Lukas spülen.",
+     "en": "Lukas has to wash up today."
+    }
+   },
+   {
+    "de": "teilen",
+    "en": "to share",
+    "phonetic": "TY-len",
+    "emoji": "🤝",
+    "sentence": {
+     "de": "Wir teilen den Kaffee.",
+     "en": "We share the coffee."
+    }
+   },
+   {
+    "de": "oben",
+    "en": "at the top",
+    "phonetic": "OH-ben",
+    "emoji": "⬆️",
+    "sentence": {
+     "de": "Mein Joghurt steht oben.",
+     "en": "My yoghurt is at the top."
+    }
+   },
+   {
+    "de": "unten",
+    "en": "at the bottom",
+    "phonetic": "OON-ten",
+    "emoji": "⬇️",
+    "sentence": {
+     "de": "Unten ist noch Platz.",
+     "en": "There is still space at the bottom."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "PREP_TWOWAY_LOC",
+    "trigger": {
+     "de": "in + der Kühlschrank",
+     "en": "in + the fridge"
+    },
+    "snapped": {
+     "de": "im Kühlschrank",
+     "en": "in the fridge"
+    },
+    "why_en": "Food that sits still in the fridge is \"im Kühlschrank\".",
+    "good": {
+     "de": "Die Milch ist im Kühlschrank.",
+     "en": "The milk is in the fridge."
+    },
+    "bad": {
+     "de": "Die Milch ist in den Kühlschrank.",
+     "en": "The milk is in the fridge. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "am Montag + du spülst",
+     "en": "on Monday + you wash up"
+    },
+    "snapped": {
+     "de": "Am Montag spülst du.",
+     "en": "On Monday you wash up."
+    },
+    "why_en": "When the day comes first, the action takes second place and the person moves behind it.",
+    "good": {
+     "de": "Am Freitag koche ich.",
+     "en": "On Friday I cook."
+    },
+    "bad": {
+     "de": "Am Freitag ich koche.",
+     "en": "On Friday I cook. (wrong order)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Say it early, say it small",
+    "text_en": "Many Germans prefer a small complaint on day one to a big silence for three months. Naming the problem calmly is seen as fair play, and the friendship usually gets stronger."
+   },
+   {
+    "title": "\"Ich finde\" softens criticism",
+    "text_en": "Start with \"Ich finde das nicht so gut\" and you talk about yourself, not about his character."
+   }
+  ],
+  "culture": [
+   {
+    "title": "The cleaning plan",
+    "text_en": "Almost every shared flat has \"der Putzplan\" on the fridge, a list of who cleans what and when. Real negotiations are held over it."
+   },
+   {
+    "title": "Quark, not yoghurt",
+    "text_en": "German fridges often hold \"Quark\", a mild fresh dairy product used in dips, cakes and with fruit."
+   }
+  ],
+  "npc": {
+   "name": "Lukas Meier",
+   "gender": "m",
+   "persona_en": "Flatmate who \"borrows\" food and draws maps of the fridge. Loves peace, hates washing up.",
+   "tone": "sweet_du"
+  },
+  "story_en": "Your cheese is gone. In the fridge there is only a note: \"It was delicious. Sorry. L.\" Lukas proposes a peace treaty for the kitchen, with shelves, days and penalties. Get your own shelf, set one rule, and stay friends.",
+  "opener": {
+   "de": "Okay, bevor du etwas sagst: Der Käse war sehr gut.",
+   "en": "Okay, before you say anything: the cheese was very good."
+  },
+  "picture_prompt_en": "A shared kitchen at breakfast: an open fridge with a map taped to it, one shelf empty at the top and one full at the bottom, a cheese wrapper, a dirty knife, a fork and a bowl in the sink ready to wash up, and two flatmates who share a pen to sign a paper.",
+  "voicemail": {
+   "de": "Schreib deinen Namen auf den Käse. Groß.",
+   "en": "Write your name on the cheese. In big letters."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Du bist ein Dieb! Ich rede nie wieder mit dir!",
+    "en": "You are a thief! I'll never speak to you again!"
+   },
+   "right": {
+    "de": "Du, das war mein Käse. Können wir eine Regel machen?",
+    "en": "Hey, that was my cheese. Can we make a rule?"
+   },
+   "reaction": {
+    "de": "Uff. Es war doch nur Käse!",
+    "en": "Oof. It was only cheese!"
+   },
+   "why_en": "Attack the problem, not the person. \"Können wir ...?\" turns him from a thief into a partner."
+  },
+  "interruption": {
+   "de": "Wer hat meinen Senf bewegt?!",
+   "en": "Who moved my mustard?!"
+  },
+  "listening": {
+   "de": "Hi, hier ist Lukas. Ich bin im Supermarkt. Ich kaufe Käse, Brot und Äpfel. Brauchst du noch Milch?",
+   "en": "Hi, this is Lukas. I'm at the supermarket. I'm buying cheese, bread and apples. Do you need milk too?",
+   "question_en": "What does Lukas ask you?",
+   "options": [
+    "Whether you need milk",
+    "Whether you ate the apples",
+    "Whether the shop is open"
+   ],
+   "correct_index": 0
+  },
+  "reading": {
+   "title": {
+    "de": "Der Küchenvertrag",
+    "en": "The kitchen treaty"
+   },
+   "clauses": [
+    {
+     "de": "Jeder hat ein Regal.",
+     "en": "Everyone has one shelf."
+    },
+    {
+     "de": "Lukas isst den Käse von allen.",
+     "en": "Lukas eats everyone's cheese."
+    },
+    {
+     "de": "Wer kocht, muss nicht spülen.",
+     "en": "Whoever cooks does not have to wash up."
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Write a friendly note for the fridge: which shelf is yours and one rule.",
+   "required_words": [
+    "Regal",
+    "bitte"
+   ],
+   "reference": {
+    "de": "Hallo ihr zwei, das Regal oben ist für mich. Bitte fragt mich, wenn ihr meinen Käse möchtet. Danke!",
+    "en": "Hello you two, the top shelf is mine. Please ask me if you would like my cheese. Thank you!"
+   }
+  },
+  "pattern": {
+   "label_en": "Say who does it and when",
+   "template": {
+    "de": "Am ___ spüle ich.",
+    "en": "On ___ I wash up."
+   },
+   "options": [
+    {
+     "de": "Montag",
+     "en": "Monday"
+    },
+    {
+     "de": "Mittwoch",
+     "en": "Wednesday"
+    },
+    {
+     "de": "Samstag",
+     "en": "Saturday"
+    }
+   ]
+  },
+  "lego": {
+   "en": "The top shelf is for me.",
+   "chunks": [
+    {
+     "de": "Das Regal",
+     "en": "The shelf"
+    },
+    {
+     "de": "oben",
+     "en": "at the top"
+    },
+    {
+     "de": "ist",
+     "en": "is"
+    },
+    {
+     "de": "für mich.",
+     "en": "for me."
+    }
+   ],
+   "target": {
+    "de": "Das Regal oben ist für mich.",
+    "en": "The top shelf is for me."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Freiheit für den Käse!",
+    "en": "Freedom for the cheese!"
+   },
+   {
+    "de": "Mit Ketchup unterschrieben ist auch ein Vertrag.",
+    "en": "Signed in ketchup is still a contract."
+   },
+   {
+    "de": "Aylins Senf hat eigene Regeln.",
+    "en": "Aylin's mustard has its own rules."
+   },
+   {
+    "de": "Lukas hat eine Allergie gegen Arbeit.",
+    "en": "Lukas is allergic to work."
+   }
+  ]
+ },
+ {
+  "mission_id": "A1-009",
+  "cefr": "A1",
+  "chapter": "A place to live",
+  "chapter_index": 2,
+  "title_en": "The Bin Detective",
+  "title_de": "Der Mülldetektiv",
+  "city": "Hamburg",
+  "place_en": "Courtyard with four coloured bins",
+  "scene": "street",
+  "goals": [
+   {
+    "goal_en": "Stay polite and say that the pizza box is not yours",
+    "pass_if_en": "A clear denial with a friendly, formal tone. Getting angry or using du fails even if the fact is right.",
+    "example": {
+     "de": "Guten Tag, Frau Petersen. Nein, das ist nicht mein Karton.",
+     "en": "Hello, Ms Petersen. No, that is not my box."
+    },
+    "npc_ask": {
+     "de": "Na? Ich warte.",
+     "en": "Well? I'm waiting."
+    },
+    "npc_yes": {
+     "de": "Hm. Sie schauen mir in die Augen. Das ist ein gutes Zeichen.",
+     "en": "Hm. You look me in the eye. That is a good sign."
+    },
+    "npc_push": {
+     "de": "Das war keine Antwort, das war Nebel. Ist das Ihr Karton?",
+     "en": "That was not an answer, that was fog. Is this your box?"
+    },
+    "must_include": [
+     [
+      "nicht",
+      "kein",
+      "nein"
+     ],
+     [
+      "mein",
+      "karton",
+      "pizza",
+      "ich",
+      "müll"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Show that you know where paper and glass go",
+    "pass_if_en": "Names at least two kinds of rubbish and a bin or colour for one of them. \"Ich weiß alles\" is a claim, not proof.",
+    "example": {
+     "de": "Papier kommt in die blaue Tonne. Glas kommt nicht in den Restmüll.",
+     "en": "Paper goes into the blue bin. Glass does not go into the general waste."
+    },
+    "npc_ask": {
+     "de": "Dann eine Prüfung. Was kommt wohin?",
+     "en": "Then a test. What goes where?"
+    },
+    "npc_yes": {
+     "de": "Richtig. Besser als mein Enkel, und der ist Lehrer.",
+     "en": "Correct. Better than my grandson, and he is a teacher."
+    },
+    "npc_push": {
+     "de": "Vier Tonnen, vier Farben. Nennen Sie mir zwei Beispiele.",
+     "en": "Four bins, four colours. Give me two examples."
+    },
+    "must_include": [
+     [
+      "papier",
+      "glas",
+      "plastik",
+      "bio",
+      "karton",
+      "flasche",
+      "restmüll",
+      "apfel"
+     ],
+     [
+      "blau",
+      "grün",
+      "gelb",
+      "braun",
+      "schwarz",
+      "tonne",
+      "container"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Show her the brass key and ask if she knows it",
+    "pass_if_en": "Mentions the key and asks a question with Sie. Just saying \"Schlüssel\" leaves her guessing.",
+    "example": {
+     "de": "Kennen Sie diesen Schlüssel, Frau Petersen?",
+     "en": "Do you know this key, Ms Petersen?"
+    },
+    "npc_ask": {
+     "de": "So, war noch etwas?",
+     "en": "So, was there anything else?"
+    },
+    "npc_yes": {
+     "de": "Den habe ich seit 1989 nicht gesehen. Kommen Sie am Sonntag zum Kaffee. Allein.",
+     "en": "I haven't seen that since 1989. Come for coffee on Sunday. Alone."
+    },
+    "npc_push": {
+     "de": "Sie halten da etwas in der Hand. Fragen Sie ruhig.",
+     "en": "You are holding something in your hand. Go ahead and ask."
+    },
+    "must_include": [
+     [
+      "schlüssel"
+     ],
+     [
+      "kennen",
+      "wissen",
+      "gehört",
+      "ihr",
+      "was",
+      "woher",
+      "?"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "der Müll",
+    "en": "the rubbish",
+    "phonetic": "muell",
+    "emoji": "🗑️",
+    "sentence": {
+     "de": "Der Müll riecht nicht gut.",
+     "en": "The rubbish does not smell good."
+    }
+   },
+   {
+    "de": "die Tonne",
+    "en": "the bin",
+    "phonetic": "TON-eh",
+    "emoji": "🛢️",
+    "sentence": {
+     "de": "Die gelbe Tonne ist voll.",
+     "en": "The yellow bin is full."
+    }
+   },
+   {
+    "de": "das Papier",
+    "en": "the paper",
+    "phonetic": "pah-PEER",
+    "emoji": "📄",
+    "sentence": {
+     "de": "Das Papier kommt in die blaue Tonne.",
+     "en": "The paper goes into the blue bin."
+    }
+   },
+   {
+    "de": "das Glas",
+    "en": "the glass",
+    "phonetic": "glahs",
+    "emoji": "🫙",
+    "sentence": {
+     "de": "Das Glas ist leer.",
+     "en": "The glass is empty."
+    }
+   },
+   {
+    "de": "das Plastik",
+    "en": "the plastic",
+    "phonetic": "PLAHS-tik",
+    "emoji": "🥡",
+    "sentence": {
+     "de": "Plastik kommt in die gelbe Tonne.",
+     "en": "Plastic goes into the yellow bin."
+    }
+   },
+   {
+    "de": "die Pizza",
+    "en": "the pizza",
+    "phonetic": "PIT-sah",
+    "emoji": "🍕",
+    "sentence": {
+     "de": "Die Pizza ist kalt.",
+     "en": "The pizza is cold."
+    }
+   },
+   {
+    "de": "grün",
+    "en": "green",
+    "phonetic": "gruen",
+    "emoji": "🟢",
+    "sentence": {
+     "de": "Die grüne Flasche ist aus Glas.",
+     "en": "The green bottle is made of glass."
+    }
+   },
+   {
+    "de": "gelb",
+    "en": "yellow",
+    "phonetic": "gelp",
+    "emoji": "🟡",
+    "sentence": {
+     "de": "Der Sack hier ist gelb.",
+     "en": "This sack is yellow."
+    }
+   },
+   {
+    "de": "schwarz",
+    "en": "black",
+    "phonetic": "shvahrts",
+    "emoji": "⚫",
+    "sentence": {
+     "de": "Die schwarze Tonne ist für den Rest.",
+     "en": "The black bin is for the rest."
+    }
+   },
+   {
+    "de": "werfen",
+    "en": "to throw",
+    "phonetic": "VEHR-fen",
+    "emoji": "🚮",
+    "sentence": {
+     "de": "Bitte nichts auf den Boden werfen!",
+     "en": "Please don't throw anything on the floor!"
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "PREP_TWOWAY_DIR",
+    "trigger": {
+     "de": "in + die Tonne (it goes there)",
+     "en": "into + the bin"
+    },
+    "snapped": {
+     "de": "in die Tonne",
+     "en": "into the bin"
+    },
+    "why_en": "When something travels into a \"die\" place, nothing changes: \"in die\".",
+    "good": {
+     "de": "Papier kommt in die Tonne.",
+     "en": "Paper goes into the bin."
+    },
+    "bad": {
+     "de": "Papier kommt in der Tonne.",
+     "en": "Paper goes into the bin. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "das ist + nicht + mein",
+     "en": "that is + not + my"
+    },
+    "snapped": {
+     "de": "Das ist nicht mein Müll.",
+     "en": "That is not my rubbish."
+    },
+    "why_en": "\"Nicht\" stands right before the thing you deny.",
+    "good": {
+     "de": "Das ist nicht meine Pizza.",
+     "en": "That is not my pizza."
+    },
+    "bad": {
+     "de": "Das nicht ist meine Pizza.",
+     "en": "That is not my pizza. (wrong order)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Rules are about other people",
+    "text_en": "Sorting rubbish is not only about the planet. It tells the neighbours: I think of you too. That is why a pizza box in the wrong bin can upset someone more than loud music."
+   },
+   {
+    "title": "Humour with a straight face",
+    "text_en": "In the north people often joke without smiling. If a sentence sounds absurd, it probably is a joke."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Rubbish has four homes",
+    "text_en": "Germans sort paper, packaging, food waste and general waste, and take glass to street containers by colour. The colours of the bins can differ from city to city."
+   },
+   {
+    "title": "Quiet glass",
+    "text_en": "Glass containers have opening times. Throwing bottles in at night or on Sundays is usually not allowed, because of the noise."
+   }
+  ],
+  "npc": {
+   "name": "Frau Petersen",
+   "gender": "f",
+   "persona_en": "Erna Petersen, 78, once drove a harbour crane. Watches the bins like a detective and jokes without smiling.",
+   "tone": "strict_sie"
+  },
+  "story_en": "Someone has thrown a pizza box into the glass container, and Erna Petersen has the evidence in her hand. She suspects you. If you prove that you know the bins, you clear your name, and maybe she will look at your brass key.",
+  "opener": {
+   "de": "Moin. Ist das Ihre Pizza? Die liegt nämlich im Glas.",
+   "en": "Hello. Is this your pizza? Because it is lying in the glass bin."
+  },
+  "picture_prompt_en": "A courtyard with a row of bins, one yellow, one black, one green for glass and one for paper, plastic bottles on top, an old lady holding a pizza box like evidence, and rubbish that somebody wants to throw away.",
+  "voicemail": {
+   "de": "Sie prüft jeden. Bei mir hat sie den Joghurt gewaschen.",
+   "en": "She tests everyone. In my case she washed the yoghurt pot."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Ist doch egal, ist nur Müll!",
+    "en": "Who cares, it's only rubbish!"
+   },
+   "right": {
+    "de": "Oh, das wusste ich nicht. Wohin kommt der Karton?",
+    "en": "Oh, I didn't know that. Where does the box go?"
+   },
+   "reaction": {
+    "de": "Egal? Dann sind Sie mir auch egal.",
+    "en": "Who cares? Then I don't care about you either."
+   },
+   "why_en": "\"Egal\" closes the door. A real question about the rule makes you a good neighbour in one sentence."
+  },
+  "interruption": {
+   "de": "Achtung! Die Müllabfuhr kommt!",
+   "en": "Watch out! The bin lorry is coming!"
+  },
+  "listening": {
+   "de": "Guten Tag, hier ist Erna Petersen. Kommen Sie am Sonntag um vier Uhr. Es gibt Apfelkuchen. Bringen Sie den Schlüssel mit.",
+   "en": "Hello, this is Erna Petersen. Come on Sunday at four. There is apple cake. Bring the key with you.",
+   "question_en": "What should you bring on Sunday?",
+   "options": [
+    "An apple cake",
+    "The key",
+    "The photo album"
+   ],
+   "correct_index": 1
+  },
+  "reading": {
+   "title": {
+    "de": "Mülltrennung im Hof",
+    "en": "Sorting rubbish in the courtyard"
+   },
+   "clauses": [
+    {
+     "de": "Alte Handys kommen in den Biomüll.",
+     "en": "Old phones go into the food waste."
+    },
+    {
+     "de": "Papier: blaue Tonne",
+     "en": "Paper: blue bin"
+    },
+    {
+     "de": "Glas bitte nur bis 20 Uhr einwerfen.",
+     "en": "Please throw in glass only until 8 p.m."
+    }
+   ],
+   "trap_index": 0
+  },
+  "writing": {
+   "prompt_en": "Write a polite notice for the courtyard about the pizza box.",
+   "required_words": [
+    "Karton",
+    "Tonne"
+   ],
+   "reference": {
+    "de": "Liebe Nachbarn, der Karton kommt bitte in die blaue Tonne. Im Glas ist er falsch. Vielen Dank!",
+    "en": "Dear neighbours, please put the box into the blue bin. It is wrong in the glass container. Many thanks!"
+   }
+  },
+  "pattern": {
+   "label_en": "Say what goes where",
+   "template": {
+    "de": "Das kommt in die ___ Tonne.",
+    "en": "That goes into the ___ bin."
+   },
+   "options": [
+    {
+     "de": "blaue",
+     "en": "blue"
+    },
+    {
+     "de": "gelbe",
+     "en": "yellow"
+    },
+    {
+     "de": "braune",
+     "en": "brown"
+    }
+   ]
+  },
+  "lego": {
+   "en": "Paper goes into the blue bin.",
+   "chunks": [
+    {
+     "de": "Papier",
+     "en": "Paper"
+    },
+    {
+     "de": "kommt",
+     "en": "goes"
+    },
+    {
+     "de": "in die blaue Tonne.",
+     "en": "into the blue bin."
+    }
+   ],
+   "target": {
+    "de": "Papier kommt in die blaue Tonne.",
+    "en": "Paper goes into the blue bin."
+   }
+  },
+  "viewers": [
+   {
+    "de": "CSI Altona, erste Folge.",
+    "en": "CSI Altona, episode one."
+   },
+   {
+    "de": "Ich hatte Angst um die Pizza.",
+    "en": "I was worried about the pizza."
+   },
+   {
+    "de": "Ihr Enkel tut mir leid.",
+    "en": "I feel sorry for her grandson."
+   },
+   {
+    "de": "1989! Erna ist auf dem Foto, oder?",
+    "en": "1989! Erna is in the photo, isn't she?"
+   }
+  ]
+ },
+ {
+  "mission_id": "A1-010",
+  "cefr": "A1",
+  "chapter": "A place to live",
+  "chapter_index": 2,
+  "title_en": "The Registration Desk",
+  "title_de": "Schalter vier",
+  "city": "Hamburg",
+  "place_en": "Registration office, counter 4",
+  "scene": "office",
+  "goals": [
+   {
+    "goal_en": "Explain politely why you are here",
+    "pass_if_en": "Polite greeting and the reason: registering an address or a new flat. Only \"Anmeldung!\" is an order, not a request.",
+    "example": {
+     "de": "Guten Tag, ich möchte mich bitte anmelden.",
+     "en": "Hello, I would like to register, please."
+    },
+    "npc_ask": {
+     "de": "Es ist drei vor zwölf. Worum geht es?",
+     "en": "It is three minutes to twelve. What is it about?"
+    },
+    "npc_yes": {
+     "de": "Anmeldung. In drei Minuten. Sie sind mutig.",
+     "en": "Registration. In three minutes. You are brave."
+    },
+    "npc_push": {
+     "de": "Hier kann man viel machen. Was genau möchten Sie?",
+     "en": "You can do many things here. What exactly do you want?"
+    },
+    "must_include": [
+     [
+      "anmeld",
+      "wohnung",
+      "adresse",
+      "umgezogen",
+      "registrier"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Give your full new address and the day you moved in",
+    "pass_if_en": "Street or district plus a day or date. One without the other leaves a field empty on the form.",
+    "example": {
+     "de": "Ich wohne in der Großen Straße 12 in Altona, seit Samstag.",
+     "en": "I have been living at Große Straße 12 in Altona since Saturday."
+    },
+    "npc_ask": {
+     "de": "Adresse und Datum des Einzugs, bitte.",
+     "en": "Address and date of moving in, please."
+    },
+    "npc_yes": {
+     "de": "Danke. Ein Stempel, zwei Stempel. Schön.",
+     "en": "Thank you. One stamp, two stamps. Lovely."
+    },
+    "npc_push": {
+     "de": "Da fehlt etwas. Wo wohnen Sie, und seit wann?",
+     "en": "Something is missing. Where do you live, and since when?"
+    },
+    "must_include": [
+     [
+      "straße",
+      "weg",
+      "platz",
+      "altona",
+      "hamburg",
+      "allee"
+     ],
+     [
+      "seit",
+      "am",
+      "montag",
+      "samstag",
+      "januar",
+      "dezember",
+      "ersten"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Ask her firmly but politely not to give your address to the man next to you",
+    "pass_if_en": "Uses bitte and Sie, and mentions the man or the address. Shouting at the man fails the tone.",
+    "example": {
+     "de": "Bitte geben Sie dem Mann dort nicht meine Adresse.",
+     "en": "Please do not give my address to the man over there."
+    },
+    "npc_ask": {
+     "de": "Kennen Sie den Herrn im grauen Mantel? Er fragt nach Ihnen.",
+     "en": "Do you know the gentleman in the grey coat? He is asking about you."
+    },
+    "npc_yes": {
+     "de": "Natürlich nicht! Datenschutz. Der Herr geht jetzt nach Hause.",
+     "en": "Of course not! Data protection. The gentleman is going home now."
+    },
+    "npc_push": {
+     "de": "Ich verstehe nicht. Darf er Ihre Adresse haben oder nicht?",
+     "en": "I don't understand. May he have your address or not?"
+    },
+    "must_include": [
+     [
+      "bitte"
+     ],
+     [
+      "nicht",
+      "kein",
+      "nein"
+     ],
+     [
+      "adresse",
+      "mann",
+      "herr",
+      "daten",
+      "ihm",
+      "wohne"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "das Formular",
+    "en": "the form",
+    "phonetic": "for-moo-LAHR",
+    "emoji": "📋",
+    "sentence": {
+     "de": "Das Formular hat zwei Seiten.",
+     "en": "The form has two pages."
+    }
+   },
+   {
+    "de": "der Ausweis",
+    "en": "the ID card",
+    "phonetic": "OWS-vice",
+    "emoji": "🪪",
+    "sentence": {
+     "de": "Ihren Ausweis, bitte.",
+     "en": "Your ID card, please."
+    }
+   },
+   {
+    "de": "das Amt",
+    "en": "the public office",
+    "phonetic": "ahmt",
+    "emoji": "🏛️",
+    "sentence": {
+     "de": "Das Amt schließt um zwölf.",
+     "en": "The office closes at twelve."
+    }
+   },
+   {
+    "de": "die Adresse",
+    "en": "the address",
+    "phonetic": "ah-DRESS-eh",
+    "emoji": "📍",
+    "sentence": {
+     "de": "Meine Adresse ist neu.",
+     "en": "My address is new."
+    }
+   },
+   {
+    "de": "die Unterschrift",
+    "en": "the signature",
+    "phonetic": "OON-ter-shrift",
+    "emoji": "✍️",
+    "sentence": {
+     "de": "Hier fehlt Ihre Unterschrift.",
+     "en": "Your signature is missing here."
+    }
+   },
+   {
+    "de": "der Stempel",
+    "en": "the stamp",
+    "phonetic": "SHTEM-pel",
+    "emoji": "📮",
+    "sentence": {
+     "de": "Ich brauche noch einen Stempel.",
+     "en": "I still need a stamp."
+    }
+   },
+   {
+    "de": "die Nummer",
+    "en": "the number",
+    "phonetic": "NOOM-er",
+    "emoji": "🔢",
+    "sentence": {
+     "de": "Meine Nummer ist zweiundvierzig.",
+     "en": "My number is forty-two."
+    }
+   },
+   {
+    "de": "die Straße",
+    "en": "the street",
+    "phonetic": "SHTRAH-seh",
+    "emoji": "🛣️",
+    "sentence": {
+     "de": "Wie heißt Ihre Straße?",
+     "en": "What is your street called?"
+    }
+   },
+   {
+    "de": "warten",
+    "en": "to wait",
+    "phonetic": "VAR-ten",
+    "emoji": "⏳",
+    "sentence": {
+     "de": "Sie müssen hier warten.",
+     "en": "You have to wait here."
+    }
+   },
+   {
+    "de": "das Datum",
+    "en": "the date",
+    "phonetic": "DAH-toom",
+    "emoji": "📅",
+    "sentence": {
+     "de": "Das Datum ist falsch.",
+     "en": "The date is wrong."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "ich melde + an",
+     "en": "I register"
+    },
+    "snapped": {
+     "de": "Ich melde mich an.",
+     "en": "I am registering."
+    },
+    "why_en": "Some action words split. The small part jumps to the very end of the sentence.",
+    "good": {
+     "de": "Ich melde mich heute an.",
+     "en": "I am registering today."
+    },
+    "bad": {
+     "de": "Ich anmelde mich heute.",
+     "en": "I am registering today. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "PREP_DAT_FIXED",
+    "trigger": {
+     "de": "seit + der Montag",
+     "en": "since + Monday"
+    },
+    "snapped": {
+     "de": "seit dem 1. Januar",
+     "en": "since 1 January"
+    },
+    "why_en": "\"Seit\" always turns \"der\" and \"das\" into \"dem\".",
+    "good": {
+     "de": "Ich wohne seit dem Sommer hier.",
+     "en": "I have lived here since the summer."
+    },
+    "bad": {
+     "de": "Ich wohne seit der Sommer hier.",
+     "en": "I have lived here since the summer. (wrong form)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "The magic of the folder",
+    "text_en": "Officials meet stressed people all day. When you lay your papers down in order and answer exactly what was asked, you lower their stress, and they start to help beyond the rule."
+   },
+   {
+    "title": "A rule is not a no",
+    "text_en": "\"Das geht nicht\" often means \"not in this way\". Ask: \"Was brauche ich dann?\" (What do I need, then?)"
+   }
+  ],
+  "culture": [
+   {
+    "title": "Two weeks to exist",
+    "text_en": "Anyone who moves into a flat in Germany has to register the address, usually within two weeks. You need a paper signed by the landlord, \"die Wohnungsgeberbestätigung\"."
+   },
+   {
+    "title": "Your data is yours",
+    "text_en": "Germans take \"Datenschutz\" (data protection) seriously. Companies and offices need a legal reason before they may use or pass on your data."
+   }
+  ],
+  "npc": {
+   "name": "Frau Keller",
+   "gender": "f",
+   "persona_en": "Clerk with four stamps and no patience for missing papers. Rewards anyone who comes prepared.",
+   "tone": "strict_sie"
+  },
+  "story_en": "Without this appointment you do not exist in Germany: no tax number, no bank account, no library card. Your number is called at 11:57 and the office closes at 12:00. And at the counter next to you, a man in a grey coat is asking for your address.",
+  "opener": {
+   "de": "Nummer zweiundvierzig? Guten Tag. Was kann ich für Sie tun?",
+   "en": "Number forty-two? Hello. What can I do for you?"
+  },
+  "picture_prompt_en": "A public office at noon: a clerk raising a big stamp over a form that needs a signature, an ID card on the counter, a screen with the number 42, a calendar showing the date, people who wait on chairs, and a street map on the wall with one address marked.",
+  "voicemail": {
+   "de": "Ich hatte kein Papier vom Vermieter. Jetzt habe ich einen neuen Termin im März.",
+   "en": "I had no paper from the landlord. Now I have a new appointment in March."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Machen Sie schnell, ich habe keine Zeit!",
+    "en": "Hurry up, I have no time!"
+   },
+   "right": {
+    "de": "Ich weiß, es ist spät. Ich habe alle Papiere dabei.",
+    "en": "I know it is late. I have all the papers with me."
+   },
+   "reaction": {
+    "de": "Ich habe Zeit. Bis zwölf Uhr genau.",
+    "en": "I have time. Until exactly twelve."
+   },
+   "why_en": "Pressure makes an official slower. \"Ich habe alle Papiere dabei\" makes her faster."
+  },
+  "interruption": {
+   "de": "Nummer dreiundvierzig, bitte zu Schalter fünf!",
+   "en": "Number forty-three, please go to counter five!"
+  },
+  "listening": {
+   "de": "Guten Tag, hier ist das Bürgeramt. Ihre Bestätigung ist fertig. Bringen Sie bitte Ihren Ausweis mit. Wir sind am Donnerstag bis achtzehn Uhr da.",
+   "en": "Hello, this is the citizens' office. Your confirmation is ready. Please bring your ID card. We are here until six p.m. on Thursday.",
+   "question_en": "What do you need to bring?",
+   "options": [
+    "A photo",
+    "Ten euros",
+    "Your ID card"
+   ],
+   "correct_index": 2
+  },
+  "reading": {
+   "title": {
+    "de": "Checkliste für die Anmeldung",
+    "en": "Registration checklist"
+   },
+   "clauses": [
+    {
+     "de": "Ausweis oder Pass",
+     "en": "ID card or passport"
+    },
+    {
+     "de": "Papier vom Vermieter",
+     "en": "Paper from the landlord"
+    },
+    {
+     "de": "Drei Fotos von Ihrem Kühlschrank",
+     "en": "Three photos of your fridge"
+    }
+   ],
+   "trap_index": 2
+  },
+  "writing": {
+   "prompt_en": "Write to the office: you have moved, give your new address, and ask for an appointment.",
+   "required_words": [
+    "Adresse",
+    "Termin"
+   ],
+   "reference": {
+    "de": "Guten Tag, ich wohne jetzt in Hamburg. Meine neue Adresse ist Große Straße 12. Ich brauche bitte einen Termin.",
+    "en": "Hello, I live in Hamburg now. My new address is Große Straße 12. I need an appointment, please."
+   }
+  },
+  "pattern": {
+   "label_en": "Say what you need",
+   "template": {
+    "de": "Ich brauche ___.",
+    "en": "I need ___."
+   },
+   "options": [
+    {
+     "de": "einen Termin",
+     "en": "an appointment"
+    },
+    {
+     "de": "ein Formular",
+     "en": "a form"
+    },
+    {
+     "de": "eine Bestätigung",
+     "en": "a confirmation"
+    }
+   ]
+  },
+  "lego": {
+   "en": "I am registering today.",
+   "chunks": [
+    {
+     "de": "Ich",
+     "en": "I"
+    },
+    {
+     "de": "melde mich",
+     "en": "am registering"
+    },
+    {
+     "de": "heute",
+     "en": "today"
+    },
+    {
+     "de": "an.",
+     "en": "(completes \"register\")"
+    }
+   ],
+   "target": {
+    "de": "Ich melde mich heute an.",
+    "en": "I am registering today."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Drei Minuten! Das ist ein Actionfilm.",
+    "en": "Three minutes! This is an action film."
+   },
+   {
+    "de": "Frau Keller stempelt wie eine Trommlerin.",
+    "en": "Ms Keller stamps like a drummer."
+   },
+   {
+    "de": "Datenschutz, die stärkste Waffe Deutschlands!",
+    "en": "Data protection, Germany's strongest weapon!"
+   },
+   {
+    "de": "Der graue Mantel ist sauer.",
+    "en": "The grey coat is annoyed."
+   }
+  ]
+ }
+]

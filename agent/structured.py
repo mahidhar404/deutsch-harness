@@ -94,6 +94,7 @@ class StructuredValidator:
                     system_prompt=request.system_prompt,
                     user_prompt=user_prompt,
                     schema_name=request.schema.__name__,
+                    timeout_s=request.timeout_s,
                     max_tokens=request.max_tokens,
                 )
             except (EmptyCompletionError, RetryableModelError) as exc:

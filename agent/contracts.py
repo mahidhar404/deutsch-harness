@@ -66,6 +66,13 @@ class StreamerChatMessage(BaseModel):
     clip_rule_id: str | None = None
 
 
+class GoalCheck(BaseModel):
+    """One goal the learner's message earned, with the words that earned it."""
+
+    goal: int = Field(ge=1, le=5)
+    evidence_de: str = Field(min_length=1)
+
+
 class CorrectionResult(BaseModel):
     """Independent Streamer Coach evaluation (fresh context, zero generator CoT leak)."""
 
@@ -76,7 +83,21 @@ class CorrectionResult(BaseModel):
     explanation_en: str = ""
     tone_matched_bonus: bool = False
     tips_awarded: int = Field(default=0, ge=0, le=20)
-    streamer_feed: list[StreamerChatMessage] = Field(min_length=1, max_length=3)
+    streamer_feed: list[StreamerChatMessage] = Field(min_length=1, max_length=4)
+    learner_en: str = ""
+    tone_ok: bool = True
+    goals_met: list[GoalCheck] = Field(default_factory=list)
+    still_missing_en: str = ""
+
+
+class WritingReview(BaseModel):
+    """Judgement of the short text that closes a mission."""
+
+    passes: bool
+    learner_en: str = ""
+    corrected_de: str | None = None
+    corrected_en: str | None = None
+    feedback_en: str = Field(min_length=1)
 
 
 class MissionGateVerdict(BaseModel):
@@ -147,6 +168,7 @@ class ValidationRequest[T: BaseModel]:
     thinking_level: ThinkingLevel | None = DEFAULT_VERTEX_THINKING_LEVEL
     max_tokens: int = DEFAULT_TURN_MAX_TOKENS
     max_retries: int = 3
+    timeout_s: float = 60.0
 
 
 class StructuredValidatorProtocol(Protocol):

@@ -23,9 +23,11 @@ from backend.campaign import (
     CefrBand,
     DoorstepDistractionEvent,
     ImmutableMissionError,
+    InsightCard,
     LegoSentenceExercise,
     MissionBlueprint,
     MissionEvalReport,
+    MissionGoal,
     MissionLifecycleState,
     MissionTrack,
     PuzzleTrickCard,
@@ -38,6 +40,7 @@ from backend.campaign import (
 )
 from backend.lexicon import Lexicon, load_vocabforge_cefr
 from backend.store import Record, Store
+from backend.stories import STORIES_DIR, as_revision, blueprint_from_story, load_stories
 
 CEFR_BANDS: tuple[CefrBand, ...] = ("A1", "A2", "B1", "B2", "C1", "C2")
 MISSIONS_PER_BAND = 100
@@ -504,6 +507,9 @@ def _mission_learner_texts(mission: MissionBlueprint) -> list[str]:
         seal.listening_question_en,
         *seal.listening_options,
         seal.writing_prompt_en,
+        mission.story_en,
+        *(i.title for i in (*pg.psychology, *pg.culture)),
+        *(i.text_en for i in (*pg.psychology, *pg.culture)),
     ]
     for card in pg.word_cards:
         texts.extend([card.english_meaning, card.phonetic_guide, card.context_sentence_en])
@@ -565,6 +571,15 @@ def mission_to_record(mission: MissionBlueprint) -> Record:
     )
 
 
+def _strings(raw: object) -> tuple[str, ...]:
+    return tuple(str(x) for x in raw) if isinstance(raw, (list, tuple)) else ()
+
+
+def _deserialize_goal(raw: dict[str, Any]) -> MissionGoal:
+    groups = tuple(_strings(group) for group in raw.get("must_include", ()))
+    return MissionGoal(**{**raw, "must_include": groups})
+
+
 def _deserialize_playground(data: dict[str, Any]) -> TrainingPlaygroundPacket:
     distraction_raw = data.get("doorstep_distraction")
     distraction = (
@@ -586,6 +601,8 @@ def _deserialize_playground(data: dict[str, Any]) -> TrainingPlaygroundPacket:
                 template_de=str(item["template_de"]),
                 slot_options=tuple(str(s) for s in item["slot_options"]),
                 example_en=str(item["example_en"]),
+                template_en=str(item.get("template_en", "")),
+                slot_options_en=_strings(item.get("slot_options_en")),
             )
             for item in data.get("sentence_blueprints", ())
         ),
@@ -594,6 +611,7 @@ def _deserialize_playground(data: dict[str, Any]) -> TrainingPlaygroundPacket:
                 english_prompt=str(item["english_prompt"]),
                 ordered_chunks=tuple(str(c) for c in item["ordered_chunks"]),
                 target_sentence_de=str(item["target_sentence_de"]),
+                ordered_chunks_en=_strings(item.get("ordered_chunks_en")),
             )
             for item in data.get("lego_exercises", ())
         ),
@@ -603,7 +621,24 @@ def _deserialize_playground(data: dict[str, Any]) -> TrainingPlaygroundPacket:
         doorstep_distraction=distraction,
         micro_expression_cues_enabled=bool(data.get("micro_expression_cues_enabled", True)),
         max_pocket_notes=int(data.get("max_pocket_notes", 3)),
+        psychology=tuple(InsightCard(**i) for i in data.get("psychology", ())),
+        culture=tuple(InsightCard(**i) for i in data.get("culture", ())),
+        shadowing_sentences_en=_strings(data.get("shadowing_sentences_en")),
+        sparring_prompts_en=_strings(data.get("sparring_prompts_en")),
     )
+
+
+_STORY_TEXT_KEYS = (
+    "title_de",
+    "story_en",
+    "city",
+    "place_en",
+    "scene_key",
+    "npc_gender",
+    "opener_de",
+    "opener_en",
+    "picture_prompt_en",
+)
 
 
 def mission_from_record(rec: Record) -> MissionBlueprint:
@@ -621,6 +656,11 @@ def mission_from_record(rec: Record) -> MissionBlueprint:
         writing_prompt_en=str(seal_raw["writing_prompt_en"]),
         required_target_words=tuple(str(w) for w in seal_raw["required_target_words"]),
         required_internal_rule_ids=tuple(str(r) for r in seal_raw["required_internal_rule_ids"]),
+        listening_voice_note_en=str(seal_raw.get("listening_voice_note_en", "")),
+        reading_doc_title_en=str(seal_raw.get("reading_doc_title_en", "")),
+        reading_clauses_en=_strings(seal_raw.get("reading_clauses_en")),
+        reference_de=str(seal_raw.get("reference_de", "")),
+        reference_en=str(seal_raw.get("reference_en", "")),
     )
     return MissionBlueprint(
         mission_id=str(raw["mission_id"]),
@@ -641,6 +681,10 @@ def mission_from_record(rec: Record) -> MissionBlueprint:
         lifecycle_state=cast(MissionLifecycleState, raw.get("lifecycle_state", "draft")),
         content_hash=str(raw.get("content_hash", "")),
         first_viewed_at=raw.get("first_viewed_at") or None,
+        goals=tuple(_deserialize_goal(g) for g in raw.get("goals", ())),
+        viewers_de=_strings(raw.get("viewers_de")),
+        viewers_en=_strings(raw.get("viewers_en")),
+        **{key: str(raw.get(key, "")) for key in _STORY_TEXT_KEYS},
     )
 
 
@@ -848,6 +892,46 @@ def build_mission_blueprint(band: CefrBand, band_index: int) -> MissionBlueprint
     return replace(draft, content_hash=compute_mission_hash(draft))
 
 
+def build_campaign_mission(
+    band: CefrBand,
+    band_index: int,
+    stories: dict[str, dict[str, Any]],
+) -> MissionBlueprint:
+    """Build a mission from its written story, or from the older template when none exists yet."""
+    mission_id = f"{band}-{band_index:03d}"
+    core_id = f"{band}-{band_index - CORE_MISSIONS_PER_BAND:03d}"
+    is_core = band_index <= CORE_MISSIONS_PER_BAND
+    own = mission_id if mission_id in stories else core_id if not is_core else ""
+    if own not in stories:
+        return build_mission_blueprint(band, band_index)
+    source_index = int(own.split("-")[1])
+    draft = blueprint_from_story(
+        stories[own],
+        mission_id=own,
+        cefr=band,
+        band_index=source_index,
+        global_order=CEFR_BANDS.index(band) * MISSIONS_PER_BAND + source_index,
+        track="core_sequential" if source_index <= CORE_MISSIONS_PER_BAND else "revision",
+    )
+    if own != mission_id:
+        draft = as_revision(draft, mission_id, band_index)
+    return replace(draft, content_hash=compute_mission_hash(draft))
+
+
+def archive_record(mission: MissionBlueprint) -> Record:
+    """History copy of an opened mission whose story is being replaced. Nothing is lost."""
+    rec = mission_to_record(mission)
+    return Record(
+        id=f"archive:{mission.mission_id}:{mission.content_hash}",
+        document=rec.document,
+        metadata={
+            "archived_mission_id": mission.mission_id,
+            "content_hash": mission.content_hash,
+            "payload": rec.metadata["payload"],
+        },
+    )
+
+
 class MissionPublicationGate:
     """5-check pre-publication eval gate enforcing immutability after first learner view."""
 
@@ -1021,11 +1105,14 @@ def _boss_exam_record(mission: MissionBlueprint) -> Record:
     seal = mission.seal_the_deal
     spec = _SCENARIOS[(mission.global_order - 1) % len(_SCENARIOS)]
     payload = {
+        "listening_voice_note_en": seal.listening_voice_note_en,
+        "reading_doc_title_en": seal.reading_doc_title_en,
+        "reading_clauses_en": list(seal.reading_clauses_en),
         "exam_id": f"boss:{mission.mission_id}",
         "mission_id": mission.mission_id,
         "cefr": mission.cefr,
         "band_index": mission.band_index,
-        "title": f"Goethe-Format Boss Exam — {mission.mission_id}",
+        "title": f"Boss exam: {mission.title}",
         "listening_voice_note_de": seal.listening_voice_note_de,
         "listening_question_en": seal.listening_question_en,
         "listening_options": list(seal.listening_options),
@@ -1035,7 +1122,7 @@ def _boss_exam_record(mission: MissionBlueprint) -> Record:
         "reading_trap_clause_index": seal.reading_trap_clause_index,
         "writing_prompt_en": seal.writing_prompt_en,
         "required_target_words": list(seal.required_target_words),
-        "reference_answer": spec.reference_de,
+        "reference_answer": seal.reference_de or spec.reference_de,
     }
     return Record(
         id=f"boss:{mission.mission_id}",
@@ -1058,7 +1145,9 @@ class CampaignSeeder:
         *,
         vocabforge_dir: Path | None = None,
         lexicon: Lexicon | None = None,
+        stories_dir: Path = STORIES_DIR,
     ) -> None:
+        self._stories = load_stories(stories_dir)
         self._vocabforge_dir = vocabforge_dir
         self._lexicon = lexicon
 
@@ -1114,6 +1203,41 @@ class CampaignSeeder:
             store.put("words", records)
         return len(records), rejected
 
+    def has_new_stories(self, store: Store) -> bool:
+        """True when a written story differs from the version currently in the store."""
+        stored = {rec.id: rec.metadata.get("content_hash") for rec in store.list_records("story")}
+        return any(
+            stored.get(f"mission:{mission.mission_id}") != mission.content_hash
+            for mission in self._story_missions()
+        )
+
+    def _story_missions(self) -> list[MissionBlueprint]:
+        return [
+            build_campaign_mission(band, idx, self._stories)
+            for band in CEFR_BANDS
+            for idx in range(1, MISSIONS_PER_BAND + 1)
+            if self._has_story(band, idx)
+        ]
+
+    def _has_story(self, band: CefrBand, idx: int) -> bool:
+        core = f"{band}-{idx - CORE_MISSIONS_PER_BAND:03d}"
+        return f"{band}-{idx:03d}" in self._stories or core in self._stories
+
+    def _keep_viewed(self, store: Store, draft: MissionBlueprint) -> MissionBlueprint | None:
+        """Return an opened mission unchanged, unless a different written story replaces it.
+
+        A replaced version is first copied to append-only history, so past work stays reviewable.
+        """
+        recs = store.get("story", [f"mission:{draft.mission_id}"])
+        if not recs:
+            return None
+        existing = mission_from_record(recs[0])
+        written = self._has_story(draft.cefr, draft.band_index)
+        if not written or existing.content_hash == draft.content_hash:
+            return existing
+        store.append("story_runs", archive_record(existing), idempotent=True)
+        return None
+
     def seed_all(self, store: Store) -> SeedSummary:
         """Seed 600 validated A1-C2 missions, preserving any already-viewed immutable missions."""
         gate = MissionPublicationGate(lexicon=self._lexicon)
@@ -1131,14 +1255,13 @@ class CampaignSeeder:
 
         for band in CEFR_BANDS:
             for idx in range(1, MISSIONS_PER_BAND + 1):
-                draft = build_mission_blueprint(band, idx)
+                draft = build_campaign_mission(band, idx, self._stories)
                 if draft.mission_id in frozen_ids:
-                    recs = store.get("story", [f"mission:{draft.mission_id}"])
-                    if recs:
-                        existing = mission_from_record(recs[0])
-                        missions.append(existing)
-                        seen_titles.add(existing.title.casefold())
-                    continue
+                    kept = self._keep_viewed(store, draft)
+                    if kept is not None:
+                        missions.append(kept)
+                        seen_titles.add(kept.title.casefold())
+                        continue
                 lex_ok, _ = gate._check_lexicon_valid(draft)  # noqa: SLF001
                 stage_ok, _ = gate._check_stage_consistency(draft)  # noqa: SLF001
                 jargon_ok = not any(has_forbidden_jargon(t) for t in _mission_learner_texts(draft))
@@ -1159,7 +1282,8 @@ class CampaignSeeder:
         if story_records:
             store.put("story", story_records)
         if trick_records:
-            store.put("grammar", trick_records)
+            # Practice replays share trick ids with their core mission; a batch needs unique ids.
+            store.put("grammar", list({rec.id: rec for rec in trick_records}.values()))
         if exam_records:
             store.put("exercises", exam_records)
         vocab_count, vocab_rejected = self._seed_vocab(store, missions)

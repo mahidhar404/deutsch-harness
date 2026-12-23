@@ -164,7 +164,7 @@ def _register_revision_tts_routes(
             "all", "word", "trick", "listening", "reading", "writing", "paragraph"
         ] = "all",
         only_due: bool = False,
-        limit: Annotated[int, Query(ge=1, le=200)] = 50,
+        limit: Annotated[int, Query(ge=1, le=2000)] = 50,
     ) -> list[dict[str, object]]:
         items = service.search_revision_database(
             RevisionDatabaseQuery(
