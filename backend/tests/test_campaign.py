@@ -214,6 +214,12 @@ def test_e2_4_sequential_band_gate_boss_unlocks_and_navigator(isolated_chroma: P
     assert "A1-051" in unlocked_after_a1
     assert "A1-100" in unlocked_after_a1
     assert planner.next_recommended_mission(a1_grad) == "A2-001"
+    everything = replace(
+        a1_grad,
+        completed_missions=tuple(f"{b}-{i:03d}" for b in CEFR_BANDS for i in range(1, 51)),
+        passed_boss_exams=tuple(f"{b}-{i:03d}" for b in CEFR_BANDS for i in range(5, 51, 5)),
+    )
+    assert planner.next_recommended_mission(everything) == "C2-050"
     assert planner.difficulty_tier(a1_grad) == "A2"
 
     # FSRS due-word prioritization in build_playground

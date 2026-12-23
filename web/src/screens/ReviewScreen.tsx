@@ -115,7 +115,7 @@ export function ReviewScreen({ board, health, mission, streak, onReplay, onNext 
         <Bruno mood={streak > 0 ? 'cheer' : 'wave'} />
         <div>
           <h1>{board.completed_count === 0 ? 'Your collection starts here' : `${board.completed_count} ${board.completed_count === 1 ? 'mission' : 'missions'} done!`}</h1>
-          <p>{board.completed_count} of 600 missions · {board.passed_boss_exams.length} of 120 boss exams{streak > 0 ? ` · ${streak}-day streak` : ''}</p>
+          <p>{board.completed_count} of 300 missions · {board.passed_boss_exams.length} of 60 boss exams{streak > 0 ? ` · ${streak}-day streak` : ''}</p>
         </div>
       </header>
 

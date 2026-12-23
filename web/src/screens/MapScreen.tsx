@@ -27,7 +27,9 @@ interface MapScreenProps {
 
 export function MapScreen({ board, created, onOpen, onCoCreate }: MapScreenProps) {
   const [band, setBand] = usePersisted<CefrBand>('map:band', board.active_cefr);
-  const [track, setTrack] = usePersisted<MissionTrack>('map:track', 'core_sequential');
+  const [savedTrack, setTrack] = usePersisted<MissionTrack>('map:track', 'core_sequential');
+  // Side missions stay off the map until they have stories of their own.
+  const track: MissionTrack = savedTrack === 'custom' ? 'custom' : 'core_sequential';
   const [rows, setRows] = useState<MissionHistorySummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
@@ -94,7 +96,6 @@ export function MapScreen({ board, created, onOpen, onCoCreate }: MapScreenProps
 
         <div className="segmented" role="group" aria-label="Track">
           <button type="button" aria-pressed={track === 'core_sequential'} onClick={() => setTrack('core_sequential')}>Main story</button>
-          <button type="button" aria-pressed={track === 'revision'} onClick={() => setTrack('revision')}>Extra practice</button>
           <button type="button" aria-pressed={own} onClick={() => setTrack('custom')}>My missions</button>
         </div>
 
@@ -110,9 +111,7 @@ export function MapScreen({ board, created, onOpen, onCoCreate }: MapScreenProps
         )}
         {rows && !own && !rows.some(isOpen) && (
           <BrunoSays mood="think">
-            {track === 'revision'
-              ? 'These open up as you finish missions in the main story.'
-              : `Finish the earlier levels to reach ${BAND_INFO[band].name}. Have a look around, though!`}
+            {`Finish the earlier levels to reach ${BAND_INFO[band].name}. Have a look around, though!`}
           </BrunoSays>
         )}
 

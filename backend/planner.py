@@ -116,17 +116,16 @@ class MissionPlanner:
         return unlocked
 
     def next_recommended_mission(self, ledger: SkillLedger) -> str:
-        """Return earliest uncompleted unlocked Core mission across bands, else Revision."""
+        """Return earliest uncompleted unlocked Core mission across bands, else the last one."""
         completed = frozenset(ledger.completed_missions)
         unlocked = self.unlocked_missions(ledger)
         for mid in unlocked:
             idx = int(mid.split("-")[1])
             if idx <= CORE_MISSIONS_PER_BAND and mid not in completed:
                 return mid
-        for mid in unlocked:
-            if mid not in completed:
-                return mid
-        return unlocked[-1] if unlocked else "A1-001"
+        # The app hides side missions until they have stories of their own, so none is suggested.
+        core = [m for m in unlocked if int(m.split("-")[1]) <= CORE_MISSIONS_PER_BAND]
+        return core[-1] if core else "A1-001"
 
     def difficulty_tier(self, ledger: SkillLedger) -> CefrBand:
         """Invisible Difficulty Thermostat computing active target CEFR band from mastery."""

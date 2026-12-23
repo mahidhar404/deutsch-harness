@@ -86,6 +86,7 @@ from backend.planner import MissionNavigator, MissionPlanner, card_details
 from backend.rag import HybridRetriever
 from backend.review import ReviewCollector, count_by_category
 from backend.seed_campaign import (
+    CORE_MISSIONS_PER_BAND,
     CampaignSeeder,
     MissionPublicationGate,
     mission_from_record,
@@ -1066,6 +1067,7 @@ class MissionService:
             mid
             for mid in self._planner.unlocked_missions(ledger)
             if mid not in ledger.completed_missions
+            and int(mid.split("-")[1]) <= CORE_MISSIONS_PER_BAND
         )[:3]
         notes: list[str] = []
         if not horen_ok:
