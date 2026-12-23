@@ -172,7 +172,7 @@ class MissionService:
         auto_seed: bool = True,
     ) -> None:
         self._store = store
-        if auto_seed and store.count("story") == 0:
+        if auto_seed and not store.get("story", ["mission:A1-001"]):
             CampaignSeeder().seed_all(store)
         self._lexicon = Lexicon.from_store(store)
         self._retriever = retriever or HybridRetriever(store)
