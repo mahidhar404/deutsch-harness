@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from backend.campaign import InsightCard
 from backend.insights import InsightLibrary
+from backend.seed_campaign import archive_record, mission_from_record
 from backend.service import MissionService
 from backend.store import Store
 from backend.web import create_app
@@ -61,3 +64,25 @@ def test_when_everything_is_read_the_oldest_fact_returns(isolated_chroma: Path) 
     again = library.suggest("culture", "", library.seen())
     assert again is not None
     assert again["title"] == first["title"]
+
+
+def test_facts_read_before_views_were_saved_are_added_once(isolated_chroma: Path) -> None:
+    store = Store(isolated_chroma)
+    service = MissionService(store)
+    assert service.seen_insights() == []
+    mission = service.open_mission_public("A1-002")
+    playground = mission["playground"]
+    assert isinstance(playground, dict)
+    own = {card["title"] for card in (*playground["culture"], *playground["psychology"])}
+    for _ in range(2):  # Every start checks again and never saves a fact twice.
+        seen = MissionService(store).seen_insights()
+        assert {row["title"] for row in seen} == own
+        assert store.count("insight_views") == len(own)
+        assert {row["mission_id"] for row in seen} == {"A1-002"}
+    # The archive of a replaced story counts as well.
+    old = store.get("story", ["mission:A1-002"])[0]
+    changed = replace(mission_from_record(old), mission_id="A1-900")
+    card = InsightCard(title="An older fact", text_en="It was on screen before the story changed.")
+    changed = replace(changed, playground=replace(changed.playground, culture=(card,)))
+    store.append("story_runs", archive_record(changed))
+    assert "An older fact" in {row["title"] for row in MissionService(store).seen_insights()}

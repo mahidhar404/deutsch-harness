@@ -509,7 +509,7 @@ textarea:focus-visible, input[type='search']:focus-visible { border-color: var(-
 .emoji { overflow: visible; filter: drop-shadow(0 3px 0 rgb(31 42 86 / .14)); }
 
 /* ---- psychology and culture ---- */
-.insight { display: grid; gap: 4px; }
+.insight { display: grid; gap: 4px; align-content: start; }
 .insight small { color: var(--ink-2); font-weight: 600; }
 .read-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin: 12px 0; }
 .insight h3 { font-size: 1.02rem; }
