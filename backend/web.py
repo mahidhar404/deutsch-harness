@@ -30,6 +30,8 @@ ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:8000",
     "http://localhost:8000",
+    "http://127.0.0.1:8088",
+    "http://localhost:8088",
 ]
 
 
@@ -63,6 +65,11 @@ class TtsBody(BaseModel):
     rate: float = Field(default=1.0, ge=0.5, le=1.6)
 
 
+class CoCreateBody(BaseModel):
+    scenario_pitch: str = Field(min_length=5, max_length=400)
+    cefr: CefrBand = "A1"
+
+
 def _register_core_routes(app: FastAPI, service: MissionService) -> None:
     @app.get("/api/health")
     def health() -> dict[str, object]:
@@ -82,6 +89,15 @@ def _register_core_routes(app: FastAPI, service: MissionService) -> None:
             return service.open_mission_public(mission_id)
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @app.post("/api/missions/co-create")
+    def co_create_mission(body: CoCreateBody) -> dict[str, object]:
+        try:
+            return service.co_create_mission(body.scenario_pitch, body.cefr)
+        except RuntimeError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 def _register_turn_routes(app: FastAPI, service: MissionService) -> None:

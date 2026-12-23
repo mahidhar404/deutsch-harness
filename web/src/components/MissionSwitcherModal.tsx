@@ -136,6 +136,10 @@ export function MissionSwitcherModal({
                       <div className="german-text" style={{ fontSize: 13, marginTop: 2 }}>
                         {row.title}
                       </div>
+                      <div className="mono" style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 4 }}>
+                        {row.completed_runs > 0 ? `Runs: ${row.completed_runs}` : 'Not played yet'}
+                        {row.fsrs_recall_pct !== null ? ` · FSRS Recall: ${row.fsrs_recall_pct}%` : ''}
+                      </div>
                     </div>
                     <span
                       className={`status-badge ${

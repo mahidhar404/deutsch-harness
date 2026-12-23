@@ -568,6 +568,11 @@ class FailoverModelRouter:
         return self._active_var.get().thinking_level
 
     @property
+    def providers(self) -> tuple[ModelClient, ...]:
+        """Ordered tuple of configured model clients."""
+        return self._providers
+
+    @property
     def last_failures(self) -> tuple[tuple[str, str], ...]:
         """Per-context diagnostics for providers skipped during the most recent call."""
         return self._failures_var.get()

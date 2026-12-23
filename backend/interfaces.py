@@ -47,6 +47,12 @@ class TurnResponse:
     streamer_messages: tuple[dict[str, str], ...]
     provider_tier: str
     mission_ready_for_seal: bool
+    emotional_expression: str = "neutral"
+    branch_triggered: str | None = None
+    correction_span: str | None = None
+    correction_de: str | None = None
+    explanation_en: str | None = None
+    rule_id: str = "NONE"
 
 
 @dataclass(frozen=True)

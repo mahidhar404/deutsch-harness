@@ -9,10 +9,11 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from agent.models import FailoverModelRouter, OfflineBackupClient
 from agent.stub import StubModelClient
 from backend.exams import SECRET_EXAM_KEYS
 from backend.mcp_server import JanaMcpServer
-from backend.service import MissionService
+from backend.service import MissionService, _offline_backup_lookup
 from backend.store import Store
 from backend.tts import PiperSpeechSynthesizer, TtsUnavailableError, write_valid_wav_stub
 from backend.web import LOCAL_HOST, create_app
@@ -127,6 +128,7 @@ def test_e6_2_e6_4_end_to_end_mission_api_and_secret_isolation(
     ).json()
     assert t1["status"] == "green"
     assert t1["tone_matched_popup"] is True
+    assert t1["emotional_expression"] == "warming"
     assert t1["tips_balance"] == 25  # 10 starter + 5 green turn + 10 tone-match bonus
     assert store.count("model_calls") == 0  # Stub NEVER writes live telemetry!
 
@@ -157,7 +159,10 @@ def test_e6_2_e6_4_end_to_end_mission_api_and_secret_isolation(
     assert updated_board["paragraphs_count"] == 1
     assert updated_board["tips_balance"] == 15  # 25 - 10 spent on npc_intel
 
-    # Stage D Revision Database search & 1-click FSRS-5 quick review
+    # Stage D Revision Database covers all 6 categories & 1-click FSRS-5 quick review
+    for cat in ("word", "trick", "listening", "reading", "writing", "paragraph"):
+        cat_items = client.get("/api/revision", params={"category": cat}).json()
+        assert len(cat_items) >= 1, f"Expected Stage D items for category={cat}"
     rev_items = client.get("/api/revision", params={"q": "Kaution", "category": "word"}).json()
     assert len(rev_items) >= 1
     reviewed = client.post(
@@ -170,6 +175,24 @@ def test_e6_2_e6_4_end_to_end_mission_api_and_secret_isolation(
     # Negative security regressions: unknown item_id -> 404, TTS path traversal -> 400
     assert client.post("/api/revision/nonexistent:id", json={"remembered": True}).status_code == 404
     assert client.get("/api/tts/file/not-a-valid-hash.wav").status_code == 400
+
+
+def test_e6_6_co_create_refuses_offline_faking(isolated_chroma: Path, tmp_path: Path) -> None:
+    """Anti-fake invariant: Co-Create returns HTTP 503 when only offline backup is configured."""
+    store = Store(isolated_chroma)
+    offline_router = FailoverModelRouter([OfflineBackupClient(_offline_backup_lookup)])
+    service = MissionService(store, model_client=offline_router, coach_client=offline_router)
+    app = create_app(
+        service=service,
+        tts=PiperSpeechSynthesizer(models_dir=tmp_path / "none", cache_dir=tmp_path / "c"),
+    )
+    client = TestClient(app)
+    resp = client.post(
+        "/api/missions/co-create",
+        json={"scenario_pitch": "Buying fresh bread at a Hamburg bakery", "cefr": "A1"},
+    )
+    assert resp.status_code == 503
+    assert "never fakes" in resp.json()["detail"].lower()
 
 
 def test_e6_5_least_privilege_mcp_server(isolated_chroma: Path) -> None:

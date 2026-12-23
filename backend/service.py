@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
@@ -59,6 +59,8 @@ from backend.store import Record, Store
 
 TIP_COST_HINT = 10
 MIN_SEAL_WORDS = 8
+MIN_SCENARIO_PITCH_CHARS = 5
+REQUIRED_OBJECTIVES_COUNT = 3
 SEAL_READY_TRUST = 60
 TRUST_BASE = 20
 TRUST_DELTA_STEP = 25
@@ -181,6 +183,7 @@ class MissionService:
         self._exams = BossExamEngine(store)
         self._gate = MissionPublicationGate()
         primary = model_client or build_default_model_router()
+        self._primary_client: ModelClient = primary
         self._harness = MissionHarness(
             npc_client=primary,
             coach_client=coach_client or primary,
@@ -379,6 +382,8 @@ class MissionService:
                 ),
                 provider_tier="deterministic_gate",
                 mission_ready_for_seal=False,
+                emotional_expression="skeptical",
+                explanation_en="Deterministic German-only gate: switch to German to advance trust.",
             )
 
         # 2. Spoiler-free episodic memory retrieval
@@ -469,6 +474,12 @@ class MissionService:
             streamer_messages=feed,
             provider_tier=npc_ans.telemetry.provider,
             mission_ready_for_seal=trust >= SEAL_READY_TRUST,
+            emotional_expression=npc_ans.data.emotional_expression,
+            branch_triggered=npc_ans.data.branch_triggered,
+            correction_span=coach_ans.data.span,
+            correction_de=coach_ans.data.correction_de,
+            explanation_en=coach_ans.data.explanation_en,
+            rule_id=coach_ans.data.rule_id,
         )
 
     def spend_hype_tip(
@@ -611,62 +622,133 @@ class MissionService:
         recs = self._store.get("story", [f"mission:{mid}" for mid in ids])
         return [mission_from_record(rec) for rec in recs]
 
+    def _collect_mission_revision_items(
+        self,
+        mission: MissionBlueprint,
+        ledger: SkillLedger,
+        now: datetime,
+    ) -> list[LedgerRevisionItem]:
+        """Collect all 6 Stage D categories for a single encountered mission."""
+        items: list[LedgerRevisionItem] = []
+        for card in mission.playground.word_cards:
+            state = ledger.vocabulary.get(card.word_id)
+            prob = (
+                round(
+                    retrievability(
+                        state.stability,
+                        max(0.0, (now - state.last_review).total_seconds() / 86400.0),
+                    ),
+                    3,
+                )
+                if state and state.last_review
+                else 0.5
+            )
+            items.append(
+                LedgerRevisionItem(
+                    item_id=card.word_id,
+                    category="word",
+                    cefr=mission.cefr,
+                    german_text=card.german_word,
+                    english_summary=f"{card.english_meaning} — {card.context_sentence_en}",
+                    fsrs_recall_prob=prob,
+                    due_iso=state.due.isoformat() if state and state.due else None,
+                    audio_clip_id=card.audio_clip_id,
+                )
+            )
+        items.extend(
+            LedgerRevisionItem(
+                item_id=trick.trick_id,
+                category="trick",
+                cefr=trick.cefr,
+                german_text=f"{trick.trigger_phrase} → {trick.snapped_phrase}",
+                english_summary=trick.learner_analogy_en,
+                fsrs_recall_prob=0.85,
+                due_iso=None,
+            )
+            for trick in mission.playground.puzzle_tricks
+        )
+        if mission.playground.rejected_applicant_voicemail_de:
+            items.append(
+                LedgerRevisionItem(
+                    item_id=f"voicemail:{mission.mission_id}",
+                    category="listening",
+                    cefr=mission.cefr,
+                    german_text=mission.playground.rejected_applicant_voicemail_de,
+                    english_summary=mission.playground.rejected_applicant_voicemail_en,
+                    fsrs_recall_prob=0.82,
+                    due_iso=None,
+                )
+            )
+        items.append(
+            LedgerRevisionItem(
+                item_id=f"listen:{mission.mission_id}",
+                category="listening",
+                cefr=mission.cefr,
+                german_text=mission.seal_the_deal.listening_voice_note_de,
+                english_summary=mission.seal_the_deal.listening_question_en,
+                fsrs_recall_prob=0.86,
+                due_iso=None,
+            )
+        )
+        items.append(
+            LedgerRevisionItem(
+                item_id=f"read:{mission.mission_id}",
+                category="reading",
+                cefr=mission.cefr,
+                german_text=mission.seal_the_deal.reading_doc_title,
+                english_summary=" | ".join(mission.seal_the_deal.reading_clauses_de[:2]),
+                fsrs_recall_prob=0.84,
+                due_iso=None,
+            )
+        )
+        if ledger.writing_turns > 0:
+            items.append(
+                LedgerRevisionItem(
+                    item_id=f"write:{mission.mission_id}",
+                    category="writing",
+                    cefr=mission.cefr,
+                    german_text=f"{mission.title} ({ledger.writing_turns} live turns)",
+                    english_summary=(
+                        f"German turn rate: {round(ledger.german_turn_rate * 100)}% "
+                        f"across active Stage B dialogues."
+                    ),
+                    fsrs_recall_prob=0.88,
+                    due_iso=None,
+                )
+            )
+        for run in self._navigator.reopen_mission_history(self._store, mission.mission_id):
+            para = str(run.get("paragraph_de", "")).strip()
+            if para:
+                items.append(
+                    LedgerRevisionItem(
+                        item_id=f"para:{mission.mission_id}",
+                        category="paragraph",
+                        cefr=mission.cefr,
+                        german_text=para,
+                        english_summary=f"Seal-the-Deal confirmation ({mission.mission_id})",
+                        fsrs_recall_prob=0.9,
+                        due_iso=None,
+                    )
+                )
+                break
+        return items
+
     def search_revision_database(self, query: RevisionDatabaseQuery) -> list[LedgerRevisionItem]:
         """Search strictly encountered words, tricks, and artifacts inside Stage D Ledger."""
         ledger = self.get_ledger()
         now = datetime.now(UTC)
         items: list[LedgerRevisionItem] = []
-
         for mission in self._encountered_missions(ledger):
-            for card in mission.playground.word_cards:
-                state = ledger.vocabulary.get(card.word_id)
-                prob = (
-                    round(
-                        retrievability(
-                            state.stability,
-                            max(0.0, (now - state.last_review).total_seconds() / 86400.0),
-                        ),
-                        3,
-                    )
-                    if state and state.last_review
-                    else 0.5
-                )
-                due_iso = state.due.isoformat() if state and state.due else None
-                items.append(
-                    LedgerRevisionItem(
-                        item_id=card.word_id,
-                        category="word",
-                        cefr=mission.cefr,
-                        german_text=card.german_word,
-                        english_summary=f"{card.english_meaning} — {card.context_sentence_en}",
-                        fsrs_recall_prob=prob,
-                        due_iso=due_iso,
-                        audio_clip_id=card.audio_clip_id,
-                    )
-                )
-            for trick in mission.playground.puzzle_tricks[:2]:
-                items.append(
-                    LedgerRevisionItem(
-                        item_id=trick.trick_id,
-                        category="trick",
-                        cefr=trick.cefr,
-                        german_text=f"{trick.trigger_phrase} → {trick.snapped_phrase}",
-                        english_summary=trick.learner_analogy_en,
-                        fsrs_recall_prob=0.85,
-                        due_iso=None,
-                    )
-                )
+            items.extend(self._collect_mission_revision_items(mission, ledger, now))
 
         needle = fold(query.search_text.strip())
-        filtered: list[LedgerRevisionItem] = []
-        for item in items:
-            if query.category not in ("all", item.category):
-                continue
-            if needle and needle not in fold(f"{item.german_text} {item.english_summary}"):
-                continue
-            if query.only_due and item.due_iso is not None and item.due_iso > now.isoformat():
-                continue
-            filtered.append(item)
+        filtered = [
+            item
+            for item in items
+            if query.category in ("all", item.category)
+            and (not needle or needle in fold(f"{item.german_text} {item.english_summary}"))
+            and not (query.only_due and item.due_iso is not None and item.due_iso > now.isoformat())
+        ]
         return filtered[: max(1, query.limit)]
 
     def record_quick_revision(self, item_id: str, remembered: bool) -> LedgerRevisionItem:
@@ -717,6 +799,114 @@ class MissionService:
             }
             for c in trace.candidates
         ]
+
+    def _has_live_llm(self) -> bool:
+        """Return True iff at least one real live LLM client (non-offline) is configured."""
+        if isinstance(self._primary_client, FailoverModelRouter):
+            return any(
+                not isinstance(p, OfflineBackupClient) for p in self._primary_client.providers
+            )
+        return not isinstance(self._primary_client, OfflineBackupClient)
+
+    def co_create_mission(self, scenario_pitch: str, cefr: CefrBand) -> dict[str, object]:
+        """Generate a custom scenario mission via live LLM + 5-Check Eval Gate.
+
+        Honors anti-fake invariant: explicitly refuses with RuntimeError when no live LLM
+        (Vertex AI Hydrogen, DeepSeek, or Ollama) is configured rather than faking templates.
+        """
+        cleaned = scenario_pitch.strip()
+        if len(cleaned) < MIN_SCENARIO_PITCH_CHARS:
+            msg = "Please describe a real-world German scenario (at least 5 characters)."
+            raise ValueError(msg)
+        if not self._has_live_llm():
+            msg = (
+                "Live LLM required for Co-Create: configure Vertex AI "
+                "(GOOGLE_CLOUD_PROJECT + GOOGLE_APPLICATION_CREDENTIALS), DEEPSEEK_API_KEY, "
+                "or OLLAMA_BASE_URL in your local .env. DeutschHarness never fakes custom "
+                "missions with offline boilerplate."
+            )
+            raise RuntimeError(msg)
+
+        # Find the first unviewed (mutable) non-boss slot in the selected band's Top-50 Core
+        target_slot: MissionBlueprint | None = None
+        for idx in range(1, 51):
+            if idx % 5 == 0:
+                continue
+            mid = f"{cefr}-{idx:03d}"
+            recs = self._store.get("story", [f"mission:{mid}"])
+            if not recs:
+                continue
+            candidate = mission_from_record(recs[0])
+            if candidate.lifecycle_state != "published_immutable":
+                target_slot = candidate
+                break
+
+        if target_slot is None:
+            msg = f"All mutable Core Top-50 slots in {cefr} have already been viewed and frozen."
+            raise ValueError(msg)
+
+        sys_prompt = (
+            "You are a Goethe-Institut German curriculum designer. Given a learner's scenario "
+            "pitch and CEFR level, output STRICT JSON with keys: "
+            "title (string, include NPC name), arc_name (string), npc_name (string), "
+            "npc_persona (string), objectives_en (array of 3 concise English goals). "
+            "Keep zero textbook grammar jargon."
+        )
+        user_prompt = f"CEFR: {cefr}\nScenario pitch: {cleaned}\nReturn JSON only."
+        raw_text, in_tok, out_tok = self._primary_client.complete_json(
+            system_prompt=sys_prompt,
+            user_prompt=user_prompt,
+            schema_name="CoCreateMission",
+            max_tokens=2048,
+        )
+        active_provider = self._primary_client.provider_tier
+        telemetry = ModelTelemetry(
+            provider=active_provider,
+            model_id=self._primary_client.model_id,
+            thinking_level=self._primary_client.thinking_level,
+            prompt_hash="co_create_v1",
+            attempts=1,
+            passed=active_provider != "offline_backup",
+            latency_ms=0,
+            input_tokens=in_tok,
+            output_tokens=out_tok,
+        )
+        self._log_telemetry("co_create_mission", target_slot.mission_id, telemetry)
+        if active_provider == "offline_backup":
+            msg = (
+                "All live LLM providers failed during Co-Create; refusing to fabricate a "
+                "custom mission from offline cache."
+            )
+            raise RuntimeError(msg)
+
+        parsed = json.loads(raw_text)
+        objectives = tuple(
+            str(x) for x in parsed.get("objectives_en", [])[:REQUIRED_OBJECTIVES_COUNT]
+        )
+        if len(objectives) != REQUIRED_OBJECTIVES_COUNT:
+            objectives = target_slot.objectives_en
+
+        updated = replace(
+            target_slot,
+            arc_name=str(parsed.get("arc_name") or target_slot.arc_name),
+            title=str(parsed.get("title") or f"{cleaned} — {target_slot.npc_name}"),
+            npc_name=str(parsed.get("npc_name") or target_slot.npc_name),
+            npc_persona=str(parsed.get("npc_persona") or target_slot.npc_persona),
+            objectives_en=objectives,
+            lifecycle_state="draft",
+            first_viewed_at=None,
+        )
+        report = self._gate.evaluate_before_publish(self._store, updated)
+        published = self._gate.publish_verified(self._store, updated, report)
+        return {
+            "mission_id": published.mission_id,
+            "cefr": published.cefr,
+            "title": published.title,
+            "npc_name": published.npc_name,
+            "provider": active_provider,
+            "lifecycle_state": published.lifecycle_state,
+            "content_hash": published.content_hash,
+        }
 
     def check_sentence_quick(self, text_de: str) -> dict[str, Any]:
         verdict = detect_german_turn(text_de)

@@ -1,4 +1,4 @@
-/** DeutschHarness — Root React 19 Application (Stages 0, A, B, C, D + 600-Mission Switcher). */
+/** DeutschHarness — Root React 19 Application (Stages 0, A, B, C, D + Switcher + Co-Create). */
 
 import { useCallback, useEffect, useState } from 'react';
 import {
@@ -9,6 +9,7 @@ import {
   type SealVerdict,
   type VoiceProfile,
 } from './lib/api';
+import { CoCreateModal } from './components/CoCreateModal';
 import { LiveMissionStage } from './components/LiveMissionStage';
 import { MissionSwitcherModal } from './components/MissionSwitcherModal';
 import { PlaygroundStage } from './components/PlaygroundStage';
@@ -22,6 +23,7 @@ export function App() {
   const [mission, setMission] = useState<MissionPublic | null>(null);
   const [stage, setStage] = useState<Stage>('brief');
   const [switcherOpen, setSwitcherOpen] = useState(false);
+  const [coCreateOpen, setCoCreateOpen] = useState(false);
   const [pocketNotes, setPocketNotes] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -56,7 +58,7 @@ export function App() {
     refreshBoard()
       .then((b) => loadMission(b.recommended_mission_id))
       .catch((err: unknown) => {
-        setLoadError(err instanceof Error ? err.message : 'Backend API unreachable on 127.0.0.1:8000');
+        setLoadError(err instanceof Error ? err.message : 'Backend API unreachable.');
       });
   }, [refreshBoard, loadMission]);
 
@@ -89,7 +91,7 @@ export function App() {
               utter.rate = rate;
               window.speechSynthesis.speak(utter);
             }, 45);
-            showToast(`🔊 Speaking (${rate}x): ${cleaned.slice(0, 42)}`);
+            showToast(`🔊 Speaking (${rate}x): ${cleaned}`);
           }
         })
         .catch(() => {
@@ -137,6 +139,9 @@ export function App() {
               {mission?.lifecycle_state === 'published_immutable' && (
                 <span className="status-badge status-green">🔒 Eval-Verified &amp; Frozen</span>
               )}
+              {mission?.is_boss_exam && (
+                <span className="status-badge status-amber">👑 Goethe Boss Exam</span>
+              )}
               {board && <span>⚡ {board.ledger_summary.tips_balance} Tips</span>}
               {health && (
                 <span>
@@ -154,10 +159,18 @@ export function App() {
           </button>
           <button
             type="button"
+            className="btn"
+            style={{ borderColor: 'rgba(56,189,248,0.45)', color: '#7dd3fc' }}
+            onClick={() => setCoCreateOpen(true)}
+          >
+            ✨ Co-Create
+          </button>
+          <button
+            type="button"
             className={`btn ${stage === 'brief' ? 'btn-ghost-active' : ''}`}
             onClick={() => setStage('brief')}
           >
-            0. Brief
+            0. Mission Brief
           </button>
           <button
             type="button"
@@ -200,59 +213,111 @@ export function App() {
       {/* STAGE 0: Mission Briefing */}
       {stage === 'brief' && mission && (
         <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 14 }}>
-            <div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 14, borderBottom: '1px solid var(--border-hairline)', paddingBottom: 14 }}>
+            <div style={{ flex: '1 1 420px' }}>
               <div className="eyebrow">
-                Stage 0 · {mission.arc_name} · {mission.track === 'core_sequential' ? 'Core Track #1–50' : 'Revision Track #51–100'}
+                Stage 0 · {mission.arc_name} · {mission.track === 'core_sequential' ? `Core Track (${mission.band_index} of 50)` : `Revision Track (#${mission.band_index})`}
               </div>
               <h2 className="heading-xl german-text">{mission.title}</h2>
-              <p style={{ color: 'var(--text-secondary)', maxWidth: 720, marginTop: 8 }}>
+              <p style={{ color: 'var(--text-secondary)', maxWidth: 740, marginTop: 8, lineHeight: 1.55 }}>
                 {mission.npc_persona}
               </p>
             </div>
-            <div style={{ padding: 14, borderRadius: 14, background: 'rgba(6,9,18,0.82)', border: '1px solid var(--border-hairline)', minWidth: 230 }}>
+            <div style={{ padding: 14, borderRadius: 14, background: 'rgba(6,9,18,0.82)', border: '1px solid var(--border-hairline)', minWidth: 240 }}>
               <div className="mono" style={{ fontSize: 10, color: 'var(--text-muted)' }}>TARGET NPC</div>
               <div style={{ fontWeight: 700, fontSize: 16, color: '#ffd38c', marginTop: 2 }}>{mission.npc_name}</div>
-              <div className="mono" style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 6 }}>
-                Hash: {mission.content_hash}
+              <div className="mono" style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 4 }}>
+                Hidden Vibe: Strict (Sie) ↔ Sweet (du)
               </div>
               <div className="mono" style={{ fontSize: 11, color: 'var(--green)', marginTop: 2 }}>
-                Tone Bonus: +10 ⚡ Tips
+                Reward: +10 ⚡ Tone Bonus + 6 Ledger Updates
+              </div>
+              <div className="mono" style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 6 }}>
+                Hash: {mission.content_hash}
               </div>
             </div>
           </div>
 
           <div className="grid-2">
-            <div style={{ padding: 16, borderRadius: 14, background: 'rgba(6,9,18,0.72)', border: '1px solid var(--border-hairline)' }}>
-              <div className="eyebrow">Your 3 Mission Objectives</div>
-              <ol style={{ margin: '8px 0 0', paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 8, fontSize: 14 }}>
-                {mission.objectives_en.map((obj) => (
-                  <li key={obj}>{obj}</li>
-                ))}
-              </ol>
-            </div>
-            <div style={{ padding: 16, borderRadius: 14, background: 'rgba(6,9,18,0.72)', border: '1px solid var(--border-hairline)' }}>
-              <div className="eyebrow">Cultural Codex Tags</div>
-              <div className="nav-pills" style={{ marginTop: 8 }}>
-                {mission.cultural_codex_keys.map((tag) => (
-                  <span key={tag} className="tag-pill">
-                    #{tag}
-                  </span>
+            {/* Left: 3 Checklist Goals */}
+            <div style={{ padding: 16, borderRadius: 14, background: 'rgba(6,9,18,0.72)', border: '1px solid var(--border-hairline)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div className="eyebrow" style={{ color: 'var(--green)' }}>
+                What You Must Do to Win (Your 3 Checklist Goals)
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {mission.objectives_en.map((obj, idx) => (
+                  <div
+                    key={obj}
+                    style={{
+                      padding: '10px 12px',
+                      borderRadius: 10,
+                      background: 'rgba(15,23,42,0.75)',
+                      border: '1px solid var(--border-hairline)',
+                      fontSize: 13,
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    <strong style={{ color: '#ffd38c', marginRight: 6 }}>{idx + 1}.</strong>
+                    {obj}
+                  </div>
                 ))}
               </div>
-              <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 12 }}>
-                Train visually in Stage A first, negotiate strictly in German in Stage B, clear the Goethe 4-skill finale in Stage C, and review forever in Stage D.
+              <div style={{ marginTop: 6 }}>
+                <div className="mono" style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 6 }}>
+                  CULTURAL CODEX TAGS FOR THIS SCENE
+                </div>
+                <div className="nav-pills">
+                  {mission.cultural_codex_keys.map((tag) => (
+                    <span key={tag} className="tag-pill">
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Lukas's Suggestions & 4-Stage Training Roadmap */}
+            <div style={{ padding: 16, borderRadius: 14, background: 'rgba(6,9,18,0.72)', border: '1px solid rgba(56,189,248,0.3)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div className="eyebrow" style={{ color: '#7dd3fc' }}>
+                Lukas&apos;s Suggestions &amp; How You Train Before Playing
+              </div>
+              <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
+                <strong style={{ color: '#ffd38c' }}>Lukas: </strong>
+                {mission.playground.mentor_intro_en.replace(/^Lukas:\s*/i, '')}
               </p>
+              <ol style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 7, fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                <li>
+                  <strong style={{ color: 'var(--text-primary)' }}>Stage A — GTA Training Playground:</strong>{' '}
+                  Tap objects in the Memory Palace, hear the rejected voicemail, master words 1-by-1, learn unique puzzle tricks &amp; blunders, assemble Lego sentences, pin Phone Notes, and survive the 10s Rapid-Fire + distraction!
+                </li>
+                <li>
+                  <strong style={{ color: 'var(--text-primary)' }}>Stage B — Live LLM Mission (Sprechen):</strong>{' '}
+                  Talk in German (smaller English subtitles beneath NPC lines, dual voice playback, hidden Strict/Sweet tone for +10 Tips, Live Streamer Chat &amp; Prompt Lab).
+                </li>
+                <li>
+                  <strong style={{ color: 'var(--text-primary)' }}>Stage C — Multi-Modal Seal-the-Deal:</strong>{' '}
+                  Clear Listening (<em>Hören</em>), spot the sneaky document trap (<em>Lesen</em>), write a structured paragraph (<em>Schreiben</em>), and lock everything into FSRS-5.
+                </li>
+                <li>
+                  <strong style={{ color: 'var(--text-primary)' }}>Stage D — 6-Section Ledger &amp; Revision DB:</strong>{' '}
+                  Every encountered word, trick, clip, codex rule, and paragraph is stored forever for on-demand FSRS-5 revision.
+                </li>
+              </ol>
             </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-            <button type="button" className="btn" onClick={() => setStage('live')}>
-              Jump to Stage B Live Mission
-            </button>
-            <button type="button" className="btn btn-focal" onClick={() => setStage('playground')}>
-              Start Stage A: Visual Training Playground →
-            </button>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, paddingTop: 12, borderTop: '1px solid var(--border-hairline)' }}>
+            <span className="mono" style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+              Passed all 5 pre-publication eval checks · Frozen permanently on first view ({mission.lifecycle_state})
+            </span>
+            <div className="nav-pills">
+              <button type="button" className="btn" onClick={() => setStage('live')}>
+                Jump Straight to Live Mission
+              </button>
+              <button type="button" className="btn btn-focal" onClick={() => setStage('playground')}>
+                Start Stage A: Training Playground (Word 1 of {mission.playground.word_cards.length}) →
+              </button>
+            </div>
           </div>
         </section>
       )}
@@ -297,7 +362,16 @@ export function App() {
 
       {/* STAGE D */}
       {stage === 'ledger' && board && (
-        <LedgerStage board={board} onSpeak={handleSpeak} onToast={showToast} />
+        <LedgerStage
+          board={board}
+          activeMission={mission}
+          onSpeak={handleSpeak}
+          onToast={showToast}
+          onOpenSwitcher={() => setSwitcherOpen(true)}
+          onReplayMission={() => {
+            if (mission) void loadMission(mission.mission_id);
+          }}
+        />
       )}
 
       {switcherOpen && mission && (
@@ -307,6 +381,17 @@ export function App() {
             void loadMission(mid);
           }}
           onClose={() => setSwitcherOpen(false)}
+        />
+      )}
+
+      {coCreateOpen && (
+        <CoCreateModal
+          defaultBand={mission?.cefr ?? board?.active_cefr ?? 'A1'}
+          onMissionCreated={(mid) => {
+            void refreshBoard();
+            void loadMission(mid);
+          }}
+          onClose={() => setCoCreateOpen(false)}
         />
       )}
 

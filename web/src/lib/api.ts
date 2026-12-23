@@ -161,6 +161,43 @@ export interface TurnResponse {
   streamer_messages: StreamerMessage[];
   provider_tier: string;
   mission_ready_for_seal: boolean;
+  emotional_expression?: string;
+  branch_triggered?: string | null;
+  correction_span?: string | null;
+  correction_de?: string | null;
+  explanation_en?: string | null;
+  rule_id?: string;
+}
+
+export interface CoCreateResponse {
+  mission_id: string;
+  cefr: CefrBand;
+  title: string;
+  npc_name: string;
+  provider: string;
+  lifecycle_state: string;
+  content_hash: string;
+}
+
+export interface BossExamPublic {
+  exam_id: string;
+  cefr: CefrBand;
+  title: string;
+  listening_transcript_de: string;
+  listening_question_en: string;
+  listening_options: string[];
+  reading_passage_de: string;
+  reading_clauses_de: string[];
+  writing_prompt_en: string;
+  min_words: number;
+}
+
+export interface BossExamGradeResponse {
+  mission_id: string;
+  passed: boolean;
+  score: number;
+  feedback: string;
+  next_recommended_mission: string;
 }
 
 export interface SealVerdict {
@@ -267,5 +304,27 @@ export const api = {
     requestJson<TtsResponse>('/api/tts', {
       method: 'POST',
       body: JSON.stringify({ text_de: textDe, voice, rate }),
+    }),
+
+  coCreateMission: (scenarioPitch: string, cefr: CefrBand): Promise<CoCreateResponse> =>
+    requestJson<CoCreateResponse>('/api/missions/co-create', {
+      method: 'POST',
+      body: JSON.stringify({ scenario_pitch: scenarioPitch, cefr }),
+    }),
+
+  getBossExam: (missionId: string): Promise<BossExamPublic> =>
+    requestJson<BossExamPublic>(`/api/exam/${encodeURIComponent(missionId)}`),
+
+  gradeBossExam: (
+    missionId: string,
+    payload: {
+      listening_choice_index: number;
+      reading_trap_index: number;
+      writing_paragraph_de: string;
+    },
+  ): Promise<BossExamGradeResponse> =>
+    requestJson<BossExamGradeResponse>(`/api/exam/${encodeURIComponent(missionId)}/grade`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
     }),
 };
