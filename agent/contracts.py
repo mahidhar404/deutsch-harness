@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Any, Literal, Protocol
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -159,7 +159,7 @@ class ModelClient(Protocol):
     def model_id(self) -> str: ...
     @property
     def thinking_level(self) -> ThinkingLevel | None: ...
-    def complete_json(
+    def complete_json(  # noqa: PLR0913 - one call, keyword only
         self,
         *,
         system_prompt: str,
@@ -167,6 +167,7 @@ class ModelClient(Protocol):
         schema_name: str,
         timeout_s: float = 20.0,
         max_tokens: int | None = None,
+        json_schema: dict[str, Any] | None = None,
     ) -> tuple[str, int, int]: ...
 
 
@@ -185,6 +186,10 @@ class ValidationRequest[T: BaseModel]:
     max_tokens: int = DEFAULT_TURN_MAX_TOKENS
     max_retries: int = 3
     timeout_s: float = 60.0
+    # Send the schema with the call, so a local model can only write JSON that fits it.
+    enforce_schema: bool = False
+    # Says what is wrong with a valid answer, or None. The reason goes into the next attempt.
+    content_check: Callable[[T], str | None] | None = None
 
 
 class StructuredValidatorProtocol(Protocol):

@@ -295,6 +295,11 @@ export interface DailyInsights {
   psychology: InsightCard | null;
 }
 
+export interface AiChoices {
+  choices: { id: string; name: string }[];
+  active: string;
+}
+
 export interface HealthState {
   status: string;
   event_chain_valid: boolean;
@@ -335,6 +340,11 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   getHealth: (): Promise<HealthState> => requestJson<HealthState>('/api/health'),
+
+  getAi: (): Promise<AiChoices> => requestJson<AiChoices>('/api/ai'),
+
+  chooseAi: (provider: string): Promise<AiChoices> =>
+    requestJson<AiChoices>('/api/ai', { method: 'POST', body: JSON.stringify({ provider }) }),
 
   getBoard: (): Promise<BoardState> => requestJson<BoardState>('/api/board'),
 

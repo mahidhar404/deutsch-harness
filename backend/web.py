@@ -65,9 +65,26 @@ class TtsBody(BaseModel):
     rate: float = Field(default=1.0, ge=0.5, le=1.6)
 
 
+class AiChoiceBody(BaseModel):
+    provider: str = Field(min_length=1, max_length=40)
+
+
 class CoCreateBody(BaseModel):
     scenario_pitch: str = Field(min_length=5, max_length=400)
     cefr: CefrBand = "A1"
+
+
+def _register_ai_routes(app: FastAPI, service: MissionService) -> None:
+    @app.get("/api/ai")
+    def ai_choices() -> dict[str, object]:
+        return service.ai_choices()
+
+    @app.post("/api/ai")
+    def choose_ai(body: AiChoiceBody) -> dict[str, object]:
+        try:
+            return service.choose_ai(body.provider)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 def _register_core_routes(app: FastAPI, service: MissionService) -> None:
@@ -228,6 +245,7 @@ def create_app(
 
     resolved_service = service or MissionService(Store(Settings.from_env().chroma_dir))
     resolved_tts = tts or PiperSpeechSynthesizer()
+    _register_ai_routes(app, resolved_service)
     _register_core_routes(app, resolved_service)
     _register_turn_routes(app, resolved_service)
     _register_exam_routes(app, resolved_service)

@@ -17,13 +17,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal, cast
 
-import httpx
-
 from agent.contracts import (
     DEFAULT_VERTEX_MODEL,
     DEFAULT_VERTEX_THINKING_LEVEL,
     ModelClient,
     ModelTelemetry,
+    ProviderTier,
     ThinkingLevel,
 )
 from agent.harness import MissionHarness
@@ -39,7 +38,7 @@ from agent.models import (
 from agent.story_parts import STORY_PARTS, merge_parts
 from agent.structured import StructuredValidationError
 from backend.campaign import CefrBand, MissionBlueprint, MissionHistorySummary, MissionTrack
-from backend.config import DEFAULT_OLLAMA_URL, ENV_NO_LOCAL_AI, fold
+from backend.config import DEFAULT_OLLAMA_URL, ENV_LOCAL_AI, fold
 from backend.events import (
     SkillLedger,
     append_event,
@@ -69,6 +68,7 @@ from backend.interfaces import (
     TurnResponse,
 )
 from backend.lexicon import Lexicon, detect_german_turn, tokenize_german
+from backend.mission_maker import finish_words, part_problem, practice_from_library
 from backend.planner import MissionNavigator, MissionPlanner, card_details
 from backend.rag import HybridRetriever
 from backend.review import ReviewCollector, count_by_category
@@ -89,7 +89,12 @@ SCRIPT_TIER = "script"
 MAX_HISTORY_TURNS = 8
 CUSTOM_PREFIX = "MY-"
 CUSTOM_ORDER_BASE = 10_000
-OLLAMA_PROBE_S = 1.0
+AI_NAMES: dict[ProviderTier, str] = {
+    "deepseek_api": "DeepSeek",
+    "vertex_ai": "Google Vertex",
+    "ollama_local": "Local AI",
+}
+AI_CHOICE_FILE = "ai_choice.txt"
 
 
 @dataclass(frozen=True)
@@ -179,19 +184,11 @@ def _offline_backup_lookup(schema_name: str, user_prompt: str) -> str:
     )
 
 
-def _local_ollama_url() -> str:
-    """Find a free local AI that is already running, so live judging needs no key or setup."""
-    if os.environ.get(ENV_NO_LOCAL_AI):
-        return ""
-    try:
-        resp = httpx.get(f"{DEFAULT_OLLAMA_URL}/api/tags", timeout=OLLAMA_PROBE_S)
-    except httpx.HTTPError:
-        return ""
-    return DEFAULT_OLLAMA_URL if resp.is_success else ""
-
-
 def build_default_model_router() -> FailoverModelRouter:
-    """Assemble live 3-model router from environment variables + explicit offline backup."""
+    """Assemble the cloud providers that have keys, then the scripted backup.
+
+    The local model joins only when `DEUTSCH_HARNESS_LOCAL_AI` is set, never by itself.
+    """
     providers: list[ModelClient] = []
     project_id = os.environ.get("GOOGLE_CLOUD_PROJECT", "").strip()
     cred_path_str = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
@@ -223,9 +220,8 @@ def build_default_model_router() -> FailoverModelRouter:
             )
         )
 
-    ollama_url = os.environ.get("OLLAMA_BASE_URL", "").strip() or _local_ollama_url()
-    if ollama_url:
-        base = ollama_url.rstrip("/")
+    if os.environ.get(ENV_LOCAL_AI):
+        base = (os.environ.get("OLLAMA_BASE_URL", "").strip() or DEFAULT_OLLAMA_URL).rstrip("/")
         if not base.endswith("/v1"):
             base = f"{base}/v1"
         providers.append(
@@ -268,6 +264,39 @@ class MissionService:
             npc_client=primary,
             coach_client=coach_client or primary,
         )
+        self._ai_choice_path = store.chroma_dir / AI_CHOICE_FILE
+        self._restore_ai_choice()
+
+    def _restore_ai_choice(self) -> None:
+        if not self._ai_choice_path.is_file():
+            return
+        saved = self._ai_choice_path.read_text(encoding="utf-8").strip()
+        # A saved provider whose key is gone is simply not used.
+        if saved in {row["id"] for row in self.ai_choices()["choices"]}:
+            self.choose_ai(saved)
+
+    def ai_choices(self) -> dict[str, Any]:
+        """The AI providers the learner can switch between, and the one asked first."""
+        router = self._primary_client
+        if not isinstance(router, FailoverModelRouter):
+            return {"choices": [], "active": ""}
+        tiers = [p.provider_tier for p in router.providers]
+        return {
+            "choices": [{"id": t, "name": AI_NAMES[t]} for t in tiers if t in AI_NAMES],
+            "active": router.first_choice if router.first_choice in AI_NAMES else "",
+        }
+
+    def choose_ai(self, provider_id: str) -> dict[str, Any]:
+        """Use this provider for replies, judging and Create, now and after a restart."""
+        router = self._primary_client
+        if not isinstance(router, FailoverModelRouter) or provider_id not in {
+            row["id"] for row in self.ai_choices()["choices"]
+        }:
+            msg = "That AI is not connected. Its key is missing on this computer."
+            raise ValueError(msg)
+        router.prefer(cast(ProviderTier, provider_id))
+        self._ai_choice_path.write_text(provider_id, encoding="utf-8")
+        return self.ai_choices()
 
     def _load_mission(self, mission_id: str) -> MissionBlueprint:
         recs = self._store.get("story", [f"mission:{mission_id}"])
@@ -560,12 +589,15 @@ class MissionService:
         self._log_telemetry("writing_review", mission.mission_id, ans.telemetry)
         if ans.telemetry.provider == OFFLINE_TIER:
             return WritingCheck(passes=True, feedback_en="")
+        better_de = ans.data.corrected_de or ""
+        if fold(better_de) == fold(text_de):
+            better_de = ""
         return WritingCheck(
             passes=ans.data.passes,
             feedback_en=ans.data.feedback_en,
             learner_en=ans.data.learner_en,
-            corrected_de=ans.data.corrected_de or "",
-            corrected_en=ans.data.corrected_en or "",
+            corrected_de=better_de,
+            corrected_en=(ans.data.corrected_en or "") if better_de else "",
         )
 
     def submit_live_turn(self, req: TurnRequest) -> TurnResponse:
@@ -741,7 +773,8 @@ class MissionService:
         if turn.missing_en:
             notes.append(f"Still missing: {turn.missing_en}")
         notes.append(
-            f"Lead towards this next: {goals[open_after[0]].goal_en}"
+            "The learner's next job, which you wait for and never do or say for them: "
+            f"{goals[open_after[0]].goal_en}"
             if open_after
             else "Every goal is met. Wrap up warmly and say goodbye."
         )
@@ -1044,8 +1077,8 @@ class MissionService:
             raise ValueError(msg)
         if not self._has_live_llm():
             msg = (
-                "Creating a mission needs an AI. Start the free Ollama app on this computer, then "
-                "restart DeutschHarness. It never fakes a mission without one."
+                "Creating a mission needs an AI. Start the app with your DeepSeek or Google Vertex "
+                "key. It never fakes a mission without one."
             )
             raise RuntimeError(msg)
 
@@ -1059,6 +1092,7 @@ class MissionService:
                     schema=schema,
                     part=about,
                     context=f"{context}\nThe story so far: {so_far}" if parts else context,
+                    content_check=part_problem,
                 )
             except StructuredValidationError as exc:
                 self._log_telemetry("co_create_mission", key, exc.telemetry)
@@ -1073,9 +1107,11 @@ class MissionService:
                 raise RuntimeError(msg)
             parts[key] = ans.data.model_dump()
 
+        parts["words"]["words"] = finish_words(parts["words"]["words"])
+        practice = practice_from_library(parts["core"], parts["words"]["words"], cefr)
         number = 1 + len(self._custom_records())
         draft = blueprint_from_story(
-            merge_parts(parts),
+            merge_parts(parts, practice),
             mission_id=f"{CUSTOM_PREFIX}{number:03d}",
             cefr=cefr,
             band_index=number,

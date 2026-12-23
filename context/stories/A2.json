@@ -1398,11 +1398,11 @@
     ]
    },
    {
-    "goal_en": "Put the key on the table and ask him calmly why he looks worried",
-    "pass_if_en": "The key or the Five plus a caring question. Pressing him with \"Wo ist das Bild?!\" ends the party.",
+    "goal_en": "Give him the letter and ask him calmly why he looks worried",
+    "pass_if_en": "The letter or the workshop plus a caring question. Pressing him with \"Was steht da drin?!\" ends the party.",
     "example": {
-     "de": "Erna hat mir den Schlüssel gegeben. Warum bist du so still, Jupp?",
-     "en": "Erna gave me the key. Why are you so quiet, Jupp?"
+     "de": "Der Brief hier ist für dich. Warum bist du so still, Jupp?",
+     "en": "This letter is for you. Why are you so quiet, Jupp?"
     },
     "npc_ask": {
      "de": "Noch ein Würstchen? Nein? Du schaust mich an wie meine Mutter.",
@@ -1418,12 +1418,14 @@
     },
     "must_include": [
      [
-      "schlüssel",
-      "erna",
-      "fünf",
-      "foto",
-      "1989",
-      "bild"
+      "brief",
+      "post",
+      "werkstatt",
+      "brix",
+      "umschlag",
+      "für dich",
+      "gesicht",
+      "lachst"
      ],
      [
       "warum",
@@ -1608,28 +1610,28 @@
    "persona_en": "Seventy, builds carnival floats, hugs before he says his name. Hides his worries behind jokes.",
    "tone": "sweet_du"
   },
-  "story_en": "Jupp stands at your door with bread and salt, an old Cologne custom, he says. He laughs loudly, eats four sausages and tells everyone about 1989, except the one thing you need to know. When you put the brass key on the table, his smile falls off.",
+  "story_en": "Jupp from the workshop in the courtyard stands at your door with bread and salt, an old German custom. He laughs loudly, eats four sausages and tells everyone about forty years of carnival. Then you hand him a letter that was in your letterbox by mistake. It is from an investor called Dr. Brix, and Jupp's smile falls off.",
   "opener": {
    "de": "Da biste ja! Hier, Brot und Salz, das bringt Glück ins neue Haus!",
    "en": "There you are! Here, bread and salt, that brings luck to a new home!"
   },
-  "picture_prompt_en": "A housewarming party with boxes as tables: a big cheerful man about to hug everyone holds bread and salt for luck, sausages on paper plates, a phone photo of his workshop with a paper elephant and a headless clown for carnival, guests laughing at a joke, one suddenly silent worried face above a brass key, a photo from the past beside it.",
+  "picture_prompt_en": "A housewarming party with boxes as tables: a big cheerful man about to hug everyone holds bread and salt for luck, sausages on paper plates, a phone photo of his workshop with a paper elephant and a headless clown for carnival, guests laughing at a joke, one suddenly silent worried face above an open letter, a photo from the past beside it.",
   "voicemail": {
    "de": "Iss die Wurst. Dann frag. Er redet erst nach der dritten Wurst.",
    "en": "Eat the sausage. Then ask. He only talks after the third sausage."
   },
   "blunder": {
    "wrong": {
-    "de": "Schluss mit den Witzen! Wo ist das Bild?",
-    "en": "Enough of the jokes! Where is the painting?"
+    "de": "Schluss mit den Witzen! Was steht in dem Brief?",
+    "en": "Enough of the jokes! What does the letter say?"
    },
    "right": {
     "de": "Du hast heute noch gar nicht richtig gelacht. Ist etwas passiert?",
     "en": "You haven't really laughed today. Has something happened?"
    },
    "reaction": {
-    "de": "Welches Bild? Ich kenne nur Clowns.",
-    "en": "What painting? I only know clowns."
+    "de": "Welcher Brief? Ich kenne nur Clowns.",
+    "en": "What letter? I only know clowns."
    },
    "why_en": "A direct attack shuts him up. Showing that you noticed his sadness opens him."
   },
@@ -1847,8 +1849,8 @@
      "en": "Good, it's all on there. We'll be in touch soon."
     },
     "npc_yes": {
-     "de": "Bis Ende Februar, schriftlich. Sie sind gut. Man hat mir schon gesagt, dass Sie einen besonderen Schlüssel haben.",
-     "en": "By the end of February, in writing. You are good. Someone already told me that you have a special key."
+     "de": "Bis Ende Februar, schriftlich. Sie sind gut. Man hat mir schon gesagt, dass Sie in der Werkstatt im Hof helfen.",
+     "en": "By the end of February, in writing. You are good. Someone already told me that you help in the workshop in the courtyard."
     },
     "npc_push": {
      "de": "„Bald“ ist ein schönes Wort, nicht wahr? Sonst noch etwas?",
@@ -2045,7 +2047,7 @@
    "persona_en": "Property manager in a camel coat who sees nothing, hears nothing and has another appointment in ten minutes.",
    "tone": "strict_sie"
   },
-  "story_en": "The tap drips, the window will not close, and there is a hole in the bathroom door exactly the size of a fist. Herr Breuer calls it \"charm\" and wants your signature. Whatever is not on the list today, you will pay for when you move out. And why does he know that you own an old brass key?",
+  "story_en": "The tap drips, the window will not close, and there is a hole in the bathroom door exactly the size of a fist. Herr Breuer calls it \"charm\" and wants your signature. Whatever is not on the list today, you will pay for when you move out. And why does he keep asking about Jupp's workshop in the courtyard?",
   "opener": {
    "de": "Eine wunderschöne Wohnung mit Charme! Unterschreiben Sie bitte hier, ich muss gleich weiter.",
    "en": "A beautiful flat with charm! Please sign here, I have to go in a minute."
@@ -2177,8 +2179,8 @@
     "en": "By the end of February, in writing! Boss level!"
    },
    {
-    "de": "Woher weiß der von dem Schlüssel?!",
-    "en": "How does he know about the key?!"
+    "de": "Was will der mit der Werkstatt?!",
+    "en": "What does he want with the workshop?!"
    }
   ]
  },
@@ -2279,8 +2281,8 @@
      "en": "What, you're going already? It's only nine!"
     },
     "npc_yes": {
-     "de": "Fünf Striche, elf Euro. Und grüß den Jupp. Sag ihm, der Mann im grauen Mantel trinkt hier seit drei Tagen nur Wasser.",
-     "en": "Five lines, eleven euros. And say hi to Jupp. Tell him the man in the grey coat has been drinking only water here for three days."
+     "de": "Fünf Striche, elf Euro. Und grüß den Jupp. Sag ihm, der Mann im grünen Mantel trinkt hier seit drei Tagen nur Wasser.",
+     "en": "Five lines, eleven euros. And say hi to Jupp. Tell him the man in the green coat has been drinking only water here for three days."
     },
     "npc_push": {
      "de": "Einfach aufstehen? In meinem Lokal?",
@@ -2479,7 +2481,7 @@
    "de": "So, Nummer fünf! Du hast Durst, das gefällt mir.",
    "en": "Right, number five! You're thirsty, I like that."
   },
-  "picture_prompt_en": "A lively old pub with the cathedral visible in the window: a waiter in a blue apron who looks rude but winks, carrying a round tray of small full glasses, a guest covering a glass with a beer mat marked with five pencil lines, a pretzel, a bill, a laughing friend, someone at the back trying to call out with thirst, and a man in a grey coat with a glass of water in the corner.",
+  "picture_prompt_en": "A lively old pub with the cathedral visible in the window: a waiter in a blue apron who looks rude but winks, carrying a round tray of small full glasses, a guest covering a glass with a beer mat marked with five pencil lines, a pretzel, a bill, a laughing friend, someone at the back trying to call out with thirst, and a man in a green coat with a glass of water in the corner.",
   "voicemail": {
    "de": "Bierdeckel. Glas. Drauf. Mehr sage ich nicht.",
    "en": "Beer mat. Glass. On top. I'll say no more."
@@ -2602,8 +2604,8 @@
     "en": "Cologne is testing you, and you're passing."
    },
    {
-    "de": "Seidel trinkt Wasser im Brauhaus. Kein Mensch macht das.",
-    "en": "Seidel drinks water in a brewery pub. Nobody does that."
+    "de": "Lauer trinkt Wasser im Brauhaus. Kein Mensch macht das.",
+    "en": "Lauer drinks water in a brewery pub. Nobody does that."
    },
    {
     "de": "„Wat is? Schmeckt et nit?“ Ich liebe es.",
@@ -2664,8 +2666,8 @@
     "goal_en": "Tell her which newspaper you are looking for: time and topic",
     "pass_if_en": "Month or year and a subject. \"Etwas Altes\" describes half the building.",
     "example": {
-     "de": "Ich suche einen Artikel aus dem November 1989. Es geht um fünf Freunde und ein Bild.",
-     "en": "I am looking for an article from November 1989. It's about five friends and a painting."
+     "de": "Ich suche einen Artikel aus dem November 1989. Es geht um einen Hof und ein Geschenk.",
+     "en": "I am looking for an article from November 1989. It's about a courtyard and a gift."
     },
     "npc_ask": {
      "de": "Unser Archiv hat zwölftausend Bände. Was suchen Sie genau?",
@@ -2687,16 +2689,17 @@
       "neunundachtzig"
      ],
      [
-      "bild",
-      "freunde",
-      "fünf",
-      "mauer",
-      "malerin",
-      "marlene",
+      "hof",
+      "geschenk",
+      "geschenkt",
+      "ehrenfeld",
+      "werkstatt",
+      "karneval",
+      "narr",
+      "kolb",
       "köln",
       "jupp",
-      "kunst",
-      "berlin"
+      "straße"
      ]
     ]
    },
@@ -2913,7 +2916,7 @@
    "persona_en": "Librarian who whispers even outdoors. Knows where everything is and who has looked for it before.",
    "tone": "strict_sie"
   },
-  "story_en": "Jupp said: \"The article about us is in the city library, November 1989, but not under M like Mauer.\" To get into the newspaper archive you need a library card, and for that you need patience, your ID and a whisper. Frau Lorenz finds the volume. One page has been cut out with a very sharp knife.",
+  "story_en": "Jupp swears that the courtyard was once given to the whole street as a present. \"It was in the newspaper, on 11 November 1989. But two days after the Wall fell, nobody read about a courtyard.\" To get into the newspaper archive you need a library card, and for that you need patience, your ID and a whisper. Frau Lorenz finds the volume. One page has been cut out with a very sharp knife.",
   "opener": {
    "de": "Guten Tag. Sie möchten sich anmelden? Bitte leise, der Herr dort hinten schläft.",
    "en": "Hello. You'd like to register? Quietly please, the gentleman back there is asleep."
@@ -3001,8 +3004,8 @@
      "en": "my flat"
     },
     {
-     "de": "fünf Freunde",
-     "en": "five friends"
+     "de": "unseren Hof",
+     "en": "our courtyard"
     }
    ]
   },
@@ -3344,7 +3347,7 @@
    "persona_en": "Chairman of the allotment club with a folding ruler. Hedges may be 1.25 metres high. Not 1.26.",
    "tone": "strict_sie"
   },
-  "story_en": "On the old film you read one sentence: \"The box spent the winter among cabbages.\" Jupp's sister had an allotment here. But the gate has a sign, the sign has fourteen rules, and Herr Pütz is standing behind it measuring a hedge. Only members and their guests may enter.",
+  "story_en": "On the old film you read the whole story: in 1989 the old printer Kolb gave the courtyard to the street, \"for as long as a fool is built there\". The proof spent the winter in a box among cabbages, in the allotment of Jupp's sister Trude. But the gate has a sign, the sign has fourteen rules, and Herr Pütz is standing behind it measuring a hedge. Only members and their guests may enter.",
   "opener": {
    "de": "Halt! Zutritt nur für Mitglieder. Haben Sie das Schild nicht gelesen?",
    "en": "Stop! Members only. Have you not read the sign?"
@@ -4260,12 +4263,12 @@
    "en": "Beep, beep, beep! The laundry is done."
   },
   "listening": {
-   "de": "Hier ist Frau Öztürk. Wir haben gewonnen! Aber der Breuer hat nach der Versammlung telefoniert. Er hat gesagt: „Herr Adler, es dauert noch länger.“ Wer ist denn dieser Adler?",
-   "en": "This is Ms Öztürk. We won! But Breuer made a phone call after the meeting. He said: \"Mr Adler, it will take longer.\" Who is this Adler, then?",
+   "de": "Hier ist Frau Öztürk. Wir haben gewonnen! Aber der Breuer hat nach der Versammlung telefoniert. Er hat gesagt: „Herr Brix, es dauert noch länger.“ Wer ist denn dieser Brix?",
+   "en": "This is Ms Öztürk. We won! But Breuer made a phone call after the meeting. He said: \"Mr Brix, it will take longer.\" Who is this Brix, then?",
    "question_en": "What did Frau Öztürk overhear?",
    "options": [
     "Breuer is leaving",
-    "Breuer reported to Adler",
+    "Breuer reported to Brix",
     "Jupp sold the workshop"
    ],
    "correct_index": 1
@@ -4362,8 +4365,8 @@
     "en": "The first sentence is the hardest. Well done!"
    },
    {
-    "de": "„Herr Adler, es dauert noch länger.“ GÄNSEHAUT.",
-    "en": "\"Mr Adler, it will take longer.\" GOOSEBUMPS."
+    "de": "„Herr Brix, es dauert noch länger.“ GÄNSEHAUT.",
+    "en": "\"Mr Brix, it will take longer.\" GOOSEBUMPS."
    }
   ]
  },
@@ -6010,7 +6013,7 @@
    "persona_en": "Colleague with ironed shirts and a five-year plan. Rival, but fair if you find the right key.",
    "tone": "sweet_du"
   },
-  "story_en": "You need two days off during carnival, because Jupp's float rolls on Monday and the sketch is hidden inside it. But somebody has already written \"SVEN\" across the whole week with a permanent marker. Herr Kolb says: \"Only one person can go. Sort it out between yourselves by lunch.\" It is 11:40.",
+  "story_en": "You need two days off during carnival, because Jupp's float rolls on Monday. Inside it he has hidden the only thing that was in Trude's box: a small old drawing. But somebody has already written \"SVEN\" across the whole week with a permanent marker. Herr Kolb says: \"Only one person can go. Sort it out between yourselves by lunch.\" It is 11:40.",
   "opener": {
    "de": "Tja. Wer zuerst kommt, mahlt zuerst. Ich habe das schon im August eingetragen.",
    "en": "Well. First come, first served. I put that in back in August."
@@ -6040,9 +6043,9 @@
    "en": "Five more minutes!"
   },
   "listening": {
-   "de": "Sven hier. Ich habe es dem Chef gesagt: Du hast Montag und Dienstag frei. Er war überrascht, dass wir reden. Ach ja, bei mir war so ein Mann in Grau, er wollte wissen, wo du am Montag bist.",
-   "en": "Sven here. I told the boss: you're off Monday and Tuesday. He was surprised that we talk. Oh yes, there was a man in grey, he wanted to know where you'll be on Monday.",
-   "question_en": "What did the man in grey want to know?",
+   "de": "Sven hier. Ich habe es dem Chef gesagt: Du hast Montag und Dienstag frei. Er war überrascht, dass wir reden. Ach ja, bei mir war so ein Mann in Grün, er wollte wissen, wo du am Montag bist.",
+   "en": "Sven here. I told the boss: you're off Monday and Tuesday. He was surprised that we talk. Oh yes, there was a man in green, he wanted to know where you'll be on Monday.",
+   "question_en": "What did the man in green want to know?",
    "options": [
     "Where Sven goes on holiday",
     "What you earn",
@@ -6142,8 +6145,8 @@
     "en": "11:40. Like in a western!"
    },
    {
-    "de": "Der Mann in Grau fragt schon wieder!",
-    "en": "The man in grey is asking questions again!"
+    "de": "Der Mann in Grün fragt schon wieder!",
+    "en": "The man in green is asking questions again!"
    }
   ]
  },
@@ -6244,7 +6247,7 @@
     ]
    },
    {
-    "goal_en": "Ask about the Frankfurt order in passing, without revealing what you know",
+    "goal_en": "Ask about the Düsseldorf order in passing, without revealing what you know",
     "pass_if_en": "A casual, polite question about client or purpose. \"Ich weiß, wo die Zeichnung ist!\" would be the end of the season.",
     "example": {
      "de": "Darf ich fragen, wer diesen Auftrag geschickt hat? Das klingt interessant.",
@@ -6255,8 +6258,8 @@
      "en": "Right. And this strange order goes out today."
     },
     "npc_yes": {
-     "de": "Ein Doktor Adler. Zahlt doppelt, wenn wir nichts erzählen. Ich mag keine Kunden, die fürs Schweigen zahlen. Hier, schauen Sie sich das Bild an.",
-     "en": "A Doctor Adler. Pays double if we say nothing. I don't like customers who pay for silence. Here, have a look at the picture."
+     "de": "Ein Doktor Brix. Zahlt doppelt, wenn wir nichts erzählen. Ich mag keine Kunden, die fürs Schweigen zahlen. Hier, schauen Sie sich das Bild an.",
+     "en": "A Doctor Brix. Pays double if we say nothing. I don't like customers who pay for silence. Here, have a look at the picture."
     },
     "npc_push": {
      "de": "Sie schauen die ganze Zeit auf das Blatt. Ist etwas?",
@@ -6280,8 +6283,8 @@
       "bild",
       "geschickt",
       "kunde",
-      "frankfurt",
-      "adler",
+      "düsseldorf",
+      "brix",
       "interessant",
       "belohnung",
       "blatt"
@@ -6316,8 +6319,8 @@
     "phonetic": "OWF-trahk",
     "emoji": "📦",
     "sentence": {
-     "de": "Der Auftrag kommt aus Frankfurt.",
-     "en": "The order comes from Frankfurt."
+     "de": "Der Auftrag kommt aus Düsseldorf.",
+     "en": "The order comes from Düsseldorf."
     }
    },
    {
@@ -6415,21 +6418,21 @@
    {
     "rule_id": "PREP_DAT_FIXED",
     "trigger": {
-     "de": "aus + die Stadt Frankfurt",
-     "en": "from + the city of Frankfurt"
+     "de": "aus + die Stadt Düsseldorf",
+     "en": "from + the city of Düsseldorf"
     },
     "snapped": {
-     "de": "aus Frankfurt",
-     "en": "from Frankfurt"
+     "de": "aus Düsseldorf",
+     "en": "from Düsseldorf"
     },
     "why_en": "\"Aus\" tells where something started its journey. \"Von\" is for people.",
     "good": {
-     "de": "Der Brief ist von Dr. Adler aus Frankfurt.",
-     "en": "The letter is from Dr Adler in Frankfurt."
+     "de": "Der Brief ist von Dr. Brix aus Düsseldorf.",
+     "en": "The letter is from Dr Brix in Düsseldorf."
     },
     "bad": {
-     "de": "Der Brief ist aus Dr. Adler von Frankfurt.",
-     "en": "The letter is from Dr Adler in Frankfurt. (words swapped)"
+     "de": "Der Brief ist aus Dr. Brix von Düsseldorf.",
+     "en": "The letter is from Dr Brix in Düsseldorf. (words swapped)"
     }
    }
   ],
@@ -6459,12 +6462,12 @@
    "persona_en": "Owner of the print shop, third generation. Says little, folds paper planes when he thinks.",
    "tone": "strict_sie"
   },
-  "story_en": "BOSS MISSION. Your trial period ends today. On Herr Kolb's desk lie your file, a crumpled \"KÖLN SCHLAF\" poster and an order from Frankfurt: 500 flyers, \"10,000 euros reward for a small old drawing\". The client is a certain Dr. Adler. Win your permanent contract, and find out what this order means, without giving anything away.",
+  "story_en": "BOSS MISSION. Your trial period ends today. On Herr Kolb's desk lie your file, a crumpled \"KÖLN SCHLAF\" poster and an order from Düsseldorf: 500 flyers, \"10,000 euros reward for a small old drawing\". The client is a certain Dr. Brix. Win your permanent contract, and find out what this order means, without giving anything away.",
   "opener": {
    "de": "Nehmen Sie Platz. Fünf Wochen sind um. Was glauben Sie selbst: Wie war es?",
    "en": "Take a seat. Five weeks are up. What do you think yourself: how was it?"
   },
-  "picture_prompt_en": "A glass office above a print hall at sunset: the owner launching a paper plane, a proud employee sitting straight with a signed contract at the end of the trial period, the team pressing their noses to the glass, a crumpled poster, a success ribbon on the wall, and on the desk an order sheet with a small old drawing of a blue house, the word REWARD, a stack of money from a mysterious client and a finger on the lips to stay silent.",
+  "picture_prompt_en": "A glass office above a print hall at sunset: the owner launching a paper plane, a proud employee sitting straight with a signed contract at the end of the trial period, the team pressing their noses to the glass, a crumpled poster, a success ribbon on the wall, and on the desk an order sheet with a small old drawing of a courtyard, the word REWARD, a stack of money from a mysterious client and a finger on the lips to stay silent.",
   "voicemail": {
    "de": "Wenn er einen Papierflieger faltet, ist es gut. Wenn er ihn zerdrückt, geh nach Hause.",
    "en": "If he folds a paper plane, it's good. If he crushes it, go home."
@@ -6485,12 +6488,12 @@
    "why_en": "\"Oder nicht\" pushes him into a corner and offers him a bad exit. State your wish and leave space for his yes."
   },
   "interruption": {
-   "de": "Chef, die Leute aus Frankfurt sind am Telefon!",
-   "en": "Boss, the people from Frankfurt are on the phone!"
+   "de": "Chef, die Leute aus Düsseldorf sind am Telefon!",
+   "en": "Boss, the people from Düsseldorf are on the phone!"
   },
   "listening": {
-   "de": "Hier ist Mira. Du hast den Vertrag! Und jetzt hör zu: Adler sucht genau die Zeichnung, die in Jupps Figur steckt. Zehntausend Euro! Ab morgen sucht sie die ganze Stadt.",
-   "en": "Mira here. You've got the contract! And now listen: Adler is looking for exactly the drawing that's inside Jupp's figure. Ten thousand euros! From tomorrow the whole city will be looking for it.",
+   "de": "Hier ist Mira. Du hast den Vertrag! Und jetzt hör zu: Brix sucht genau die Zeichnung, die in Jupps Figur steckt. Zehntausend Euro! Ab morgen sucht sie die ganze Stadt.",
+   "en": "Mira here. You've got the contract! And now listen: Brix is looking for exactly the drawing that's inside Jupp's figure. Ten thousand euros! From tomorrow the whole city will be looking for it.",
    "question_en": "Why is Mira worried?",
    "options": [
     "Your contract is too short",
@@ -6501,8 +6504,8 @@
   },
   "reading": {
    "title": {
-    "de": "Auftrag aus Frankfurt",
-    "en": "Order from Frankfurt"
+    "de": "Auftrag aus Düsseldorf",
+    "en": "Order from Düsseldorf"
    },
    "clauses": [
     {
@@ -6527,8 +6530,8 @@
     "stolz"
    ],
    "reference": {
-    "de": "Hallo ihr zwei, ich habe den Vertrag bekommen, und ich bin sehr stolz! Ich habe auch über meinen Fehler gesprochen, und das war gut. Aber Adler sucht jetzt die Zeichnung. Das macht mir Sorgen.",
-    "en": "Hi you two, I got the contract, and I am very proud! I also talked about my mistake, and that was good. But Adler is now looking for the drawing. That worries me."
+    "de": "Hallo ihr zwei, ich habe den Vertrag bekommen, und ich bin sehr stolz! Ich habe auch über meinen Fehler gesprochen, und das war gut. Aber Brix sucht jetzt die Zeichnung. Das macht mir Sorgen.",
+    "en": "Hi you two, I got the contract, and I am very proud! I also talked about my mistake, and that was good. But Brix is now looking for the drawing. That worries me."
    }
   },
   "pattern": {
@@ -8234,12 +8237,12 @@
    "persona_en": "Optician with a very dry voice. Believes glasses are a decision for life.",
    "tone": "strict_sie"
   },
-  "story_en": "For weeks you have been reading the number 5 tram as \"S\" and waving at strangers. Yesterday you waved at Herr Seidel, and he waved back. Now you're sitting in the dark in front of tiny letters, and Herr Falkner asks questions that sound like an exam: \"Better like this, or like this?\" There seems to be no difference at all.",
+  "story_en": "For weeks you have been reading the number 5 tram as \"S\" and waving at strangers. Yesterday you waved at Herr Lauer, and he waved back. Now you're sitting in the dark in front of tiny letters, and Herr Falkner asks questions that sound like an exam: \"Better like this, or like this?\" There seems to be no difference at all.",
   "opener": {
    "de": "Kinn hier auf, Stirn nach vorn. Was lesen Sie in der untersten Reihe?",
    "en": "Chin on here, forehead forward. What do you read in the bottom row?"
   },
-  "picture_prompt_en": "A dark optician's room with a glowing letter chart whose bottom row is blurred, an optician with a dry smile adjusting a lens machine around a customer's chin and one huge eye, a mirror reflecting blue glasses, three frames on a tray, and through the shop window a tram with an unreadable number and a man in a grey coat starting to wave back while the customer has to guess, a glossy blue frame, a big magnifying glass on the counter, a mountain far away in the distance on a wall poster, a forehead pressed against the rest.",
+  "picture_prompt_en": "A dark optician's room with a glowing letter chart whose bottom row is blurred, an optician with a dry smile adjusting a lens machine around a customer's chin and one huge eye, a mirror reflecting blue glasses, three frames on a tray, and through the shop window a tram with an unreadable number and a man in a green coat starting to wave back while the customer has to guess, a glossy blue frame, a big magnifying glass on the counter, a mountain far away in the distance on a wall poster, a forehead pressed against the rest.",
   "voicemail": {
    "de": "Sag einfach „kein Unterschied“, wenn du keinen siehst. Das ist erlaubt!",
    "en": "Just say \"no difference\" if you don't see one. That's allowed!"
@@ -8264,9 +8267,9 @@
    "en": "Daddy, why does that person have such big eyes?"
   },
   "listening": {
-   "de": "Guten Tag, Falkner hier. Ihre Brille ist fertig. Noch etwas: Der Herr im grauen Mantel war gestern auch hier. Er hat eine Lupe gekauft. Die stärkste, die wir haben.",
-   "en": "Hello, Falkner here. Your glasses are ready. One more thing: the gentleman in the grey coat was here yesterday too. He bought a magnifying glass. The strongest we have.",
-   "question_en": "What did the man in the grey coat buy?",
+   "de": "Guten Tag, Falkner hier. Ihre Brille ist fertig. Noch etwas: Der Herr im grünen Mantel war gestern auch hier. Er hat eine Lupe gekauft. Die stärkste, die wir haben.",
+   "en": "Hello, Falkner here. Your glasses are ready. One more thing: the gentleman in the green coat was here yesterday too. He bought a magnifying glass. The strongest we have.",
+   "question_en": "What did the man in the green coat buy?",
    "options": [
     "Blue glasses",
     "A magnifying glass",
@@ -8354,8 +8357,8 @@
   },
   "viewers": [
    {
-    "de": "Du hast SEIDEL gewinkt?! Und er hat zurückgewinkt?!",
-    "en": "You waved at SEIDEL?! And he waved back?!"
+    "de": "Du hast LAUER gewinkt?! Und er hat zurückgewinkt?!",
+    "en": "You waved at LAUER?! And he waved back?!"
    },
    {
     "de": "„Da steht kein Fisch.“ Ich weine.",
@@ -9774,16 +9777,16 @@
     "goal_en": "Warn him about the pirate and describe him",
     "pass_if_en": "Who, where, and what is suspicious. \"Da ist einer\" describes one million people.",
     "example": {
-     "de": "Jupp, der Pirat rechts neben dem Traktor trägt einen grauen Mantel!",
-     "en": "Jupp, the pirate on the right next to the tractor is wearing a grey coat!"
+     "de": "Jupp, der Pirat rechts neben dem Traktor trägt einen grünen Mantel!",
+     "en": "Jupp, the pirate on the right next to the tractor is wearing a green coat!"
     },
     "npc_ask": {
      "de": "Wat guckst du so komisch?",
      "en": "Why are you looking so funny?"
     },
     "npc_yes": {
-     "de": "Ein grauer Mantel! Dat is er! Seit drei Tagen läuft der mir nach. Bleib beim Narren!",
-     "en": "A grey coat! That's him! He's been following me for three days. Stay with the fool!"
+     "de": "Ein grüner Mantel! Dat is er! Seit drei Tagen läuft der mir nach. Bleib beim Narren!",
+     "en": "A green coat! That's him! He's been following me for three days. Stay with the fool!"
     },
     "npc_push": {
      "de": "Wo denn? Hier sind zwanzigtausend Piraten!",
@@ -9793,13 +9796,13 @@
      [
       "pirat",
       "mann",
-      "seidel",
+      "lauer",
       "jemand",
       "kostüm"
      ],
      [
       "mantel",
-      "grau",
+      "grün",
       "rechts",
       "links",
       "neben",
@@ -9825,8 +9828,8 @@
      "en": "He's climbing! What do we do?"
     },
     "npc_yes": {
-     "de": "HAHA! Volltreffer! Er sitzt in der Pferdekutsche von der Prinzengarde! Alaaf, Herr Seidel!",
-     "en": "HAHA! Bull's eye! He's sitting in the horse carriage of the Prince's Guard! Alaaf, Herr Seidel!"
+     "de": "HAHA! Volltreffer! Er sitzt in der Pferdekutsche von der Prinzengarde! Alaaf, Herr Lauer!",
+     "en": "HAHA! Bull's eye! He's sitting in the horse carriage of the Prince's Guard! Alaaf, Herr Lauer!"
     },
     "npc_push": {
      "de": "Schnell! Sag wat! Mir fällt nix ein!",
@@ -9953,8 +9956,8 @@
     "phonetic": "KOOT-sheh",
     "emoji": "🐎",
     "sentence": {
-     "de": "Seidel landet in einer Kutsche.",
-     "en": "Seidel lands in a carriage."
+     "de": "Lauer landet in einer Kutsche.",
+     "en": "Lauer lands in a carriage."
     }
    }
   ],
@@ -10026,12 +10029,12 @@
    "persona_en": "70, float builder in a red wig, sees everything from up there. Talks loudly over the band.",
    "tone": "sweet_du"
   },
-  "story_en": "One million people, one tractor, and you are a lighthouse four metres above the ground. The great papier-mâché fool in the middle of the float carries the sketch in his hollow head. While you throw sweets, you notice a \"pirate\" pushing closer and closer. Under his pirate coat you can see something grey. And Jupp can hear almost nothing.",
+  "story_en": "One million people, one tractor, and you are a lighthouse four metres above the ground. The great papier-mâché fool in the middle of the float carries the sketch in his hollow head. While you throw sweets, you notice a \"pirate\" pushing closer and closer. Under his pirate coat you can see something green. And Jupp can hear almost nothing.",
   "opener": {
    "de": "Alaaf! Links werfen, rechts werfen, und immer lächeln! Haste noch Kamelle?",
    "en": "Alaaf! Throw to the left, throw to the right, and keep smiling! Have you still got sweets?"
   },
-  "picture_prompt_en": "A carnival parade from above: a decorated float pulled by a tractor with a giant papier-mâché fool or jester in the middle, a person in a lighthouse costume at the railing throwing sweets and a praline into a crowd that starts to cheer, an old man in a red wig shouting, a pirate with a mask and a grey coat trying to climb up, a horse carriage right behind, and the cathedral in the background.",
+  "picture_prompt_en": "A carnival parade from above: a decorated float pulled by a tractor with a giant papier-mâché fool or jester in the middle, a person in a lighthouse costume at the railing throwing sweets and a praline into a crowd that starts to cheer, an old man in a red wig shouting, a pirate with a mask and a green coat trying to climb up, a horse carriage right behind, and the cathedral in the background.",
   "voicemail": {
    "de": "Wirf in Bögen, nicht in Gesichter! Und behalte den Piraten im Auge.",
    "en": "Throw in arcs, not into faces! And keep an eye on the pirate."
@@ -10150,8 +10153,8 @@
     "en": "BULL'S EYE! One nil to the lighthouse!"
    },
    {
-    "de": "Seidel in der Kutsche der Prinzengarde! Stilvoll!",
-    "en": "Seidel in the Prince's Guard carriage! Stylish!"
+    "de": "Lauer in der Kutsche der Prinzengarde! Stilvoll!",
+    "en": "Lauer in the Prince's Guard carriage! Stylish!"
    },
    {
     "de": "KAMELLE! Entschuldigung, automatisch.",
@@ -10667,8 +10670,8 @@
     "goal_en": "Explain precisely what you're looking for and why it matters",
     "pass_if_en": "The head, what's in it, and for whom. \"Da ist was drin\" could mean 320 tonnes of things.",
     "example": {
-     "de": "Ich suche den großen Kopf, weil darin eine Zeichnung von einer alten Freundin ist.",
-     "en": "I'm looking for the big head because there's a drawing by an old friend in it."
+     "de": "Ich suche den großen Kopf, weil darin eine Zeichnung von Jupps Schwester ist.",
+     "en": "I'm looking for the big head because there's a drawing by Jupp's sister in it."
     },
     "npc_ask": {
      "de": "Hier liegen vierzig Köpfe, zwei Pferde und ein halber Bundeskanzler.",
@@ -10801,8 +10804,8 @@
     "phonetic": "SKIT-seh",
     "emoji": "✍️",
     "sentence": {
-     "de": "Die Skizze zeigt ein blaues Haus.",
-     "en": "The sketch shows a blue house."
+     "de": "Die Skizze zeigt unseren Hof.",
+     "en": "The sketch shows our courtyard."
     }
    },
    {
@@ -10924,12 +10927,12 @@
    "persona_en": "Driver of the last rubbish truck of carnival. Three nights without sleep, 320 tonnes behind her, zero patience.",
    "tone": "strict_sie"
   },
-  "story_en": "BOSS MISSION. Grey sky, grey faces, grey ash crosses on foreheads. On the back of the last rubbish truck lies the huge head of the fool, with Marlene's sketch inside. In four minutes Frau Klein will pull the lever and the press will turn it into a pancake. Her shift ends right after that. You are still a lighthouse.",
+  "story_en": "BOSS MISSION. Grey sky, grey faces, grey ash crosses on foreheads. On the back of the last rubbish truck lies the huge head of the fool, with Trude's sketch inside. In four minutes Frau Klein will pull the lever and the press will turn it into a pancake. Her shift ends right after that. You are still a lighthouse.",
   "opener": {
    "de": "Gehen Sie von meinem Wagen weg. Karneval ist vorbei, Leuchtturm.",
    "en": "Step away from my truck. Carnival is over, lighthouse."
   },
-  "picture_prompt_en": "Grey dawn by the river after carnival: a tired rubbish truck driver with a cross of ash on her forehead and one hand on a big lever, the huge head of a papier-mâché fool under the steel press, a person still in a lighthouse costume running to save it with gloves on, a sketch of a blue house sliding out with mysterious letters on the back, a man with a broom, a carpet of glass with one shining shard, and a pirate with a hangover asleep on a bench.",
+  "picture_prompt_en": "Grey dawn by the river after carnival: a tired rubbish truck driver with a cross of ash on her forehead and one hand on a big lever, the huge head of a papier-mâché fool under the steel press, a person still in a lighthouse costume running to save it with gloves on, a sketch of a courtyard sliding out with mysterious letters on the back, a man with a broom, a carpet of glass with one shining shard, and a pirate with a hangover asleep on a bench.",
   "voicemail": {
    "de": "Sag „Guten Morgen“, bevor du „Bitte“ sagst. Sie hat drei Nächte nichts Nettes gehört.",
    "en": "Say \"good morning\" before you say \"please\". She hasn't heard anything kind for three nights."
@@ -10954,12 +10957,12 @@
    "en": "Beep! Beep! Beep! Attention, vehicle reversing!"
   },
   "listening": {
-   "de": "Jupp hier. Du hast sie! Ich habe geheult wie ein Baby. Aber die Buchstaben am Rand kann ich auch nicht lesen. Das ist Druckersprache, von hinten nach vorne. Nur eine konnte das: Renate. Und die wohnt in Leipzig.",
-   "en": "Jupp here. You've got it! I cried like a baby. But I can't read the letters on the edge either. It's printers' language, back to front. Only one person could do that: Renate. And she lives in Leipzig.",
-   "question_en": "Who can read the letters?",
+   "de": "Jupp hier. Du hast sie! Ich habe geheult wie ein Baby. Aber die Buchstaben am Rand kann ich auch nicht lesen. Das ist Druckersprache, von hinten nach vorne. Trude hat nie gesagt, wo sie das gelernt hat. Aber in Mainz gibt es ein Museum für so etwas.",
+   "en": "Jupp here. You've got it! I cried like a baby. But I can't read the letters on the edge either. It's printers' language, back to front. Trude never said where she learned it. But there's a museum for that sort of thing in Mainz.",
+   "question_en": "Who might be able to read the letters?",
    "options": [
     "Jupp himself",
-    "Renate in Leipzig",
+    "Someone at a museum in Mainz",
     "Frau Klein"
    ],
    "correct_index": 1
@@ -10992,8 +10995,8 @@
     "gerettet"
    ],
    "reference": {
-    "de": "Heute Morgen habe ich die Skizze gerettet. Frau Klein hat die Presse gestoppt, weil ich ihr Kaffee versprochen habe. Aber was bedeuten die Buchstaben? Ich muss nach Leipzig.",
-    "en": "This morning I saved the sketch. Frau Klein stopped the press because I promised her coffee. But what do the letters mean? I have to go to Leipzig."
+    "de": "Heute Morgen habe ich die Skizze gerettet. Frau Klein hat die Presse gestoppt, weil ich ihr Kaffee versprochen habe. Aber was bedeuten die Buchstaben? Ich muss nach Mainz.",
+    "en": "This morning I saved the sketch. Frau Klein stopped the press because I promised her coffee. But what do the letters mean? I have to go to Mainz."
    }
   },
   "pattern": {
@@ -12750,11 +12753,11 @@
    "en": "Nurse! Is there another doughnut?"
   },
   "listening": {
-   "de": "Hier ist Jupp. Ja, ich lebe! Die Ärztin sagt: kein Krapfen mehr bis Ostern. Hör zu: Als ich da lag, habe ich gedacht, ich muss dir noch alles über Renate erzählen. Komm morgen, und bring Zwieback.",
-   "en": "Jupp here. Yes, I'm alive! The doctor says: no more doughnuts until Easter. Listen: when I was lying there, I thought I still have to tell you everything about Renate. Come tomorrow, and bring rusks.",
+   "de": "Hier ist Jupp. Ja, ich lebe! Die Ärztin sagt: kein Krapfen mehr bis Ostern. Hör zu: Als ich da lag, habe ich gedacht, ich muss dir noch alles über Trude erzählen. Komm morgen, und bring Zwieback.",
+   "en": "Jupp here. Yes, I'm alive! The doctor says: no more doughnuts until Easter. Listen: when I was lying there, I thought I still have to tell you everything about Trude. Come tomorrow, and bring rusks.",
    "question_en": "Why does Jupp want you to visit?",
    "options": [
-    "To tell you about Renate",
+    "To tell you about Trude",
     "To bring doughnuts",
     "To carry his bag home"
    ],
@@ -15131,16 +15134,16 @@
     "goal_en": "Ask him directly why he has been following you for months",
     "pass_if_en": "A calm, direct question. Shouting suits the storm but not the answer.",
     "example": {
-     "de": "Warum folgen Sie mir seit Hamburg? Wer bezahlt Sie dafür?",
-     "en": "Why have you been following me since Hamburg? Who pays you for it?"
+     "de": "Warum folgen Sie mir seit Januar? Wer bezahlt Sie dafür?",
+     "en": "Why have you been following me since January? Who pays you for it?"
     },
     "npc_ask": {
      "de": "Der Tee ist gut. Sie wollen etwas fragen, das sehe ich.",
      "en": "The tea is good. You want to ask something, I can see that."
     },
     "npc_yes": {
-     "de": "Doktor Adler bezahlt mich. Er sagt, das Bild gehört ihm und Sie sind Diebe. Seit dem Karneval glaube ich ihm nicht mehr ganz.",
-     "en": "Doctor Adler pays me. He says the painting belongs to him and you're thieves. Since carnival I no longer quite believe him."
+     "de": "Doktor Brix bezahlt mich. Er sagt, der Hof gehört ihm und Sie sind Diebe. Seit dem Karneval glaube ich ihm nicht mehr ganz.",
+     "en": "Doctor Brix pays me. He says the courtyard belongs to him and you're thieves. Since carnival I no longer quite believe him."
     },
     "npc_push": {
      "de": "Das Feuer knistert schön, nicht wahr?",
@@ -15159,30 +15162,30 @@
       "verfolgen",
       "bezahlt",
       "suchen",
-      "adler",
+      "brix",
       "wollen",
       "auftrag",
-      "bild",
+      "hof",
       "zeichnung",
       "arbeiten",
-      "hamburg"
+      "karneval"
      ]
     ]
    },
    {
-    "goal_en": "Tell him what you know about the Five and offer him a way out",
-    "pass_if_en": "One true fact about the painting plus an offer. A threat makes him Adler's man again.",
+    "goal_en": "Tell him what you know about the courtyard and offer him a way out",
+    "pass_if_en": "One true fact about the gift plus an offer. A threat makes him Brix's man again.",
     "example": {
-     "de": "Das Bild gehört niemandem allein, es gehört allen fünf. Fragen Sie Adler, warum er das nicht sagt!",
-     "en": "The painting belongs to nobody alone, it belongs to all five. Ask Adler why he doesn't say that!"
+     "de": "Der Hof gehört niemandem allein, er gehört der ganzen Straße. Fragen Sie Brix, warum er das nicht sagt!",
+     "en": "The courtyard belongs to nobody alone, it belongs to the whole street. Ask Brix why he doesn't say that!"
     },
     "npc_ask": {
      "de": "Und was ist Ihre Version? Ich höre zu. Zum ersten Mal, gebe ich zu.",
      "en": "And what's your version? I'm listening. For the first time, I admit."
     },
     "npc_yes": {
-     "de": "„Wir teilen es nie.“ Das hat er mir verschwiegen. ... Ich fahre morgen nach Hause. Ich habe Sie nicht gesehen. Und auch keinen Rucksack.",
-     "en": "\"We never split it.\" He kept that from me. ... I'll go home tomorrow. I haven't seen you. Nor any rucksack."
+     "de": "„Solange hier ein Narr gebaut wird.“ Das hat er mir verschwiegen. ... Ich fahre morgen nach Hause. Ich habe Sie nicht gesehen. Und auch keinen Rucksack.",
+     "en": "\"As long as a fool is built here.\" He kept that from me. ... I'll go home tomorrow. I haven't seen you. Nor any rucksack."
     },
     "npc_push": {
      "de": "Drohen Sie mir ruhig. Das tun alle.",
@@ -15190,15 +15193,16 @@
     },
     "must_include": [
      [
-      "bild",
-      "fünf",
-      "freunde",
-      "marlene",
+      "hof",
+      "straße",
+      "kolb",
+      "trude",
       "gehört",
-      "geteilt",
-      "teilen",
+      "geschenk",
+      "werkstatt",
+      "nachbar",
       "versprechen",
-      "adler",
+      "brix",
       "wahrheit",
       "1989"
      ],
@@ -15343,7 +15347,7 @@
    {
     "rule_id": "OTHER",
     "trigger": {
-     "de": "seit + Hamburg / vor + Monate",
+     "de": "seit + Januar / vor + Monate",
      "en": "since / ago"
     },
     "snapped": {
@@ -15382,17 +15386,17 @@
    }
   ],
   "npc": {
-   "name": "Herr Seidel",
+   "name": "Herr Lauer",
    "gender": "m",
-   "persona_en": "The man in the grey coat, soaked to the skin, car in a ditch, for once not one step behind but at your door.",
+   "persona_en": "The man in the green coat, soaked to the skin, car in a ditch, for once not one step behind but at your door.",
    "tone": "strict_sie"
   },
-  "story_en": "BOSS MISSION. A weekend with Lukas, Aylin, Mira and Samira in a forest hut. No electricity, no phone signal, a storm outside. The sketch is in your rucksack, because Jupp said you should never leave it alone. At midnight someone knocks. It's Herr Seidel. He's bleeding from the forehead, he's shaking, and the nearest village is nine kilometres away.",
+  "story_en": "BOSS MISSION. A weekend with Lukas, Aylin, Mira and Samira in a forest hut. No electricity, no phone signal, a storm outside. The sketch is in your rucksack, because Jupp said you should never leave it alone. At midnight someone knocks. It's Herr Lauer. He's bleeding from the forehead, he's shaking, and the nearest village is nine kilometres away.",
   "opener": {
    "de": "Verzeihen Sie die Störung. Mein Wagen liegt im Graben. Ich ... hätte nicht geklopft, wenn es anders ginge.",
    "en": "Forgive me for disturbing you. My car is in a ditch. I ... wouldn't have knocked if there were another way."
   },
-  "picture_prompt_en": "A forest hut in a thunderstorm at midnight: the door open, a soaked man in a grey coat with a cut on his forehead starting to shiver like a ghost in the lightning, a car in a ditch behind him and a deer watching from the trees, inside a glowing fireplace with a fire and hiking socks, four friends sitting up in their sleeping bags, one of them protecting a rucksack, and a host holding out a blanket with one hand and pointing at a bag by the door with the other.",
+  "picture_prompt_en": "A forest hut in a thunderstorm at midnight: the door open, a soaked man in a green coat with a cut on his forehead starting to shiver like a ghost in the lightning, a car in a ditch behind him and a deer watching from the trees, inside a glowing fireplace with a fire and hiking socks, four friends sitting up in their sleeping bags, one of them protecting a rucksack, and a host holding out a blanket with one hand and pointing at a bag by the door with the other.",
   "voicemail": {
    "de": "Aylin sagt: erst die Stirn, dann die Fragen. Wer blutet, lügt schlechter.",
    "en": "Aylin says: first the forehead, then the questions. Bleeding people are worse at lying."
@@ -15417,13 +15421,13 @@
    "en": "CRASH! ... That was only a tree. I think."
   },
   "listening": {
-   "de": "Mira hier. Er ist weg, sein Bett war leer und die Decke perfekt gefaltet. Auf dem Tisch lag ein Zettel: „Danke für den Tee. Suchen Sie in Leipzig nicht nach Renate. Suchen Sie nach ihrer Druckerei.“",
-   "en": "Mira here. He's gone, his bed was empty and the blanket perfectly folded. There was a note on the table: \"Thank you for the tea. Don't look for Renate in Leipzig. Look for her print shop.\"",
-   "question_en": "What should you look for in Leipzig?",
+   "de": "Mira hier. Er ist weg, sein Bett war leer und die Decke perfekt gefaltet. Auf dem Tisch lag ein Zettel: „Danke für den Tee. Die Antwort ist nicht auf der Zeichnung. Suchen Sie den Setzkasten.“",
+   "en": "Mira here. He's gone, his bed was empty and the blanket perfectly folded. There was a note on the table: \"Thank you for the tea. The answer isn't on the drawing. Look for the type case.\"",
+   "question_en": "What should you look for?",
    "options": [
-    "Renate's telephone number",
-    "Renate's print shop",
-    "Seidel's car"
+    "A telephone number",
+    "An old printer's type case",
+    "Lauer's car"
    ],
    "correct_index": 1
   },
@@ -15462,8 +15466,8 @@
   "pattern": {
    "label_en": "Say who something belongs to",
    "template": {
-    "de": "Das Bild gehört ___.",
-    "en": "The painting belongs to ___."
+    "de": "Der Hof gehört ___.",
+    "en": "The courtyard belongs to ___."
    },
    "options": [
     {
@@ -15471,8 +15475,8 @@
      "en": "nobody alone"
     },
     {
-     "de": "allen fünf",
-     "en": "all five"
+     "de": "der ganzen Straße",
+     "en": "the whole street"
     },
     {
      "de": "der Familie",
@@ -15481,7 +15485,7 @@
    ]
   },
   "lego": {
-   "en": "Why have you been following me since Hamburg?",
+   "en": "Why have you been following me since January?",
    "chunks": [
     {
      "de": "Warum",
@@ -15496,19 +15500,19 @@
      "en": "me"
     },
     {
-     "de": "seit Hamburg?",
-     "en": "since Hamburg?"
+     "de": "seit Januar?",
+     "en": "since January?"
     }
    ],
    "target": {
-    "de": "Warum folgen Sie mir seit Hamburg?",
-    "en": "Why have you been following me since Hamburg?"
+    "de": "Warum folgen Sie mir seit Januar?",
+    "en": "Why have you been following me since January?"
    }
   },
   "viewers": [
    {
-    "de": "Seidel. An der Tür. IM GEWITTER. Ich schreie.",
-    "en": "Seidel. At the door. IN A THUNDERSTORM. I'm screaming."
+    "de": "Lauer. An der Tür. IM GEWITTER. Ich schreie.",
+    "en": "Lauer. At the door. IN A THUNDERSTORM. I'm screaming."
    },
    {
     "de": "„Dann erfriere ich eben höflich.“ Ich mag ihn jetzt. Hilfe.",
@@ -16720,7 +16724,7 @@
    "persona_en": "Camper for 30 summers in shorts and socks, owner of 40 spare tent pegs. On a campsite everyone is du.",
    "tone": "sweet_du"
   },
-  "story_en": "The museum was a hit: the code is a private printers' code, used by exactly one print shop in Leipzig. To celebrate, Mira and you are camping under the Loreley rock. At one in the morning the storm arrives. Your tent has two pegs left and wants to fly to Holland. Out of the darkness comes a man in shorts with a head torch.",
+  "story_en": "The museum was a hit: the letters are a private printers' code, used by exactly one print shop in the whole country. Kolb in Cologne. Your own! To celebrate, Mira and you are camping under the Loreley rock. At one in the morning the storm arrives. Your tent has two pegs left and wants to fly to Holland. Out of the darkness comes a man in shorts with a head torch.",
   "opener": {
    "de": "Moin, Nachbar! Schönes Zelt. Wohin fliegt es denn?",
    "en": "Hello, neighbour! Nice tent. Where is it flying to?"
@@ -16750,11 +16754,11 @@
    "en": "WHOOOOSH! ... That was Mira's towel."
   },
   "listening": {
-   "de": "Mira hier. Ich bin schon beim Duschen, das Wasser ist eiskalt. Uwe hat mir gerade erzählt, dass gestern ein älterer Herr mit Fahrer nach uns gefragt hat. Kein grauer Mantel. Ein weißer Schal.",
-   "en": "Mira here. I'm already in the shower block, the water's ice-cold. Uwe just told me that an elderly gentleman with a driver asked about us yesterday. No grey coat. A white scarf.",
+   "de": "Mira hier. Ich bin schon beim Duschen, das Wasser ist eiskalt. Uwe hat mir gerade erzählt, dass gestern ein älterer Herr mit Fahrer nach uns gefragt hat. Kein grüner Mantel. Ein weißer Schal.",
+   "en": "Mira here. I'm already in the shower block, the water's ice-cold. Uwe just told me that an elderly gentleman with a driver asked about us yesterday. No green coat. A white scarf.",
    "question_en": "Who asked about you?",
    "options": [
-    "Herr Seidel",
+    "Herr Lauer",
     "An elderly man with a white scarf",
     "The campsite owner"
    ],
@@ -16852,8 +16856,8 @@
     "en": "In 1998 a whole caravan flew. I want that story!"
    },
    {
-    "de": "Weißer Schal? Mit FAHRER? Das ist Adler!",
-    "en": "White scarf? With a DRIVER? That's Adler!"
+    "de": "Weißer Schal? Mit FAHRER? Das ist Brix!",
+    "en": "White scarf? With a DRIVER? That's Brix!"
    }
   ]
  },
@@ -17203,13 +17207,13 @@
    "en": "Ladies and gentlemen! This blanket warms even your soul!"
   },
   "listening": {
-   "de": "Mira hier, alles gut! Der Mann mit dem weißen Schal war sehr höflich. Er hat gesagt: „Grüßen Sie Erna von ihrem Bruder.“ Dann ist er weitergefahren. Den Rucksack hat er lange angeschaut.",
-   "en": "Mira here, all good! The man with the white scarf was very polite. He said: \"Greet Erna from her brother.\" Then he drove on. He looked at the rucksack for a long time.",
+   "de": "Mira hier, alles gut! Der Mann mit dem weißen Schal war sehr höflich. Er hat gesagt: „Grüßen Sie Jupp vom kleinen Reinhold.“ Dann ist er weitergefahren. Den Rucksack hat er lange angeschaut.",
+   "en": "Mira here, all good! The man with the white scarf was very polite. He said: \"Greet Jupp from little Reinhold.\" Then he drove on. He looked at the rucksack for a long time.",
    "question_en": "Who must the man be?",
    "options": [
     "Jupp's cousin",
-    "Herr Seidel",
-    "Erna's brother, Dr. Adler"
+    "Herr Lauer",
+    "Dr. Reinhold Brix, the investor"
    ],
    "correct_index": 2
   },
@@ -17235,14 +17239,14 @@
    "trap_index": 1
   },
   "writing": {
-   "prompt_en": "Write to Erna: tell her where you were by mistake, who greeted her, and ask one careful question.",
+   "prompt_en": "Write to Jupp: tell her where you were by mistake, who sent greetings to him, and ask one careful question.",
    "required_words": [
     "Schiff",
-    "Bruder"
+    "Schal"
    ],
    "reference": {
-    "de": "Liebe Erna, heute war ich auf dem falschen Schiff und musste für 84 Senioren singen. Am Ufer war ein Mann mit einem weißen Schal. Er sagt, er ist dein Bruder. Möchtest du mir von ihm erzählen?",
-    "en": "Dear Erna, today I was on the wrong boat and had to sing for 84 pensioners. On the bank there was a man with a white scarf. He says he's your brother. Would you like to tell me about him?"
+    "de": "Lieber Jupp, heute war ich auf dem falschen Schiff und musste für 84 Senioren singen. Am Ufer war ein Mann mit einem weißen Schal. Er sagt, er ist der kleine Reinhold. Möchtest du mir von ihm erzählen?",
+    "en": "Dear Jupp, today I was on the wrong boat and had to sing for 84 pensioners. On the bank there was a man with a white scarf. He says he's little Reinhold. Would you like to tell me about him?"
    }
   },
   "pattern": {
@@ -17652,12 +17656,12 @@
    "en": "Number 215! ... 215? ... Last call for 215!"
   },
   "listening": {
-   "de": "Krüger, Reisezentrum. Der Herr mit dem Schal kam noch einmal zurück. Er wollte wissen, ob Sie nach Leipzig fahren. Ich habe gesagt: „Datenschutz.“ Dreimal. Er hat sich verbeugt und ist gegangen.",
-   "en": "Krüger, travel centre. The gentleman with the scarf came back once more. He wanted to know whether you're going to Leipzig. I said \"data protection\". Three times. He bowed and left.",
+   "de": "Krüger, Reisezentrum. Der Herr mit dem Schal kam noch einmal zurück. Er wollte wissen, ob Sie in Mainz waren. Ich habe gesagt: „Datenschutz.“ Dreimal. Er hat sich verbeugt und ist gegangen.",
+   "en": "Krüger, travel centre. The gentleman with the scarf came back once more. He wanted to know whether you were in Mainz. I said \"data protection\". Three times. He bowed and left.",
    "question_en": "What did Herr Krüger tell the man?",
    "options": [
     "Nothing, he repeated \"data protection\"",
-    "That you're going to Leipzig",
+    "That you were in Mainz",
     "Your address"
    ],
    "correct_index": 0
@@ -17754,8 +17758,8 @@
     "en": "1996. With love. I respect box twelve now."
    },
    {
-    "de": "Er weiß von Leipzig. Er weiß von LEIPZIG.",
-    "en": "He knows about Leipzig. He knows about LEIPZIG."
+    "de": "Er weiß von Mainz. Er weiß von MAINZ.",
+    "en": "He knows about Mainz. He knows about MAINZ."
    }
   ]
  },
@@ -18069,7 +18073,7 @@
    "persona_en": "Examiner for the German evening courses. Looks strict over her glasses, loves people who take a risk.",
    "tone": "strict_sie"
   },
-  "story_en": "In Leipzig you'll have to read old documents, so you want to join the evening course for advanced learners. The computer test put you in \"Beginners II\", because the cat walked across the keyboard. Now you have ten minutes with Frau Dr. Winter to show what you can really do. There's one place left in the higher course, and somebody else wants it too.",
+  "story_en": "Old contracts are written in very difficult German, and you want to understand every word when the deed turns up. So you want to join the evening course for advanced learners. The computer test put you in \"Beginners II\", because the cat walked across the keyboard. Now you have ten minutes with Frau Dr. Winter to show what you can really do. There's one place left in the higher course, and somebody else wants it too.",
   "opener": {
    "de": "Ihr Ergebnis ist ... kreativ. Aufgabe sieben haben Sie mit „kkkkkmmmmm“ beantwortet.",
    "en": "Your result is ... creative. You answered question seven with \"kkkkkmmmmm\"."
@@ -18514,7 +18518,7 @@
    "persona_en": "Driving instructor for 31 years, eats liquorice when nervous, has his own brake and uses it often.",
    "tone": "sweet_du"
   },
-  "story_en": "The archive in Leipzig has a delivery van, so you want your German driving licence. It's your third lesson and your first big roundabout. You've been going round it for the seventh time because nobody lets you out. Manni is on his fourth bag of liquorice. And a black car has been going round behind you for just as long.",
+  "story_en": "The print shop has a delivery van, so you want your German driving licence. It's your third lesson and your first big roundabout. You've been going round it for the seventh time because nobody lets you out. Manni is on his fourth bag of liquorice. And a black car has been going round behind you for just as long.",
   "opener": {
    "de": "Schön hier, oder? Den Baum kenne ich jetzt schon persönlich.",
    "en": "Nice here, isn't it? I know that tree personally by now."
@@ -18544,13 +18548,13 @@
    "en": "HOOOONK! Just drive, man!"
   },
   "listening": {
-   "de": "Manni hier. Ich habe mir die Nummer von dem schwarzen Auto gemerkt: F-DA 1989. Das F steht für Frankfurt. Und Hausaufgabe: zehnmal Schulterblick, auch zu Hause.",
-   "en": "Manni here. I remembered the black car's number: F-DA 1989. The F stands for Frankfurt. And homework: ten shoulder checks, at home too.",
+   "de": "Manni hier. Ich habe mir die Nummer von dem schwarzen Auto gemerkt: D-RB 1. Das D steht für Düsseldorf. Und Hausaufgabe: zehnmal Schulterblick, auch zu Hause.",
+   "en": "Manni here. I remembered the black car's number: D-RB 1. The D stands for Düsseldorf. And homework: ten shoulder checks, at home too.",
    "question_en": "Where is the black car from?",
    "options": [
-    "From Freiburg",
-    "From Frankfurt",
-    "From Leipzig"
+    "From Dortmund",
+    "From Düsseldorf",
+    "From Dresden"
    ],
    "correct_index": 1
   },
@@ -18582,8 +18586,8 @@
     "nervös"
    ],
    "reference": {
-    "de": "Aylin, ich bin siebenmal im Kreisverkehr gefahren, weil ich so nervös war! Der Fahrlehrer hat vier Tüten Lakritze gegessen. Aber hinter uns war die ganze Zeit ein schwarzes Auto aus Frankfurt.",
-    "en": "Aylin, I went round the roundabout seven times because I was so nervous! The driving instructor ate four bags of liquorice. But there was a black car from Frankfurt behind us the whole time."
+    "de": "Aylin, ich bin siebenmal im Kreisverkehr gefahren, weil ich so nervös war! Der Fahrlehrer hat vier Tüten Lakritze gegessen. Aber hinter uns war die ganze Zeit ein schwarzes Auto aus Düsseldorf.",
+    "en": "Aylin, I went round the roundabout seven times because I was so nervous! The driving instructor ate four bags of liquorice. But there was a black car from Düsseldorf behind us the whole time."
    }
   },
   "pattern": {
@@ -18638,8 +18642,8 @@
     "en": "Bye, tree! We'll miss you!"
    },
    {
-    "de": "F-DA 1989. DR. ADLER, das ist nicht mal subtil!",
-    "en": "F-DA 1989. DR ADLER, that isn't even subtle!"
+    "de": "D-RB 1. DR. BRIX, das ist nicht mal subtil!",
+    "en": "D-RB 1. DR BRIX, that isn't even subtle!"
    },
    {
     "de": "Vierte Tüte Lakritze. Pass auf deinen Magen auf, Manni.",
@@ -18906,12 +18910,12 @@
     },
     "why_en": "\"Nie\" means never, and \"noch nie\" means never until now. It leaves a door open.",
     "good": {
-     "de": "Ich war noch nie in Leipzig.",
-     "en": "I've never been to Leipzig."
+     "de": "Ich war noch nie in Berlin.",
+     "en": "I've never been to Berlin."
     },
     "bad": {
-     "de": "Ich war nie noch in Leipzig.",
-     "en": "I've never been to Leipzig. (wrong order)"
+     "de": "Ich war nie noch in Berlin.",
+     "en": "I've never been to Berlin. (wrong order)"
     }
    },
    {
@@ -18961,12 +18965,12 @@
    "persona_en": "Choir leader with wild curls and perfect pitch. Everyone here is du, wrong notes are not.",
    "tone": "sweet_du"
   },
-  "story_en": "Herr Sommer from the ground floor has sung bass here for thirty years, and he promised you: \"They need voices, not opera.\" The choir has been invited to Leipzig in October, to the Festival of Lights. You want to be there. But you've never sung in front of people, unless you count 84 pensioners. Forty people turn round.",
+  "story_en": "Herr Sommer from the ground floor has sung bass here for thirty years, and he promised you: \"They need voices, not opera.\" The choir has been invited to sing outside the cathedral on 11 November, with lanterns. You want to be there. But you've never sung in front of people, unless you count 84 pensioners. Forty people turn round.",
   "opener": {
    "de": "Du bist also die neue Stimme! Mach dir keine Sorgen, wir beißen nur bei falschen Pausen.",
    "en": "So you're the new voice! Don't worry, we only bite when someone gets the rests wrong."
   },
-  "picture_prompt_en": "A church hall with a wooden stage: a choir leader with wild curls conducting, forty singers in rows, a blind old man with a deep bass drawn like a bear, a nervous newcomer stepping up to join in and singing towards their own shoes, sound waves bouncing back as an echo, one bright musical note floating like a balloon, arms with visible goosebumps, applause from the second row, and a rehearsal poster for a trip to Leipzig with candles.",
+  "picture_prompt_en": "A church hall with a wooden stage: a choir leader with wild curls conducting, forty singers in rows, a blind old man with a deep bass drawn like a bear, a nervous newcomer stepping up to join in and singing towards their own shoes, sound waves bouncing back as an echo, one bright musical note floating like a balloon, arms with visible goosebumps, applause from the second row, and a rehearsal poster for a concert outside the cathedral with lanterns.",
   "voicemail": {
    "de": "Sing für Herrn Sommer, nicht für vierzig Leute. Einer reicht.",
    "en": "Sing for Herr Sommer, not for forty people. One is enough."
@@ -18991,8 +18995,8 @@
    "en": "DONG! DONG! DONG! ... Pardon me, the church is singing too."
   },
   "listening": {
-   "de": "Hier ist Beate. In Leipzig stehen wir am neunten Oktober vor der Nikolaikirche, mit Kerzen. Es kommen Tausende Menschen. Lern bitte den Text auswendig, denn im Dunkeln kann man keine Noten lesen.",
-   "en": "Beate here. In Leipzig we'll be standing in front of St Nicholas Church on 9 October, with candles. Thousands of people are coming. Please learn the words by heart, because you can't read music in the dark.",
+   "de": "Hier ist Beate. Am elften November stehen wir vor dem Dom, mit Laternen. Es kommen Tausende Menschen. Lern bitte den Text auswendig, denn im Dunkeln kann man keine Noten lesen.",
+   "en": "Beate here. On 11 November we'll be standing outside the cathedral, with lanterns. Thousands of people are coming. Please learn the words by heart, because you can't read music in the dark.",
    "question_en": "Why should you learn the words by heart?",
    "options": [
     "Because it will be dark",
@@ -19023,14 +19027,14 @@
    "trap_index": 1
   },
   "writing": {
-   "prompt_en": "Write to Erna that you've joined a choir: how the audition went, what the leader said, and where you'll sing in October.",
+   "prompt_en": "Write to Erna that you've joined a choir: how the audition went, what the leader said, and where you'll sing in November.",
    "required_words": [
     "Chor",
-    "Oktober"
+    "November"
    ],
    "reference": {
-    "de": "Liebe Erna, ich singe jetzt im Chor! Zuerst habe ich nur meine Schuhe angesungen, aber beim zweiten Mal hatten alle Gänsehaut. Im Oktober singen wir in Leipzig mit Kerzen. Kommst du?",
-    "en": "Dear Erna, I'm now singing in a choir! At first I only sang to my shoes, but the second time everybody had goosebumps. In October we're singing in Leipzig with candles. Will you come?"
+    "de": "Liebe Erna, ich singe jetzt im Chor! Zuerst habe ich nur meine Schuhe angesungen, aber beim zweiten Mal hatten alle Gänsehaut. Im November singen wir vor dem Dom mit Laternen. Kommst du?",
+    "en": "Dear Erna, I'm now singing in a choir! At first I only sang to my shoes, but the second time everybody had goosebumps. In November we're singing outside the cathedral with lanterns. Will you come?"
    }
   },
   "pattern": {
@@ -19867,7 +19871,7 @@
    "persona_en": "Your friend the reporter, tonight your interviewer. Professional, warm, and live on air.",
    "tone": "sweet_du"
   },
-  "story_en": "BOSS MISSION. Mira's programme \"Angekommen\" is about people who start again. Tonight's guest is you: live, 20 minutes, thousands listening, no second take. You've agreed that the painting is off limits. Then line two lights up. A caller with a very soft voice: \"Tell us about the drawing.\" Mira turns white. The red light stays on.",
+  "story_en": "BOSS MISSION. Mira's programme \"Angekommen\" is about people who start again. Tonight's guest is you: live, 20 minutes, thousands listening, no second take. You've agreed that the courtyard is off limits. Then line two lights up. A caller with a very soft voice: \"Tell us about the drawing.\" Mira turns white. The red light stays on.",
   "opener": {
    "de": "Und da sind wir wieder, live. Neben mir sitzt jemand, der als Leuchtturm berühmt wurde. Schön, dass du da bist!",
    "en": "And we're back, live. Next to me is someone who became famous as a lighthouse. Great to have you here!"
@@ -19897,13 +19901,13 @@
    "en": "Scratch ... scratch ... meow! Who let the cat into the studio?!"
   },
   "listening": {
-   "de": "Erna hier. Ich habe im Radio alles gehört. Das war mein Bruder, ich kenne diese Stimme. Er hat nur einen Satz gesagt, und mir war kalt. Pass auf dich auf, Kind. Und ... du warst wunderbar.",
-   "en": "Erna here. I heard everything on the radio. That was my brother, I know that voice. He only said one sentence, and I felt cold. Look after yourself, child. And ... you were wonderful.",
-   "question_en": "How does Erna know who the caller was?",
+   "de": "Jupp hier. Ich habe im Radio alles gehört. Das war der kleine Reinhold aus unserem Hof, ich kenne diese Stimme. Als Kind stand er immer am Tor, und wir haben ihn nie mitspielen lassen. Jetzt ist mir kalt. Aber du warst wunderbar!",
+   "en": "Jupp here. I heard everything on the radio. That was little Reinhold from our courtyard, I know that voice. As a child he always stood at the gate, and we never let him join in. Now I feel cold. But you were wonderful!",
+   "question_en": "How does Jupp know who the caller was?",
    "options": [
-    "Mira told her",
+    "Mira told him",
     "He said his name",
-    "She recognised his voice"
+    "He recognised his voice"
    ],
    "correct_index": 2
   },
@@ -20019,16 +20023,16 @@
     "goal_en": "Ask politely about the advert in the window",
     "pass_if_en": "Refers to the card and shows interest. Knocking on the glass from inside irritates him.",
     "example": {
-     "de": "Guten Tag, ich habe die Anzeige aus Leipzig im Fenster gesehen. Ist die Stelle noch frei?",
-     "en": "Hello, I saw the advert from Leipzig in the window. Is the position still open?"
+     "de": "Guten Tag, ich habe die Anzeige vom Museum im Fenster gesehen. Ist die Stelle noch frei?",
+     "en": "Hello, I saw the museum's advert in the window. Is the position still open?"
     },
     "npc_ask": {
      "de": "Wenn Sie Reiseführer suchen: links. Wenn Sie Ruhe suchen: hier.",
      "en": "If you're looking for travel guides: left. If you're looking for peace: here."
     },
     "npc_yes": {
-     "de": "Leipzig? Da hing die Karte drei Monate, und keiner hat gefragt. Heute nehme ich sie ab, und Sie kommen.",
-     "en": "Leipzig? The card hung there for three months and nobody asked. Today I'm taking it down, and in you walk."
+     "de": "Das Museum? Da hing die Karte drei Monate, und keiner hat gefragt. Heute nehme ich sie ab, und Sie kommen.",
+     "en": "The museum? The card hung there for three months and nobody asked. Today I'm taking it down, and in you walk."
     },
     "npc_push": {
      "de": "Sie zeigen auf das Fenster. Meinen Sie den Atlas?",
@@ -20039,8 +20043,7 @@
       "anzeige",
       "karte",
       "stelle",
-      "leipzig",
-      "archiv",
+      "museum",
       "job",
       "fenster",
       "arbeit"
@@ -20103,19 +20106,19 @@
     ]
    },
    {
-    "goal_en": "Convince him to call the archive for you although the deadline is over",
+    "goal_en": "Convince him to call the museum for you although the deadline is over",
     "pass_if_en": "A polite request with a good reason why now. Crying on the atlas lowers its price.",
     "example": {
-     "de": "Würden Sie für mich dort anrufen? Für mich ist das nicht nur ein Job, ich suche dort jemanden.",
-     "en": "Would you call them for me? For me it's not just a job, I'm looking for someone there."
+     "de": "Würden Sie für mich dort anrufen? Für mich ist das nicht nur ein Job, ich möchte unsere Werkstatt retten.",
+     "en": "Would you call them for me? For me it's not just a job, I'd like to save our workshop."
     },
     "npc_ask": {
      "de": "Die Frist war gestern. Einen Tag zu spät, wie immer im Leben.",
      "en": "The deadline was yesterday. One day too late, as always in life."
     },
     "npc_yes": {
-     "de": "„Ich suche jemanden.“ Hm. Das ist der einzige gute Grund, in ein Archiv zu gehen. ... Ulrike? Hier Wolff. Ich habe da jemanden für dich. Bis morgen, zwölf Uhr!",
-     "en": "\"I'm looking for someone.\" Hm. That's the only good reason to go into an archive. ... Ulrike? Wolff here. I've got somebody for you. By twelve tomorrow!"
+     "de": "„Ich möchte etwas retten.“ Hm. Das ist der einzige gute Grund, in ein Museum zu gehen. ... Amara? Hier Wolff. Ich habe da jemanden für dich. Bis morgen, zwölf Uhr!",
+     "en": "\"I'd like to save something.\" Hm. That's the only good reason to work in a museum. ... Amara? Wolff here. I've got somebody for you. By twelve tomorrow!"
     },
     "npc_push": {
      "de": "Und warum sollte ich das tun? Ich verkaufe Bücher.",
@@ -20143,8 +20146,8 @@
       "wichtig",
       "jemand",
       "geschichte",
-      "1989",
-      "freundin",
+      "retten",
+      "werkstatt",
       "traum",
       "deshalb",
       "für mich",
@@ -20323,12 +20326,12 @@
    "persona_en": "Bookseller with crumbs in his beard, knows every archive in Germany, sells books only to people he trusts.",
    "tone": "strict_sie"
   },
-  "story_en": "Between two dusty atlases in the window of a second-hand bookshop hangs a small card: \"City Archive Leipzig is looking for help with the exhibition Autumn 1989. Must be able to read old print.\" It's your job. It's your city. It's Renate's city. But the card says \"Applications closed\" in tiny letters, and the bookseller is just taking it down.",
+  "story_en": "Between two dusty atlases in the window of a second-hand bookshop hangs a small card: \"City museum is looking for help with the exhibition Fools and Neighbours. Must be able to read old print.\" It's your job. It might even save Jupp's workshop. But the card says \"Applications closed\" in tiny letters, and the bookseller is just taking it down.",
   "opener": {
    "de": "Wir haben geschlossen. Also, offen. Aber innerlich geschlossen.",
    "en": "We're closed. I mean, open. But closed on the inside."
   },
-  "picture_prompt_en": "A magical second-hand bookshop: towers of books in golden dust, a grumpy bookseller with crumbs in his beard taking a small job card out of the shop window beside an old atlas with two German states, a hopeful customer with ink-stained fingers of experience reading old type aloud, a museum poster, an old telephone off the hook, an application envelope with a clock at twelve, and above the shelves, like a dream, a street in Leipzig with an exhibition banner.",
+  "picture_prompt_en": "A magical second-hand bookshop: towers of books in golden dust, a grumpy bookseller with crumbs in his beard taking a small job card out of the shop window beside an old atlas with two German states, a hopeful customer with ink-stained fingers of experience reading old type aloud, a museum poster, an old telephone off the hook, an application envelope with a clock at twelve, and above the shelves, like a dream, a museum with an exhibition banner.",
   "voicemail": {
    "de": "Lies ihm etwas Altes vor. Laut. Dann schmilzt er.",
    "en": "Read him something old. Aloud. Then he'll melt."
@@ -20353,8 +20356,8 @@
    "en": "Ding-a-ling! Do you have \"Fifty Days to a Dream Body\"?"
   },
   "listening": {
-   "de": "Wolff hier, vom Buchladen. Frau Dr. Hofmann in Leipzig wartet auf Ihre Unterlagen. Lebenslauf, Foto, ein Zeugnis. Bis morgen um zwölf. Und schreiben Sie nicht, dass Sie schnell lernen!",
-   "en": "Wolff here, from the bookshop. Dr Hofmann in Leipzig is waiting for your documents. CV, photo, a reference. By twelve tomorrow. And don't write that you learn fast!",
+   "de": "Wolff hier, vom Buchladen. Frau Dr. Diallo vom Museum wartet auf Ihre Unterlagen. Lebenslauf, Foto, ein Zeugnis. Bis morgen um zwölf. Und schreiben Sie nicht, dass Sie schnell lernen!",
+   "en": "Wolff here, from the bookshop. Dr Diallo from the museum is waiting for your documents. CV, photo, a reference. By twelve tomorrow. And don't write that you learn fast!",
    "question_en": "What should you NOT write?",
    "options": [
     "That you work in a print shop",
@@ -20370,8 +20373,8 @@
    },
    "clauses": [
     {
-     "de": "Hilfe für die Ausstellung „Herbst 1989“ gesucht",
-     "en": "Help wanted for the exhibition \"Autumn 1989\""
+     "de": "Hilfe für die Ausstellung „Narren und Nachbarn“ gesucht",
+     "en": "Help wanted for the exhibition \"Fools and Neighbours\""
     },
     {
      "de": "Alte Schriften lesen",
@@ -20385,14 +20388,14 @@
    "trap_index": 2
   },
   "writing": {
-   "prompt_en": "Write a short first email to the archive: why you're writing, what you can do and when the documents will arrive.",
+   "prompt_en": "Write a short first email to the museum: why you're writing, what you can do and when the documents will arrive.",
    "required_words": [
     "Stelle",
     "Erfahrung"
    ],
    "reference": {
-    "de": "Sehr geehrte Frau Dr. Hofmann, Herr Wolff hat mir von der Stelle erzählt. Ich arbeite in einer Druckerei und habe Erfahrung mit alter Schrift. Meine Unterlagen schicke ich Ihnen bis morgen um zwölf.",
-    "en": "Dear Dr Hofmann, Mr Wolff told me about the position. I work in a print shop and have experience with old type. I'll send you my documents by twelve tomorrow."
+    "de": "Sehr geehrte Frau Dr. Diallo, Herr Wolff hat mir von der Stelle erzählt. Ich arbeite in einer Druckerei und habe Erfahrung mit alter Schrift. Meine Unterlagen schicke ich Ihnen bis morgen um zwölf.",
+    "en": "Dear Dr Diallo, Mr Wolff told me about the position. I work in a print shop and have experience with old type. I'll send you my documents by twelve tomorrow."
    }
   },
   "pattern": {
@@ -20455,8 +20458,8 @@
     "en": "An atlas with two Germanys. Wow."
    },
    {
-    "de": "ULRIKE, GEH RAN!",
-    "en": "ULRIKE, PICK UP!"
+    "de": "AMARA, GEH RAN!",
+    "en": "AMARA, PICK UP!"
    }
   ]
  },
@@ -20475,16 +20478,16 @@
     "goal_en": "Say what the photo is for and what impression it should give",
     "pass_if_en": "Purpose plus one or two qualities. \"Ein normales Foto\" is the saddest order in his shop.",
     "example": {
-     "de": "Ich brauche ein Foto für eine Bewerbung im Archiv. Es soll seriös, aber freundlich wirken.",
-     "en": "I need a photo for a job application at an archive. It should look professional but friendly."
+     "de": "Ich brauche ein Foto für eine Bewerbung im Museum. Es soll seriös, aber freundlich wirken.",
+     "en": "I need a photo for a job application at a museum. It should look professional but friendly."
     },
     "npc_ask": {
      "de": "Wofür ist das Bild? Bank? Zirkus? Hochzeit?",
      "en": "What is the picture for? Bank? Circus? Wedding?"
     },
     "npc_yes": {
-     "de": "Archiv, seriös, freundlich. Also weniger Zirkus. Die rote Nase dürfen Sie absetzen.",
-     "en": "Archive, professional, friendly. So less circus. You may take off the red nose."
+     "de": "Museum, seriös, freundlich. Also weniger Zirkus. Die rote Nase dürfen Sie absetzen.",
+     "en": "Museum, professional, friendly. So less circus. You may take off the red nose."
     },
     "npc_push": {
      "de": "„Normal“ kann ich nicht fotografieren.",
@@ -20493,7 +20496,7 @@
     "must_include": [
      [
       "bewerbung",
-      "archiv",
+      "museum",
       "job",
       "arbeit",
       "stelle",
@@ -20598,7 +20601,7 @@
       "gelacht",
       "plötzlich",
       "klavier",
-      "seidel",
+      "lauer",
       "toaster",
       "geschnarcht",
       "schiff",
@@ -20777,7 +20780,7 @@
    "persona_en": "Portrait photographer in black, believes that every face is hiding a better face.",
    "tone": "strict_sie"
   },
-  "story_en": "By noon tomorrow the archive needs your documents, including a photo. All you have is: you as a lighthouse, you with a clown's nose, you asleep in the back course. Herr Lindner closes in eleven minutes. And whatever you do, in every picture you look like a wanted poster. \"You look at the camera as if it had bitten you,\" he says.",
+  "story_en": "By noon tomorrow the museum needs your documents, including a photo. All you have is: you as a lighthouse, you with a clown's nose, you asleep in the back course. Herr Lindner closes in eleven minutes. And whatever you do, in every picture you look like a wanted poster. \"You look at the camera as if it had bitten you,\" he says.",
   "opener": {
    "de": "Kinn runter. Schulter links. Und bitte denken Sie jetzt an gar nichts. ... Nein, nicht SO nichts.",
    "en": "Chin down. Left shoulder. And now please think of nothing at all. ... No, not nothing like THAT."
@@ -20927,7 +20930,7 @@
   "goals": [
    {
     "goal_en": "Say what you thought the sentences meant and ask for the real meaning",
-    "pass_if_en": "Honest and curious. Nodding wisely sends the bomb to Leipzig.",
+    "pass_if_en": "Honest and curious. Nodding wisely sends the bomb to the museum.",
     "example": {
      "de": "Ich dachte, „stets bemüht“ ist ein Lob. Was bedeutet es denn wirklich?",
      "en": "I thought \"stets bemüht\" was praise. What does it really mean?"
@@ -21258,8 +21261,8 @@
    "en": "The printer says: paper jam. It always makes an effort."
   },
   "listening": {
-   "de": "Hier Kolb, ich sitze im Flugzeug. Ich wollte Sie loben! Sven hat mir den Text geschrieben, er sagte, das klingt modern. Ich spreche mit ihm. Und viel Glück in Leipzig, auch wenn ich Sie nur ungern gehen lasse.",
-   "en": "Kolb here, I'm on the plane. I wanted to praise you! Sven wrote me the text, he said it sounded modern. I'll talk to him. And good luck in Leipzig, even if I hate to let you go.",
+   "de": "Hier Kolb, ich sitze im Flugzeug. Ich wollte Sie loben! Sven hat mir den Text geschrieben, er sagte, das klingt modern. Ich spreche mit ihm. Und viel Glück im Museum, auch wenn ich Sie nur ungern gehen lasse.",
+   "en": "Kolb here, I'm on the plane. I wanted to praise you! Sven wrote me the text, he said it sounded modern. I'll talk to him. And good luck at the museum, even if I hate to let you go.",
    "question_en": "Who wrote the first version?",
    "options": [
     "Herr Kolb",
@@ -21372,8 +21375,8 @@
   "chapter_index": 10,
   "title_en": "The Rival Applicant",
   "title_de": "Der Rivale im Wartezimmer",
-  "city": "Leipzig",
-  "place_en": "Corridor of the city archive, two chairs",
+  "city": "Köln",
+  "place_en": "Corridor of the city museum, two chairs",
   "scene": "hallway",
   "goals": [
    {
@@ -21420,16 +21423,16 @@
     "goal_en": "Find out why he wants this job so badly",
     "pass_if_en": "A genuine question about his reason. He has practised answers for everything except this.",
     "example": {
-     "de": "Warum willst du eigentlich nach Leipzig? Du liebst doch Köln.",
-     "en": "Why do you actually want to go to Leipzig? You love Cologne, don't you?"
+     "de": "Warum willst du eigentlich ins Museum? Du liebst doch deine Tabellen.",
+     "en": "Why do you actually want to work at the museum? You love your spreadsheets, don't you?"
     },
     "npc_ask": {
      "de": "Ich habe mich gut vorbereitet. Frag mich ab, wenn du willst.",
      "en": "I've prepared well. Test me if you like."
     },
     "npc_yes": {
-     "de": "Mein Opa ist von hier. Er hat 1989 im Westen gearbeitet und nie erzählt, warum er nicht zurück ist. Ich wollte ihn verstehen. Jetzt ist es zu spät zum Fragen.",
-     "en": "My grandpa is from here. He worked in the West in 1989 and never told us why he didn't go back. I wanted to understand him. Now it's too late to ask."
+     "de": "Mein Opa war Setzer bei Kolb. 1989 ist er plötzlich gegangen und hat nie erzählt, warum. Ich wollte ihn verstehen. Jetzt ist es zu spät zum Fragen.",
+     "en": "My grandpa was a typesetter at Kolb's. In 1989 he suddenly left and never told us why. I wanted to understand him. Now it's too late to ask."
     },
     "npc_push": {
      "de": "Das ist eine Fangfrage, oder?",
@@ -21444,15 +21447,14 @@
       "wofür"
      ],
      [
-      "leipzig",
+      "museum",
       "stelle",
       "job",
       "hier",
       "willst",
       "wichtig",
       "möchtest",
-      "köln",
-      "archiv"
+      "tabellen"
      ]
     ]
    },
@@ -21460,16 +21462,16 @@
     "goal_en": "Offer him a fair way for the two of you to do this",
     "pass_if_en": "Wishing him luck honestly, or a deal such as sharing what you find. Stealing his folder is just \"stets bemüht\".",
     "example": {
-     "de": "Egal, wer die Stelle bekommt: Wir suchen zusammen nach deinem Opa. Viel Glück, Sven!",
-     "en": "No matter who gets the job: we'll look for your grandpa together. Good luck, Sven!"
+     "de": "Egal, wer die Stelle bekommt: Wir finden zusammen heraus, was mit deinem Opa war. Viel Glück, Sven!",
+     "en": "No matter who gets the job: we'll find out together what happened with your grandpa. Good luck, Sven!"
     },
     "npc_ask": {
      "de": "Noch zwei Minuten. Ab jetzt sind wir Gegner, oder?",
      "en": "Two more minutes. From now on we're opponents, aren't we?"
     },
     "npc_yes": {
-     "de": "Zusammen? Nach allem? ... Du bist echt unmöglich. Danke. Hier, nimm meine Seite über die Druckereien in Leipzig. Die habe ich extra gelernt.",
-     "en": "Together? After everything? ... You really are impossible. Thank you. Here, take my page about the print shops in Leipzig. I learned it specially."
+     "de": "Zusammen? Nach allem? ... Du bist echt unmöglich. Danke. Hier, nimm meine Seite über Opas alten Setzkasten. Die habe ich extra gelernt.",
+     "en": "Together? After everything? ... You really are impossible. Thank you. Here, take my page about grandpa's old type case. I learned it specially."
     },
     "npc_push": {
      "de": "Sag schon. Krieg oder Frieden?",
@@ -21656,8 +21658,8 @@
   ],
   "culture": [
    {
-    "title": "Peaceful Revolution",
-    "text_en": "From September 1989 people in Leipzig met every Monday at St Nicholas Church and then marched through the city. On 9 October around 70,000 took part, and nobody shot. A month later the Wall opened."
+    "title": "Reading back to front",
+    "text_en": "Typesetters put whole books together from tiny metal letters and read them upside down and back to front. Printers even had their own greeting: \"Gott grüß die Kunst\", God greet the art."
    },
    {
     "title": "Pressing thumbs",
@@ -21670,12 +21672,12 @@
    "persona_en": "The rival, ironed shirt, blue fountain pen in the breast pocket, applying for the same job as you.",
    "tone": "sweet_du"
   },
-  "story_en": "The interview is in Leipzig, in a corridor with exactly two chairs. On one of them sits Sven. He sits up straight, holds a folder in five colours and avoids your eyes. He wrote the \"sociable\" reference. In seven minutes one of you will be called in. You can fight him, ignore him, or do something he doesn't expect.",
+  "story_en": "The interview is at the city museum, in a corridor with exactly two chairs. On one of them sits Sven. He sits up straight, holds a folder in five colours and avoids your eyes. He wrote the \"sociable\" reference. In seven minutes one of you will be called in. You can fight him, ignore him, or do something he doesn't expect.",
   "opener": {
    "de": "Oh. Hallo. Ich ... wollte es dir noch sagen. Also, dass ich auch hier bin.",
    "en": "Oh. Hi. I ... was going to tell you. I mean, that I'm here too."
   },
-  "picture_prompt_en": "A long archive corridor in Leipzig with two chairs beneath a clock: two applicants in blazers before a job interview, one stiff with a five-colour folder and a green envious glow fading from his face, the other holding out a hand for peace, a blue fountain pen in a breast pocket, a black-and-white photo of a grandfather sliding out of the folder, a pair of scales drawn on the wall with advantage and disadvantage, the ashamed rival looking down, a door opening a crack with light, and a poster about respect for the competition.",
+  "picture_prompt_en": "A long museum corridor with two chairs beneath a clock: two applicants in blazers before a job interview, one stiff with a five-colour folder and a green envious glow fading from his face, the other holding out a hand for peace, a blue fountain pen in a breast pocket, a black-and-white photo of a grandfather sliding out of the folder, a pair of scales drawn on the wall with advantage and disadvantage, the ashamed rival looking down, a door opening a crack with light, and a poster about respect for the competition.",
   "voicemail": {
    "de": "Atme. Erst dein Herz, dann dein Mund. Und klau ihm nicht die Mappe.",
    "en": "Breathe. First your heart, then your mouth. And don't steal his folder."
@@ -21738,8 +21740,8 @@
     "zusammen"
    ],
    "reference": {
-    "de": "Lieber Sven, danke. Ich habe großen Respekt vor dir, auch wenn du das nicht gern hörst. Schick mir den Namen und ein Foto von deinem Opa. Dann suchen wir zusammen, versprochen.",
-    "en": "Dear Sven, thank you. I have great respect for you, even if you don't like hearing it. Send me your grandpa's name and a photo. Then we'll search together, promise."
+    "de": "Lieber Sven, danke. Ich habe großen Respekt vor dir, auch wenn du das nicht gern hörst. Bring morgen den Setzkasten von deinem Opa mit. Dann öffnen wir ihn zusammen, versprochen.",
+    "en": "Dear Sven, thank you. I have great respect for you, even if you don't like hearing it. Bring your grandpa's type case along tomorrow. Then we'll open it together, promise."
    }
   },
   "pattern": {
@@ -21764,7 +21766,7 @@
    ]
   },
   "lego": {
-   "en": "Why do you actually want to go to Leipzig?",
+   "en": "Why do you actually want to go to the museum?",
    "chunks": [
     {
      "de": "Warum",
@@ -21779,13 +21781,13 @@
      "en": "actually"
     },
     {
-     "de": "nach Leipzig?",
-     "en": "to Leipzig?"
+     "de": "ins Museum?",
+     "en": "to the museum?"
     }
    ],
    "target": {
-    "de": "Warum willst du eigentlich nach Leipzig?",
-    "en": "Why do you actually want to go to Leipzig?"
+    "de": "Warum willst du eigentlich ins Museum?",
+    "en": "Why do you actually want to go to the museum?"
    }
   },
   "viewers": [
@@ -21830,8 +21832,8 @@
      "en": "We'd like to have you. What do you say?"
     },
     "npc_yes": {
-     "de": "Fragen sind gut. Wer im Archiv nicht fragt, findet nichts. Bitte!",
-     "en": "Questions are good. If you don't ask in an archive, you find nothing. Go ahead!"
+     "de": "Fragen sind gut. Wer im Museum nicht fragt, findet nichts. Bitte!",
+     "en": "Questions are good. If you don't ask in a museum, you find nothing. Go ahead!"
     },
     "npc_push": {
      "de": "Hallo? War das ein Ja oder ein Güterzug?",
@@ -21862,19 +21864,19 @@
     ]
    },
    {
-    "goal_en": "Negotiate politely: more money, a later start, or help with a flat",
+    "goal_en": "Negotiate politely: more money, a later start, or something else you need",
     "pass_if_en": "A concrete wish with a reason. \"Geht da noch was?\" works at the flea market.",
     "example": {
-     "de": "Könnte ich erst am ersten September anfangen? Und wäre beim Gehalt noch etwas möglich, weil ich umziehen muss?",
-     "en": "Could I start only on the first of September? And would there be any room on the salary, because I have to move?"
+     "de": "Könnte ich erst am ersten September anfangen? Und wäre beim Gehalt noch etwas möglich, weil ich zuerst bei Kolb kündigen muss?",
+     "en": "Could I start only on the first of September? And would there be any room on the salary, because I have to give notice at Kolb's first?"
     },
     "npc_ask": {
      "de": "Anfang nächster Montag, 2.300 Euro. Mehr steht nicht im Plan.",
      "en": "Start next Monday, 2,300 euros. That's all there is in the budget."
     },
     "npc_yes": {
-     "de": "Erster September, einverstanden. Beim Gehalt ... 2.450, und Sie wohnen die ersten zwei Monate im Gästezimmer unterm Dach. Mit Aussicht!",
-     "en": "First of September, agreed. On the salary ... 2,450, and for the first two months you'll live in the guest room under the roof. With a view!"
+     "de": "Erster September, einverstanden. Beim Gehalt ... 2.450, und Sie bekommen ein Büro unterm Dach. Mit Aussicht auf den Dom!",
+     "en": "First of September, agreed. On the salary ... 2,450, and you'll get an office under the roof. With a view of the cathedral!"
     },
     "npc_push": {
      "de": "„Mehr“ ist ein Wort, aber kein Vorschlag.",
@@ -21916,19 +21918,19 @@
     ]
    },
    {
-    "goal_en": "Ask about the donor and set one condition for yourself",
-    "pass_if_en": "Asks what Adler wants or insists that your work stays independent. Swallowing the name means working for him without knowing it.",
+    "goal_en": "Ask about the donor and set one condition for the workshop",
+    "pass_if_en": "Asks what Brix wants or insists that the workshop stays. Swallowing the name means working for him without knowing it.",
     "example": {
-     "de": "Was möchte Herr Dr. Adler für sein Geld? Ich nehme die Stelle gern an, wenn ich frei arbeiten kann.",
-     "en": "What does Dr Adler want for his money? I'll gladly accept the job if I can work freely."
+     "de": "Was möchte Herr Dr. Brix für sein Geld? Ich nehme die Stelle gern an, wenn die Werkstatt bleiben darf.",
+     "en": "What does Dr Brix want for his money? I'll gladly accept the job if the workshop is allowed to stay."
     },
     "npc_ask": {
-     "de": "Ach ja, die Ausstellung bezahlt ein Spender aus Frankfurt, ein Dr. Adler. Sehr großzügig.",
-     "en": "Oh yes, the exhibition is paid for by a donor from Frankfurt, a Dr Adler. Very generous."
+     "de": "Ach ja, die Ausstellung bezahlt ein Spender aus Düsseldorf, ein Dr. Brix. Sehr großzügig.",
+     "en": "Oh yes, the exhibition is paid for by a donor from Düsseldorf, a Dr Brix. Very generous."
     },
     "npc_yes": {
-     "de": "... Das hat mich noch niemand gefragt. Er möchte nur „alles zuerst sehen“. Das hat mir auch nicht gefallen. Gut: Sie zeigen Ihre Funde nur mir. Willkommen in Leipzig!",
-     "en": "... Nobody has asked me that before. He only wants to \"see everything first\". I didn't like that either. All right: you'll show your finds only to me. Welcome to Leipzig!"
+     "de": "... Das hat mich noch niemand gefragt. Er möchte „nur“, dass der alte Hof vorher leer ist. Nein! Dann nehmen wir sein Geld nicht. Wir machen die Werkstatt selbst zum Museum. Willkommen im Team!",
+     "en": "... Nobody has asked me that before. He \"only\" wants the old courtyard to be empty first. No! Then we won't take his money. We'll turn the workshop itself into a museum. Welcome to the team!"
     },
     "npc_push": {
      "de": "Sie sind plötzlich so still. Kennen Sie den Herrn?",
@@ -21936,7 +21938,7 @@
     },
     "must_include": [
      [
-      "adler",
+      "brix",
       "spender",
       "geld",
       "er",
@@ -21953,8 +21955,11 @@
       "bedingung"
      ],
      [
+      "werkstatt",
+      "hof",
+      "jupp",
+      "bleib",
       "frei",
-      "unabhängig",
       "selbst",
       "nur ihnen",
       "wenn",
@@ -22014,8 +22019,8 @@
     "phonetic": "TSOO-koonft",
     "emoji": "🔮",
     "sentence": {
-     "de": "Meine Zukunft liegt in Leipzig.",
-     "en": "My future lies in Leipzig."
+     "de": "Meine Zukunft beginnt im September.",
+     "en": "My future begins in September."
     }
    },
    {
@@ -22024,8 +22029,8 @@
     "phonetic": "OOM-tsee-en",
     "emoji": "🚚",
     "sentence": {
-     "de": "Ich muss schon wieder umziehen.",
-     "en": "I have to move yet again."
+     "de": "Die Werkstatt muss nicht umziehen.",
+     "en": "The workshop doesn't have to move."
     }
    },
    {
@@ -22044,8 +22049,8 @@
     "phonetic": "SHPEN-der",
     "emoji": "💖",
     "sentence": {
-     "de": "Der Spender kommt aus Frankfurt.",
-     "en": "The donor comes from Frankfurt."
+     "de": "Der Spender kommt aus Düsseldorf.",
+     "en": "The donor comes from Düsseldorf."
     }
    },
    {
@@ -22054,8 +22059,8 @@
     "phonetic": "OWS-zikht",
     "emoji": "🌇",
     "sentence": {
-     "de": "Das Zimmer hat eine tolle Aussicht.",
-     "en": "The room has a great view."
+     "de": "Das Büro hat eine tolle Aussicht.",
+     "en": "The office has a great view."
     }
    },
    {
@@ -22132,17 +22137,17 @@
    }
   ],
   "npc": {
-   "name": "Frau Dr. Hofmann",
+   "name": "Frau Dr. Diallo",
    "gender": "f",
-   "persona_en": "Head of the Leipzig city archive. Warm, tired, brilliant, hides a money problem in a subordinate clause.",
+   "persona_en": "Head of the city museum, born in Dakar, at home in Cologne. Warm, tired, brilliant, hides a money problem in a subordinate clause.",
    "tone": "strict_sie"
   },
-  "story_en": "BOSS MISSION. You're standing on the Hohenzollern Bridge among thousands of love locks when the phone rings: Leipzig. You've got the job! But the salary is low, the start date is next Monday, and then Dr. Hofmann mentions quite casually who's paying for the whole exhibition: a generous donor from Frankfurt, a certain Dr. Adler. Your next sentences decide everything.",
+  "story_en": "SEASON FINALE. You're standing on the Hohenzollern Bridge among thousands of love locks when the phone rings: the museum. You've got the job! But the salary is low, the start date is next Monday, and then Dr. Diallo mentions quite casually who's paying for the whole exhibition: a generous donor from Düsseldorf, a certain Dr. Brix. Your next sentences decide what happens to Jupp's workshop.",
   "opener": {
-   "de": "Hofmann, Stadtarchiv Leipzig. Haben Sie einen Moment? Ich höre Wind und ... Züge?",
-   "en": "Hofmann, Leipzig city archive. Do you have a moment? I can hear wind and ... trains?"
+   "de": "Diallo, Stadtmuseum. Haben Sie einen Moment? Ich höre Wind und ... Züge?",
+   "en": "Diallo, city museum. Do you have a moment? I can hear wind and ... trains?"
   },
-  "picture_prompt_en": "A huge railway bridge over the Rhine at golden hour covered with thousands of love locks: a person pressing a phone to one ear in the wind while a train rushes past, the cathedral behind, speech bubbles with a salary number going up as they negotiate, an hourglass for time to think it over, a road of light leading to a skyline that says Leipzig as the future, a small room under a roof with a view, a letter of notice in the bag, a chain with a tag for one condition, and the shadow of a generous donor in a white scarf holding a purse.",
+  "picture_prompt_en": "A huge railway bridge over the Rhine at golden hour covered with thousands of love locks: a person pressing a phone to one ear in the wind while a train rushes past, the cathedral behind, speech bubbles with a salary number going up as they negotiate, an hourglass for time to think it over, a road of light leading to a colourful workshop as the future, movers carrying a giant papier-mâché fool back into the courtyard, an office under a roof with a view, a letter of notice in the bag, a chain with a tag for one condition, and the shadow of a generous donor in a white scarf holding a purse.",
   "voicemail": {
    "de": "Freu dich laut, verhandle leise. Und sag nie die erste Zahl! ... Oder war es umgekehrt?",
    "en": "Be happy out loud, negotiate quietly. And never say the first number! ... Or was it the other way round?"
@@ -22167,20 +22172,20 @@
    "en": "TOOOOT! TOOOOT! Rat-tat-tat-tat-tat!"
   },
   "listening": {
-   "de": "Jupp hier. Leipzig! Ich habe geheult, und die Katze auch. Hör zu: Renates Druckerei hieß „Vogel und Sohn“. Es gab aber nie einen Sohn. Frag dich mal, warum. Und nimm die Katze mit, sie packt schon.",
-   "en": "Jupp here. Leipzig! I cried, and so did the cat. Listen: Renate's print shop was called \"Vogel and Son\". But there never was a son. Ask yourself why. And take the cat with you, she's packing already.",
-   "question_en": "What's strange about the name of the print shop?",
+   "de": "Jupp hier. Ich habe geheult, und die Katze auch. Wir haben Opas Setzkasten geöffnet, Fach elf: Die Urkunde ist da! Der Hof gehört uns allen, solange hier ein Narr gebaut wird. Und am Tor stand der kleine Reinhold. Ich habe ihm eine rote Nase gegeben. Jetzt baut er mit.",
+   "en": "Jupp here. I cried, and so did the cat. We opened grandpa's type case, compartment eleven: the deed is there! The courtyard belongs to all of us, as long as a fool is built here. And little Reinhold was standing at the gate. I gave him a red nose. Now he's building with us.",
+   "question_en": "What did Jupp give the investor?",
    "options": [
-    "It's in Cologne",
-    "It has no name",
-    "There never was a son"
+    "The courtyard",
+    "His old float",
+    "A red nose and a place in the team"
    ],
    "correct_index": 2
   },
   "reading": {
    "title": {
-    "de": "Vertrag des Stadtarchivs",
-    "en": "Contract of the city archive"
+    "de": "Vertrag des Stadtmuseums",
+    "en": "Contract of the city museum"
    },
    "clauses": [
     {
@@ -22199,14 +22204,14 @@
    "trap_index": 2
   },
   "writing": {
-   "prompt_en": "Write your farewell message to the whole building in Cologne: say where you're going, thank three people, and invite them.",
+   "prompt_en": "Write to everyone in the building: the workshop is saved, thank three people, and invite them to the party in the courtyard.",
    "required_words": [
-    "Leipzig",
+    "Werkstatt",
     "danke"
    ],
    "reference": {
-    "de": "Liebe Nachbarn, ich ziehe nach Leipzig! Danke an Frau Öztürk für jedes Lied, an Herrn Sommer für seine Ohren und an Jannis für elf Sorten Schinken. Kommt mich bald besuchen, ich vermisse euch jetzt schon.",
-    "en": "Dear neighbours, I'm moving to Leipzig! Thanks to Frau Öztürk for every song, to Herr Sommer for his ears and to Jannis for eleven kinds of ham. Come and visit me soon, I miss you already."
+    "de": "Liebe Nachbarn, die Werkstatt bleibt! Danke an Frau Öztürk für jedes Lied, an Herrn Sommer für seine Ohren und an Jannis für elf Sorten Schinken. Kommt am Samstag alle in den Hof, wir feiern bis Mitternacht.",
+    "en": "Dear neighbours, the workshop is staying! Thanks to Frau Öztürk for every song, to Herr Sommer for his ears and to Jannis for eleven kinds of ham. Come to the courtyard on Saturday, all of you, we're celebrating until midnight."
    }
   },
   "pattern": {
@@ -22257,20 +22262,20 @@
   },
   "viewers": [
    {
-    "de": "DU HAST DEN JOB! KÖLN WEINT!",
-    "en": "YOU'VE GOT THE JOB! COLOGNE IS CRYING!"
+    "de": "DU HAST DEN JOB! KÖLN TANZT!",
+    "en": "YOU'VE GOT THE JOB! COLOGNE IS DANCING!"
    },
    {
-    "de": "ADLER BEZAHLT DIE AUSSTELLUNG?! NEEEIN!",
-    "en": "ADLER IS PAYING FOR THE EXHIBITION?! NOOO!"
+    "de": "Fach elf. ELF! Natürlich!",
+    "en": "Compartment eleven. ELEVEN! Of course!"
    },
    {
-    "de": "„Vogel und Sohn“, aber kein Sohn. Gänsehaut.",
-    "en": "\"Vogel and Son\", but no son. Goosebumps."
+    "de": "Der kleine Reinhold durfte endlich mitspielen. Ich weine.",
+    "en": "Little Reinhold finally got to join in. I'm crying."
    },
    {
-    "de": "Die Katze packt schon. Staffel drei kann kommen.",
-    "en": "The cat is packing already. Bring on season three."
+    "de": "STAFFELFINALE! Solange hier ein Narr gebaut wird!",
+    "en": "SEASON FINALE! As long as a fool is built here!"
    }
   ]
  }

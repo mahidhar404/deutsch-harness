@@ -63,6 +63,7 @@ FORBIDDEN_JARGON: tuple[str, ...] = (
     "subjunctive",
     "plusquamperfekt",
     "pluperfect",
+    "infinitive",
     "prep_dat_fixed",
     "prep_acc_fixed",
     "art_acc_masc",
@@ -490,7 +491,13 @@ def compute_mission_hash(mission: MissionBlueprint) -> str:
 
 def has_forbidden_jargon(text: str) -> bool:
     """Return True if learner-facing text contains banned textbook grammar jargon."""
-    return bool(_JARGON_RE.search(text))
+    return find_jargon(text) is not None
+
+
+def find_jargon(text: str) -> str | None:
+    """Return the first banned textbook grammar term in the text, or None."""
+    match = _JARGON_RE.search(text)
+    return match.group(0) if match else None
 
 
 def _mission_learner_texts(mission: MissionBlueprint) -> list[str]:

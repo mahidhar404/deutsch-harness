@@ -118,6 +118,7 @@ svg { display: block; }
 .segmented { display: inline-flex; gap: 4px; background: rgb(31 42 86 / .08); padding: 4px; border-radius: 16px; max-width: 100%; }
 .segmented-wrap { flex-wrap: wrap; }
 .segmented button { min-height: 44px; padding: 6px 16px; border-radius: 12px; font-weight: 600; color: var(--ink-2); }
+.ai-switch button { min-height: 36px; padding: 4px 12px; font-size: .88rem; }
 .segmented button[aria-pressed='true'] { background: var(--white); color: var(--ink); box-shadow: 0 2px 0 var(--line); }
 
 /* ---- shell ---- */

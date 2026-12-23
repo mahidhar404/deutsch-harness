@@ -10,6 +10,7 @@ INVARIANT:
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -144,6 +145,7 @@ class MissionHarness:
         schema: type[T],
         part: str,
         context: str,
+        content_check: Callable[[T], str | None] | None = None,
     ) -> Answer[T]:
         """Write one part of a learner-requested mission. Small parts keep small models reliable."""
         user_prompt = "\n\n".join(
@@ -160,5 +162,7 @@ class MissionHarness:
             thinking_level=self._npc_client.thinking_level,
             max_tokens=DEFAULT_MISSION_GEN_MAX_TOKENS,
             timeout_s=STORY_TIMEOUT_S,
+            enforce_schema=True,
+            content_check=content_check,
         )
         return self._validator.generate_validated(client=self._npc_client, request=request)

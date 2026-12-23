@@ -1,7 +1,8 @@
-"""Schemas for a learner-requested mission, written in four small parts.
+"""Schemas for a learner-requested mission, written in three small parts.
 
 Small local models lose track of one huge JSON object, so each part is generated and checked on
-its own. `merge_parts` joins them into the story format that `backend/stories.py` accepts.
+its own. `merge_parts` joins them with a checked practice set (`backend/mission_maker.py`) into the
+story format that `backend/stories.py` accepts.
 """
 
 from __future__ import annotations
@@ -76,8 +77,7 @@ class StoryCore(BaseModel):
 class StoryWord(BaseModel):
     de: str = Field(min_length=1, description="Nouns include der, die or das")
     en: str = Field(min_length=1)
-    phonetic: str = Field(min_length=1, description="Easy English sound guide, stress in CAPITALS")
-    emoji: str = Field(min_length=1, max_length=8)
+    emoji: str = Field(min_length=1, max_length=8, description="One emoji, different for each word")
     sentence: Line
 
 
@@ -94,50 +94,6 @@ class StoryWords(BaseModel):
             msg = "the ten words must all be different"
             raise ValueError(msg)
         return words
-
-
-class StoryTrick(BaseModel):
-    trigger: Line = Field(description="Two pieces joined with ' + ', such as 'mit + der Bus'")
-    snapped: Line
-    why_en: str = Field(min_length=5)
-    good: Line
-    bad: Line
-
-
-class StoryPattern(BaseModel):
-    label_en: str = Field(min_length=3)
-    template: Line = Field(description="Both languages contain ___ exactly once")
-    options: list[Line] = Field(min_length=3, max_length=3)
-
-    @model_validator(mode="after")
-    def _has_slot(self) -> Self:
-        if "___" not in self.template.de or "___" not in self.template.en:
-            msg = "template needs ___ in both languages"
-            raise ValueError(msg)
-        return self
-
-
-class StoryLego(BaseModel):
-    chunks: list[Line] = Field(min_length=3, max_length=6)
-    target_en: str = Field(min_length=3)
-
-
-class StoryBlunder(BaseModel):
-    wrong: Line
-    right: Line
-    reaction: Line
-    why_en: str = Field(min_length=5)
-
-
-class StoryLesson(BaseModel):
-    """Part 3: what the learner practises before the conversation."""
-
-    tricks: list[StoryTrick] = Field(min_length=2, max_length=2)
-    pattern: StoryPattern
-    lego: StoryLego
-    blunder: StoryBlunder
-    interruption: Line
-    voicemail: Line
 
 
 class StoryListening(Line):
@@ -174,7 +130,10 @@ class StoryInsight(BaseModel):
 
 
 class StoryFinish(BaseModel):
-    """Part 4: the closing tasks, the background facts, and the live viewers."""
+    """Part 3: a surprise, a tip, the closing tasks, background facts, and the live viewers."""
+
+    interruption: Line = Field(description="Someone else suddenly speaks during the talk")
+    voicemail: Line = Field(description="A funny tip from someone who tried this before")
 
     listening: StoryListening
     reading: StoryReading
@@ -188,31 +147,19 @@ STORY_PARTS: tuple[tuple[str, type[BaseModel], str], ...] = (
     ("core", StoryCore, "the scene, the character, the background story and the three goals"),
     ("words", StoryWords, "ten useful new words that can all be seen in one picture of the scene"),
     (
-        "lesson",
-        StoryLesson,
-        "two word-order or article tricks, a sentence pattern, sentence blocks "
-        "in the right order, a funny tone mistake, an interruption and a voicemail with advice",
-    ),
-    (
         "finish",
         StoryFinish,
-        "a voice note with a question, a short document with one unfair clause, "
+        "an interruption, a voicemail with a tip, a voice note with a question, "
+        "a short document with one unfair clause, "
         "a writing task, two German psychology facts, two German culture facts and lively "
         "viewer chat lines",
     ),
 )
 
 
-def merge_parts(parts: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    """Join the four parts into one story in the agreed format."""
+def merge_parts(parts: dict[str, dict[str, Any]], practice: dict[str, Any]) -> dict[str, Any]:
+    """Join the AI's parts and the checked practice set into one story in the agreed format."""
     story: dict[str, Any] = {}
     for part in parts.values():
         story.update(part)
-    story["tricks"] = [{**t, "rule_id": "OTHER"} for t in story["tricks"]]
-    lego = story["lego"]
-    story["lego"] = {
-        "chunks": lego["chunks"],
-        "target": {"de": " ".join(c["de"] for c in lego["chunks"]), "en": lego["target_en"]},
-    }
-    story["chapter"] = "Your own missions"
-    return story
+    return {**story, **practice, "chapter": "Your own missions"}

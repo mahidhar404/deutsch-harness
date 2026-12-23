@@ -272,17 +272,22 @@ def test_new_story_replaces_an_opened_mission_and_keeps_the_old_one(
 
 
 def test_co_create_builds_a_playable_mission(isolated_chroma: Path, tmp_path: Path) -> None:
-    """Create asks the AI for four parts, checks them, and adds the mission to the learner's own."""
+    """Create gets three parts from the AI, adds checked practice, and saves the mission."""
     raw = next(iter(load_stories().values()))
     core_keys = ["title_de", "city", "place_en", "scene", "npc", "story_en", "opener", "goals"]
-    finish_keys = ["listening", "reading", "writing", "lukas_psychology", "culture", "viewers"]
+    finish_keys = [
+        "interruption",
+        "voicemail",
+        "listening",
+        "reading",
+        "writing",
+        "lukas_psychology",
+        "culture",
+        "viewers",
+    ]
     parts = [
         {**{k: raw[k] for k in core_keys}, "title_en": "A Bag for Aunt Mira"},
         {"words": raw["words"], "picture_prompt_en": raw["picture_prompt_en"]},
-        {
-            **{k: raw[k] for k in ["tricks", "pattern", "blunder", "interruption", "voicemail"]},
-            "lego": {"chunks": raw["lego"]["chunks"], "target_en": raw["lego"]["target"]["en"]},
-        },
         {k: raw[k] for k in finish_keys},
     ]
     client = _client(

@@ -9,7 +9,7 @@ import { Bruno } from '../art/Bruno';
 import { Icon } from '../ui/Icon';
 import { Modal, Notice } from '../ui/kit';
 
-const STAGES = ['Thinking up the story and the people…', 'Choosing ten words and their pictures…', 'Writing tricks and practice sentences…', 'Adding German culture, a letter and a voice note…', 'Checking everything. Nearly there…'];
+const STAGES = ['Thinking up the story and the people…', 'Choosing ten words and their pictures…', 'Adding tricks, German culture, a letter and a voice note…', 'Checking everything. Nearly there…'];
 const STAGE_MS = 25000;
 const EXAMPLES = ['Returning a broken phone to the shop', 'Asking a neighbour to water my plants', 'Ordering a birthday cake'];
 

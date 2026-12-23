@@ -90,6 +90,7 @@ class EndpointConfig:
     thinking_level: ThinkingLevel | None = None
     default_max_tokens: int = DEFAULT_TURN_MAX_TOKENS
     thinking_off: bool = False
+    supports_json_schema: bool = False
     max_transport_retries: int = DEFAULT_TRANSPORT_RETRIES
     backoff_base_s: float = DEFAULT_BACKOFF_BASE_S
 
@@ -327,6 +328,7 @@ class OpenAICompatibleClient:
         system_prompt: str,
         user_prompt: str,
         max_tokens: int | None,
+        json_schema: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         resolved_tokens = max_tokens if max_tokens is not None else self._config.default_max_tokens
         body: dict[str, Any] = {
@@ -342,6 +344,11 @@ class OpenAICompatibleClient:
             body["reasoning_effort"] = self._config.thinking_level
         elif self._config.thinking_off:
             body["reasoning_effort"] = "none"
+        if json_schema is not None and self._config.supports_json_schema:
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "answer", "schema": json_schema, "strict": True},
+            }
         return body
 
     def _post_once(self, body: dict[str, Any], timeout_s: float) -> tuple[str, int, int]:
@@ -375,7 +382,7 @@ class OpenAICompatibleClient:
             raise ModelClientError(f"{self._config.provider_tier} returned non-object JSON")
         return _extract_completion(payload)
 
-    def complete_json(
+    def complete_json(  # noqa: PLR0913 - one call, keyword only
         self,
         *,
         system_prompt: str,
@@ -383,6 +390,7 @@ class OpenAICompatibleClient:
         schema_name: str,
         timeout_s: float = 20.0,
         max_tokens: int | None = None,
+        json_schema: dict[str, Any] | None = None,
     ) -> tuple[str, int, int]:
         """Call chat completions with bounded backoff + jitter on retryable errors only."""
         del schema_name
@@ -390,6 +398,7 @@ class OpenAICompatibleClient:
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             max_tokens=max_tokens,
+            json_schema=json_schema,
         )
         last_exc: RetryableModelError | None = None
         for attempt in range(self._config.max_transport_retries + 1):
@@ -496,6 +505,7 @@ class OllamaClient(OpenAICompatibleClient):
             model_id=model_id,
             base_url=base_url,
             thinking_level=None,
+            supports_json_schema=True,
             # A local model can spend its whole token budget thinking and never answer.
             thinking_off=True,
             default_max_tokens=DEFAULT_TURN_MAX_TOKENS,
@@ -532,7 +542,7 @@ class OfflineBackupClient:
     def thinking_level(self) -> ThinkingLevel | None:
         return None
 
-    def complete_json(
+    def complete_json(  # noqa: PLR0913 - one call, keyword only
         self,
         *,
         system_prompt: str,
@@ -540,8 +550,9 @@ class OfflineBackupClient:
         schema_name: str,
         timeout_s: float = 20.0,
         max_tokens: int | None = None,
+        json_schema: dict[str, Any] | None = None,
     ) -> tuple[str, int, int]:
-        del system_prompt, timeout_s, max_tokens
+        del system_prompt, timeout_s, max_tokens, json_schema
         return self._lookup(schema_name, user_prompt), 0, 0
 
 
@@ -552,6 +563,7 @@ class FailoverModelRouter:
         if not providers:
             raise ValueError("FailoverModelRouter requires at least one ModelClient")
         self._providers = tuple(providers)
+        self._preferred: ProviderTier | None = None
         self._active_var: contextvars.ContextVar[ModelClient] = contextvars.ContextVar(
             f"router_active_{id(self)}",
             default=self._providers[0],
@@ -577,12 +589,27 @@ class FailoverModelRouter:
         """Ordered tuple of configured model clients."""
         return self._providers
 
+    def prefer(self, tier: ProviderTier) -> None:
+        """Ask this provider first from now on. The others stay as a fallback, in their order."""
+        if tier not in {p.provider_tier for p in self._providers}:
+            msg = f"No provider '{tier}' is configured"
+            raise ValueError(msg)
+        self._preferred = tier
+
+    @property
+    def first_choice(self) -> ProviderTier:
+        """The provider that is asked first."""
+        return self._in_order()[0].provider_tier
+
+    def _in_order(self) -> list[ModelClient]:
+        return sorted(self._providers, key=lambda p: p.provider_tier != self._preferred)
+
     @property
     def last_failures(self) -> tuple[tuple[str, str], ...]:
         """Per-context diagnostics for providers skipped during the most recent call."""
         return self._failures_var.get()
 
-    def complete_json(
+    def complete_json(  # noqa: PLR0913 - one call, keyword only
         self,
         *,
         system_prompt: str,
@@ -590,11 +617,13 @@ class FailoverModelRouter:
         schema_name: str,
         timeout_s: float = 20.0,
         max_tokens: int | None = None,
+        json_schema: dict[str, Any] | None = None,
     ) -> tuple[str, int, int]:
         """Try each provider in priority order and pin per-context telemetry to the winner."""
-        self._active_var.set(self._providers[0])
+        order = self._in_order()
+        self._active_var.set(order[0])
         failures: list[tuple[str, str]] = []
-        for provider in self._providers:
+        for provider in order:
             try:
                 result = provider.complete_json(
                     system_prompt=system_prompt,
@@ -602,12 +631,13 @@ class FailoverModelRouter:
                     schema_name=schema_name,
                     timeout_s=timeout_s,
                     max_tokens=max_tokens,
+                    json_schema=json_schema,
                 )
                 self._active_var.set(provider)
                 self._failures_var.set(tuple(failures))
                 return result
             except ModelClientError as exc:
                 failures.append((f"{provider.provider_tier}:{provider.model_id}", str(exc)))
-        self._active_var.set(self._providers[0])
+        self._active_var.set(order[0])
         self._failures_var.set(tuple(failures))
         raise AllProvidersFailedError(failures)

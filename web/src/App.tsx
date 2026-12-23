@@ -14,6 +14,7 @@ import { LiveScreen } from './screens/LiveScreen';
 import { MapScreen } from './screens/MapScreen';
 import { ReviewScreen } from './screens/ReviewScreen';
 import { SealScreen } from './screens/SealScreen';
+import { AiSwitch } from './ui/AiSwitch';
 import { Icon, type IconName } from './ui/Icon';
 
 type Route = { page: 'map' } | { page: 'review' } | { page: 'mission'; id: string; stage: Stage };
@@ -147,6 +148,7 @@ export function App() {
           <header className="topbar">
             <div className="topbar-title">{shown ? <><b>{cleanTitle(shown.title)}</b><small>{shown.mission_id}</small></> : null}</div>
             <div className="stats">
+              <AiSwitch />
               <span className="stat stat-flame" title="Days in a row"><Icon name="flame" /> {streak}<span className="sr"> day streak</span></span>
               <span className="stat stat-bolt" title="Tips to spend"><Icon name="bolt" /> {board?.ledger_summary.tips_balance ?? 0}<span className="sr"> tips</span></span>
               <button type="button" className="icon-btn" aria-pressed={quiet} aria-label={quiet ? 'Turn sound on' : 'Turn sound off'} onClick={toggleSound}><Icon name={quiet ? 'mute' : 'speaker'} /></button>

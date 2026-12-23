@@ -73,7 +73,7 @@ export function WordStep({ mission, index }: StepProps) {
         <div>
           <German text={card.german_word} className="word-de" />
           <p className="word-en">{card.english_meaning}</p>
-          <p className="phonetic">say “{card.phonetic_guide}” <GenderTag gender={card.gender_color} /></p>
+          <p className="phonetic">{card.phonetic_guide && <>say “{card.phonetic_guide}” </>}<GenderTag gender={card.gender_color} /></p>
           <div className="row">
             <Speak text={card.german_word} voice="npc_female_eva" label="Listen" />
             <Speak text={card.german_word} voice="npc_female_eva" slow label="Slowly" />
