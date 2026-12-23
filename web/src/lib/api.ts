@@ -26,6 +26,9 @@ export interface BoardState {
   unlocked_count: number;
   completed_count: number;
   passed_boss_exams: string[];
+  /** How many missions and boss exams the main stories have. */
+  mission_total: number;
+  boss_total: number;
   ledger_summary: LedgerSummary;
 }
 

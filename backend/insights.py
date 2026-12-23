@@ -167,7 +167,9 @@ class InsightLibrary:
         """
         known = {str(rec.metadata["fact_id"]) for rec in self._store.list_records(VIEWS)}
         opened = [
-            rec for rec in self._store.list_records("story_runs") if "payload" in rec.metadata
+            rec
+            for rec in self._store.list_records("story_runs")
+            if "archived_mission_id" in rec.metadata  # The learner's own texts are here too.
         ]
         opened += [rec for rec in self._story_missions() if rec.metadata.get("first_viewed_at")]
         for rec in opened:

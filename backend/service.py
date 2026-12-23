@@ -86,9 +86,12 @@ from backend.planner import MissionNavigator, MissionPlanner, card_details
 from backend.rag import HybridRetriever
 from backend.review import ReviewCollector, count_by_category
 from backend.seed_campaign import (
+    BOSS_EXAM_INTERVAL,
+    CEFR_BANDS,
     CORE_MISSIONS_PER_BAND,
     CampaignSeeder,
     MissionPublicationGate,
+    main_story_lengths,
     mission_from_record,
 )
 from backend.store import Record, Store
@@ -276,7 +279,7 @@ class MissionService:
                 seeder.seed_all(store)
         self._lexicon = Lexicon.from_store(store)
         self._retriever = retriever or HybridRetriever(store)
-        self._planner = MissionPlanner(store)
+        self._planner = MissionPlanner(store, main_story_lengths())
         self._navigator = MissionNavigator(store, self._planner)
         self._exams = BossExamEngine(store)
         self._gate = MissionPublicationGate()
@@ -385,6 +388,7 @@ class MissionService:
         ledger = self.get_ledger()
         recommended = self._planner.next_recommended_mission(ledger)
         unlocked = self._planner.unlocked_missions(ledger)
+        lengths = [self._planner.story_length(band) for band in CEFR_BANDS]
         counts = count_by_category(self._review().items(datetime.now(UTC)))
         return {
             "active_cefr": self._planner.difficulty_tier(ledger),
@@ -392,6 +396,8 @@ class MissionService:
             "unlocked_count": len(unlocked),
             "completed_count": len(ledger.completed_missions),
             "passed_boss_exams": list(ledger.passed_boss_exams),
+            "mission_total": sum(lengths),
+            "boss_total": sum(n // BOSS_EXAM_INTERVAL for n in lengths),
             "ledger_summary": {
                 "vocabulary_count": counts.get("word", 0),
                 "grammar_rules_tracked": counts.get("trick", 0),

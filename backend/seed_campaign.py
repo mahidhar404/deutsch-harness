@@ -925,6 +925,16 @@ def build_campaign_mission(
     return replace(draft, content_hash=compute_mission_hash(draft))
 
 
+def main_story_lengths() -> dict[str, int]:
+    """The last written main mission of each level, 0 for none. The map ends there."""
+    lengths: dict[str, int] = dict.fromkeys(CEFR_BANDS, 0)
+    for mission_id in load_stories():
+        band, number = mission_id.split("-")
+        if int(number) <= CORE_MISSIONS_PER_BAND:
+            lengths[band] = max(lengths[band], int(number))
+    return lengths
+
+
 def archive_record(mission: MissionBlueprint) -> Record:
     """History copy of an opened mission whose story is being replaced. Nothing is lost."""
     rec = mission_to_record(mission)

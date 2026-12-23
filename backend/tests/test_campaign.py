@@ -21,6 +21,7 @@ from backend.seed_campaign import (
     MissionPublicationGate,
     build_mission_blueprint,
     has_forbidden_jargon,
+    main_story_lengths,
     mission_from_record,
     mission_to_record,
 )
@@ -175,6 +176,32 @@ def test_e2_3_publication_gate_immutability_and_vocabforge_seeding(
     assert summary.vocab_seeded >= 1202
 
 
+def test_the_story_ends_where_the_written_missions_end(isolated_chroma: Path) -> None:
+    store = Store(isolated_chroma)
+    planner = MissionPlanner(store)
+    everything = replace(
+        _empty_ledger(completed=(), bosses=()),
+        completed_missions=tuple(f"{b}-{i:03d}" for b in CEFR_BANDS for i in range(1, 51)),
+        passed_boss_exams=tuple(f"{b}-{i:03d}" for b in CEFR_BANDS for i in range(5, 51, 5)),
+    )
+    assert planner.next_recommended_mission(everything) == "C2-050"
+
+    # A level with a shorter story ends there: the next level opens, and nothing follows it.
+    short = MissionPlanner(store, {"A1": 25, "C2": 25})
+    a1_short = _empty_ledger(
+        completed=tuple(f"A1-{i:03d}" for i in range(1, 26)),
+        bosses=tuple(f"A1-{i:03d}" for i in range(5, 26, 5)),
+    )
+    assert short.next_recommended_mission(a1_short) == "A2-001"
+    assert "A1-026" not in short.unlocked_missions(a1_short)
+    assert short.next_recommended_mission(everything) == "C2-025"
+    rows = MissionNavigator(store, short).list_band_missions("C2", "core_sequential", a1_short)
+    assert len(rows) == 25
+    lengths = main_story_lengths()
+    assert (lengths["A1"], lengths["C1"], lengths["C2"]) == (50, 25, 0)
+    assert MissionPlanner(store, lengths).next_recommended_mission(everything) == "C1-025"
+
+
 def test_e2_4_sequential_band_gate_boss_unlocks_and_navigator(isolated_chroma: Path) -> None:
     """E2.4: Blocks A1-006 until Boss A1-005 passes; blocks A2-001 & A1-051 until A1-050 passes."""
     store = Store(isolated_chroma)
@@ -214,12 +241,6 @@ def test_e2_4_sequential_band_gate_boss_unlocks_and_navigator(isolated_chroma: P
     assert "A1-051" in unlocked_after_a1
     assert "A1-100" in unlocked_after_a1
     assert planner.next_recommended_mission(a1_grad) == "A2-001"
-    everything = replace(
-        a1_grad,
-        completed_missions=tuple(f"{b}-{i:03d}" for b in CEFR_BANDS for i in range(1, 51)),
-        passed_boss_exams=tuple(f"{b}-{i:03d}" for b in CEFR_BANDS for i in range(5, 51, 5)),
-    )
-    assert planner.next_recommended_mission(everything) == "C2-050"
     assert planner.difficulty_tier(a1_grad) == "A2"
 
     # FSRS due-word prioritization in build_playground

@@ -211,6 +211,9 @@ def test_e6_2_e6_4_ai_judged_mission_from_start_to_review(
     assert client.post("/api/revision/nonexistent:id", json={"remembered": True}).status_code == 404
     assert client.get("/api/tts/file/not-a-valid-hash.wav").status_code == 400
 
+    # The app starts again on data that holds a finished mission and the learner's own text.
+    assert MissionService(store).get_mission_board()["completed_count"] == 1
+
     # A replay starts from zero.
     assert client.get("/api/mission/A1-001").json()["live_progress"]["goals_met"] == [False] * 3
 

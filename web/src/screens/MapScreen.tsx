@@ -12,6 +12,8 @@ import { Icon } from '../ui/Icon';
 import { Insight, useDaily } from '../ui/insight';
 import { BrunoSays, German, Modal, Notice, Progress } from '../ui/kit';
 
+/** A finished level story has this many missions. */
+const FULL_STORY = 50;
 const CHAPTER = 5;
 /** Horizontal sway of the path, in percent of its width. */
 const SWAY = [0, 24, 30, 6, -14] as const;
@@ -89,7 +91,7 @@ export function MapScreen({ board, created, onOpen, onCoCreate }: MapScreenProps
           <div>
             <h1>{BAND_INFO[band].name}</h1>
             <p>{BAND_INFO[band].blurb}</p>
-            {rows && !own && <div className="world-progress"><Progress value={(done / Math.max(1, rows.length)) * 100} label={`${band} missions finished`} tone="sun" /><span>{done} of {rows.length}</span></div>}
+            {rows && !own && rows.length > 0 && <div className="world-progress"><Progress value={(done / Math.max(1, rows.length)) * 100} label={`${band} missions finished`} tone="sun" /><span>{done} of {rows.length}</span></div>}
           </div>
           <div className="world-art"><CityBadge city={(['hamburg', 'berlin', 'muenchen', 'koeln', 'dresden', 'frankfurt'] as const)[BANDS.indexOf(band)] ?? null} /></div>
         </header>
@@ -109,10 +111,14 @@ export function MapScreen({ board, created, onOpen, onCoCreate }: MapScreenProps
         {own && rows?.length === 0 && (
           <BrunoSays mood="wave"><p>You haven’t made a mission yet. Tell me what you need German for, and I’ll turn it into one.</p><button type="button" className="btn btn-sun" onClick={onCoCreate}><Icon name="wand" /> Create a mission</button></BrunoSays>
         )}
-        {rows && !own && !rows.some(isOpen) && (
+        {rows && !own && rows.length > 0 && !rows.some(isOpen) && (
           <BrunoSays mood="think">
             {`Finish the earlier levels to reach ${BAND_INFO[band].name}. Have a look around, though!`}
           </BrunoSays>
+        )}
+
+        {rows?.length === 0 && !own && (
+          <BrunoSays mood="think"><p>This level has no story yet. Until then you can make your own {band} missions.</p><button type="button" className="btn btn-sun" onClick={onCoCreate}><Icon name="wand" /> Create a mission</button></BrunoSays>
         )}
 
         {chapters.map((chapter, c) => (
@@ -149,6 +155,9 @@ export function MapScreen({ board, created, onOpen, onCoCreate }: MapScreenProps
             </div>
           </section>
         ))}
+        {rows && !own && rows.length > 0 && rows.length < FULL_STORY && (
+          <BrunoSays mood="wave">The {band} story stops here for now. It isn’t finished yet.</BrunoSays>
+        )}
       </div>
 
       <aside className="map-side">
