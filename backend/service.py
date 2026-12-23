@@ -103,6 +103,7 @@ def _offline_backup_lookup(schema_name: str, user_prompt: str) -> str:
                 {
                     "handle": "@offline_mod",
                     "message": "Offline-Modus aktiv — sauber auf Deutsch geantwortet!",
+                    "subtitle_en": "Offline mode active — clean German reply!",
                     "tone": "neutral",
                     "clip_rule_id": None,
                 }
@@ -377,6 +378,7 @@ class MissionService:
                     {
                         "handle": "@deutsch_guard",
                         "message": "Blockiert! Schreib deinen Satz auf Deutsch — du schaffst das!",
+                        "subtitle_en": "Blocked! Write your sentence in German — you've got this!",
                         "tone": "rose",
                     },
                 ),
@@ -456,6 +458,7 @@ class MissionService:
             {
                 "handle": msg.handle,
                 "message": msg.message,
+                "subtitle_en": msg.subtitle_en or coach_ans.data.explanation_en,
                 "tone": msg.tone,
                 "clip_rule_id": msg.clip_rule_id or "",
             }

@@ -27,10 +27,12 @@ interface ScenarioSpec {
   badgeClass: string;
   title: string;
   samplePrompt: string;
+  samplePromptEn: string;
   npcReplyDe: string;
   npcReplyEn: string;
   streamerCoach: string;
   cleanNativeExampleDe?: string;
+  cleanNativeExampleEn?: string;
   tipNote: string;
 }
 
@@ -116,6 +118,7 @@ export function LiveMissionStage({
     {
       handle: '@lukas_hh',
       message: 'Live! Sprich auf Deutsch — Englisch blockiert die Mission.',
+      subtitle_en: 'Live! Speak in German — English pauses the mission.',
       tone: 'neutral',
     },
   ]);
@@ -153,6 +156,9 @@ export function LiveMissionStage({
         primaryBlunder?.right_de ??
         primaryWord?.context_sentence_de ??
         'Guten Tag! Ich komme pünktlich und fahre mit dem Bus.',
+      samplePromptEn:
+        primaryWord?.context_sentence_en ??
+        'Good day! I am polite, reliable, and confirm the details on time.',
       npcReplyDe:
         simulatedTone === 'sweet_du'
           ? 'Super, das klingt richtig gut! Schön, dass du so zuverlässig bist.'
@@ -171,6 +177,8 @@ export function LiveMissionStage({
       title: `Grammar Slip (${primaryTrick?.trigger_phrase ?? 'mit + der Bus'}) — NPC Stays Immersed`,
       samplePrompt:
         primaryTrick?.bad_example_de ?? 'Guten Tag! Ich fahre jeden Tag mit der Bus zur Arbeit.',
+      samplePromptEn:
+        'Learner attempt with a small puzzle-piece article slip (still understandable in German!).',
       npcReplyDe:
         'Verstanden — danke für die Info! Erzählen Sie mir bitte noch kurz, wie es weitergeht.',
       npcReplyEn:
@@ -179,6 +187,8 @@ export function LiveMissionStage({
         ? `CLIPPED!! Remember the puzzle snap: "${primaryTrick.trigger_phrase}" locks into "${primaryTrick.snapped_phrase}"! (${primaryTrick.learner_analogy_en})`
         : 'CLIPPED!! Right after "mit", blue "der Bus" locks into "mit DEM Bus"!',
       cleanNativeExampleDe: primaryTrick?.good_example_de ?? 'Ich fahre jeden Tag mit dem Bus zur Arbeit.',
+      cleanNativeExampleEn:
+        primaryTrick?.learner_analogy_en ?? 'Natural German using the snapped puzzle piece.',
       tipNote: 'The NPC keeps speaking German naturally while Live Streamer Chat clips the exact fix.',
     },
     rose: {
@@ -187,11 +197,12 @@ export function LiveMissionStage({
       badgeClass: 'status-rose',
       title: 'English Turn — Mission Pauses Until You Reply in German',
       samplePrompt: 'Hello, can you please give me the room today? I can pay the deposit.',
+      samplePromptEn: '(English sentence — blocked by our deterministic German-only gate!)',
       npcReplyDe:
         'Entschuldigung, ich spreche hier nur Deutsch. Können Sie das bitte auf Deutsch sagen?',
       npcReplyEn:
         'Excuse me, I only speak German here. Could you please say that in German?',
-      streamerCoach: `AUF DEUTSCH!! Mission paused — try: "${primaryWord?.context_sentence_de ?? 'Guten Tag! Ich zahle die Kaution pünktlich.'}"`,
+      streamerCoach: `AUF DEUTSCH!! Mission paused — try: "${primaryWord?.context_sentence_de ?? 'Guten Tag! Ich zahle die Kaution pünktlich.'}" (${primaryWord?.context_sentence_en ?? 'I pay the deposit on time.'})`,
       tipNote: 'Deterministic gate catches English before any progress happens; zero LLM tokens wasted.',
     },
     tone: {
@@ -206,6 +217,10 @@ export function LiveMissionStage({
         simulatedTone === 'strict_sie'
           ? (primaryBlunder?.wrong_de ?? 'Hey du, gib mir bitte sofort das Zimmer!')
           : `Hallo ${mission.npc_name.split(' ')[0] ?? 'du'}! Kannst du mir bitte kurz helfen?`,
+      samplePromptEn:
+        simulatedTone === 'strict_sie'
+          ? 'Too casual ("du") with a strict German NPC — triggers an offended recovery branch!'
+          : `Hello ${mission.npc_name.split(' ')[0] ?? ''}! Can you (warm "du") briefly help me?`,
       npcReplyDe:
         simulatedTone === 'strict_sie'
           ? (primaryBlunder?.npc_reaction_de ??
@@ -653,7 +668,10 @@ export function LiveMissionStage({
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <span className="mono" style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-              Try: &ldquo;{primaryWord?.context_sentence_de ?? 'Guten Tag! Ich fahre mit dem Bus.'}&rdquo;
+              Try: &ldquo;{primaryWord?.context_sentence_de ?? 'Guten Tag! Ich fahre mit dem Bus.'}&rdquo;{' '}
+              <span style={{ opacity: 0.8 }}>
+                ({primaryWord?.context_sentence_en ?? 'Good day! I travel by bus.'})
+              </span>
             </span>
             <button
               type="button"
@@ -701,6 +719,11 @@ export function LiveMissionStage({
                 </span>
               </div>
               <div className="german-text" lang="de" style={{ fontSize: 13 }}>{item.message}</div>
+              {(item.subtitle_en || item.explanationEn) && (
+                <div className="npc-subtitle" style={{ marginTop: 2 }}>
+                  {item.subtitle_en || item.explanationEn}
+                </div>
+              )}
               {item.correctionDe && (
                 <div
                   style={{
@@ -870,6 +893,9 @@ export function LiveMissionStage({
                 <div className="german-text" lang="de" style={{ fontSize: 14, fontWeight: 600 }}>
                   &ldquo;{selectedModalSpec.samplePrompt}&rdquo;
                 </div>
+                <div className="npc-subtitle" style={{ marginTop: 2 }}>
+                  {selectedModalSpec.samplePromptEn}
+                </div>
               </div>
 
               {/* Turn 3: NPC Reply Back */}
@@ -921,10 +947,17 @@ export function LiveMissionStage({
                   <span>{selectedModalSpec.streamerCoach}</span>
                 </div>
                 {selectedModalSpec.cleanNativeExampleDe && (
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                    <span className="german-text" lang="de" style={{ color: '#6ee7b7', fontWeight: 600 }}>
-                      ✓ Clean German: {selectedModalSpec.cleanNativeExampleDe}
-                    </span>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                    <div>
+                      <div className="german-text" lang="de" style={{ color: '#6ee7b7', fontWeight: 600 }}>
+                        ✓ Clean German: {selectedModalSpec.cleanNativeExampleDe}
+                      </div>
+                      {selectedModalSpec.cleanNativeExampleEn && (
+                        <div className="npc-subtitle" style={{ marginTop: 1 }}>
+                          {selectedModalSpec.cleanNativeExampleEn}
+                        </div>
+                      )}
+                    </div>
                     <button
                       type="button"
                       className="btn"

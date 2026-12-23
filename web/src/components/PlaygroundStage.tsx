@@ -181,6 +181,32 @@ export function PlaygroundStage({
 
   const warmupsPassed = warmups.filter((q) => warmupAnswers[q.id] === q.correct).length;
 
+  /** Map any mission German line to a clear English subtitle so beginners are never left guessing. */
+  const englishForLine = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const wc of pg.word_cards) {
+      map.set(wc.context_sentence_de.trim(), wc.context_sentence_en);
+      map.set(wc.german_word.trim(), wc.english_meaning);
+    }
+    for (const tr of pg.puzzle_tricks) {
+      map.set(tr.good_example_de.trim(), tr.learner_analogy_en);
+    }
+    for (const ex of pg.lego_exercises) {
+      map.set(ex.target_sentence_de.trim(), ex.english_prompt);
+    }
+    return (germanText: string): string => {
+      const exact = map.get(germanText.trim());
+      if (exact) return exact;
+      const lower = germanText.toLowerCase();
+      if (lower.includes('heißen sie')) return 'Good day, what is your name? (formal Sie)';
+      if (lower.includes('wann können sie')) return 'When can you move in or come by? (formal Sie)';
+      if (lower.includes('wie kommen sie')) return 'How do you commute / get here? (formal Sie)';
+      if (lower.includes('kaution')) return 'Question or statement about the security deposit (die Kaution).';
+      if (lower.includes('fahrkarte')) return 'Question or statement about the train ticket (die Fahrkarte).';
+      return 'Listen carefully and repeat the German rhythm aloud.';
+    };
+  }, [pg.word_cards, pg.puzzle_tricks, pg.lego_exercises]);
+
   function renderDnaSentence(templateDe: string, chosenSlot: string): string {
     if (templateDe.includes('{slot}')) {
       return templateDe.replace('{slot}', chosenSlot);
@@ -871,7 +897,10 @@ export function PlaygroundStage({
                       border: '1px solid var(--border-hairline)',
                     }}
                   >
-                    <span className="german-text" lang="de" style={{ fontSize: 13 }}>{line}</span>
+                    <div style={{ flex: 1 }}>
+                      <div className="german-text" lang="de" style={{ fontSize: 13 }}>{line}</div>
+                      <div className="npc-subtitle" style={{ marginTop: 2 }}>{englishForLine(line)}</div>
+                    </div>
                     <div className="nav-pills" style={{ flexShrink: 0 }}>
                       <button
                         type="button"
@@ -925,7 +954,10 @@ export function PlaygroundStage({
                           border: '1px solid var(--border-hairline)',
                         }}
                       >
-                        <span className="german-text" lang="de" style={{ fontSize: 13 }}>{phrase}</span>
+                        <div style={{ flex: 1 }}>
+                          <div className="german-text" lang="de" style={{ fontSize: 13 }}>{phrase}</div>
+                          <div className="npc-subtitle" style={{ marginTop: 2 }}>{englishForLine(phrase)}</div>
+                        </div>
                         <button
                           type="button"
                           className={`btn ${pinned ? 'btn-ghost-active' : ''}`}
@@ -1009,6 +1041,9 @@ export function PlaygroundStage({
                   </div>
                   <div className="german-text" lang="de" style={{ fontSize: 14, fontWeight: 600, marginTop: 4 }}>
                     {pg.sparring_prompts_de[0] ?? 'Guten Tag, wie heißen Sie?'}
+                  </div>
+                  <div className="npc-subtitle" style={{ marginTop: 2 }}>
+                    {englishForLine(pg.sparring_prompts_de[0] ?? 'Guten Tag, wie heißen Sie?')}
                   </div>
                 </div>
               </div>

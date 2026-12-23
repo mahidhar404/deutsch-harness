@@ -61,6 +61,7 @@ class StreamerChatMessage(BaseModel):
 
     handle: str = Field(min_length=2, max_length=24)
     message: str = Field(min_length=1, max_length=180)
+    subtitle_en: str = Field(default="", max_length=240)
     tone: Literal["green", "amber", "rose", "neutral"]
     clip_rule_id: str | None = None
 

@@ -144,6 +144,7 @@ export interface MissionPublic {
 export interface StreamerMessage {
   handle: string;
   message: string;
+  subtitle_en?: string;
   tone: string;
   clip_rule_id?: string;
 }

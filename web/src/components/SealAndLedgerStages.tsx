@@ -278,7 +278,7 @@ export function SealTheDealStage({ mission, onSpeak, onMissionPassed }: SealStag
           rows={3}
           className="textarea-field german-text"
           lang="de"
-          placeholder="Schreib mindestens 8 Wörter auf Deutsch..."
+          placeholder="Schreib mindestens 8 Wörter auf Deutsch... (Write at least 8 German words using the target words below...)"
           value={paragraph}
           onChange={(e) => setParagraph(e.target.value)}
         />
