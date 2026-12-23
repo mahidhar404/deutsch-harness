@@ -65,9 +65,46 @@ class TtsBody(BaseModel):
     rate: float = Field(default=1.0, ge=0.5, le=1.6)
 
 
+class AiChoiceBody(BaseModel):
+    provider: str = Field(min_length=1, max_length=40)
+
+
+class InsightSeenBody(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    text_en: str = Field(min_length=1, max_length=2000)
+    mission_id: str = Field(default="", max_length=20)
+
+
 class CoCreateBody(BaseModel):
     scenario_pitch: str = Field(min_length=5, max_length=400)
     cefr: CefrBand = "A1"
+
+
+def _register_ai_routes(app: FastAPI, service: MissionService) -> None:
+    @app.get("/api/ai")
+    def ai_choices() -> dict[str, object]:
+        return service.ai_choices()
+
+    @app.post("/api/ai")
+    def choose_ai(body: AiChoiceBody) -> dict[str, object]:
+        try:
+            return service.choose_ai(body.provider)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+def _register_insight_routes(app: FastAPI, service: MissionService) -> None:
+    @app.get("/api/daily")
+    def daily(mission_id: str = "") -> dict[str, object]:
+        return service.daily_insights(mission_id)
+
+    @app.get("/api/insights/seen")
+    def seen_insights() -> list[dict[str, object]]:
+        return service.seen_insights()
+
+    @app.post("/api/insights/seen")
+    def mark_insight_seen(body: InsightSeenBody) -> dict[str, object]:
+        return service.mark_insight_seen(body.title, body.text_en, body.mission_id)
 
 
 def _register_core_routes(app: FastAPI, service: MissionService) -> None:
@@ -152,11 +189,11 @@ def _register_exam_routes(app: FastAPI, service: MissionService) -> None:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
-def _register_revision_tts_routes(
-    app: FastAPI,
-    service: MissionService,
-    tts: PiperSpeechSynthesizer,
-) -> None:
+def _register_revision_routes(app: FastAPI, service: MissionService) -> None:
+    @app.get("/api/revision/missions")
+    def review_missions() -> list[dict[str, str]]:
+        return service.review_missions()
+
     @app.get("/api/revision")
     def search_revision(
         q: Annotated[str, Query(max_length=120)] = "",
@@ -164,7 +201,8 @@ def _register_revision_tts_routes(
             "all", "word", "trick", "listening", "reading", "writing", "paragraph"
         ] = "all",
         only_due: bool = False,
-        limit: Annotated[int, Query(ge=1, le=200)] = 50,
+        limit: Annotated[int, Query(ge=1, le=20000)] = 50,
+        mission_id: Annotated[str, Query(max_length=20)] = "",
     ) -> list[dict[str, object]]:
         items = service.search_revision_database(
             RevisionDatabaseQuery(
@@ -172,6 +210,7 @@ def _register_revision_tts_routes(
                 category=category,
                 only_due=only_due,
                 limit=limit,
+                mission_id=mission_id,
             )
         )
         return [asdict(item) for item in items]
@@ -184,6 +223,8 @@ def _register_revision_tts_routes(
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
 
+
+def _register_tts_routes(app: FastAPI, tts: PiperSpeechSynthesizer) -> None:
     @app.post("/api/tts")
     def synthesize_speech(body: TtsBody) -> dict[str, object]:
         try:
@@ -224,10 +265,13 @@ def create_app(
 
     resolved_service = service or MissionService(Store(Settings.from_env().chroma_dir))
     resolved_tts = tts or PiperSpeechSynthesizer()
+    _register_ai_routes(app, resolved_service)
+    _register_insight_routes(app, resolved_service)
     _register_core_routes(app, resolved_service)
     _register_turn_routes(app, resolved_service)
     _register_exam_routes(app, resolved_service)
-    _register_revision_tts_routes(app, resolved_service, resolved_tts)
+    _register_revision_routes(app, resolved_service)
+    _register_tts_routes(app, resolved_tts)
 
     dist_dir = static_dir or (ROOT / "web" / "dist")
     if dist_dir.is_dir():

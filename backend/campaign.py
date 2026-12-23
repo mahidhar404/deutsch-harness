@@ -24,7 +24,7 @@ from backend.events import SkillLedger
 from backend.store import Store
 
 CefrBand = Literal["A1", "A2", "B1", "B2", "C1", "C2"]
-MissionTrack = Literal["core_sequential", "revision"]
+MissionTrack = Literal["core_sequential", "revision", "custom"]
 ToneRegister = Literal["strict_sie", "sweet_du"]
 MissionLifecycleState = Literal["draft", "eval_passed", "published_immutable"]
 
@@ -46,6 +46,7 @@ class WordTrainingCard:
     context_sentence_en: str
     visual_scene_prompt: str
     audio_clip_id: str | None = None
+    emoji: str = ""
 
 
 @dataclass(frozen=True)
@@ -62,6 +63,10 @@ class PuzzleTrickCard:
     trick_explanation_en: str
     good_example_de: str
     bad_example_de: str
+    trigger_phrase_en: str = ""
+    snapped_phrase_en: str = ""
+    good_example_en: str = ""
+    bad_example_en: str = ""
 
 
 @dataclass(frozen=True)
@@ -72,6 +77,9 @@ class BlunderPreview:
     right_de: str
     npc_reaction_de: str
     explanation_en: str
+    wrong_en: str = ""
+    right_en: str = ""
+    npc_reaction_en: str = ""
 
 
 @dataclass(frozen=True)
@@ -82,6 +90,8 @@ class SentenceBlueprint:
     template_de: str
     slot_options: tuple[str, ...]
     example_en: str
+    template_en: str = ""
+    slot_options_en: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -91,6 +101,7 @@ class LegoSentenceExercise:
     english_prompt: str
     ordered_chunks: tuple[str, ...]
     target_sentence_de: str
+    ordered_chunks_en: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -101,6 +112,35 @@ class DoorstepDistractionEvent:
     interruption_de: str
     interruption_en: str
     composure_tip_en: str
+
+
+@dataclass(frozen=True)
+class InsightCard:
+    """One short fact: German psychology ("Lukas says") or German culture ("Good to know")."""
+
+    title: str
+    text_en: str
+
+
+@dataclass(frozen=True)
+class MissionGoal:
+    """A goal the AI judge checks against what the learner really wrote.
+
+    Only `goal_en` is public. The rest would hand over the answer. The `npc_*` lines are the
+    scripted conversation used when no AI is running; `must_include` is its content check.
+    """
+
+    goal_en: str
+    pass_if_en: str
+    example_de: str = ""
+    example_en: str = ""
+    must_include: tuple[tuple[str, ...], ...] = ()
+    npc_ask_de: str = ""
+    npc_ask_en: str = ""
+    npc_yes_de: str = ""
+    npc_yes_en: str = ""
+    npc_push_de: str = ""
+    npc_push_en: str = ""
 
 
 @dataclass(frozen=True)
@@ -124,6 +164,10 @@ class TrainingPlaygroundPacket:
     doorstep_distraction: DoorstepDistractionEvent | None = None
     micro_expression_cues_enabled: bool = True
     max_pocket_notes: int = 3
+    psychology: tuple[InsightCard, ...] = ()
+    culture: tuple[InsightCard, ...] = ()
+    shadowing_sentences_en: tuple[str, ...] = ()
+    sparring_prompts_en: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -140,6 +184,11 @@ class SealTheDealSpec:
     writing_prompt_en: str
     required_target_words: tuple[str, ...]
     required_internal_rule_ids: tuple[str, ...]
+    listening_voice_note_en: str = ""
+    reading_doc_title_en: str = ""
+    reading_clauses_en: tuple[str, ...] = ()
+    reference_de: str = ""  # Server-side only
+    reference_en: str = ""  # Server-side only
 
 
 @dataclass(frozen=True)
@@ -164,6 +213,18 @@ class MissionBlueprint:
     lifecycle_state: MissionLifecycleState = "draft"
     content_hash: str = ""  # SHA-256 hash frozen once pre-publication evals pass
     first_viewed_at: str | None = None  # Non-null => permanently immutable forever!
+    goals: tuple[MissionGoal, ...] = ()
+    title_de: str = ""
+    story_en: str = ""
+    city: str = ""
+    place_en: str = ""
+    scene_key: str = ""
+    npc_gender: str = ""
+    opener_de: str = ""
+    opener_en: str = ""
+    picture_prompt_en: str = ""
+    viewers_de: tuple[str, ...] = ()
+    viewers_en: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -260,6 +321,15 @@ class MissionHistorySummary:
     status: Literal["completed", "unlocked", "locked", "boss_exam"]
     fsrs_recall_pct: float | None = None
     completed_runs: int = 0
+    title_de: str = ""
+    chapter: str = ""
+    city: str = ""
+    place_en: str = ""
+    scene_key: str = ""
+    npc_name: str = ""
+    npc_gender: str = ""
+    story_en: str = ""
+    emoji: str = ""
 
 
 class MissionNavigatorProtocol(Protocol):

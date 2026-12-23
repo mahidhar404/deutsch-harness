@@ -21,10 +21,14 @@ from backend.seed_campaign import (
     MissionPublicationGate,
     build_mission_blueprint,
     has_forbidden_jargon,
+    main_story_lengths,
     mission_from_record,
     mission_to_record,
 )
 from backend.store import Record, Store
+
+# These tests cover the template curriculum. Written stories have their own tests.
+NO_STORIES = Path(__file__).resolve().parent / "no-stories"
 
 
 def _empty_ledger(
@@ -52,7 +56,7 @@ def _empty_ledger(
 def test_e2_1_e2_2_seed_600_missions_2400_tricks_and_120_boss_exams(isolated_chroma: Path) -> None:
     """E2.1 & E2.2: 600 unique missions (50+50/band), 2,400 zero-jargon tricks, 120 exams."""
     store = Store(isolated_chroma)
-    summary = CampaignSeeder().seed_all(store)
+    summary = CampaignSeeder(stories_dir=NO_STORIES).seed_all(store)
 
     assert summary.missions_seeded == 600
     assert summary.tricks_seeded == 2400
@@ -154,7 +158,7 @@ def test_e2_3_publication_gate_immutability_and_vocabforge_seeding(
         gate.publish_verified(store, draft, report)
 
     # Blocker #3: Re-running CampaignSeeder.seed_all() preserves already-viewed immutable mission
-    CampaignSeeder().seed_all(store)
+    CampaignSeeder(stories_dir=NO_STORIES).seed_all(store)
     still_frozen = mission_from_record(store.get("story", ["mission:A1-001"])[0])
     assert still_frozen.lifecycle_state == "published_immutable"
     assert still_frozen.first_viewed_at == "2026-12-18T20:00:00Z"
@@ -166,8 +170,36 @@ def test_e2_3_publication_gate_immutability_and_vocabforge_seeding(
         "lemma,gloss,pos,gender\nKaution,security deposit,noun,die\nMietvertrag,lease,noun,der\n",
         encoding="utf-8",
     )
-    summary = CampaignSeeder(vocabforge_dir=vf_dir).seed_all(Store(tmp_path / "chroma2"))
+    summary = CampaignSeeder(vocabforge_dir=vf_dir, stories_dir=NO_STORIES).seed_all(
+        Store(tmp_path / "chroma2")
+    )
     assert summary.vocab_seeded >= 1202
+
+
+def test_the_story_ends_where_the_written_missions_end(isolated_chroma: Path) -> None:
+    store = Store(isolated_chroma)
+    planner = MissionPlanner(store)
+    everything = replace(
+        _empty_ledger(completed=(), bosses=()),
+        completed_missions=tuple(f"{b}-{i:03d}" for b in CEFR_BANDS for i in range(1, 51)),
+        passed_boss_exams=tuple(f"{b}-{i:03d}" for b in CEFR_BANDS for i in range(5, 51, 5)),
+    )
+    assert planner.next_recommended_mission(everything) == "C2-050"
+
+    # A level with a shorter story ends there: the next level opens, and nothing follows it.
+    short = MissionPlanner(store, {"A1": 25, "C2": 25})
+    a1_short = _empty_ledger(
+        completed=tuple(f"A1-{i:03d}" for i in range(1, 26)),
+        bosses=tuple(f"A1-{i:03d}" for i in range(5, 26, 5)),
+    )
+    assert short.next_recommended_mission(a1_short) == "A2-001"
+    assert "A1-026" not in short.unlocked_missions(a1_short)
+    assert short.next_recommended_mission(everything) == "C2-025"
+    rows = MissionNavigator(store, short).list_band_missions("C2", "core_sequential", a1_short)
+    assert len(rows) == 25
+    lengths = main_story_lengths()
+    assert (lengths["A1"], lengths["C1"], lengths["C2"]) == (50, 25, 0)
+    assert MissionPlanner(store, lengths).next_recommended_mission(everything) == "C1-025"
 
 
 def test_e2_4_sequential_band_gate_boss_unlocks_and_navigator(isolated_chroma: Path) -> None:
@@ -257,7 +289,7 @@ def test_e2_5_boss_exam_answer_key_isolation_and_server_grading(isolated_chroma:
     mission = build_mission_blueprint("A1", 5)
     assert mission.is_boss_exam is True
     # Seed exams cleanly
-    CampaignSeeder().seed_all(store)
+    CampaignSeeder(stories_dir=NO_STORIES).seed_all(store)
 
     engine = BossExamEngine(store)
     public_dto = engine.public_exam_payload("A1-005")

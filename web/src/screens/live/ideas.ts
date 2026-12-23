@@ -1,7 +1,7 @@
 /** Four example turns the learner can listen to, borrow, or try out live. */
 
 import type { MissionPublic } from '../../lib/api';
-import { cleanTip } from '../../lib/content';
+import { cleanTip, withoutMark } from '../../lib/content';
 
 export interface Idea {
   key: 'good' | 'slip' | 'english' | 'tone';
@@ -14,6 +14,7 @@ export interface Idea {
   replyMood: 'sweet' | 'neutral' | 'skeptical' | 'offended';
   tip: string;
   betterDe?: string;
+  betterEn?: string;
 }
 
 export function ideasFor(mission: MissionPublic, tone: 'sie' | 'du'): Idea[] {
@@ -35,29 +36,32 @@ export function ideasFor(mission: MissionPublic, tone: 'sie' | 'du'): Idea[] {
     },
     {
       key: 'slip', tab: 'A small slip', title: 'Understandable, with one mistake',
-      line: trick?.bad_example_de ?? 'Ich fahre mit der Bus zur Arbeit.', lineEn: 'They will understand you, but one word is off.',
+      line: trick?.bad_example_de ?? 'Ich fahre mit der Bus zur Arbeit.', lineEn: trick ? withoutMark(trick.bad_example_en) : 'I take the bus to work.',
       replyDe: du ? 'Verstanden, danke! Erzähl mir bitte noch mehr.' : 'Verstanden, danke! Erzählen Sie mir bitte noch mehr.',
       replyEn: 'Understood, thanks! Please tell me more.',
       replyMood: 'neutral',
-      tip: trick ? cleanTip(trick.learner_analogy_en) : '“mit” turns “der” into “dem”.',
+      tip: `They will understand you, but one word is off. ${trick ? cleanTip(trick.learner_analogy_en) : '“mit” turns “der” into “dem”.'}`,
       betterDe: trick?.good_example_de ?? 'Ich fahre mit dem Bus zur Arbeit.',
+      betterEn: trick?.good_example_en ?? 'I take the bus to work.',
     },
     {
       key: 'english', tab: 'English', title: 'English pauses the mission',
-      line: 'Hello, can you please help me today?', lineEn: 'Nobody here answers in English.',
+      line: 'Hello, can you please help me today?', lineEn: '(This one is already in English.)',
       replyDe: 'Auf Deutsch, bitte!', replyEn: 'In German, please!',
       replyMood: 'skeptical',
-      tip: 'Nothing is lost. Answer in German and the conversation goes on.',
+      tip: 'Nobody here answers in English, but nothing is lost. Answer in German and the conversation goes on.',
       betterDe: example,
+      betterEn: exampleEn,
     },
     {
       key: 'tone', tab: 'Wrong tone', title: 'When the tone is off',
-      line: blunder?.wrong_de ?? 'Hey du, gib mir das!', lineEn: blunder?.explanation_en ?? 'Too casual for someone you just met.',
+      line: blunder?.wrong_de ?? 'Hey du, gib mir das!', lineEn: blunder?.wrong_en ?? 'Hey you, give me that!',
       replyDe: blunder?.npc_reaction_de ?? 'Moment mal, bitte bleiben Sie höflich!',
-      replyEn: 'They are not amused.',
+      replyEn: blunder?.npc_reaction_en ?? 'Just a moment, please stay polite!',
       replyMood: 'offended',
-      tip: 'Say sorry in their tone and carry on. They forgive quickly.',
+      tip: `${blunder ? `${blunder.explanation_en} ` : ''}Say sorry in their tone and carry on.`,
       betterDe: blunder?.right_de ?? 'Entschuldigung, können Sie mir bitte helfen?',
+      betterEn: blunder?.right_en ?? 'Excuse me, could you please help me?',
     },
   ];
 }

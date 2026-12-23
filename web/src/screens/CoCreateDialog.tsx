@@ -1,6 +1,6 @@
 /** Turn a real situation into a mission. Needs a live AI connection on the server. */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api, type CefrBand, type CoCreateResponse } from '../lib/api';
 import { BAND_INFO, BANDS, cleanTitle } from '../lib/content';
 import { usePersisted } from '../lib/storage';
@@ -9,6 +9,8 @@ import { Bruno } from '../art/Bruno';
 import { Icon } from '../ui/Icon';
 import { Modal, Notice } from '../ui/kit';
 
+const STAGES = ['Thinking up the story and the people…', 'Choosing ten words and their pictures…', 'Adding tricks, German culture, a letter and a voice note…', 'Checking everything. Nearly there…'];
+const STAGE_MS = 25000;
 const EXAMPLES = ['Returning a broken phone to the shop', 'Asking a neighbour to water my plants', 'Ordering a birthday cake'];
 
 interface CoCreateDialogProps {
@@ -24,6 +26,14 @@ export function CoCreateDialog({ defaultBand, onCreated, onOpen, onClose }: CoCr
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [made, setMade] = useState<CoCreateResponse | null>(null);
+
+  const [stage, setStage] = useState(0);
+  useEffect(() => {
+    if (!busy) return;
+    setStage(0);
+    const t = window.setInterval(() => setStage((n) => Math.min(n + 1, STAGES.length - 1)), STAGE_MS);
+    return () => window.clearInterval(t);
+  }, [busy]);
 
   async function create() {
     if (pitch.trim().length < 5 || busy) return;
@@ -58,10 +68,10 @@ export function CoCreateDialog({ defaultBand, onCreated, onOpen, onClose }: CoCr
           <fieldset><legend>Level</legend>
             <div className="segmented segmented-wrap">{BANDS.map((b) => <button key={b} type="button" aria-pressed={b === band} title={BAND_INFO[b].name} onClick={() => setBand(b)}>{b}</button>)}</div>
           </fieldset>
-          {busy && <div className="loading"><Bruno mood="think" /><p>Writing your story and checking the German…</p></div>}
+          {busy && <div className="loading"><Bruno mood="think" /><p>{STAGES[stage]}</p></div>}
           {error && <Notice icon="x" tone="coral"><p role="alert"><b>No mission this time.</b> {error}</p></Notice>}
           <button type="submit" className="btn btn-sun btn-wide" disabled={busy || pitch.trim().length < 5}>{busy ? 'Creating…' : 'Create my mission'}</button>
-          <p className="muted">It takes the next unopened spot on the map. Missions you’ve opened stay as they are.</p>
+          <p className="muted">{busy ? 'This takes a few minutes. You can close this window and keep learning. I’ll tell you when it’s ready.' : 'You get a full mission: story, ten words, tricks, conversation and finish. It appears on the map under My missions.'}</p>
         </form>
       )}
     </Modal>

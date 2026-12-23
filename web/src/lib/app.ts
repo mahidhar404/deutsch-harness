@@ -1,7 +1,7 @@
 /** Shared app services, saved-progress keys, and small derived facts about a mission. */
 
 import { createContext, useContext } from 'react';
-import type { MissionPublic, PuzzleTrickCard, VoiceProfile } from './api';
+import type { MissionPublic, VoiceProfile } from './api';
 import { readStored, writeStored } from './storage';
 
 export interface AppServices {
@@ -51,8 +51,8 @@ export const codexKeysOf = (m: MissionPublic): string[] =>
   m.cultural_codex_keys.filter((k) => !/(^|_)(sie|du)$/i.test(k));
 
 /** Two pieces for the snap puzzle: "mit + der Bus" gives ["mit", "der Bus"]. */
-export function trickPieces(trick: PuzzleTrickCard): string[] {
-  return trick.trigger_phrase.split(/\s+\+\s+/).map((s) => s.trim()).filter(Boolean);
+export function trickPieces(phrase: string): string[] {
+  return phrase.split(/\s+\+\s+/).map((s) => s.trim()).filter(Boolean);
 }
 
 interface Streak {

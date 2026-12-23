@@ -2,7 +2,7 @@
 
 Routing priority:
 1. Vertex AI (`google/gemini-4-hydrogen`, `thinking_level="high"` via `reasoning_effort`)
-2. DeepSeek API (`deepseek-chat` / `deepseek-flash`)
+2. DeepSeek API (`deepseek-flash`; `deepseek-chat` was retired in July 2026)
 3. Local Ollama (`gemma4:12b-mlx`)
 4. Explicit Offline Backup Cache (`offline_backup_cache`) — ONLY if all live providers fail.
 
@@ -40,7 +40,7 @@ from agent.contracts import (
 RETRYABLE_STATUS_CODES: frozenset[int] = frozenset({408, 429, 500, 502, 503, 504})
 JWT_LIFETIME_SECONDS = 3600
 TOKEN_REFRESH_BUFFER_SECONDS = 300
-DEFAULT_TRANSPORT_RETRIES = 2
+DEFAULT_TRANSPORT_RETRIES = 1
 DEFAULT_BACKOFF_BASE_S = 0.25
 VERTEX_SCOPE = "https://www.googleapis.com/auth/cloud-platform"
 OAUTH_EXCHANGE_URL = "https://oauth2.googleapis.com/token"
@@ -80,6 +80,12 @@ class AllProvidersFailedError(ModelClientError):
         super().__init__(f"All model providers failed: {summary}")
 
 
+LOCAL_TIMEOUT_S = 240.0
+_failed_tries: contextvars.ContextVar[tuple[str, ...]] = contextvars.ContextVar(
+    "failed_tries", default=()
+)
+
+
 @dataclass(frozen=True)
 class EndpointConfig:
     """Configuration for an OpenAI-compatible chat completions endpoint."""
@@ -89,8 +95,12 @@ class EndpointConfig:
     base_url: str
     thinking_level: ThinkingLevel | None = None
     default_max_tokens: int = DEFAULT_TURN_MAX_TOKENS
+    thinking_off: bool = False
+    supports_json_schema: bool = False
     max_transport_retries: int = DEFAULT_TRANSPORT_RETRIES
     backoff_base_s: float = DEFAULT_BACKOFF_BASE_S
+    # A local model needs longer than the callers, who expect a cloud answer, allow.
+    min_timeout_s: float = 0.0
 
 
 def _b64url(data: bytes) -> str:
@@ -326,6 +336,7 @@ class OpenAICompatibleClient:
         system_prompt: str,
         user_prompt: str,
         max_tokens: int | None,
+        json_schema: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         resolved_tokens = max_tokens if max_tokens is not None else self._config.default_max_tokens
         body: dict[str, Any] = {
@@ -339,6 +350,13 @@ class OpenAICompatibleClient:
         }
         if self._config.thinking_level is not None:
             body["reasoning_effort"] = self._config.thinking_level
+        elif self._config.thinking_off:
+            body["reasoning_effort"] = "none"
+        if json_schema is not None and self._config.supports_json_schema:
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "answer", "schema": json_schema, "strict": True},
+            }
         return body
 
     def _post_once(self, body: dict[str, Any], timeout_s: float) -> tuple[str, int, int]:
@@ -372,7 +390,7 @@ class OpenAICompatibleClient:
             raise ModelClientError(f"{self._config.provider_tier} returned non-object JSON")
         return _extract_completion(payload)
 
-    def complete_json(
+    def complete_json(  # noqa: PLR0913 - one call, keyword only
         self,
         *,
         system_prompt: str,
@@ -380,6 +398,7 @@ class OpenAICompatibleClient:
         schema_name: str,
         timeout_s: float = 20.0,
         max_tokens: int | None = None,
+        json_schema: dict[str, Any] | None = None,
     ) -> tuple[str, int, int]:
         """Call chat completions with bounded backoff + jitter on retryable errors only."""
         del schema_name
@@ -387,13 +406,15 @@ class OpenAICompatibleClient:
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             max_tokens=max_tokens,
+            json_schema=json_schema,
         )
         last_exc: RetryableModelError | None = None
         for attempt in range(self._config.max_transport_retries + 1):
             try:
-                return self._post_once(body, timeout_s)
+                return self._post_once(body, max(timeout_s, self._config.min_timeout_s))
             except RetryableModelError as exc:
                 last_exc = exc
+                _failed_tries.set((*_failed_tries.get(), str(exc)))
                 if attempt < self._config.max_transport_retries:
                     base_delay = self._config.backoff_base_s * (2**attempt)
                     self._sleep_fn(base_delay + self._jitter_fn(base_delay))
@@ -455,7 +476,7 @@ class DeepSeekClient(OpenAICompatibleClient):
         self,
         *,
         api_key: str,
-        model_id: str = "deepseek-chat",
+        model_id: str = "deepseek-flash",
         base_url: str = "https://api.deepseek.com",
         http_client: httpx.Client | None = None,
         sleep_fn: SleepFn = time.sleep,
@@ -467,6 +488,8 @@ class DeepSeekClient(OpenAICompatibleClient):
             model_id=model_id,
             base_url=base_url,
             thinking_level=None,
+            # DeepSeek thinks by default, which makes a live reply slow and can use up its tokens.
+            thinking_off=True,
             default_max_tokens=DEFAULT_TURN_MAX_TOKENS,
         )
         super().__init__(
@@ -493,7 +516,11 @@ class OllamaClient(OpenAICompatibleClient):
             model_id=model_id,
             base_url=base_url,
             thinking_level=None,
+            supports_json_schema=True,
+            # A local model can spend its whole token budget thinking and never answer.
+            thinking_off=True,
             default_max_tokens=DEFAULT_TURN_MAX_TOKENS,
+            min_timeout_s=LOCAL_TIMEOUT_S,
         )
         super().__init__(
             config=config,
@@ -527,7 +554,7 @@ class OfflineBackupClient:
     def thinking_level(self) -> ThinkingLevel | None:
         return None
 
-    def complete_json(
+    def complete_json(  # noqa: PLR0913 - one call, keyword only
         self,
         *,
         system_prompt: str,
@@ -535,8 +562,9 @@ class OfflineBackupClient:
         schema_name: str,
         timeout_s: float = 20.0,
         max_tokens: int | None = None,
+        json_schema: dict[str, Any] | None = None,
     ) -> tuple[str, int, int]:
-        del system_prompt, timeout_s, max_tokens
+        del system_prompt, timeout_s, max_tokens, json_schema
         return self._lookup(schema_name, user_prompt), 0, 0
 
 
@@ -547,6 +575,7 @@ class FailoverModelRouter:
         if not providers:
             raise ValueError("FailoverModelRouter requires at least one ModelClient")
         self._providers = tuple(providers)
+        self._preferred: ProviderTier | None = None
         self._active_var: contextvars.ContextVar[ModelClient] = contextvars.ContextVar(
             f"router_active_{id(self)}",
             default=self._providers[0],
@@ -572,12 +601,27 @@ class FailoverModelRouter:
         """Ordered tuple of configured model clients."""
         return self._providers
 
+    def prefer(self, tier: ProviderTier) -> None:
+        """Ask this provider first from now on. The others stay as a fallback, in their order."""
+        if tier not in {p.provider_tier for p in self._providers}:
+            msg = f"No provider '{tier}' is configured"
+            raise ValueError(msg)
+        self._preferred = tier
+
+    @property
+    def first_choice(self) -> ProviderTier:
+        """The provider that is asked first."""
+        return self._in_order()[0].provider_tier
+
+    def _in_order(self) -> list[ModelClient]:
+        return sorted(self._providers, key=lambda p: p.provider_tier != self._preferred)
+
     @property
     def last_failures(self) -> tuple[tuple[str, str], ...]:
         """Per-context diagnostics for providers skipped during the most recent call."""
         return self._failures_var.get()
 
-    def complete_json(
+    def complete_json(  # noqa: PLR0913 - one call, keyword only
         self,
         *,
         system_prompt: str,
@@ -585,11 +629,14 @@ class FailoverModelRouter:
         schema_name: str,
         timeout_s: float = 20.0,
         max_tokens: int | None = None,
+        json_schema: dict[str, Any] | None = None,
     ) -> tuple[str, int, int]:
         """Try each provider in priority order and pin per-context telemetry to the winner."""
-        self._active_var.set(self._providers[0])
+        order = self._in_order()
+        self._active_var.set(order[0])
         failures: list[tuple[str, str]] = []
-        for provider in self._providers:
+        for provider in order:
+            _failed_tries.set(())
             try:
                 result = provider.complete_json(
                     system_prompt=system_prompt,
@@ -597,12 +644,19 @@ class FailoverModelRouter:
                     schema_name=schema_name,
                     timeout_s=timeout_s,
                     max_tokens=max_tokens,
+                    json_schema=json_schema,
                 )
                 self._active_var.set(provider)
+                if _failed_tries.get():
+                    # It answered in the end. The lost tries explain a slow turn.
+                    lost = (
+                        f"answered after {len(_failed_tries.get())} lost: {_failed_tries.get()[-1]}"
+                    )
+                    failures.append((f"{provider.provider_tier}:{provider.model_id}", lost))
                 self._failures_var.set(tuple(failures))
                 return result
             except ModelClientError as exc:
                 failures.append((f"{provider.provider_tier}:{provider.model_id}", str(exc)))
-        self._active_var.set(self._providers[0])
+        self._active_var.set(order[0])
         self._failures_var.set(tuple(failures))
         raise AllProvidersFailedError(failures)

@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import deque
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Any
 
 from agent.contracts import ProviderTier, ThinkingLevel
 from agent.models import ModelClientError
@@ -21,6 +22,7 @@ class StubCall:
     schema_name: str
     timeout_s: float
     max_tokens: int | None = None
+    json_schema: dict[str, Any] | None = None
 
 
 class StubModelClient:
@@ -52,7 +54,7 @@ class StubModelClient:
     def thinking_level(self) -> ThinkingLevel | None:
         return self._thinking_level
 
-    def complete_json(
+    def complete_json(  # noqa: PLR0913 - one call, keyword only
         self,
         *,
         system_prompt: str,
@@ -60,6 +62,7 @@ class StubModelClient:
         schema_name: str,
         timeout_s: float = 20.0,
         max_tokens: int | None = None,
+        json_schema: dict[str, Any] | None = None,
     ) -> tuple[str, int, int]:
         self.calls.append(
             StubCall(
@@ -68,6 +71,7 @@ class StubModelClient:
                 schema_name=schema_name,
                 timeout_s=timeout_s,
                 max_tokens=max_tokens,
+                json_schema=json_schema,
             )
         )
         if not self._queue:

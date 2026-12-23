@@ -1,10 +1,11 @@
 /** Front-end knowledge about the campaign: which picture, person, and voice belongs to what. */
 
-import type { CefrBand, MissionPublic, VoiceProfile } from './api';
+import type { CefrBand, MissionPublic, NpcGender, VoiceProfile } from './api';
 
 export type SceneKey =
   | 'flat' | 'train' | 'office' | 'bakery' | 'clinic'
-  | 'bank' | 'heating' | 'post' | 'interview' | 'hallway' | 'street';
+  | 'bank' | 'heating' | 'post' | 'interview' | 'hallway' | 'street'
+  | 'airport' | 'shop' | 'cafe' | 'harbour' | 'workshop' | 'park' | 'hall';
 
 export type ObjectKey =
   | 'kaution' | 'fahrkarte' | 'ausweis' | 'broetchen' | 'termin' | 'vertrag'
@@ -53,9 +54,7 @@ const DEFAULT_SCENE: SceneInfo = {
   openerEn: 'Hello! What is this about?',
 };
 
-export function sceneFor(title: string): SceneInfo {
-  return SCENES.find((s) => s.match.test(title)) ?? DEFAULT_SCENE;
-}
+const sceneByTitle = (title: string): SceneInfo => SCENES.find((s) => s.match.test(title)) ?? DEFAULT_SCENE;
 
 const CITY_NAMES: readonly [CityKey, string][] = [
   ['hamburg', 'Hamburg'], ['berlin', 'Berlin'], ['muenchen', 'München'], ['koeln', 'Köln'],
@@ -69,8 +68,45 @@ export function cityFor(text: string): { key: CityKey; name: string } | null {
   return hit ? { key: hit[0], name: hit[1] } : null;
 }
 
+interface Located {
+  title: string;
+  scene_key: string;
+  city: string;
+  place_en: string;
+}
+
+/** A story names its exact place, which often has a better backdrop than its broad scene. */
+const PLACES: readonly (readonly [RegExp, SceneKey])[] = [
+  [/airport(?!.*station)/i, 'airport'], [/kitchen|flat|living room|apartment/i, 'flat'],
+  [/supermarket|\bshop|\bstore|market|pharmacy|salon|kiosk/i, 'shop'], [/caf[eé]|restaurant|pub\b|bar\b|beer|canteen|breakfast/i, 'cafe'],
+  [/harbour|ferry|boat|ship|pier|lake|river|beach|canal/i, 'harbour'], [/workshop|garage|factory|warehouse(?! district)|studio/i, 'workshop'],
+  [/park\b|garden|courtyard|forest|allotment|playground|hill|cemetery/i, 'park'],
+  [/museum|gallery|archive|library|theatre|opera|court\b|courtroom|university|lecture|auction|parliament|stage/i, 'hall'],
+];
+
+export interface Place {
+  scene: SceneKey;
+  object: ObjectKey;
+  city: CityKey | null;
+}
+
+/** Where a mission happens. Older missions only say it in their title. */
+export function placeOf(m: Located): Place {
+  const byTitle = sceneByTitle(m.title);
+  const known = [...SCENES, DEFAULT_SCENE].find((s) => s.scene === m.scene_key);
+  const exact = PLACES.find(([re]) => re.test(m.place_en))?.[1];
+  return { scene: exact ?? (known ?? byTitle).scene, object: (known ?? byTitle).object, city: cityFor(m.city || m.title)?.key ?? null };
+}
+
+/** The first thing the character says. */
+export function openerOf(m: MissionPublic): { de: string; en: string } {
+  if (m.opener_de) return { de: m.opener_de, en: m.opener_en };
+  const scene = sceneByTitle(m.title);
+  return { de: scene.openerDe, en: scene.openerEn };
+}
+
 /** "A1 #01 [Core]: WG Room Negotiation in Hamburg" becomes "WG Room Negotiation in Hamburg". */
-export const cleanTitle = (title: string): string => title.replace(/^[^:]*\]:\s*/, '');
+export const cleanTitle = (title: string): string => title.replace(/^[^:]*\]:\s*/, '').replace(/\s*\(#\d+\)$/, '');
 
 /** Drop internal tags such as "[A1 Hamburg]" and "during wg room negotiation in Hamburg". */
 export function cleanTip(text: string): string {
@@ -109,10 +145,15 @@ export const PICTURE_WORDS: readonly { key: ObjectKey; de: string }[] = [
   { key: 'puenktlich', de: 'pünktlich' },
 ];
 
-/** Names that read "Herr ...", plus the campaign's known first names, get the lower voice. */
-export function voiceFor(npcName: string): VoiceProfile {
-  return /^(herr|dr\.?|lukas|tobias)\b/i.test(npcName) ? 'npc_male_thorsten' : 'npc_female_eva';
-}
+/** The stated gender wins. Older missions only have a name to go by. */
+export const genderOf = (npcName: string, stated: NpcGender | undefined): 'm' | 'f' =>
+  stated || (/^(herr|dr\.?|lukas|tobias)\b/i.test(npcName) ? 'm' : 'f');
+
+export const voiceOf = (m: { npc_name: string; npc_gender: NpcGender }): VoiceProfile =>
+  genderOf(m.npc_name, m.npc_gender) === 'm' ? 'npc_male_thorsten' : 'npc_female_eva';
+
+/** Example sentences marked "(wrong form)" would give the answer away before the learner picks. */
+export const withoutMark = (english: string): string => english.replace(/\s*\(wrong[^)]*\)\s*$/i, '');
 
 export interface CodexEntry {
   title: string;
@@ -166,14 +207,17 @@ export const wordsOf = (s: string): string[] => normalizeGerman(s).split(' ').fi
 /** English for any German line the mission already translates. Null when there is none. */
 export function translationFor(mission: MissionPublic, line: string): string | null {
   const pg = mission.playground;
+  const pairs: [string, string][] = [
+    ...pg.word_cards.flatMap((w): [string, string][] => [[w.context_sentence_de, w.context_sentence_en], [w.german_word, w.english_meaning]]),
+    ...pg.lego_exercises.map((x): [string, string] => [x.target_sentence_de, x.english_prompt]),
+    ...pg.shadowing_sentences_de.map((de, i): [string, string] => [de, pg.shadowing_sentences_en[i] ?? '']),
+    ...pg.sparring_prompts_de.map((de, i): [string, string] => [de, pg.sparring_prompts_en[i] ?? '']),
+    ...pg.blunder_previews.flatMap((b): [string, string][] => [[b.right_de, b.right_en], [b.wrong_de, b.wrong_en], [b.npc_reaction_de, b.npc_reaction_en]]),
+    ...pg.puzzle_tricks.flatMap((t): [string, string][] => [[t.good_example_de, t.good_example_en], [t.bad_example_de, t.bad_example_en], [t.snapped_phrase, t.snapped_phrase_en]]),
+  ];
   const key = normalizeGerman(line);
-  for (const wc of pg.word_cards) {
-    if (normalizeGerman(wc.context_sentence_de) === key) return wc.context_sentence_en;
-    if (normalizeGerman(wc.german_word) === key) return wc.english_meaning;
-  }
-  for (const ex of pg.lego_exercises) {
-    if (normalizeGerman(ex.target_sentence_de) === key) return ex.english_prompt;
-  }
+  const known = pairs.find(([de, en]) => en && normalizeGerman(de) === key);
+  if (known) return known[1];
   const greeting = /^(?:Guten Tag|Hallo) (.+), ich komme pünktlich zum Termin\.$/.exec(line);
   if (greeting) return `Hello ${greeting[1]}, I will be on time for the appointment.`;
   const why = /^Warum (?:sind Sie|bist du) heute in (.+)\?$/.exec(line);

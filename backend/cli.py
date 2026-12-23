@@ -6,7 +6,9 @@ import argparse
 import json
 from collections.abc import Sequence
 
-from backend.config import Settings
+from dotenv import load_dotenv
+
+from backend.config import ROOT, Settings
 from backend.seed_campaign import CampaignSeeder
 from backend.service import MissionService
 from backend.smoke import inspect_chroma
@@ -38,6 +40,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps(svc.get_mission_board(), indent=2))
         return 0
     if args.cmd == "serve":
+        # The learner's own keys. Git ignores this file, so a pull or a merge never changes it.
+        load_dotenv(ROOT / ".env")
         run_server(port=args.port)
         return 0
     return 1

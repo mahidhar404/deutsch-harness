@@ -27,14 +27,14 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Any, Literal, Protocol
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 TurnStatus = Literal["green", "amber", "rose"]
 NpcToneState = Literal["strict_sie", "sweet_du"]
 ProviderTier = Literal["vertex_ai", "deepseek_api", "ollama_local", "offline_backup_cache", "stub"]
-ThinkingLevel = Literal["low", "medium", "high", "xhigh"]
+ThinkingLevel = Literal["minimal", "low", "medium", "high", "xhigh"]
 
 DEFAULT_VERTEX_MODEL = "google/gemini-4-hydrogen"
 DEFAULT_VERTEX_THINKING_LEVEL: ThinkingLevel = "high"
@@ -65,6 +65,18 @@ class StreamerChatMessage(BaseModel):
     tone: Literal["green", "amber", "rose", "neutral"]
     clip_rule_id: str | None = None
 
+    @field_validator("handle")
+    @classmethod
+    def _always_with_at_sign(cls, value: str) -> str:
+        return value if value.startswith("@") else f"@{value}"
+
+
+class GoalCheck(BaseModel):
+    """One goal the learner's message earned, with the words that earned it."""
+
+    goal: int = Field(ge=1, le=5)
+    evidence_de: str = Field(min_length=1)
+
 
 class CorrectionResult(BaseModel):
     """Independent Streamer Coach evaluation (fresh context, zero generator CoT leak)."""
@@ -76,7 +88,46 @@ class CorrectionResult(BaseModel):
     explanation_en: str = ""
     tone_matched_bonus: bool = False
     tips_awarded: int = Field(default=0, ge=0, le=20)
-    streamer_feed: list[StreamerChatMessage] = Field(min_length=1, max_length=3)
+    streamer_feed: list[StreamerChatMessage] = Field(min_length=1, max_length=4)
+    learner_en: str = ""
+    tone_ok: bool = True
+    goals_met: list[GoalCheck] = Field(default_factory=list)
+    still_missing_en: str = ""
+
+    @field_validator("explanation_en", "learner_en", "still_missing_en", mode="before")
+    @classmethod
+    def _null_is_nothing_to_say(cls, value: object) -> object:
+        """Small models send null instead of an empty string. That is no reason to ask again."""
+        return "" if value is None else value
+
+    @field_validator("goals_met", mode="before")
+    @classmethod
+    def _null_is_no_goal(cls, value: object) -> object:
+        return [] if value is None else value
+
+
+class WritingReview(BaseModel):
+    """Judgement of the short text that closes a mission."""
+
+    passes: bool
+    learner_en: str = ""
+    corrected_de: str | None = None
+    corrected_en: str | None = None
+    feedback_en: str = Field(min_length=1)
+
+
+class SlipCheck(BaseModel):
+    """Second opinion on a correction, so the learner is never told that good German is wrong."""
+
+    reason_en: str = Field(min_length=1)
+    original_is_wrong: bool
+    tone_is_wrong: bool
+
+
+class PartReview(BaseModel):
+    """Everything that is wrong with one AI-written part. Empty means it can be taught."""
+
+    problems: list[str] = Field(default_factory=list, max_length=12)
 
 
 class MissionGateVerdict(BaseModel):
@@ -122,7 +173,7 @@ class ModelClient(Protocol):
     def model_id(self) -> str: ...
     @property
     def thinking_level(self) -> ThinkingLevel | None: ...
-    def complete_json(
+    def complete_json(  # noqa: PLR0913 - one call, keyword only
         self,
         *,
         system_prompt: str,
@@ -130,6 +181,7 @@ class ModelClient(Protocol):
         schema_name: str,
         timeout_s: float = 20.0,
         max_tokens: int | None = None,
+        json_schema: dict[str, Any] | None = None,
     ) -> tuple[str, int, int]: ...
 
 
@@ -147,6 +199,11 @@ class ValidationRequest[T: BaseModel]:
     thinking_level: ThinkingLevel | None = DEFAULT_VERTEX_THINKING_LEVEL
     max_tokens: int = DEFAULT_TURN_MAX_TOKENS
     max_retries: int = 3
+    timeout_s: float = 60.0
+    # Send the schema with the call, so a local model can only write JSON that fits it.
+    enforce_schema: bool = False
+    # Says what is wrong with a valid answer, or None. The reason goes into the next attempt.
+    content_check: Callable[[T], str | None] | None = None
 
 
 class StructuredValidatorProtocol(Protocol):

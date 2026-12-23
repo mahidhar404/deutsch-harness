@@ -110,3 +110,14 @@
 | [ ] | **Verified-Only Eval Regression Gate** | Reporting unverified draft cases separately while gating CI merges strictly on human-verified cases (`verified=True`) | `evals/metrics.py`, `evals/gate.py` |
 | [ ] | **Single Service Gateway AST Boundary** | Enforcing via AST that ONLY `backend/service.py` imports `agent/` and ONLY `backend/store.py`/`smoke.py` import `chromadb` | `backend/tests/test_backend_boundaries.py` |
 | [ ] | **Draft-Preservation UX Invariant** | Clearing the learner's typed German input ONLY after confirmed HTTP 200 so a transient network/LLM error never wipes their sentence | `web/src/screens/LiveScreen.tsx` |
+
+---
+
+## Missions You Have to Earn
+
+| Status | Concept | Plain-English Meaning | Where Used |
+|---|---|---|---|
+| [ ] | **Event-Sourced Progress** | Working out the current state by replaying the log, instead of storing a score that could drift | `backend/goals.py` |
+| [ ] | **Evidence-Grounded Judge** | An AI judge whose verdict only counts when its quote is really in the learner's text | `backend/goals.py`, `agent/instructions/streamer_coach.md` |
+| [ ] | **Graceful Degradation** | Falling back to scripted lines, and saying so, when no AI is running | `backend/service.py` |
+| [ ] | **Content Validation at Import** | Checking every written story against the format before a learner can meet it | `backend/stories.py` |

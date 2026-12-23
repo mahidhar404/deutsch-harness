@@ -11,6 +11,7 @@ Enforces:
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from dataclasses import replace
 from datetime import UTC, datetime
 
@@ -29,7 +30,7 @@ from backend.seed_campaign import (
     MISSIONS_PER_BAND,
     mission_from_record,
 )
-from backend.store import Store
+from backend.store import Record, Store
 
 
 def _boss_id(band: CefrBand, idx: int) -> str:
@@ -64,22 +65,33 @@ def _normalize_boss_ids(passed_bosses: tuple[str, ...]) -> frozenset[str]:
 class MissionPlanner:
     """Deterministic A1-C2 unlock gate, difficulty thermostat & FSRS-aware playground builder."""
 
-    def __init__(self, store: Store) -> None:
+    def __init__(self, store: Store, lengths: Mapping[str, int] | None = None) -> None:
         self._store = store
+        self._lengths = lengths or {}
+
+    def story_length(self, band: CefrBand) -> int:
+        """How many missions the main story of a level has. Some levels are shorter than 50."""
+        return self._lengths.get(band, CORE_MISSIONS_PER_BAND)
+
+    def _band_finished(self, band: CefrBand, ledger: SkillLedger) -> bool:
+        last = self.story_length(band)
+        if last == 0:
+            return False
+        if last % BOSS_EXAM_INTERVAL == 0:
+            passed_bosses = _normalize_boss_ids(ledger.passed_boss_exams)
+            return _is_boss_cleared(f"{band}-{last:03d}", passed_bosses)
+        return f"{band}-{last:03d}" in ledger.completed_missions
 
     def is_band_unlocked(self, band: CefrBand, ledger: SkillLedger) -> bool:
-        """A1 is always unlocked; A2..C2 require clearing the previous band's #050 Boss Exam."""
+        """A1 is always unlocked; A2..C2 require finishing the previous band's story."""
         pos = CEFR_BANDS.index(band)
         if pos == 0:
             return True
-        prev_band = CEFR_BANDS[pos - 1]
-        passed_bosses = _normalize_boss_ids(ledger.passed_boss_exams)
-        return _is_boss_cleared(f"{prev_band}-{CORE_MISSIONS_PER_BAND:03d}", passed_bosses)
+        return self._band_finished(CEFR_BANDS[pos - 1], ledger)
 
     def is_revision_track_unlocked(self, band: CefrBand, ledger: SkillLedger) -> bool:
-        """Revision missions (#51-100) unlock once a band's #050 certification exam passes."""
-        passed_bosses = _normalize_boss_ids(ledger.passed_boss_exams)
-        return _is_boss_cleared(f"{band}-{CORE_MISSIONS_PER_BAND:03d}", passed_bosses)
+        """Revision missions (#51-100) unlock once a band's story is finished."""
+        return self._band_finished(band, ledger)
 
     def _is_core_mission_unlocked(
         self,
@@ -104,7 +116,7 @@ class MissionPlanner:
         for band in CEFR_BANDS:
             if not self.is_band_unlocked(band, ledger):
                 break
-            for idx in range(1, CORE_MISSIONS_PER_BAND + 1):
+            for idx in range(1, self.story_length(band) + 1):
                 mid = f"{band}-{idx:03d}"
                 if mid in completed or self._is_core_mission_unlocked(
                     band, idx, completed, passed_bosses
@@ -116,17 +128,16 @@ class MissionPlanner:
         return unlocked
 
     def next_recommended_mission(self, ledger: SkillLedger) -> str:
-        """Return earliest uncompleted unlocked Core mission across bands, else Revision."""
+        """Return earliest uncompleted unlocked Core mission across bands, else the last one."""
         completed = frozenset(ledger.completed_missions)
         unlocked = self.unlocked_missions(ledger)
         for mid in unlocked:
             idx = int(mid.split("-")[1])
             if idx <= CORE_MISSIONS_PER_BAND and mid not in completed:
                 return mid
-        for mid in unlocked:
-            if mid not in completed:
-                return mid
-        return unlocked[-1] if unlocked else "A1-001"
+        # The app hides side missions until they have stories of their own, so none is suggested.
+        core = [m for m in unlocked if int(m.split("-")[1]) <= CORE_MISSIONS_PER_BAND]
+        return core[-1] if core else "A1-001"
 
     def difficulty_tier(self, ledger: SkillLedger) -> CefrBand:
         """Invisible Difficulty Thermostat computing active target CEFR band from mastery."""
@@ -158,6 +169,20 @@ class MissionPlanner:
         return replace(mission.playground, word_cards=ordered_cards)
 
 
+def card_details(rec: Record | None) -> dict[str, str]:
+    """The story details a mission card on the map shows, read from the stored mission."""
+    if rec is None:
+        return {}
+    raw = json.loads(str(rec.metadata["payload"]))
+    words = raw["playground"]["word_cards"]
+    keys = ("title_de", "city", "place_en", "scene_key", "npc_name", "npc_gender", "story_en")
+    return {
+        **{key: str(raw.get(key, "")) for key in keys},
+        "chapter": str(raw.get("arc_name", "")),
+        "emoji": str(words[0].get("emoji", "")) if words else "",
+    }
+
+
 class MissionNavigator:
     """Top-bar mission switcher allowing forward play & revisiting completed missions."""
 
@@ -184,13 +209,14 @@ class MissionNavigator:
         track: MissionTrack,
         ledger: SkillLedger,
     ) -> list[MissionHistorySummary]:
-        """List all 50 missions for `(band, track)` with honest lock/completion status."""
+        """List all missions for `(band, track)` with honest lock/completion status."""
         unlocked = frozenset(self._planner.unlocked_missions(ledger))
         completed = frozenset(ledger.completed_missions)
         passed_bosses = _normalize_boss_ids(ledger.passed_boss_exams)
         recall_pct = self._band_recall_pct(ledger)
         start_idx = 1 if track == "core_sequential" else CORE_MISSIONS_PER_BAND + 1
-        end_idx = CORE_MISSIONS_PER_BAND if track == "core_sequential" else MISSIONS_PER_BAND
+        core_end = self._planner.story_length(band)
+        end_idx = core_end if track == "core_sequential" else MISSIONS_PER_BAND
 
         mission_ids = [f"{band}-{idx:03d}" for idx in range(start_idx, end_idx + 1)]
         records_by_id = {
@@ -223,6 +249,7 @@ class MissionNavigator:
                     status=status,
                     fsrs_recall_pct=recall_pct if status == "completed" else None,
                     completed_runs=runs,
+                    **card_details(rec),  # pyright: ignore[reportArgumentType]
                 )
             )
         return rows

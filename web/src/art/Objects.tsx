@@ -117,3 +117,13 @@ export function ObjectArt({ name, className, label }: { name: ObjectKey; classNa
     </svg>
   );
 }
+
+/** A word's own picture: its emoji when the story gives one, otherwise the drawn object. */
+export function Picture({ emoji, name, label }: { emoji: string; name: ObjectKey; label?: string }) {
+  if (!emoji) return <ObjectArt name={name} label={label} />;
+  return (
+    <svg viewBox="0 0 120 120" className="emoji" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <text x="60" y="64" textAnchor="middle" dominantBaseline="central" fontSize="88">{emoji}</text>
+    </svg>
+  );
+}

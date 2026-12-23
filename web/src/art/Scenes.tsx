@@ -1,4 +1,4 @@
-/** Illustrated places: ten situations, each with a window onto one of nine German cities. */
+/** Illustrated places: eighteen situations, each with a window onto one of nine German cities. */
 
 import type { JSX } from 'react';
 import type { CityKey, SceneKey } from '../lib/content';
@@ -195,6 +195,66 @@ const SCENE: Record<SceneKey, (city: CityKey | null) => JSX.Element> = {
       <g transform="translate(200 90) scale(1.05)">{c ? LANDMARK[c] : null}</g>
       {[[0, '#FF8A5C'], [84, '#FFC933'], [392, '#7CC4F8'], [476, '#F2697E']].map(([x, f]) => <g key={x} transform={`translate(${x} 0)`}><path d="M0 240V130l42-36 42 36v110Z" fill={f as string} /><path d="M-4 134l46-42 46 42" fill="none" stroke="#8C3E29" strokeWidth="9" /><g fill="#fff"><rect x="14" y="144" width="20" height="24" rx="4" /><rect x="50" y="144" width="20" height="24" rx="4" /></g><rect x="30" y="194" width="24" height="46" rx="5" fill="#5B3A29" /></g>)}
       <rect y="238" width="560" height="62" fill="#8FA5BE" /><path d="M0 268h560" stroke="#fff" strokeWidth="5" strokeDasharray="28 20" />
+    </>
+  ),
+  airport: (c) => (
+    <>
+      <rect width="560" height="300" fill="#D7ECFB" /><rect y="240" width="560" height="60" fill="#B7C9DC" /><path d="M0 262h560" stroke="#CFDDEA" strokeWidth="4" />
+      <g fill="#fff"><rect x="18" y="36" width="190" height="118" rx="10" /><rect x="352" y="96" width="190" height="66" rx="10" /></g><svg x="26" y="44" width="174" height="102" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><CityView city={c} /></svg>
+      <path d="M60 92l54-14c8-2 12 4 4 8l-24 10-14 18-8 1 6-16-16 4-8 8-6 0 4-12Z" fill="#fff" stroke="#8FA5BE" strokeWidth="2" /><path d="M113 34v122" stroke="#fff" strokeWidth="6" />
+      <g transform="translate(352 26)"><rect width="190" height="58" rx="10" fill="#1F2A56" /><g fill="#FFC933">{[12, 28, 44].map((y) => <g key={y}><rect x="14" y={y - 3} width="42" height="7" rx="3" /><rect x="66" y={y - 3} width="62" height="7" rx="3" opacity=".7" /><rect x="142" y={y - 3} width="34" height="7" rx="3" fill="#7BE08F" /></g>)}</g></g>
+      <g><rect x="0" y="206" width="216" height="22" rx="11" fill="#33415F" /><rect x="344" y="206" width="216" height="22" rx="11" fill="#33415F" /><g fill="#7D8DAE">{[20, 56, 92, 128, 164, 364, 400, 436, 472, 508].map((x) => <rect key={x} x={x} y="212" width="22" height="10" rx="4" />)}</g></g>
+      <g><rect x="34" y="164" width="60" height="44" rx="8" fill="#E5383B" /><path d="M54 164v-10h20v10" fill="none" stroke="#7C1E1A" strokeWidth="5" /><rect x="456" y="160" width="48" height="48" rx="8" fill="#17A398" /><path d="M470 160v-12h20v12" fill="none" stroke="#0B6F67" strokeWidth="5" /></g>
+    </>
+  ),
+  shop: (c) => (
+    <>
+      <rect width="560" height="300" fill="#FFF3D6" /><Window x={36} y={34} city={c} w={120} />
+      {[0, 1].map((n) => <g key={n} transform={`translate(${n ? 372 : 20} ${n ? 36 : 148})`}><g fill="#C8893F"><rect y="44" width="172" height="8" rx="4" />{n === 1 && <><rect y="96" width="172" height="8" rx="4" /><rect y="148" width="172" height="8" rx="4" /></>}</g>
+        <g>{['#E5383B', '#3CB65F', '#FFC933', '#2FA8F5', '#FF8A3D'].map((f, i) => <g key={f} transform={`translate(${6 + i * 33} 0)`}><rect y="10" width="24" height="34" rx="5" fill={f} /><rect y="20" width="24" height="10" fill="#fff" opacity=".8" />{n === 1 && <><circle cx="12" cy="82" r="13" fill={['#F2697E', '#FFC933', '#8CC63F', '#FF8A3D', '#E5383B'][i]} /><rect x="2" y="112" width="20" height="36" rx="8" fill={['#2FA8F5', '#fff', '#9A6BF5', '#17A398', '#FFC933'][i]} /></>}</g>)}</g></g>)}
+      <Counter color="#3CB65F" dark="#2A9449" top="#FFFFFF" />
+    </>
+  ),
+  cafe: (c) => (
+    <>
+      <rect width="560" height="300" fill="#FFE8D2" /><rect y="236" width="560" height="64" fill="#A9704A" /><path d="M0 258h560" stroke="#8F5B39" strokeWidth="3" /><Window x={36} y={46} city={c} w={150} /><Lamp x={236} color="#17A398" /><Lamp x={324} color="#17A398" />
+      <g transform="translate(384 34)"><rect width="150" height="92" rx="8" fill="#33415F" stroke="#C8893F" strokeWidth="8" /><g stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".85"><path d="M22 26h54M22 46h70M22 66h46" /><path d="M118 26h12M118 46h12M118 66h12" stroke="#FFC933" /></g></g>
+      {[70, 456].map((x) => <g key={x}><ellipse cx={x} cy="212" rx="66" ry="14" fill="#fff" /><path d={`M${x} 222v58M${x - 28} 284h56`} stroke="#5B3A29" strokeWidth="9" strokeLinecap="round" /><path d={`M${x - 24} 184h30v14a10 10 0 0 1-10 10h-10a10 10 0 0 1-10-10Z`} fill="#FF6B57" /><path className="art-steam" d={`M${x - 16} 176q5-7 0-14M${x - 4} 176q5-7 0-14`} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" /><path d={`M${x + 18} 206l10-18 22 6 2 12Z`} fill="#FFDD73" /></g>)}
+    </>
+  ),
+  harbour: (c) => (
+    <>
+      <rect width="560" height="300" fill="#BFE6FF" /><circle cx="86" cy="60" r="28" fill="#FFDD73" /><g className="art-cloud" fill="#fff"><ellipse cx="420" cy="46" rx="46" ry="15" /><ellipse cx="446" cy="36" rx="26" ry="15" /></g>
+      <g transform="translate(196 60) scale(1.1)">{c ? LANDMARK[c] : null}</g><path d="M0 170q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V300H0Z" fill="#2FA8F5" /><path d="M0 204q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V300H0Z" fill="#1E88E5" />
+      <g transform="translate(20 104)"><path d="M0 60h166l-22 40H24Z" fill="#E5383B" /><rect x="28" y="28" width="96" height="32" rx="5" fill="#fff" /><rect x="52" y="4" width="50" height="26" rx="5" fill="#25407A" /><g fill="#6FC1F7">{[38, 62, 86].map((x) => <rect key={x} x={x} y="36" width="16" height="13" rx="4" />)}</g></g>
+      <g transform="translate(410 88)"><path d="M50 0v84" stroke="#5B3A29" strokeWidth="6" /><path d="M54 6l50 62H54Z" fill="#fff" /><path d="M46 20L10 68h36Z" fill="#FFC933" /><path d="M0 80h116l-18 28H20Z" fill="#8C5A3C" /></g>
+      <path d="M0 262h560v38H0Z" fill="#B8814F" /><path d="M70 262v38M150 262v38M230 262v38M310 262v38M390 262v38M470 262v38" stroke="#8F623C" strokeWidth="4" />
+    </>
+  ),
+  workshop: (c) => (
+    <>
+      <rect width="560" height="300" fill="#DCE4EE" /><rect y="244" width="560" height="56" fill="#9AA9BD" /><Window x={36} y={40} city={c} w={140} />
+      <g transform="translate(372 34)"><rect width="168" height="106" rx="8" fill="#C8A06A" /><g fill="#33415F"><path d="M22 18h12v52H22Z" /><path d="M14 18h28v14H14Z" /><circle cx="70" cy="28" r="12" /><path d="M66 34h8v44h-8Z" /></g><path d="M100 20l34 34M134 20l-34 34" stroke="#E5383B" strokeWidth="8" strokeLinecap="round" /><circle cx="118" cy="82" r="13" fill="none" stroke="#FFC933" strokeWidth="6" /></g>
+      <g transform="translate(24 172)" fill="none" strokeLinecap="round"><circle cx="36" cy="66" r="32" stroke="#2A2140" strokeWidth="7" /><circle cx="142" cy="66" r="32" stroke="#2A2140" strokeWidth="7" /><path d="M36 66l34-46h52L86 66ZM70 20L86 66M122 20l20 46M116 6h20M60 12h20" stroke="#E5383B" strokeWidth="7" /></g>
+      <g><rect x="372" y="196" width="176" height="14" rx="5" fill="#8F623C" /><path d="M388 210v66M532 210v66" stroke="#8F623C" strokeWidth="12" /><rect x="398" y="166" width="58" height="30" rx="6" fill="#E5383B" /><path d="M416 166v-9h22v9" fill="none" stroke="#7C1E1A" strokeWidth="5" /><rect x="480" y="172" width="42" height="24" rx="5" fill="#2FA8F5" /></g>
+    </>
+  ),
+  park: (c) => (
+    <>
+      <rect width="560" height="300" fill="#C8EBFF" /><circle cx="470" cy="52" r="28" fill="#FFDD73" /><g className="art-cloud" fill="#fff"><ellipse cx="130" cy="46" rx="46" ry="15" /><ellipse cx="156" cy="36" rx="26" ry="15" /></g>
+      <g transform="translate(200 72) scale(1.05)">{c ? LANDMARK[c] : null}</g><path d="M0 190c90-34 190-26 280-6s200 16 280-14v130H0Z" fill="#7CCB82" /><path d="M0 236c120-26 380-26 560 0v64H0Z" fill="#54A65A" />
+      {[[60, 1], [506, 1.1], [132, 0.7]].map(([x, k]) => <g key={x} transform={`translate(${x} 208) scale(${k})`}><rect x="-8" y="-40" width="16" height="44" rx="5" fill="#8C5A3C" /><circle cx="-24" cy="-62" r="30" fill="#2FA866" /><circle cx="24" cy="-62" r="30" fill="#2FA866" /><circle cy="-88" r="34" fill="#3CB65F" /></g>)}
+      <g transform="translate(388 196)"><rect width="106" height="10" rx="5" fill="#B86B3C" /><rect y="-18" width="106" height="10" rx="5" fill="#B86B3C" /><path d="M12 8v26M94 8v26" stroke="#33415F" strokeWidth="7" /></g>
+      <g>{[[40, '#F2697E'], [96, '#FFC933'], [150, '#fff'], [420, '#FFC933'], [470, '#F2697E'], [530, '#fff']].map(([x, f]) => <circle key={x} cx={x} cy="270" r="7" fill={f as string} />)}</g>
+    </>
+  ),
+  hall: (c) => (
+    <>
+      <rect width="560" height="300" fill="#F1E3FF" /><rect y="244" width="560" height="56" fill="#B98C6A" /><Window x={36} y={34} city={c} w={112} />
+      {[178, 360].map((x) => <g key={x} fill="#fff"><rect x={x} y="24" width="22" height="212" /><rect x={x - 8} y="12" width="38" height="14" rx="4" fill="#DCC6F5" /><rect x={x - 8} y="232" width="38" height="14" rx="4" fill="#DCC6F5" /></g>)}
+      <g transform="translate(410 34)"><rect width="126" height="92" rx="6" fill="#C8893F" /><rect x="9" y="9" width="108" height="74" fill="#BFE6FF" /><path d="M9 83l34-40 22 22 18-16 34 34Z" fill="#54A65A" /><circle cx="94" cy="28" r="9" fill="#FFC933" /></g>
+      <g transform="translate(22 148)">{['#E5383B', '#25407A', '#3CB65F', '#FFC933', '#7A5AD6', '#17A398', '#FF8A3D', '#33415F'].map((f, i) => <rect key={f} x={i * 17} y={(i % 3) * 5} width="14" height={74 - (i % 3) * 5} rx="3" fill={f} />)}<rect x="-6" y="74" width="148" height="10" rx="4" fill="#8F5B39" /></g>
+      <g transform="translate(424 150)"><path d="M0 84h100l-10-18H10Z" fill="#8F5B39" /><path d="M20 66l8-40h44l8 40Z" fill="#fff" /><circle cx="50" cy="16" r="16" fill="#E8DFF5" /></g>
     </>
   ),
 };

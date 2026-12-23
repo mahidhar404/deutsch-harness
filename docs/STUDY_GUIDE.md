@@ -588,3 +588,24 @@ The whole learner-facing app in `web/` was redrawn. The backend and its API did 
 1. **A type that lies is worse than no type.** The old boss exam screen expected fields the server never sent, so TypeScript was happy and the voice note could never play. Types at an API edge have to be checked against a real response.
 2. **Opening a mission is a write.** The first `GET /api/mission/{id}` freezes it for good and does not check the lock, so the app checks before following a typed link.
 3. **Clear the draft only after success.** The message box is emptied after the server replies, never before.
+
+
+---
+
+# Chapter 8: Missions You Have to Earn
+
+## 1. What Changed
+- **Written stories (`context/stories/*.json`, `backend/stories.py`)**: one JSON object per mission. `check_story` refuses a story with a missing English line, fewer than ten words, or an example answer that would not meet its own goal.
+- **Goals (`backend/goals.py`)**: progress is never stored as a number. It is rebuilt from the `TurnLogged` events, so the log stays the only truth. A goal needs real German, the right "Sie" or "du", and either the story's key words or a judgement from the AI that quotes the learner's own words.
+- **AI switch (`backend/service.py`, `GET`/`POST /api/ai`)**: DeepSeek or Google Vertex writes replies, judges goals, reviews the final text and creates missions. `serve` reads the keys from `.env`, which git ignores. Google Vertex is the default, and the learner can switch at the top of the screen. If it fails, the other one answers. Without any key the story's own lines are used and the screen says so. A local model joins only when `DEUTSCH_HARNESS_LOCAL_AI=1` is set.
+- **Create**: the AI writes a mission in three parts, then practice that fits the story. A second call checks each part like a strict teacher, and the first call fixes what it finds, up to three times. A story part that is still wrong stops the mission, so no wrong German is saved. Practice that is still wrong is replaced by practice from the closest checked story. Sound guides always come from the checked stories. It is saved as `MY-001` and never takes a slot on the map.
+- **Length of a level**: the map shows only written stories (`main_story_lengths` in `backend/seed_campaign.py`). Today that is 50 missions each for A1 to B2, 25 for C1 and none for C2. New stories in `context/stories/` make a level longer by themselves.
+- **Side missions**: the 300 missions 051 to 100 stay in the database, but the map hides them and the app never suggests one until they have stories of their own.
+- **Facts (`backend/insights.py`)**: "Lukas says" and "Good to know" are written in advance and stored with their mission, so no AI is asked while you play. Every fact you see is saved in `insight_views` (append-only). The extra facts are always unread ones, picked by shared rare words with the mission and with facts you read before. The next ten missions keep their facts for themselves.
+- **Review by mission**: `GET /api/revision/missions` lists the missions with something to review, and `mission_id` on `GET /api/revision` loads only one of them. The page starts with the newest mission; "All missions" is the first entry of the drop-down.
+- **Review (`backend/review.py`)**: words, tricks, voice notes, letters, every message and every final text of a finished mission.
+
+## 2. Catches Worth Remembering
+1. **Never trust a judge without evidence.** The AI must quote what the learner wrote. If the quote is not in the message, the goal stays open.
+2. **Key words alone can be gamed.** "Koffer Koffer Koffer weg bitte" held the right word, so a message must also look like a sentence: enough words, few repeats, small connecting words.
+3. **Search stems at the start of a word.** The stem "rot" also sits inside "Brot".

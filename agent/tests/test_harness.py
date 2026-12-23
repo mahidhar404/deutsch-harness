@@ -442,3 +442,63 @@ def test_layer2_security_and_failfast_regressions(tmp_path: Path) -> None:
     with pytest.raises(AllProvidersFailedError):
         strict_router.complete_json(system_prompt="s", user_prompt="u", schema_name="NpcReply")
     assert strict_router.provider_tier == "vertex_ai"
+
+
+def test_live_models_answer_without_thinking_so_they_cannot_run_out_of_tokens() -> None:
+    sent: list[dict[str, object]] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
+
+    http = httpx.Client(transport=httpx.MockTransport(answer))
+    for client in (OllamaClient(http_client=http), DeepSeekClient(api_key="k", http_client=http)):
+        client.complete_json(system_prompt="s", user_prompt="u", schema_name="NpcReply")
+    assert [body["reasoning_effort"] for body in sent] == ["none", "none"]
+
+
+def test_coach_answer_with_nulls_is_accepted_first_time() -> None:
+    raw = {
+        "status": "green",
+        "explanation_en": None,
+        "still_missing_en": None,
+        "goals_met": None,
+        "streamer_feed": [{"handle": "max_berlin", "message": "Gut!", "tone": "green"}],
+    }
+    result = CorrectionResult.model_validate(raw)
+    assert (result.explanation_en, result.still_missing_en, result.goals_met) == ("", "", [])
+    assert result.streamer_feed[0].handle == "@max_berlin"
+
+
+def test_a_hanging_model_is_dropped_for_the_next_one_and_leaves_a_trace() -> None:
+    limits: list[float] = []
+    lost: list[str] = []
+
+    def hang(request: httpx.Request) -> httpx.Response:
+        limits.append(request.extensions["timeout"]["read"])
+        raise httpx.ReadTimeout("no answer", request=request)
+
+    def slow_start(request: httpx.Request) -> httpx.Response:
+        lost.append("first try")
+        if len(lost) == 1:
+            raise httpx.ReadTimeout("no answer", request=request)
+        return httpx.Response(200, json=_mock_openai_json(VALID_NPC_JSON))
+
+    vertex = VertexHydrogenClient(
+        project_id="demo-proj",
+        token_cache=VertexTokenCache(token_fetcher=lambda: ("tok-1", 9999999999.0)),
+        http_client=httpx.Client(transport=httpx.MockTransport(hang)),
+        sleep_fn=lambda _: None,
+    )
+    deepseek = DeepSeekClient(
+        api_key="test-key",
+        http_client=httpx.Client(transport=httpx.MockTransport(slow_start)),
+        sleep_fn=lambda _: None,
+    )
+    router = FailoverModelRouter([vertex, deepseek])
+    harness = MissionHarness(npc_client=router)
+    ans = harness.run_npc_turn(mission_context="m", episodic_memory="", learner_message="Hallo")
+    assert ans.telemetry.provider == "deepseek_api"
+    assert limits == [12.0, 12.0]
+    assert [who.split(":")[0] for who, _ in router.last_failures] == ["vertex_ai", "deepseek_api"]
+    assert "answered after 1 lost" in router.last_failures[1][1]

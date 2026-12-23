@@ -94,7 +94,11 @@ class StructuredValidator:
                     system_prompt=request.system_prompt,
                     user_prompt=user_prompt,
                     schema_name=request.schema.__name__,
+                    timeout_s=request.timeout_s,
                     max_tokens=request.max_tokens,
+                    json_schema=request.schema.model_json_schema()
+                    if request.enforce_schema
+                    else None,
                 )
             except (EmptyCompletionError, RetryableModelError) as exc:
                 last_error = str(exc)
@@ -127,6 +131,12 @@ class StructuredValidator:
             if bad_tokens:
                 joined = ", ".join(bad_tokens)
                 last_error = f"Rejected German lexicon tokens: {joined}"
+                user_prompt = request.user_prompt + _format_retry_feedback(last_error)
+                continue
+
+            problem = request.content_check(parsed) if request.content_check else None
+            if problem:
+                last_error = problem
                 user_prompt = request.user_prompt + _format_retry_feedback(last_error)
                 continue
 

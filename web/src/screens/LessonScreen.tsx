@@ -3,21 +3,22 @@
 import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import type { MissionPublic } from '../lib/api';
 import { EMPTY_LESSON, lessonKey, useApp, type LessonProgress, type Stage } from '../lib/app';
-import { voiceFor } from '../lib/content';
+import { voiceOf } from '../lib/content';
 import { playSfx } from '../lib/sound';
 import { usePersisted } from '../lib/storage';
 import { Bruno } from '../art/Bruno';
 import { Character } from '../art/Characters';
 import { Icon } from '../ui/Icon';
+import { InsightSide } from '../ui/insight';
 import { Confetti, German, Progress, Speak } from '../ui/kit';
 import { planLesson, SECTIONS, type StepKind } from './lesson/plan';
 import { RapidStep, RehearsalStep } from './lesson/RehearsalSteps';
 import { BlunderStep, BuildStep, FreehandStep, PocketStep, SlotsStep, TrickStep } from './lesson/SentenceSteps';
 import type { Result, StepProps } from './lesson/shared';
-import { GenderStep, PictureStep, SceneStep, ShadowStep, VoicemailStep, WordStep } from './lesson/WordSteps';
+import { GenderStep, MatchStep, PictureStep, SceneStep, ShadowStep, VoicemailStep, WordStep } from './lesson/WordSteps';
 
 const VIEWS: Record<StepKind, ComponentType<StepProps>> = {
-  scene: SceneStep, word: WordStep, picture: PictureStep, gender: GenderStep, voicemail: VoicemailStep,
+  scene: SceneStep, word: WordStep, picture: PictureStep, gender: GenderStep, match: MatchStep, voicemail: VoicemailStep,
   trick: TrickStep, blunder: BlunderStep, slots: SlotsStep, build: BuildStep, freehand: FreehandStep,
   shadow: ShadowStep, pocket: PocketStep, rehearsal: RehearsalStep, rapid: RapidStep,
 };
@@ -79,7 +80,7 @@ export function LessonScreen({ mission, onGo }: { mission: MissionPublic; onGo: 
         <Bruno mood="cheer" className="hop" />
         <h1>You’re ready!</h1>
         <p className="lead">You practised {progress.done.length} of {steps.length} steps. {mission.npc_name} is waiting for you.</p>
-        <Character name={mission.npc_name} mood="warming" disc className="step-avatar" />
+        <Character name={mission.npc_name} gender={mission.npc_gender} mood="warming" disc className="step-avatar" />
         <button type="button" className="btn btn-sun btn-big" onClick={() => onGo('live')}>Start the conversation <Icon name="arrow" /></button>
         <button type="button" className="btn btn-quiet" onClick={() => show(steps[0]?.id ?? '')}><Icon name="redo" /> Go through it again</button>
       </div>
@@ -87,6 +88,7 @@ export function LessonScreen({ mission, onGo }: { mission: MissionPublic; onGo: 
   }
 
   return (
+    <div className="lesson-wide">
     <div className="lesson">
       <div className="lesson-top">
         <button type="button" className="icon-btn" aria-label="Leave the lesson" onClick={() => onGo('brief')}><Icon name="x" /></button>
@@ -112,6 +114,8 @@ export function LessonScreen({ mission, onGo }: { mission: MissionPublic; onGo: 
           report={(r) => { setResult(r); playSfx(r.ok ? 'correct' : 'wrong'); }}
         />
       </div>
+    </div>
+      <InsightSide mission={mission} turn={Math.floor(at / 3)} />
       <footer className={`lesson-foot ${result ? (result.ok ? 'is-right' : 'is-wrong') : ''}`}>
         <div className="lesson-foot-in">
           <div className="verdict" aria-live="polite">
@@ -121,7 +125,7 @@ export function LessonScreen({ mission, onGo }: { mission: MissionPublic; onGo: 
                 <div>
                   <b>{result.title}</b>
                   <p>{result.note}</p>
-                  {result.de && <p><German text={result.de} /> <Speak text={result.de} voice={voiceFor(mission.npc_name)} /></p>}
+                  {result.de && <p><German text={result.de} /> <Speak text={result.de} voice={voiceOf(mission)} /><small>{result.en}</small></p>}
                 </div>
               </>
             )}

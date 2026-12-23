@@ -6,7 +6,6 @@ import { AppContext, readStreak, STAGES, touchStreak, type AppServices, type Sta
 import { BANDS, cleanTitle } from './lib/content';
 import { isMuted, setMuted } from './lib/sound';
 import { useSpeech } from './lib/speech';
-import { usePersisted } from './lib/storage';
 import { Bruno } from './art/Bruno';
 import { BriefScreen } from './screens/BriefScreen';
 import { CoCreateDialog } from './screens/CoCreateDialog';
@@ -15,6 +14,7 @@ import { LiveScreen } from './screens/LiveScreen';
 import { MapScreen } from './screens/MapScreen';
 import { ReviewScreen } from './screens/ReviewScreen';
 import { SealScreen } from './screens/SealScreen';
+import { AiSwitch } from './ui/AiSwitch';
 import { Icon, type IconName } from './ui/Icon';
 
 type Route = { page: 'map' } | { page: 'review' } | { page: 'mission'; id: string; stage: Stage };
@@ -34,12 +34,15 @@ const STAGE_TABS: readonly { stage: Stage; label: string; icon: IconName }[] = [
   { stage: 'live', label: 'Talk', icon: 'chat' }, { stage: 'seal', label: 'Finish', icon: 'star' },
 ];
 
+/** The learner's own missions are never locked. */
+const CUSTOM_PREFIX = 'MY-';
+
 /**
  * Opening a mission freezes its content for good, and the server does not check whether it is
  * unlocked. So a typed or old link must be checked here first.
  */
-async function canOpen(id: string, customIds: readonly string[]): Promise<boolean> {
-  if (customIds.includes(id)) return true;
+async function canOpen(id: string): Promise<boolean> {
+  if (id.startsWith(CUSTOM_PREFIX)) return true;
   const band = BANDS.find((b) => id.startsWith(`${b}-`));
   if (!band) return false;
   for (const track of ['core_sequential', 'revision'] satisfies MissionTrack[]) {
@@ -54,7 +57,7 @@ export function App() {
   const [board, setBoard] = useState<BoardState | null>(null);
   const [health, setHealth] = useState<HealthState | null>(null);
   const [mission, setMission] = useState<MissionPublic | null>(null);
-  const [customIds, setCustomIds] = usePersisted<string[]>('custom-missions', []);
+  const [created, setCreated] = useState(0);
   const [bootError, setBootError] = useState<string | null>(null);
   const [missionError, setMissionError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -100,7 +103,7 @@ export function App() {
     let live = true;
     setMissionError(null);
     (async () => {
-      if (!(await canOpen(wantedId, customIds))) {
+      if (!(await canOpen(wantedId))) {
         if (!live) return;
         toast('That mission is still locked. Here’s the map.');
         go('map');
@@ -110,7 +113,7 @@ export function App() {
       if (live) setMission(m);
     })().catch((err: unknown) => { if (live) setMissionError(err instanceof Error ? err.message : 'No connection.'); });
     return () => { live = false; };
-  }, [wantedId, mission?.mission_id, customIds, toast, attempt]);
+  }, [wantedId, mission?.mission_id, toast, attempt]);
 
   const pageKey = route.page === 'mission' ? `${route.id}/${route.stage}` : route.page;
   useEffect(() => { window.scrollTo({ top: 0 }); }, [pageKey]);
@@ -145,6 +148,7 @@ export function App() {
           <header className="topbar">
             <div className="topbar-title">{shown ? <><b>{cleanTitle(shown.title)}</b><small>{shown.mission_id}</small></> : null}</div>
             <div className="stats">
+              <AiSwitch />
               <span className="stat stat-flame" title="Days in a row"><Icon name="flame" /> {streak}<span className="sr"> day streak</span></span>
               <span className="stat stat-bolt" title="Tips to spend"><Icon name="bolt" /> {board?.ledger_summary.tips_balance ?? 0}<span className="sr"> tips</span></span>
               <button type="button" className="icon-btn" aria-pressed={quiet} aria-label={quiet ? 'Turn sound on' : 'Turn sound off'} onClick={toggleSound}><Icon name={quiet ? 'mute' : 'speaker'} /></button>
@@ -167,7 +171,7 @@ export function App() {
             ) : !board || (route.page === 'mission' && !shown) ? (
               <div className="loading"><Bruno mood="think" /><p>Getting everything ready…</p></div>
             ) : route.page === 'map' ? (
-              <MapScreen board={board} customIds={customIds} onOpen={openMission} onCoCreate={() => setCreating(true)} />
+              <MapScreen board={board} created={created} onOpen={openMission} onCoCreate={() => setCreating(true)} />
             ) : route.page === 'review' ? (
               <ReviewScreen board={board} health={health} mission={mission} streak={streak} onReplay={() => { if (mission) openMission(mission.mission_id); }} onNext={() => openMission(board.recommended_mission_id)} />
             ) : shown && route.stage === 'brief' ? (
@@ -185,7 +189,7 @@ export function App() {
         {creating && (
           <CoCreateDialog
             defaultBand={mission?.cefr ?? board?.active_cefr ?? 'A1'}
-            onCreated={(id) => { setCustomIds((ids) => (ids.includes(id) ? ids : [...ids, id])); softRefresh(); }}
+            onCreated={() => { setCreated((n) => n + 1); softRefresh(); toast('Your new mission is ready. It’s on the map under My missions.'); }}
             onOpen={(id) => { setCreating(false); openMission(id); }}
             onClose={() => setCreating(false)}
           />

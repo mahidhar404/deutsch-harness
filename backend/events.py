@@ -108,6 +108,11 @@ def _chained_events(store: Store) -> list[EventRecord]:
     return parsed
 
 
+def list_events(store: Store) -> list[EventRecord]:
+    """Every learner event in order, for read-only projections outside this module."""
+    return _chained_events(store)
+
+
 def append_event(
     store: Store,
     kind: str,
