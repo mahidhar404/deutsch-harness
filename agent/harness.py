@@ -32,7 +32,9 @@ from agent.contracts import (
 from agent.prompts import INSTRUCTIONS_DIR, load_instruction, wrap_untrusted
 from agent.structured import StructuredValidator
 
-STORY_TIMEOUT_S = 240.0
+STORY_TIMEOUT_S = 60.0
+# The learner waits for these. A cloud model that hangs is asked once more, then the next one is.
+TURN_TIMEOUT_S = 12.0
 
 
 class MissionHarness:
@@ -92,6 +94,7 @@ class MissionHarness:
             lexicon_check=self._lexicon_check,
             thinking_level=self._npc_client.thinking_level,
             max_tokens=DEFAULT_TURN_MAX_TOKENS,
+            timeout_s=TURN_TIMEOUT_S,
         )
         return self._validator.generate_validated(client=self._npc_client, request=request)
 
@@ -121,6 +124,7 @@ class MissionHarness:
             lexicon_check=self._lexicon_check,
             thinking_level=self._coach_client.thinking_level,
             max_tokens=DEFAULT_TURN_MAX_TOKENS,
+            timeout_s=TURN_TIMEOUT_S,
         )
         return self._validator.generate_validated(client=self._coach_client, request=request)
 
@@ -140,6 +144,7 @@ class MissionHarness:
             system_prompt=self._writing_prompt.content,
             user_prompt=user_prompt,
             thinking_level=self._coach_client.thinking_level,
+            timeout_s=TURN_TIMEOUT_S,
         )
         return self._validator.generate_validated(client=self._coach_client, request=request)
 
@@ -158,6 +163,7 @@ class MissionHarness:
                 ]
             ),
             thinking_level=self._coach_client.thinking_level,
+            timeout_s=TURN_TIMEOUT_S,
         )
         return self._validator.generate_validated(client=self._coach_client, request=request)
 

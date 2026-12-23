@@ -40,7 +40,7 @@ from agent.contracts import (
 RETRYABLE_STATUS_CODES: frozenset[int] = frozenset({408, 429, 500, 502, 503, 504})
 JWT_LIFETIME_SECONDS = 3600
 TOKEN_REFRESH_BUFFER_SECONDS = 300
-DEFAULT_TRANSPORT_RETRIES = 2
+DEFAULT_TRANSPORT_RETRIES = 1
 DEFAULT_BACKOFF_BASE_S = 0.25
 VERTEX_SCOPE = "https://www.googleapis.com/auth/cloud-platform"
 OAUTH_EXCHANGE_URL = "https://oauth2.googleapis.com/token"
@@ -80,6 +80,12 @@ class AllProvidersFailedError(ModelClientError):
         super().__init__(f"All model providers failed: {summary}")
 
 
+LOCAL_TIMEOUT_S = 240.0
+_failed_tries: contextvars.ContextVar[tuple[str, ...]] = contextvars.ContextVar(
+    "failed_tries", default=()
+)
+
+
 @dataclass(frozen=True)
 class EndpointConfig:
     """Configuration for an OpenAI-compatible chat completions endpoint."""
@@ -93,6 +99,8 @@ class EndpointConfig:
     supports_json_schema: bool = False
     max_transport_retries: int = DEFAULT_TRANSPORT_RETRIES
     backoff_base_s: float = DEFAULT_BACKOFF_BASE_S
+    # A local model needs longer than the callers, who expect a cloud answer, allow.
+    min_timeout_s: float = 0.0
 
 
 def _b64url(data: bytes) -> str:
@@ -403,9 +411,10 @@ class OpenAICompatibleClient:
         last_exc: RetryableModelError | None = None
         for attempt in range(self._config.max_transport_retries + 1):
             try:
-                return self._post_once(body, timeout_s)
+                return self._post_once(body, max(timeout_s, self._config.min_timeout_s))
             except RetryableModelError as exc:
                 last_exc = exc
+                _failed_tries.set((*_failed_tries.get(), str(exc)))
                 if attempt < self._config.max_transport_retries:
                     base_delay = self._config.backoff_base_s * (2**attempt)
                     self._sleep_fn(base_delay + self._jitter_fn(base_delay))
@@ -511,6 +520,7 @@ class OllamaClient(OpenAICompatibleClient):
             # A local model can spend its whole token budget thinking and never answer.
             thinking_off=True,
             default_max_tokens=DEFAULT_TURN_MAX_TOKENS,
+            min_timeout_s=LOCAL_TIMEOUT_S,
         )
         super().__init__(
             config=config,
@@ -626,6 +636,7 @@ class FailoverModelRouter:
         self._active_var.set(order[0])
         failures: list[tuple[str, str]] = []
         for provider in order:
+            _failed_tries.set(())
             try:
                 result = provider.complete_json(
                     system_prompt=system_prompt,
@@ -636,6 +647,12 @@ class FailoverModelRouter:
                     json_schema=json_schema,
                 )
                 self._active_var.set(provider)
+                if _failed_tries.get():
+                    # It answered in the end. The lost tries explain a slow turn.
+                    lost = (
+                        f"answered after {len(_failed_tries.get())} lost: {_failed_tries.get()[-1]}"
+                    )
+                    failures.append((f"{provider.provider_tier}:{provider.model_id}", lost))
                 self._failures_var.set(tuple(failures))
                 return result
             except ModelClientError as exc:

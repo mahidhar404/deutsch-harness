@@ -845,6 +845,11 @@ class MissionService:
         ]
         if not turn.tone_ok:
             notes.append("The learner used the wrong tone. React to that first.")
+        else:
+            notes.append(
+                "The learner's tone was fine this time. Do not scold it, and leave any scolding "
+                "about tone out of the scene plan. An earlier slip is forgiven."
+            )
         if turn.missing_en:
             notes.append(f"Still missing: {turn.missing_en}")
         notes.append(
