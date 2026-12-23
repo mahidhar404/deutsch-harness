@@ -1,0 +1,184 @@
+## A1-001 | Der vertauschte Koffer | street | Hamburg | Hamburg Airport, lost luggage desk
+N Frau Lindner | f | Sie | Luggage clerk on hour nine of her shift. Correct, tired, and fair to anyone who stays polite.
+S You land in Hamburg, open your blue suitcase, and nothing inside is yours. There is a brass key, a beer mat with a phone number, and an old photo of five friends. You have ten minutes before Frau Lindner closes the desk. Convince her that the bag was swapped.
+O Guten Abend. Ich schließe in zehn Minuten. Was ist passiert? = Good evening. I am closing in ten minutes. What happened?
+G Greet Frau Lindner and stay formal with her | Uses a greeting and the polite Sie or Ihnen, never du. Only "Hallo" plus a list of words is not enough. | Guten Abend, können Sie mir bitte helfen? = Good evening, can you please help me?
+A Entschuldigung, die Kasse ist schon zu. Was möchten Sie? = Sorry, the till is already closed. What would you like? | Na gut. Sie sind höflich, das ist heute selten. = All right. You are polite, that is rare today. | Einen Moment. Sprechen Sie so mit allen Leuten? = One moment. Do you talk to everyone like that? | helf,hilf,bitte,entschuldig,guten
+G Say that this suitcase is not yours, and describe your own | A full sentence says the bag is not theirs, and another gives a colour, size or feature of their own bag. "Koffer weg" alone fails. | Das ist nicht mein Koffer. Mein Koffer ist blau und sehr alt. = That is not my suitcase. My suitcase is blue and very old.
+A Hier steht ein Koffer. Ist das nicht Ihr Koffer? = There is a suitcase here. Isn't that your suitcase? | Ach! Dann haben wir zwei blaue Koffer in Hamburg. = Oh! Then we have two blue suitcases in Hamburg. | Ich verstehe nicht. Ist das Ihr Koffer oder nicht? Und wie sieht Ihr Koffer aus? = I don't understand. Is this your suitcase or not? And what does your suitcase look like? | nicht,falsch,kein; blau,rot,grün,schwarz,grau,braun,gelb,weiß,groß,klein,alt,neu,schwer
+G Name one strange thing you found inside | Mentions the key, the beer mat or the photo in a German sentence. Talking only about being tired or upset does not count. | In der Tasche sind ein Foto und ein Schlüssel. = In the bag there are a photo and a key.
+A Und was ist in diesem Koffer? = And what is in this suitcase? | Ein Foto von 1989? Merkwürdig. Das melde ich sofort. = A photo from 1989? Strange. I will report that right away. | Das hilft mir nicht. Was genau liegt im Koffer? = That does not help me. What exactly is in the suitcase? | schlüssel,foto,bild,bierdeckel,telefonnummer,nummer
+W 🧳 | der Koffer = the suitcase | KOFF-er | Mein Koffer ist blau. = My suitcase is blue.
+W 🛬 | der Flughafen = the airport | FLOOK-hah-fen | Der Flughafen ist heute sehr voll. = The airport is very busy today.
+W 🔑 | der Schlüssel = the key | SHLUES-el | Der Schlüssel ist alt und schwer. = The key is old and heavy.
+W 📷 | das Foto = the photo | FOH-toh | Auf dem Foto sind fünf Freunde. = There are five friends in the photo.
+W 👜 | die Tasche = the bag | TAH-sheh | Die Tasche gehört mir. = The bag belongs to me.
+W 🛂 | der Pass = the passport | pahss | Hier ist mein Pass. = Here is my passport.
+W 🏷️ | der Name = the name | NAH-meh | Mein Name steht auf dem Zettel. = My name is on the slip.
+W 🔵 | blau = blue | blow (like "now") | Der Koffer hier ist auch blau. = The suitcase here is blue too.
+W 🔍 | suchen = to look for | ZOO-khen | Ich suche meinen Koffer. = I am looking for my suitcase.
+W 🆘 | helfen = to help | HEL-fen | Können Sie mir helfen? = Can you help me?
+I An airport luggage desk at night: a clerk ready to help, a blue suitcase lying open, a brass key and an old photo inside it, a traveller looking for a name tag, a passport and a shoulder bag on the counter, planes behind the glass.
+P Direct is a form of respect | "Was ist passiert?" can sound cold, but it is not an attack. Many people in Germany get to the point first and show warmth by solving your problem. Answer the question directly and the mood softens fast.
+p Facts calm people | A colour, a size and a number help a tired clerk more than ten apologies.
+C Your first word in the north | In Hamburg people say "Moin" at any hour, even at midnight. One "Moin" is enough. Locals like to joke that "Moin Moin" is already chatting.
+c A harbour with a city around it | Hamburg has one of the largest ports in Europe, although the open sea is about 100 kilometres away.
+T ART_ACC_MASC | ich suche + der Koffer = I look for + the suitcase | ich suche den Koffer = I am looking for the suitcase | When you look for, need or have a "der" thing, "der" turns into "den". The word "die" and the word "das" stay as they are. | Ich suche den Schlüssel. = I am looking for the key. | Ich suche der Schlüssel. = I am looking for the key. (wrong form)
+T PREP_TWOWAY_LOC | in + der Koffer = in + the suitcase | im Koffer = in the suitcase | When something is lying still inside a "der" or "das" thing, "in dem" melts into "im". | Das Foto ist im Koffer. = The photo is in the suitcase. | Das Foto ist in der Koffer. = The photo is in the suitcase. (wrong form)
+V Bleib ruhig und sag „Sie“. Dann sucht sie wirklich. = Stay calm and say "Sie". Then she really searches.
+B Hey du, wo ist mein Koffer? = Hey you, where is my suitcase? | Entschuldigung, ich suche meinen Koffer. = Excuse me, I am looking for my suitcase. | Wie bitte? Kennen wir uns? = Excuse me? Do we know each other? | "Hey du" to someone at work sounds rude. "Entschuldigung" opens the same door politely.
+X Entschuldigung, ist das hier der Ausgang? = Excuse me, is this the exit?
+L Guten Tag, hier ist der Flughafen Hamburg. Ihr Koffer ist da. Bitte kommen Sie morgen um neun Uhr zu Schalter drei. = Hello, this is Hamburg Airport. Your suitcase is here. Please come to counter three tomorrow at nine. | Where do you have to go tomorrow? | Counter nine at three; *Counter three at nine; The police at nine
+R Formular: Gepäck verloren = Form: lost luggage | Farbe: blau = Colour: blue | *Inhalt: 40 Paar Schuhe = Contents: 40 pairs of shoes | Flughafen: Hamburg = Airport: Hamburg
+Y Write to the airport: this is not your suitcase, describe yours, and ask for help. | Koffer, helfen | Guten Tag, ich habe den falschen Koffer. Mein Koffer ist blau und klein. Können Sie mir bitte helfen? = Hello, I have the wrong suitcase. My suitcase is blue and small. Can you please help me?
+E Say what you are looking for | Ich suche ___. = I am looking for ___. | meinen Koffer = my suitcase; meinen Pass = my passport; meine Tasche = my bag
+K My suitcase is blue and very old. | Mein Koffer = My suitcase / ist = is / blau = blue / und sehr alt. = and very old.
+H Zehn Minuten! Der Koffer tickt! = Ten minutes! The suitcase is ticking! | Wer hat 1989 noch ein Foto gedruckt? Alle! = Who still printed photos in 1989? Everyone! | Frau Lindner braucht Urlaub. = Ms Lindner needs a holiday. | Der Schlüssel! Das wird groß. = The key! This is going to be big.
+
+## A1-002 | Ein Ticket, drei Zonen | train | Hamburg | Ticket machine at the airport S-Bahn station
+N Lukas Meier | m | du | Bike courier with a huge backpack and a bigger mouth. Helps first and asks questions later.
+S The ticket machine speaks only German, your card fails twice, and the next train leaves in six minutes. A courier in a yellow helmet is waiting behind you. This is Lukas, and today decides whether you two become friends.
+O Na, die Maschine mag dich nicht, oder? Wohin musst du? = Well, the machine doesn't like you, does it? Where do you need to go?
+G Answer Lukas in a friendly, informal way | Uses du, dir or dich or a relaxed greeting such as Hi or Moin. Formal Sie misses the tone he set. | Moin! Kannst du mir kurz helfen? = Hi! Can you help me for a moment?
+A Moin, ich bin Lukas. Brauchst du Hilfe? = Hi, I'm Lukas. Do you need help? | Klar! Ich helfe immer, auch wenn mich keiner fragt. = Sure! I always help, even when nobody asks me. | Hm? Sag einfach, was du brauchst. = Hm? Just say what you need. | helf,hilf,bitte,moin,hallo,hi,hey
+G Tell him where you want to go and that you need one ticket | Names a destination in Hamburg and says one ticket in a real sentence. A lone place name is not enough. | Ich möchte zum Hauptbahnhof. Ich brauche eine Fahrkarte. = I want to go to the main station. I need one ticket.
+A Okay, wohin fährst du? = Okay, where are you going? | Super, da muss ich auch hin! Mein Fahrrad ist nämlich kaputt. = Great, I have to go there too! You see, my bike is broken. | Hamburg ist groß. Wie heißt der Ort, und was kaufst du? = Hamburg is big. What is the place called, and what are you buying? | bahnhof,altona,pauli,zentrum,hafen,stadt,hotel,hostel; karte,ticket
+G Explain the problem: your card does not work | Says that the card fails or that they need another way to pay. Saying only "Problem" is too vague. | Meine Karte geht nicht. Kann ich bar bezahlen? = My card doesn't work. Can I pay cash?
+A Und warum bezahlst du nicht? = And why aren't you paying? | Oh nein. Hier, nimm fünf Euro. Du kaufst mir morgen ein Eis. = Oh no. Here, take five euros. You buy me an ice cream tomorrow. | Der Zug kommt gleich! Was ist das Problem? = The train is coming any second! What is the problem? | karte,geld,bar,automat; nicht,kein,kaputt,kann ich
+W 🎫 | die Fahrkarte = the ticket | FAR-kar-teh | Die Fahrkarte kostet nicht viel. = The ticket does not cost much.
+W 🏧 | der Automat = the machine | ow-toh-MAHT | Der Automat ist kaputt. = The machine is broken.
+W 🚆 | der Zug = the train | tsook | Der Zug kommt in sechs Minuten. = The train comes in six minutes.
+W 🚉 | der Bahnhof = the station | BAHN-hohf | Der Bahnhof ist unten. = The station is downstairs.
+W 💳 | die Karte = the card | KAR-teh | Meine Karte funktioniert nicht. = My card does not work.
+W 💶 | das Geld = the money | gelt | Ich habe nur wenig Geld dabei. = I only have a little money with me.
+W 🛤️ | das Gleis = the platform | glice | Der Zug fährt von Gleis zwei. = The train leaves from platform two.
+W 👆 | drücken = to press | DRUEK-en | Du musst hier drücken. = You have to press here.
+W 🛒 | kaufen = to buy | KOW-fen | Ich möchte eine Fahrkarte kaufen. = I would like to buy a ticket.
+W 🐇 | schnell = fast | shnell | Komm, wir müssen schnell sein! = Come on, we have to be fast!
+I An underground station platform: a broken ticket machine with a paper ticket half out, a hand about to press a button, a bank card and some money to buy the ticket, a courier in a yellow helmet waving, and a fast red train arriving.
+P The favour that starts a friendship | People tend to like someone more after they have helped that person. Asking Lukas for one small, clear thing is not a burden. It gives him a reason to be on your side.
+p Clear beats clever | "Kannst du mir helfen?" gets a yes far more often than a long story.
+C No barriers, real checks | Most German stations have no gates, so you can walk straight onto the train. Inspectors in normal clothes check later, and a missing ticket usually costs 60 euros.
+c One ticket, many wheels | A Hamburg HVV ticket works on trains, buses and even the harbour ferries.
+T PREP_CONTRACTION | zu + dem Bahnhof = to + the station | zum Bahnhof = to the station | "Zu dem" is almost always squeezed into one short beat: "zum". With a "die" place, "zu der" becomes "zur". | Ich muss zum Bahnhof. = I have to go to the station. | Ich muss zu der Bahnhof. = I have to go to the station. (wrong form)
+T OTHER | ich möchte + kaufen + Karte = I would like + buy + ticket | Ich möchte eine Karte kaufen. = I would like to buy a ticket. | "Möchte" takes the second seat. The action word waits politely at the very end. | Ich möchte zwei Karten kaufen. = I would like to buy two tickets. | Ich möchte kaufen zwei Karten. = I would like to buy two tickets. (wrong order)
+V Frag Lukas nach dem Weg, nicht nach seinem Helm. Der Helm dauert eine Stunde. = Ask Lukas for the way, not about his helmet. The helmet takes an hour.
+B Geben Sie mir Ihr Geld! = Give me your money! | Kannst du mir bitte helfen? Meine Karte geht nicht. = Can you please help me? My card doesn't work. | Äh, ist das ein Überfall? = Uh, is this a robbery? | A bare command sounds like a threat. "Kannst du ... bitte?" sounds like a person he wants to help.
+X Vorsicht an Gleis zwei, der Zug fährt ein! = Careful on platform two, the train is arriving!
+L Hi, hier ist Lukas vom Bahnhof. Nimm die S1 bis zum Hauptbahnhof. Dann nimmst du die U3. = Hi, this is Lukas from the station. Take the S1 to the main station. Then you take the U3. | What do you take first? | *The S1; The U3; The bus
+R Fahrplan am Flughafen = Timetable at the airport | *Die S1 fährt heute nach Paris. = The S1 goes to Paris today. | Die S1 fährt alle zehn Minuten. = The S1 runs every ten minutes. | Fahrkarten gibt es am Automaten. = Tickets are available at the machine.
+Y Text Lukas: thank him, say where you are now and that you have your ticket. | Fahrkarte, danke | Hi Lukas, danke für deine Hilfe! Ich habe die Fahrkarte und sitze jetzt im Zug. = Hi Lukas, thanks for your help! I have the ticket and I am sitting on the train now.
+E Say what you would like to buy | Ich möchte ___ kaufen. = I would like to buy ___. | eine Fahrkarte = a ticket; zwei Karten = two tickets; ein Wasser = a water
+K The train leaves from platform two. | Der Zug = The train / fährt = leaves / von Gleis zwei. = from platform two.
+H Noch sechs Minuten. Ich schwitze. = Six more minutes. I'm sweating. | Der Helm bleibt im Bahnhof auf dem Kopf? = The helmet stays on inside the station? | Fünf Euro sind jetzt eine Freundschaft. = Five euros are now a friendship. | Der Automat gewinnt 2 zu 0. = The machine is winning 2 nil.
+
+## A1-003 | Der Schlüssel um Mitternacht | hallway | Hamburg | Reception of a small hostel in St. Pauli
+N Herr Yilmaz | m | Sie | Night porter who reads crime novels and trusts nobody after midnight. Melts when people are honest.
+S It is 23:58 and your booking has vanished from the computer. Outside, a man in a grey coat is watching the door. Herr Yilmaz has one free bed left and wants to know exactly who you are before you get it.
+O Guten Abend. Hier steht kein Name. Haben Sie eine Reservierung? = Good evening. There is no name here. Do you have a reservation?
+G Introduce yourself politely with your name and where you come from | Gives a name and a country or city in full sentences and stays with Sie. One word such as "India" does not pass. | Guten Abend, ich heiße Sam und ich komme aus Indien. = Good evening, my name is Sam and I come from India.
+A Wer sind Sie, bitte? = Who are you, please? | Freut mich. Ich bin Herr Yilmaz, und das ist mein Krimi. = Pleased to meet you. I am Mr Yilmaz, and this is my crime novel. | Das ist kein Name. Wer sind Sie, und woher kommen Sie? = That is not a name. Who are you, and where do you come from? | heiße,name,ich bin; komme,aus
+G Ask for the last free bed for two nights | Asks for a bed or room and states the number of nights. Saying only "schlafen" lacks the request. | Haben Sie noch ein Bett frei? Ich bleibe zwei Nächte. = Do you still have a bed free? I am staying two nights.
+A Aha. Und was möchten Sie jetzt? = I see. And what would you like now? | Sie haben Glück. Ein Bett ist noch frei, Nummer sieben. = You are lucky. One bed is still free, number seven. | Möchten Sie einen Kaffee oder ein Bett? Und für wie lange? = Would you like a coffee or a bed? And for how long? | bett,zimmer,platz; nacht,nächte,tag
+G Tell him about the man in the grey coat outside | Mentions a man, the coat or the colour grey, and where he is. A general "ich habe Angst" without a detail is not enough. | Draußen steht ein Mann. Sein Mantel ist grau. = There is a man standing outside. His coat is grey.
+A Warum schauen Sie immer zur Tür? = Why do you keep looking at the door? | Ein grauer Mantel? Wie in meinem Buch! Ich schließe sofort ab. = A grey coat? Just like in my book! I am locking up right now. | Wer ist da draußen? Was sehen Sie genau? = Who is out there? What exactly do you see? | mann,mantel,person,jemand; grau,draußen,tür,straße,wartet,steht
+W 🛏️ | das Bett = the bed | bet | Das Bett ist klein, aber sauber. = The bed is small but clean.
+W 🌙 | die Nacht = the night | nahkht | Ich bleibe eine Nacht. = I am staying one night.
+W 🚪 | die Tür = the door | tuer | Die Tür ist schon zu. = The door is already closed.
+W 💻 | der Computer = the computer | kom-PYOO-ter | Der Computer findet meinen Namen nicht. = The computer does not find my name.
+W 🧥 | der Mantel = the coat | MAHN-tel | Der Mantel ist lang und grau. = The coat is long and grey.
+W 🧍 | der Mann = the man | mahn | Der Mann wartet draußen. = The man is waiting outside.
+W 🚿 | die Dusche = the shower | DOO-sheh | Die Dusche ist im Flur links. = The shower is in the corridor on the left.
+W 📖 | das Buch = the book | bookh | Er liest ein Buch. = He is reading a book.
+W 😴 | müde = tired | MUE-deh | Ich bin sehr müde. = I am very tired.
+W 🛌 | schlafen = to sleep | SHLAH-fen | Ich möchte jetzt schlafen. = I would like to sleep now.
+I A small hostel reception at night: a porter with a crime book beside an old computer, a tired traveller who wants to sleep, one free bed visible through an open door, a sign for the shower, and a man in a long grey coat outside the window.
+P Rules feel like safety | At midnight Herr Yilmaz does not distrust you, he protects his house. When you give your name and details before he asks twice, you show that you respect the rule, and he relaxes.
+p Honest beats perfect | "Mein Deutsch ist neu, aber ich lerne" is a sentence almost nobody can be angry at.
+C St. Pauli at night | St. Pauli is Hamburg's old harbour district. Its famous street, the Reeperbahn, takes its name from the rope makers who once worked there for the ships.
+c The form at check-in | Hotels in Germany often ask foreign guests to fill in a short registration form with name, address and passport number.
+T ART_GENDER | -ung, -heit, -keit = word endings | die Reservierung = the reservation | Words that end in "-ung" are always "die" words. One glance at the ending and you know. | Die Reservierung ist weg. = The reservation is gone. | Der Reservierung ist weg. = The reservation is gone. (wrong form)
+T OTHER | ich + bin or habe = I + am or have | Ich bin müde. Ich habe Hunger. = I am tired. I am hungry. | Tired is something you are. Hunger is something you have. German keeps the two apart. | Ich habe Hunger und Durst. = I am hungry and thirsty. | Ich bin Hunger. = I am hungry. (wrong word)
+V Er fragt dreimal nach dem Namen. Sag ihn dreimal freundlich. = He asks for your name three times. Say it kindly three times.
+B Gib mir ein Bett, ich bin müde! = Give me a bed, I am tired! | Haben Sie bitte noch ein Bett frei? = Do you still have a bed free, please? | Langsam, langsam. Wer sind Sie denn? = Slowly, slowly. Who are you, then? | Ask before you demand. "Haben Sie bitte noch ...?" gives him the power to say yes.
+X Psst! Hier schlafen Leute! = Shh! People are sleeping here!
+L Hier ist die Rezeption. Das Frühstück ist von sieben bis zehn Uhr. Der Schlüssel für die Haustür ist rot. = This is reception. Breakfast is from seven to ten. The key for the front door is red. | Which key opens the front door? | The grey one; The brass one; *The red one
+R Hausregeln = House rules | Ab 22 Uhr ist es leise. = From 10 p.m. it is quiet. | Bitte nicht im Zimmer rauchen. = Please do not smoke in the room. | *Gäste schlafen auf dem Dach. = Guests sleep on the roof.
+Y Write a note to Herr Yilmaz: your name, how many nights you stay, and thank him. | Nächte, Vielen Dank | Guten Abend Herr Yilmaz, ich bleibe zwei Nächte. Das Bett ist sehr gut. Vielen Dank für Ihre Hilfe! = Good evening Mr Yilmaz, I am staying two nights. The bed is very good. Thank you very much for your help!
+E Say where you come from | Ich komme aus ___. = I come from ___. | Indien = India; Spanien = Spain; Brasilien = Brazil
+K I would like to sleep now. | Ich = I / möchte = would like / jetzt = now / schlafen. = to sleep.
+H Mitternacht, Mantel, Krimi. Perfekt. = Midnight, coat, crime novel. Perfect. | Herr Yilmaz weiß bestimmt, wer der Mörder ist. = Mr Yilmaz surely knows who the murderer is. | Nimm Bett Nummer sieben! = Take bed number seven! | Der graue Mantel sucht den Koffer, oder? = The grey coat is looking for the suitcase, right?
+
+## A1-004 | Frühstück mit einer Fremden | bakery | Hamburg | Hostel breakfast room
+N Aylin Demir | f | du | Paramedic in training, awake since four, eats like someone who never knows when the next break comes. Blunt and kind.
+S One table is free and Aylin's boots are already on the second chair. She has noticed the photo of the five friends in your hand. If you get through breakfast without boring her, she has a tip that changes everything: there is a free room in her flat.
+O Setz dich, wenn du Kaffee mitbringst. Was hast du da? = Sit down if you bring coffee. What have you got there?
+G Match her relaxed tone and ask if you can sit there | Uses du and asks about the seat. Stiff Sie, or sitting down without asking, misses the goal. | Klar! Ist der Stuhl hier noch frei? = Sure! Is this chair still free?
+A Steh da nicht so. Was willst du? = Don't just stand there. What do you want? | Ja, frei. Meine Stiefel gehen schon weg. = Yes, free. My boots are already leaving. | Kaffee? Stuhl? Foto? Frag doch einfach! = Coffee? Chair? Photo? Just ask! | frei,setz,sitz,platz,stuhl
+G Order or offer something for breakfast | Names at least two breakfast items in a sentence. Shouting two food words does not count. | Ich nehme ein Ei und Brot. Möchtest du Kaffee? = I'll have an egg and bread. Would you like coffee?
+A Ich hole etwas. Was isst du? = I'm getting something. What are you eating? | Gut. Wer viel isst, ist mein Freund. = Good. Anyone who eats a lot is my friend. | Ein Wort macht keinen Teller voll. Was möchtest du genau? = One word doesn't fill a plate. What would you like exactly? | ei,brot,brötchen,butter,honig,käse,müsli,obst,marmelade; nehme,möchte,esse,trinke,gern,hätte
+G Tell her about the photo and say that you need a room | Mentions the photo or the five people, and that they are looking for a room. One of the two is missing in a rambling answer. | Das Foto ist alt. Und ich suche ein Zimmer. = The photo is old. And I am looking for a room.
+A Und das Foto? Und was machst du in Hamburg? = And the photo? And what are you doing in Hamburg? | Warte. In meiner Wohnung in Altona ist ein Zimmer frei! = Wait. There is a free room in my flat in Altona! | Du erzählst nur die Hälfte. Was ist mit dem Foto, und was brauchst du? = You're only telling half of it. What about the photo, and what do you need? | foto,bild,freunde,leute,koffer; zimmer,wohnung,wohne
+W ☕ | der Kaffee = the coffee | KAH-fay | Der Kaffee ist noch heiß. = The coffee is still hot.
+W 🥚 | das Ei = the egg | eye | Ich esse ein Ei zum Frühstück. = I eat an egg for breakfast.
+W 🧈 | die Butter = the butter | BOOT-er | Die Butter steht auf dem Tisch. = The butter is on the table.
+W 🥛 | die Milch = the milk | milkh | Nimmst du Milch in den Kaffee? = Do you take milk in your coffee?
+W 🍯 | der Honig = the honey | HOH-nikh | Der Honig kommt aus Hamburg. = The honey comes from Hamburg.
+W 🪑 | der Stuhl = the chair | shtool | Der Stuhl hier ist frei. = This chair is free.
+W 🍽️ | der Teller = the plate | TELL-er | Mein Teller ist schon leer. = My plate is already empty.
+W 🥄 | der Löffel = the spoon | LUFF-el | Ich brauche noch einen Löffel. = I still need a spoon.
+W 🤤 | der Hunger = the hunger | HOONG-er | Ich habe großen Hunger. = I am very hungry.
+W 🥤 | trinken = to drink | TRINK-en | Was möchtest du trinken? = What would you like to drink?
+I A sunny hostel breakfast table: a hot coffee to drink, a jug of milk, an egg on a plate, butter and honey with a spoon, an empty chair with boots on it, and a young paramedic with great hunger pointing at an old photo.
+P Small talk is short here | Aylin skips "How are you?" and goes straight to the interesting question. That is not coldness. In German conversation, a real question is often a bigger compliment than a polite one.
+p "Wie geht's?" wants an answer | When someone in Germany asks how you are, a short honest answer is normal.
+C Breakfast is a real meal | A German breakfast often means rolls, cheese, cold meat, jam and a boiled egg. On Sundays many families and flatmates stay at the table for hours.
+c The egg has its own knife trick | Many people open a soft-boiled egg by tapping it with a spoon, and the egg cup is called "der Eierbecher" (the egg cup).
+T ART_ACC_MASC | ich nehme + der Kaffee = I take + the coffee | ich nehme den Kaffee = I'll have the coffee | When you take a "der" thing, say "den" or "einen". | Ich nehme einen Kaffee. = I'll have a coffee. | Ich nehme ein Kaffee. = I'll have a coffee. (wrong form)
+T PREP_CONTRACTION | zu + dem Frühstück = for + the breakfast | zum Frühstück = for breakfast | Meals love the short form "zum". | Zum Frühstück esse ich Brot. = For breakfast I eat bread. | Zu Frühstück esse ich Brot. = For breakfast I eat bread. (wrong form)
+V Bring ihr Kaffee mit. Ohne Kaffee gibt es keinen Tipp. = Bring her coffee. No coffee, no tip.
+B Entschuldigen Sie, darf ich mich setzen, Frau Demir? = Excuse me, may I sit down, Ms Demir? | Hey, ist hier noch frei? = Hey, is this seat free? | Frau Demir ist meine Mutter. Ich bin Aylin. = Ms Demir is my mother. I'm Aylin. | She said du first. Going back to Sie builds a wall between you.
+X Ist die Milch hier noch gut? = Is the milk here still good?
+L Hey, hier ist Aylin. Das Zimmer in Altona ist noch frei. Komm heute um achtzehn Uhr. Und bring Hunger mit! = Hey, this is Aylin. The room in Altona is still free. Come today at six p.m. And bring your appetite! | When should you come? | Today at eight; *Today at 18:00; Tomorrow at 18:00
+R Frühstückskarte = Breakfast menu | Kaffee mit Milch: 2 Euro = Coffee with milk: 2 euros | *Ein Ei: 90 Euro = One egg: 90 euros | Brot mit Honig: 3 Euro = Bread with honey: 3 euros
+Y Text Aylin: thank her for breakfast and say you are coming today to see the room. | Zimmer, heute | Hi Aylin, danke für das Frühstück! Ich komme heute und sehe das Zimmer an. = Hi Aylin, thanks for breakfast! I'm coming today and will look at the room.
+E Order something | Ich nehme ___, bitte. = I'll have ___, please. | einen Kaffee = a coffee; ein Ei = an egg; ein Brot mit Honig = a bread with honey
+K What would you like to drink? | Was = What / möchtest du = would you like / trinken? = to drink?
+H Stiefel auf dem Stuhl, Respekt. = Boots on the chair, respect. | Ei oder kein Ei, das ist die Frage. = Egg or no egg, that is the question. | Aylin isst schneller als mein Hund. = Aylin eats faster than my dog. | Ein freies Zimmer? In Hamburg? Ein Wunder! = A free room? In Hamburg? A miracle!
+
+## A1-005 | Das Zimmer in Altona | flat | Hamburg | A shared flat in Altona, kitchen
+N Aylin Demir | f | du | Leads the flat interview with a stopwatch. Looks for someone honest, not someone perfect.
+S Eleven people want the room in Altona. You are number twelve. Lukas, the courier from the station, sits at the kitchen table and grins. You get five minutes to show who you are, ask a good question and say what makes you a good flatmate. Tonight the flat decides.
+O Nummer zwölf! Du hast fünf Minuten. Erzähl mal, wer bist du? = Number twelve! You have five minutes. So tell us, who are you?
+G Introduce yourself and say one thing you like doing | Name plus a hobby or habit in full sentences. Facts about somebody else or one lonely word are not enough. | Ich bin Sam. Ich koche gern und ich höre viel Musik. = I am Sam. I like cooking and I listen to a lot of music.
+A Die Zeit läuft! Wer bist du, und was machst du gern? = The clock is running! Who are you, and what do you like doing? | Schön! Nummer elf hat nur über Autos geredet. = Nice! Number eleven only talked about cars. | Wir kennen dich noch nicht. Was machst du gern? = We don't know you yet. What do you like doing? | ich bin,heiße,name; gern,koche,lese,spiele,höre,tanze,mag,liebe,sport
+G Ask about the rent or the size of the room | Asks a real question about price or size and uses du or ihr. Saying only "Miete?" does not pass. | Wie groß ist das Zimmer, und wie hoch ist die Miete? = How big is the room, and how much is the rent?
+A Hast du auch Fragen an uns? = Do you have any questions for us? | Gute Frage! 450 Euro, und die Sonne ist gratis. = Good question! 450 euros, and the sun is free. | Möchtest du nichts über das Zimmer wissen? = Don't you want to know anything about the room? | miete,groß,kostet,euro,quadratmeter,teuer; wie,was,?
+G Say in a warm, informal tone why you fit into this flat | Gives a reason that helps the flat, such as being tidy, quiet or a good cook, without Sie. Begging with no reason fails. | Ich bin ordentlich, und ich mache euch gern Frühstück. = I am tidy, and I am happy to make you breakfast.
+A Noch zwanzig Sekunden. Warum du? = Twenty seconds left. Why you? | Lukas weint fast. Ich glaube, wir haben eine Nummer zwölf! = Lukas is nearly crying. I think we have a number twelve! | Das sagen alle. Was ist gut an dir, hier in der Wohnung? = Everyone says that. What is good about you, here in the flat? | ordentlich,ruhig,leise,koche,sauber,putz,nett,freundlich,helfe,frühstück,pünktlich,lustig
+W 🏠 | die Wohnung = the flat | VOH-noong | Die Wohnung ist hell. = The flat is bright.
+W 🛋️ | das Zimmer = the room | TSIM-er | Das Zimmer ist klein und schön. = The room is small and lovely.
+W 💰 | die Miete = the rent | MEE-teh | Die Miete ist 450 Euro im Monat. = The rent is 450 euros a month.
+W 🪟 | das Fenster = the window | FENS-ter | Das Fenster geht zum Hof. = The window looks onto the courtyard.
+W 🍳 | die Küche = the kitchen | KUE-kheh | Wir sitzen oft in der Küche. = We often sit in the kitchen.
+W 🎵 | die Musik = the music | moo-ZEEK | Die Musik ist abends leise. = The music is quiet in the evening.
+W 🧑‍🤝‍🧑 | der Mitbewohner = the flatmate | MIT-beh-voh-ner | Lukas ist mein Mitbewohner. = Lukas is my flatmate.
+W 👨‍🍳 | kochen = to cook | KOKH-en | Am Sonntag kochen wir zusammen. = On Sunday we cook together.
+W 🧹 | ordentlich = tidy | OR-dent-likh | Mein Zimmer ist immer ordentlich. = My room is always tidy.
+W 😀 | nett = nice | net | Die Leute hier sind sehr nett. = The people here are very nice.
+I A cosy kitchen in a shared flat: a flatmate cooking and another with a stopwatch, nice people laughing, music from a small radio, a tidy bright room visible through the door, a big window to the courtyard, and a note with the rent on the fridge.
+P They choose a feeling, not a CV | In a flat interview people ask themselves one thing: do I want to meet this person in the kitchen at seven in the morning? One honest detail about you does more than five perfect words.
+p Questions show interest | If you ask nothing, many Germans assume that you do not really want the room.
+C The WG casting | Sharing a flat is called "die WG", short for Wohngemeinschaft. In big cities a free room can get hundreds of messages, so flats invite people to a "casting" in the kitchen.
+c Warm rent and cold rent | "Kaltmiete" is the rent without extras, and "Warmmiete" includes heating and running costs.
+T PREP_TWOWAY_LOC | in + die Küche = in + the kitchen | in der Küche = in the kitchen | Sitting, eating and living happen in one place. With a "die" room that sounds like "in der". | Wir essen in der Küche. = We eat in the kitchen. | Wir essen in die Küche. = We eat in the kitchen. (wrong form)
+T OTHER | ich koche + gern = I cook + gladly | Ich koche gern. = I like cooking. | Put the little word "gern" after the action, and you say that you like doing it. | Ich höre gern Musik. = I like listening to music. | Ich mag höre Musik. = I like listening to music. (wrong form)
+V Ich habe nur über Fußball geredet. Frag lieber nach dem Zimmer! = I only talked about football. Better ask about the room!
+B Ich nehme das Zimmer. Punkt. = I'm taking the room. Full stop. | Das Zimmer gefällt mir sehr. Was meint ihr? = I like the room a lot. What do you think? | Moment, wir entscheiden zusammen! = Hold on, we decide together! | A shared flat is a team decision. "Was meint ihr?" shows that you already think like a flatmate.
+X Lukas, dein Kaffee läuft über! = Lukas, your coffee is boiling over!
+L Hey, hier sind Aylin und Lukas. Das Zimmer ist deins! Komm am Samstag um elf Uhr. Wir helfen dir. = Hey, this is Aylin and Lukas. The room is yours! Come on Saturday at eleven. We'll help you. | When can you move in? | *Saturday at eleven; Sunday at eleven; Saturday at seven
+R Zimmer in Altona = Room in Altona | Miete: 450 Euro im Monat = Rent: 450 euros a month | *Musik ist nur nachts um drei erlaubt. = Music is only allowed at three in the morning. | Wir kochen am Sonntag zusammen. = We cook together on Sundays.
+Y Write to the flat: thank them, say you want the room, and give one reason why you fit in. | Zimmer, gern | Hallo Aylin, hallo Lukas, danke für den Abend! Ich nehme das Zimmer sehr gern. Ich bin ordentlich und koche gut. = Hello Aylin, hello Lukas, thanks for the evening! I would love to take the room. I am tidy and I cook well.
+E Say what you like doing | Ich ___ gern. = I like ___. | koche = cooking; lese = reading; tanze = dancing
+K On Sunday we cook together. | Am Sonntag = On Sunday / kochen = cook / wir = we / zusammen. = together.
+H Nummer zwölf, mein Herz! = Number twelve, my heart! | Die Stoppuhr macht mich nervös. = The stopwatch makes me nervous. | Lukas nickt schon. Das ist ein gutes Zeichen. = Lukas is already nodding. That is a good sign. | Sag was über Frühstück! Frühstück gewinnt immer. = Say something about breakfast! Breakfast always wins.

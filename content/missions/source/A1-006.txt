@@ -1,0 +1,184 @@
+## A1-006 | Einzug ohne Aufzug | hallway | Hamburg | Stairwell of the old building in Altona, five floors
+N Tobias Richter | m | du | Owns a bike workshop and a van. Strong arms, soft heart, cannot throw anything away.
+S Moving day. Tobias has brought a second-hand wardrobe, a mattress and a lamp for you, but the lift has been broken since spring. Five floors, two people, one very narrow staircase. You have to give clear orders, or the wardrobe lives on the second floor forever.
+O Moin! Der Aufzug ist tot. Also tragen wir alles. Wo fangen wir an? = Hi! The lift is dead. So we carry everything. Where do we start?
+G Greet Tobias like a friend and thank him for coming | Informal greeting plus a thank you, with du or dir if he is addressed. Going straight to orders misses the warmth. | Moin Tobias! Danke, dass du mir hilfst. = Hi Tobias! Thanks for helping me.
+A Ich bin Tobias. Und du bist der Mensch mit dem Schrank? = I'm Tobias. And you are the person with the wardrobe? | Gern! Danach repariere ich auch dein Leben. Oder dein Fahrrad. = My pleasure! After that I'll fix your life too. Or your bike. | Hey, erst mal Hallo sagen! Ich habe um sechs Uhr den Wagen geholt. = Hey, say hello first! I got the van at six in the morning. | dank,hallo,moin,hi,super
+G Tell him which piece you carry first | Names one of the three things and says first or an order. "Ja, gut" gives him nothing to lift. | Wir tragen zuerst den Schrank. Die Lampe ist leicht. = We carry the wardrobe first. The lamp is light.
+A Also: Schrank, Matratze oder Lampe? = So: wardrobe, mattress or lamp? | Mutig! Okay, eins, zwei, drei und hoch! = Brave! Okay, one, two, three and up! | Ich stehe hier und halte einen Schrank. Was kommt jetzt? = I'm standing here holding a wardrobe. What comes now? | schrank,matratze,lampe,möbel; zuerst,erst,dann,jetzt,nehmen,tragen,trage
+G Warn him in time and say in which direction to go | Uses a direction such as left, right or up, and a warning or an instruction. Screaming "Oh nein!" gives no direction. | Vorsicht! Geh ein bisschen nach links. = Careful! Go a little to the left.
+A Ich sehe nichts! Wohin? = I can't see anything! Which way? | Puh! Das war ein Zentimeter. Du bist jetzt Kapitän. = Phew! That was one centimetre. You are captain now. | Links? Rechts? Meine Nase ist an der Wand! = Left? Right? My nose is against the wall! | links,rechts,hoch,oben,runter,unten,zurück,geradeaus; vorsicht,achtung,stopp,geh,halt,pass auf,langsam,bitte,musst
+W 🚪 | der Schrank = the wardrobe | shrahnk | Der Schrank ist zu breit. = The wardrobe is too wide.
+W 🪜 | die Treppe = the stairs | TREP-eh | Die Treppe ist sehr eng. = The stairs are very narrow.
+W 🛗 | der Aufzug = the lift | OWF-tsook | Der Aufzug ist leider kaputt. = Unfortunately the lift is broken.
+W 💡 | die Lampe = the lamp | LAHM-peh | Die Lampe kommt ins Zimmer. = The lamp goes into the room.
+W 🛏️ | die Matratze = the mattress | mah-TRAHT-seh | Die Matratze ist weich. = The mattress is soft.
+W 📦 | die Kiste = the box | KIS-teh | In der Kiste sind meine Bücher. = My books are in the box.
+W 💪 | tragen = to carry | TRAH-gen | Kannst du die Kiste tragen? = Can you carry the box?
+W 🏋️ | schwer = heavy | shvehr | Der Tisch ist zu schwer für mich. = The table is too heavy for me.
+W 👈 | links = left | links | Geh jetzt nach links! = Go left now!
+W 👉 | rechts = right | rekhts | Rechts ist die Wand. = On the right is the wall.
+I An old Hamburg stairwell: two friends carry a huge heavy wardrobe up narrow stairs, a mattress leans on the left, a lamp stands on a box on the right, and a sign hangs on the broken lift.
+P Help is a kind of currency | Friends in Germany often show affection by doing something practical. Tobias may never say "I like you", but he gets up at six to carry your wardrobe. Accept the help, say thanks, and offer yours next time.
+p Short orders are kind | When you carry something heavy together, "Stopp!" is not rude. It protects fingers.
+C Bring your own kitchen | Many German flats are rented without a wardrobe, without lamps and sometimes even without a kitchen. People really do take their kitchen with them when they move.
+c Counting floors | The ground floor is "das Erdgeschoss", so the first floor is one flight up.
+T PREP_TWOWAY_DIR | in + das Zimmer (going there) = into + the room | ins Zimmer = into the room | Going into a "das" place squeezes "in das" into "ins". | Wir tragen den Schrank ins Zimmer. = We carry the wardrobe into the room. | Wir tragen den Schrank im Zimmer. = We carry the wardrobe into the room. (wrong form)
+T OTHER | du gehst = you go | Geh! = Go! | For an order to a friend, drop "du" and the ending. Add "bitte" and it sounds friendly. | Geh bitte nach rechts. = Please go to the right. | Gehst bitte nach rechts. = Please go to the right. (wrong form)
+V Sag früh „Stopp“. Mein Finger ist jetzt blau. = Say "stop" early. My finger is blue now.
+B Tragen Sie das jetzt hoch! = Carry that up now! | Kannst du bitte oben anfassen? = Can you please hold the top? | Ich bin dein Freund, nicht die Umzugsfirma! = I'm your friend, not the removal company! | An order with "Sie" turns a friend into staff. A question with "kannst du" keeps him on your team.
+X Hallo? Ich muss mit dem Hund durch! = Hello? I need to get through with the dog!
+L Moin, hier ist Tobias. Ich komme am Samstag um zehn. Ich bringe den Wagen und zwei Männer mit. Kauf bitte Wasser! = Hi, this is Tobias. I'm coming on Saturday at ten. I'm bringing the van and two men. Please buy water! | What should you buy? | A lamp; *Water; Coffee
+R Zettel am Aufzug = Note on the lift | Der Aufzug ist kaputt. = The lift is broken. | Bitte nehmen Sie die Treppe. = Please take the stairs. | *Die Reparatur dauert 90 Jahre. = The repair takes 90 years.
+Y Text Tobias: thank him, say what stands in your room now, and invite him for a drink. | Danke, Schrank | Hi Tobias, danke für alles! Der Schrank steht jetzt im Zimmer. Möchtest du morgen etwas trinken? = Hi Tobias, thanks for everything! The wardrobe is in my room now. Would you like to have a drink tomorrow?
+E Give a direction | Geh bitte nach ___. = Please go ___. | links = left; rechts = right; oben = up
+K We carry the wardrobe into the room. | Wir = We / tragen = carry / den Schrank = the wardrobe / ins Zimmer. = into the room.
+H Der Schrank hat mehr Persönlichkeit als ich. = The wardrobe has more personality than me. | Fünfter Stock. Natürlich fünfter Stock. = Fifth floor. Of course it's the fifth floor. | Tobias ist stärker als mein WLAN. = Tobias is stronger than my wifi. | Ein Zentimeter! Ich konnte nicht hinsehen. = One centimetre! I couldn't look.
+
+## A1-007 | Der Name an der Klingel | hallway | Hamburg | Front door and letterboxes in Altona
+N Herr Wagner | m | Sie | Caretaker for thirty years. Knows every screw, every rule and every resident. Strict outside, kind inside.
+S No name on the bell means no post, and your bank card is already on its way. Herr Wagner makes the name plates himself, and he only makes them for people who ask properly. While he works he notices the brass key around your neck and goes very quiet.
+O Halt. Sie wohnen hier? An der Klingel steht aber kein neuer Name. = Stop. You live here? But there is no new name on the bell.
+G Introduce yourself politely as the new resident | Polite greeting, name and the fact that they live here now. Uses Sie, not du. A name alone is not an introduction. | Guten Tag, Herr Wagner. Ich heiße Sam und wohne jetzt hier. = Hello, Mr Wagner. My name is Sam and I live here now.
+A Und wer sind Sie, wenn ich fragen darf? = And who are you, if I may ask? | Dritter Stock, das Zimmer mit dem Schrank. Ich habe alles gehört. = Third floor, the room with the wardrobe. I heard everything. | Das sagt der Postbote auch. Wohnen Sie hier oder nicht? = The postman says that too. Do you live here or not? | wohne,neu,einzug,eingezogen; heiße,name,ich bin,guten
+G Ask for a name plate and spell or write down your name for him | Asks for a sign with the name on the bell or letterbox and gives the name. Talking about the post alone leaves him with nothing to write. | Können Sie bitte ein Schild für die Klingel machen? Mein Name ist Sam. = Can you please make a sign for the bell? My name is Sam.
+A Aha. Und was brauchen Sie von mir? = I see. And what do you need from me? | Gut. Schwarze Schrift, weißes Schild. Nur so ist es richtig. = Good. Black letters, white sign. Only this is right. | Ich mache viele Dinge. Was genau brauchen Sie? = I make many things. What exactly do you need? | schild,klingel,briefkasten; name,heiße
+G Answer his question about the brass key | Says where the key comes from, for example the suitcase, or that they do not know whose it is. "Nichts" or changing the subject fails. | Der Schlüssel war in einem Koffer. Ich suche den Besitzer. = The key was in a suitcase. I am looking for the owner.
+A Dieser Schlüssel. Woher haben Sie den? = That key. Where did you get it? | Das ist ein alter Hafenschlüssel. Fragen Sie Erna Petersen im Erdgeschoss. Aber leise. = That is an old harbour key. Ask Erna Petersen on the ground floor. But quietly. | Sie sagen nicht alles. Woher kommt der Schlüssel? = You are not telling me everything. Where does the key come from? | koffer,flughafen,gefunden,foto,besitzer,weiß nicht,gehört
+W 🔔 | die Klingel = the doorbell | KLING-el | Die Klingel ist sehr laut. = The doorbell is very loud.
+W 📬 | der Briefkasten = the letterbox | BREEF-kahs-ten | Mein Briefkasten ist noch leer. = My letterbox is still empty.
+W ✉️ | der Brief = the letter | breef | Der Brief ist für mich. = The letter is for me.
+W 🪧 | das Schild = the sign | shilt | Auf dem Schild steht mein Name. = My name is on the sign.
+W 🧰 | der Hausmeister = the caretaker | HOWS-my-ster | Der Hausmeister repariert alles. = The caretaker repairs everything.
+W 🏢 | das Haus = the building | hows | Das Haus ist hundert Jahre alt. = The building is a hundred years old.
+W 👴 | der Nachbar = the neighbour | NAHKH-bar | Mein Nachbar heißt Herr Wagner. = My neighbour is called Mr Wagner.
+W 🖊️ | schreiben = to write | SHRY-ben | Bitte schreiben Sie Ihren Namen hier. = Please write your name here.
+W 🏡 | wohnen = to live (in a place) | VOH-nen | Ich wohne im dritten Stock. = I live on the third floor.
+W 🆕 | neu = new | noy | Ich bin neu im Haus. = I am new in the building.
+I The entrance of an old building where people live: a caretaker in a blue work coat bends to write a new name sign, a row of doorbells and letterboxes beside him, a letter sticking out of one, a neighbour watching from the stairs.
+P The gatekeeper test | People who guard a house, an office or a rule want to be seen. Say Herr Wagner's name, ask him properly, and wait. You give him respect, and he gives you far more than a sign.
+p Silence can be thinking | A pause after your question is not a no. Many Germans think first and then answer.
+C No name, no post | In Germany letters are delivered by name, not by flat number. If your name is not on the letterbox, the letter usually goes back to the sender.
+c The caretaker | "Der Hausmeister" looks after a building, and in many houses he is the first person to ask when something breaks.
+T PREP_TWOWAY_LOC | an + die Klingel (it is there) = on + the bell | an der Klingel = on the bell | A sign that hangs still on a "die" thing hangs "an der". | Mein Name steht an der Klingel. = My name is on the bell. | Mein Name steht an die Klingel. = My name is on the bell. (wrong form)
+T OTHER | Sie können = you can | Können Sie ...? = Can you ...? | Swap the first two words and you have a polite question. | Können Sie mir bitte helfen? = Can you help me, please? | Sie können mir bitte helfen? = Can you help me, please? (sounds like a statement)
+V Sagen Sie „Herr Wagner“. Er hört sofort besser. = Say "Mr Wagner". He hears better at once.
+B Mach mir mal ein Schild! = Make me a sign! | Herr Wagner, könnten Sie bitte ein Schild machen? = Mr Wagner, could you please make a sign? | Bin ich Ihr Diener? = Am I your servant? | "Mach mal" is for close friends. With the caretaker, "könnten Sie bitte" opens every door in the building.
+X Herr Wagner! Das Licht im Keller geht wieder nicht! = Mr Wagner! The light in the cellar isn't working again!
+L Guten Tag, hier Wagner. Ihr Schild ist fertig. Der Brief von der Bank liegt bei mir. Kommen Sie bitte vor achtzehn Uhr. = Hello, Wagner here. Your sign is ready. The letter from the bank is with me. Please come before six p.m. | What is Herr Wagner keeping for you? | A key; A parcel; *A letter from the bank
+R Hausordnung = House rules | *Lachen im Treppenhaus kostet 50 Euro. = Laughing in the stairwell costs 50 euros. | Bitte schließen Sie nachts die Haustür. = Please close the front door at night. | Kein Fahrrad im Flur. = No bicycle in the hallway.
+Y Leave Herr Wagner a note: who you are, where you live, and that you need a sign. | Schild, wohne | Guten Tag Herr Wagner, ich bin neu im Haus und wohne im dritten Stock. Können Sie bitte ein Schild für mich machen? Vielen Dank! = Hello Mr Wagner, I am new in the building and live on the third floor. Can you please make a sign for me? Many thanks!
+E Say where you live | Ich wohne ___. = I live ___. | im dritten Stock = on the third floor; in Altona = in Altona; allein = alone
+K My name is on the bell. | Mein Name = My name / steht = is / an der Klingel. = on the bell.
+H Er hat den Schrank gehört. Alle haben den Schrank gehört. = He heard the wardrobe. Everybody heard the wardrobe. | Weißes Schild, schwarze Schrift. Ordnung muss sein. = White sign, black letters. There must be order. | Er kennt den Schlüssel! Ich habe Gänsehaut. = He knows the key! I have goosebumps. | Erna im Erdgeschoss. Merkt euch das. = Erna on the ground floor. Remember that.
+
+## A1-008 | Der Küchenvertrag | flat | Hamburg | The shared kitchen in Altona, Monday morning
+N Lukas Meier | m | du | Flatmate who "borrows" food and draws maps of the fridge. Loves peace, hates washing up.
+S Your cheese is gone. In the fridge there is only a note: "It was delicious. Sorry. L." Lukas proposes a peace treaty for the kitchen, with shelves, days and penalties. Get your own shelf, set one rule, and stay friends.
+O Okay, bevor du etwas sagst: Der Käse war sehr gut. = Okay, before you say anything: the cheese was very good.
+G Tell him what is missing without losing the friendly tone | Says what is gone and stays with du, without insults. Pure anger or a joke with no missing item does not count. | Lukas, mein Käse ist weg. Das finde ich nicht so gut. = Lukas, my cheese is gone. I don't think that's so great.
+A Bist du sauer? = Are you angry? | Du hast recht. Ich kaufe heute neuen Käse. Den teuren! = You are right. I'll buy new cheese today. The expensive one! | Ich verstehe nur „sauer“. Was fehlt denn genau? = I only understand "angry". What exactly is missing? | käse,essen; weg,fehlt,gegessen,nicht,leer
+G Ask for your own shelf and say which one you want | Mentions a shelf or place in the fridge and which one, such as top, bottom or middle. A general "I want space" is too vague. | Ich möchte das Regal oben, bitte. = I would like the top shelf, please.
+A Gut, wir teilen den Kühlschrank. Was möchtest du? = Good, we share the fridge. What would you like? | Einverstanden. Aylin hat unten nur Senf. Frag nicht. = Agreed. Aylin has only mustard at the bottom. Don't ask. | Oben, unten, in der Mitte? Ich male hier eine Karte! = Top, bottom, in the middle? I'm drawing a map here! | regal,fach,platz; oben,unten,mitte,links,rechts,erste,zweite
+G Suggest one rule for washing up | Names a person or a day and the washing up in one sentence. "Alles sauber" names nobody. | Am Montag spülst du, und am Dienstag spüle ich. = On Monday you wash up, and on Tuesday I wash up.
+A Und wer spült? Ich habe da eine Allergie. = And who washes up? I have an allergy to that. | Hm. Fair. Ich unterschreibe mit Ketchup. = Hm. Fair. I'll sign with ketchup. | Und wer macht es wann? Sonst spült wieder keiner. = And who does it when? Otherwise nobody washes up again. | spül,abwasch,geschirr,putz,sauber; montag,dienstag,mittwoch,donnerstag,freitag,samstag,sonntag,jeder,jeden,tag,abend
+W 🧀 | der Käse = the cheese | KAY-zeh | Der Käse ist weg! = The cheese is gone!
+W 🧊 | der Kühlschrank = the fridge | KUEL-shrahnk | Im Kühlschrank ist nur Senf. = There is only mustard in the fridge.
+W 📚 | das Regal = the shelf | reh-GAHL | Das Regal oben ist für dich. = The top shelf is for you.
+W 🔪 | das Messer = the knife | MESS-er | Das Messer ist schmutzig. = The knife is dirty.
+W 🍴 | die Gabel = the fork | GAH-bel | Ich brauche eine Gabel. = I need a fork.
+W 🥣 | die Schüssel = the bowl | SHUESS-el | Die Schüssel steht im Schrank. = The bowl is in the cupboard.
+W 🧽 | spülen = to wash up | SHPUE-len | Heute muss Lukas spülen. = Lukas has to wash up today.
+W 🤝 | teilen = to share | TY-len | Wir teilen den Kaffee. = We share the coffee.
+W ⬆️ | oben = at the top | OH-ben | Mein Joghurt steht oben. = My yoghurt is at the top.
+W ⬇️ | unten = at the bottom | OON-ten | Unten ist noch Platz. = There is still space at the bottom.
+I A shared kitchen at breakfast: an open fridge with a map taped to it, one shelf empty at the top and one full at the bottom, a cheese wrapper, a dirty knife, a fork and a bowl in the sink ready to wash up, and two flatmates who share a pen to sign a paper.
+P Say it early, say it small | Many Germans prefer a small complaint on day one to a big silence for three months. Naming the problem calmly is seen as fair play, and the friendship usually gets stronger.
+p "Ich finde" softens criticism | Start with "Ich finde das nicht so gut" and you talk about yourself, not about his character.
+C The cleaning plan | Almost every shared flat has "der Putzplan" on the fridge, a list of who cleans what and when. Real negotiations are held over it.
+c Quark, not yoghurt | German fridges often hold "Quark", a mild fresh dairy product used in dips, cakes and with fruit.
+T PREP_TWOWAY_LOC | in + der Kühlschrank = in + the fridge | im Kühlschrank = in the fridge | Food that sits still in the fridge is "im Kühlschrank". | Die Milch ist im Kühlschrank. = The milk is in the fridge. | Die Milch ist in den Kühlschrank. = The milk is in the fridge. (wrong form)
+T OTHER | am Montag + du spülst = on Monday + you wash up | Am Montag spülst du. = On Monday you wash up. | When the day comes first, the action takes second place and the person moves behind it. | Am Freitag koche ich. = On Friday I cook. | Am Freitag ich koche. = On Friday I cook. (wrong order)
+V Schreib deinen Namen auf den Käse. Groß. = Write your name on the cheese. In big letters.
+B Du bist ein Dieb! Ich rede nie wieder mit dir! = You are a thief! I'll never speak to you again! | Du, das war mein Käse. Können wir eine Regel machen? = Hey, that was my cheese. Can we make a rule? | Uff. Es war doch nur Käse! = Oof. It was only cheese! | Attack the problem, not the person. "Können wir ...?" turns him from a thief into a partner.
+X Wer hat meinen Senf bewegt?! = Who moved my mustard?!
+L Hi, hier ist Lukas. Ich bin im Supermarkt. Ich kaufe Käse, Brot und Äpfel. Brauchst du noch Milch? = Hi, this is Lukas. I'm at the supermarket. I'm buying cheese, bread and apples. Do you need milk too? | What does Lukas ask you? | *Whether you need milk; Whether you ate the apples; Whether the shop is open
+R Der Küchenvertrag = The kitchen treaty | Jeder hat ein Regal. = Everyone has one shelf. | *Lukas isst den Käse von allen. = Lukas eats everyone's cheese. | Wer kocht, muss nicht spülen. = Whoever cooks does not have to wash up.
+Y Write a friendly note for the fridge: which shelf is yours and one rule. | Regal, bitte | Hallo ihr zwei, das Regal oben ist für mich. Bitte fragt mich, wenn ihr meinen Käse möchtet. Danke! = Hello you two, the top shelf is mine. Please ask me if you would like my cheese. Thank you!
+E Say who does it and when | Am ___ spüle ich. = On ___ I wash up. | Montag = Monday; Mittwoch = Wednesday; Samstag = Saturday
+K The top shelf is for me. | Das Regal = The shelf / oben = at the top / ist = is / für mich. = for me.
+H Freiheit für den Käse! = Freedom for the cheese! | Mit Ketchup unterschrieben ist auch ein Vertrag. = Signed in ketchup is still a contract. | Aylins Senf hat eigene Regeln. = Aylin's mustard has its own rules. | Lukas hat eine Allergie gegen Arbeit. = Lukas is allergic to work.
+
+## A1-009 | Der Mülldetektiv | street | Hamburg | Courtyard with four coloured bins
+N Frau Petersen | f | Sie | Erna Petersen, 78, once drove a harbour crane. Watches the bins like a detective and jokes without smiling.
+S Someone has thrown a pizza box into the glass container, and Erna Petersen has the evidence in her hand. She suspects you. If you prove that you know the bins, you clear your name, and maybe she will look at your brass key.
+O Moin. Ist das Ihre Pizza? Die liegt nämlich im Glas. = Hello. Is this your pizza? Because it is lying in the glass bin.
+G Stay polite and say that the pizza box is not yours | A clear denial with a friendly, formal tone. Getting angry or using du fails even if the fact is right. | Guten Tag, Frau Petersen. Nein, das ist nicht mein Karton. = Hello, Ms Petersen. No, that is not my box.
+A Na? Ich warte. = Well? I'm waiting. | Hm. Sie schauen mir in die Augen. Das ist ein gutes Zeichen. = Hm. You look me in the eye. That is a good sign. | Das war keine Antwort, das war Nebel. Ist das Ihr Karton? = That was not an answer, that was fog. Is this your box? | nicht,kein,nein; mein,karton,pizza,ich,müll
+G Show that you know where paper and glass go | Names at least two kinds of rubbish and a bin or colour for one of them. "Ich weiß alles" is a claim, not proof. | Papier kommt in die blaue Tonne. Glas kommt nicht in den Restmüll. = Paper goes into the blue bin. Glass does not go into the general waste.
+A Dann eine Prüfung. Was kommt wohin? = Then a test. What goes where? | Richtig. Besser als mein Enkel, und der ist Lehrer. = Correct. Better than my grandson, and he is a teacher. | Vier Tonnen, vier Farben. Nennen Sie mir zwei Beispiele. = Four bins, four colours. Give me two examples. | papier,glas,plastik,bio,karton,flasche,restmüll,apfel; blau,grün,gelb,braun,schwarz,tonne,container
+G Show her the brass key and ask if she knows it | Mentions the key and asks a question with Sie. Just saying "Schlüssel" leaves her guessing. | Kennen Sie diesen Schlüssel, Frau Petersen? = Do you know this key, Ms Petersen?
+A So, war noch etwas? = So, was there anything else? | Den habe ich seit 1989 nicht gesehen. Kommen Sie am Sonntag zum Kaffee. Allein. = I haven't seen that since 1989. Come for coffee on Sunday. Alone. | Sie halten da etwas in der Hand. Fragen Sie ruhig. = You are holding something in your hand. Go ahead and ask. | schlüssel; kennen,wissen,gehört,ihr,was,woher,?
+W 🗑️ | der Müll = the rubbish | muell | Der Müll riecht nicht gut. = The rubbish does not smell good.
+W 🛢️ | die Tonne = the bin | TON-eh | Die gelbe Tonne ist voll. = The yellow bin is full.
+W 📄 | das Papier = the paper | pah-PEER | Das Papier kommt in die blaue Tonne. = The paper goes into the blue bin.
+W 🫙 | das Glas = the glass | glahs | Das Glas ist leer. = The glass is empty.
+W 🥡 | das Plastik = the plastic | PLAHS-tik | Plastik kommt in die gelbe Tonne. = Plastic goes into the yellow bin.
+W 🍕 | die Pizza = the pizza | PIT-sah | Die Pizza ist kalt. = The pizza is cold.
+W 🟢 | grün = green | gruen | Die grüne Flasche ist aus Glas. = The green bottle is made of glass.
+W 🟡 | gelb = yellow | gelp | Der Sack hier ist gelb. = This sack is yellow.
+W ⚫ | schwarz = black | shvahrts | Die schwarze Tonne ist für den Rest. = The black bin is for the rest.
+W 🚮 | werfen = to throw | VEHR-fen | Bitte nichts auf den Boden werfen! = Please don't throw anything on the floor!
+I A courtyard with a row of bins, one yellow, one black, one green for glass and one for paper, plastic bottles on top, an old lady holding a pizza box like evidence, and rubbish that somebody wants to throw away.
+P Rules are about other people | Sorting rubbish is not only about the planet. It tells the neighbours: I think of you too. That is why a pizza box in the wrong bin can upset someone more than loud music.
+p Humour with a straight face | In the north people often joke without smiling. If a sentence sounds absurd, it probably is a joke.
+C Rubbish has four homes | Germans sort paper, packaging, food waste and general waste, and take glass to street containers by colour. The colours of the bins can differ from city to city.
+c Quiet glass | Glass containers have opening times. Throwing bottles in at night or on Sundays is usually not allowed, because of the noise.
+T PREP_TWOWAY_DIR | in + die Tonne (it goes there) = into + the bin | in die Tonne = into the bin | When something travels into a "die" place, nothing changes: "in die". | Papier kommt in die Tonne. = Paper goes into the bin. | Papier kommt in der Tonne. = Paper goes into the bin. (wrong form)
+T OTHER | das ist + nicht + mein = that is + not + my | Das ist nicht mein Müll. = That is not my rubbish. | "Nicht" stands right before the thing you deny. | Das ist nicht meine Pizza. = That is not my pizza. | Das nicht ist meine Pizza. = That is not my pizza. (wrong order)
+V Sie prüft jeden. Bei mir hat sie den Joghurt gewaschen. = She tests everyone. In my case she washed the yoghurt pot.
+B Ist doch egal, ist nur Müll! = Who cares, it's only rubbish! | Oh, das wusste ich nicht. Wohin kommt der Karton? = Oh, I didn't know that. Where does the box go? | Egal? Dann sind Sie mir auch egal. = Who cares? Then I don't care about you either. | "Egal" closes the door. A real question about the rule makes you a good neighbour in one sentence.
+X Achtung! Die Müllabfuhr kommt! = Watch out! The bin lorry is coming!
+L Guten Tag, hier ist Erna Petersen. Kommen Sie am Sonntag um vier Uhr. Es gibt Apfelkuchen. Bringen Sie den Schlüssel mit. = Hello, this is Erna Petersen. Come on Sunday at four. There is apple cake. Bring the key with you. | What should you bring on Sunday? | An apple cake; *The key; The photo album
+R Mülltrennung im Hof = Sorting rubbish in the courtyard | *Alte Handys kommen in den Biomüll. = Old phones go into the food waste. | Papier: blaue Tonne = Paper: blue bin | Glas bitte nur bis 20 Uhr einwerfen. = Please throw in glass only until 8 p.m.
+Y Write a polite notice for the courtyard about the pizza box. | Karton, Tonne | Liebe Nachbarn, der Karton kommt bitte in die blaue Tonne. Im Glas ist er falsch. Vielen Dank! = Dear neighbours, please put the box into the blue bin. It is wrong in the glass container. Many thanks!
+E Say what goes where | Das kommt in die ___ Tonne. = That goes into the ___ bin. | blaue = blue; gelbe = yellow; braune = brown
+K Paper goes into the blue bin. | Papier = Paper / kommt = goes / in die blaue Tonne. = into the blue bin.
+H CSI Altona, erste Folge. = CSI Altona, episode one. | Ich hatte Angst um die Pizza. = I was worried about the pizza. | Ihr Enkel tut mir leid. = I feel sorry for her grandson. | 1989! Erna ist auf dem Foto, oder? = 1989! Erna is in the photo, isn't she?
+
+## A1-010 | Schalter vier | office | Hamburg | Registration office, counter 4
+N Frau Keller | f | Sie | Clerk with four stamps and no patience for missing papers. Rewards anyone who comes prepared.
+S Without this appointment you do not exist in Germany: no tax number, no bank account, no library card. Your number is called at 11:57 and the office closes at 12:00. And at the counter next to you, a man in a grey coat is asking for your address.
+O Nummer zweiundvierzig? Guten Tag. Was kann ich für Sie tun? = Number forty-two? Hello. What can I do for you?
+G Explain politely why you are here | Polite greeting and the reason: registering an address or a new flat. Only "Anmeldung!" is an order, not a request. | Guten Tag, ich möchte mich bitte anmelden. = Hello, I would like to register, please.
+A Es ist drei vor zwölf. Worum geht es? = It is three minutes to twelve. What is it about? | Anmeldung. In drei Minuten. Sie sind mutig. = Registration. In three minutes. You are brave. | Hier kann man viel machen. Was genau möchten Sie? = You can do many things here. What exactly do you want? | anmeld,wohnung,adresse,umgezogen,registrier
+G Give your full new address and the day you moved in | Street or district plus a day or date. One without the other leaves a field empty on the form. | Ich wohne in der Großen Straße 12 in Altona, seit Samstag. = I have been living at Große Straße 12 in Altona since Saturday.
+A Adresse und Datum des Einzugs, bitte. = Address and date of moving in, please. | Danke. Ein Stempel, zwei Stempel. Schön. = Thank you. One stamp, two stamps. Lovely. | Da fehlt etwas. Wo wohnen Sie, und seit wann? = Something is missing. Where do you live, and since when? | straße,weg,platz,altona,hamburg,allee; seit,am,montag,samstag,januar,dezember,ersten
+G Ask her firmly but politely not to give your address to the man next to you | Uses bitte and Sie, and mentions the man or the address. Shouting at the man fails the tone. | Bitte geben Sie dem Mann dort nicht meine Adresse. = Please do not give my address to the man over there.
+A Kennen Sie den Herrn im grauen Mantel? Er fragt nach Ihnen. = Do you know the gentleman in the grey coat? He is asking about you. | Natürlich nicht! Datenschutz. Der Herr geht jetzt nach Hause. = Of course not! Data protection. The gentleman is going home now. | Ich verstehe nicht. Darf er Ihre Adresse haben oder nicht? = I don't understand. May he have your address or not? | bitte; nicht,kein,nein; adresse,mann,herr,daten,ihm,wohne
+W 📋 | das Formular = the form | for-moo-LAHR | Das Formular hat zwei Seiten. = The form has two pages.
+W 🪪 | der Ausweis = the ID card | OWS-vice | Ihren Ausweis, bitte. = Your ID card, please.
+W 🏛️ | das Amt = the public office | ahmt | Das Amt schließt um zwölf. = The office closes at twelve.
+W 📍 | die Adresse = the address | ah-DRESS-eh | Meine Adresse ist neu. = My address is new.
+W ✍️ | die Unterschrift = the signature | OON-ter-shrift | Hier fehlt Ihre Unterschrift. = Your signature is missing here.
+W 📮 | der Stempel = the stamp | SHTEM-pel | Ich brauche noch einen Stempel. = I still need a stamp.
+W 🔢 | die Nummer = the number | NOOM-er | Meine Nummer ist zweiundvierzig. = My number is forty-two.
+W 🛣️ | die Straße = the street | SHTRAH-seh | Wie heißt Ihre Straße? = What is your street called?
+W ⏳ | warten = to wait | VAR-ten | Sie müssen hier warten. = You have to wait here.
+W 📅 | das Datum = the date | DAH-toom | Das Datum ist falsch. = The date is wrong.
+I A public office at noon: a clerk raising a big stamp over a form that needs a signature, an ID card on the counter, a screen with the number 42, a calendar showing the date, people who wait on chairs, and a street map on the wall with one address marked.
+P The magic of the folder | Officials meet stressed people all day. When you lay your papers down in order and answer exactly what was asked, you lower their stress, and they start to help beyond the rule.
+p A rule is not a no | "Das geht nicht" often means "not in this way". Ask: "Was brauche ich dann?" (What do I need, then?)
+C Two weeks to exist | Anyone who moves into a flat in Germany has to register the address, usually within two weeks. You need a paper signed by the landlord, "die Wohnungsgeberbestätigung".
+c Your data is yours | Germans take "Datenschutz" (data protection) seriously. Companies and offices need a legal reason before they may use or pass on your data.
+T OTHER | ich melde + an = I register | Ich melde mich an. = I am registering. | Some action words split. The small part jumps to the very end of the sentence. | Ich melde mich heute an. = I am registering today. | Ich anmelde mich heute. = I am registering today. (wrong form)
+T PREP_DAT_FIXED | seit + der Montag = since + Monday | seit dem 1. Januar = since 1 January | "Seit" always turns "der" and "das" into "dem". | Ich wohne seit dem Sommer hier. = I have lived here since the summer. | Ich wohne seit der Sommer hier. = I have lived here since the summer. (wrong form)
+V Ich hatte kein Papier vom Vermieter. Jetzt habe ich einen neuen Termin im März. = I had no paper from the landlord. Now I have a new appointment in March.
+B Machen Sie schnell, ich habe keine Zeit! = Hurry up, I have no time! | Ich weiß, es ist spät. Ich habe alle Papiere dabei. = I know it is late. I have all the papers with me. | Ich habe Zeit. Bis zwölf Uhr genau. = I have time. Until exactly twelve. | Pressure makes an official slower. "Ich habe alle Papiere dabei" makes her faster.
+X Nummer dreiundvierzig, bitte zu Schalter fünf! = Number forty-three, please go to counter five!
+L Guten Tag, hier ist das Bürgeramt. Ihre Bestätigung ist fertig. Bringen Sie bitte Ihren Ausweis mit. Wir sind am Donnerstag bis achtzehn Uhr da. = Hello, this is the citizens' office. Your confirmation is ready. Please bring your ID card. We are here until six p.m. on Thursday. | What do you need to bring? | A photo; Ten euros; *Your ID card
+R Checkliste für die Anmeldung = Registration checklist | Ausweis oder Pass = ID card or passport | Papier vom Vermieter = Paper from the landlord | *Drei Fotos von Ihrem Kühlschrank = Three photos of your fridge
+Y Write to the office: you have moved, give your new address, and ask for an appointment. | Adresse, Termin | Guten Tag, ich wohne jetzt in Hamburg. Meine neue Adresse ist Große Straße 12. Ich brauche bitte einen Termin. = Hello, I live in Hamburg now. My new address is Große Straße 12. I need an appointment, please.
+E Say what you need | Ich brauche ___. = I need ___. | einen Termin = an appointment; ein Formular = a form; eine Bestätigung = a confirmation
+K I am registering today. | Ich = I / melde mich = am registering / heute = today / an. = (completes "register")
+H Drei Minuten! Das ist ein Actionfilm. = Three minutes! This is an action film. | Frau Keller stempelt wie eine Trommlerin. = Ms Keller stamps like a drummer. | Datenschutz, die stärkste Waffe Deutschlands! = Data protection, Germany's strongest weapon! | Der graue Mantel ist sauer. = The grey coat is annoyed.

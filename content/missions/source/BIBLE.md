@@ -1,0 +1,27 @@
+# Story bible (German mission stories)
+YOU: the learner, new in Germany. Never named, never gendered. Addressed as "you".
+
+## The saga: "Die Fünf" (The Five)
+A1-001: your suitcase is swapped at Hamburg Airport. The twin suitcase holds a brass key, a beer mat with a phone number, and a photo of five friends on 9 November 1989, the night the Berlin Wall opened. On the back: "Wir teilen es nie. Die Fünf." (We never split it.)
+What they hid: "Das blaue Haus", a painting by Marlene Voss, an East German painter banned from exhibiting, who vanished from public life in 1989. Five people smuggled it out, each keeps one clue.
+- A1 Hamburg: Erna Petersen, 78, neighbour, ex-harbour crane operator. Clue: the brass key. Dry humour.
+- A2 Köln: Jupp Schmitz, 70, carnival float builder. Clue: a sketch hidden in a float figure.
+- B1 Leipzig: Renate Vogel, 72, former typesetter, Monday demonstrator. Clue: a page of names in print code.
+- B2 Frankfurt: Dr. Konrad Adler, 69, financier, smooth, wants the painting for himself. ANTAGONIST. Clue: a bank deposit box number.
+- C1 München: Theresa Huber, 74, brewery owner and lawyer. Clue: the contract the Five signed.
+- C2 Berlin: Marlene Voss herself, alive, living quietly. The painting comes home; you give the final word.
+## Your crew
+- Lukas Meier (m, du): flatmate, mentor, bike courier, talks too much, loyal. The mentor voice in the app.
+- Aylin Demir (f, du): flatmate, paramedic in training, fearless, blunt, fast.
+- Tobias Richter (m, du): bike workshop owner, hoards parts, sentimental.
+- Mira Novak (f, du): freelance radio reporter from A2 on, curious, breaks rules politely.
+- Herr Wagner (m, Sie): caretaker in Altona, strict, secretly kind. Lives by the house rules.
+- Frau Weber (f, Sie): landlady, precise, fair.
+- Kommissarin Jana Falk (f, Sie): police art-theft detective, appears from B1 on, calm, sees everything.
+- "Der graue Mantel" = Herr Seidel (m, Sie): Adler's man, polite, always one step behind you. First glimpsed in A1.
+## Rules
+- Every mission is a complete small story with a want, an obstacle and an ending the learner earns by speaking German. About a third carry the saga; bosses always raise the stakes.
+- Nothing illegal is celebrated. Cinematic, funny, warm.
+- Missions 51-100 per level are SIDE STORIES: 10 strands of 5, each strand follows one character.
+- A1 German: short main clauses, present tense, a few "möchte/kann/muss". A2: perfect tense, weil/dass/wenn. B1: relative clauses, would-forms, polite pushback. B2: argument, passive. C1: nuance, idiom. C2: rhetoric, irony.
+- sweet_du missions: never formal Sie. strict_sie: never du. Facts must be true and not stereotypes.
