@@ -16,3 +16,4 @@ K english | chunk = en / chunk = en
 No grammar terms. No repeated headword across all missions (heads.txt).
 A npc_ask = en | npc_yes = en | npc_push = en | stem,stem; stem,stem     directly after EVERY G line. Stems lowercase, generous. Example must pass. Tone goal: content only.
 H viewer = en | viewer = en | viewer = en | viewer = en     4 funny live-chat lines about the scene
+From B2 on: psychology and culture facts must stand ALONE (they are shown in other missions too): no character names, no he/she/his/her.
