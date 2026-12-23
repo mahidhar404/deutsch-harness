@@ -1,0 +1,184 @@
+## A1-016 | Das Rad mit drei Schlössern | street | Hamburg | Tobias's bike workshop, a garage full of parts
+N Tobias Richter | m | du | Workshop owner who gives every bike a name and finds it hard to say goodbye.
+S Hamburg without a bike is torture. Tobias has one you can afford: Helga, thirty years old, no brakes on the left, three locks and only two keys. He will sell her to you only if you prove that you will treat her well.
+O Das ist Helga. Sie ist alt, aber sie hat ein gutes Herz. Magst du sie? = This is Helga. She is old, but she has a good heart. Do you like her?
+G Say something friendly about Helga | A kind opinion about the bike in a full sentence. "Okay" or an insult ends the deal. | Helga ist schön! Ich mag die Farbe. = Helga is beautiful! I like the colour.
+A Sei bitte ehrlich, aber nicht zu ehrlich. = Please be honest, but not too honest. | Hast du gehört, Helga? Du bist schön! = Did you hear that, Helga? You are beautiful! | Sie hört alles! Sag ihr etwas Nettes. = She hears everything! Say something nice to her. | schön,mag,gut,toll,super,gefällt,cool,liebe
+G Ask about one part that worries you | Asks whether a certain part works, for example brake, light or tyre. "Ist sie gut?" is too general. | Funktioniert die Bremse? Und wo ist das Licht? = Does the brake work? And where is the light?
+A Hast du noch Fragen zu ihr? = Do you have any questions about her? | Gute Augen! Die Bremse links macht Urlaub. Ich repariere sie. = Good eyes! The left brake is on holiday. I'll fix it. | Frag genauer. Sie hat viele Teile, und nicht alle leben. = Ask more precisely. She has many parts, and not all of them are alive. | bremse,licht,reifen,sattel,kette,schloss,rad,klingel,lenker; ?,geht,funktioniert,wo,neu,kaputt,ist
+G Agree on a price and say what you need Helga for | Names a price and a purpose such as work, school or the city. A price alone does not convince Tobias. | Ich bezahle fünfzig Euro. Ich fahre jeden Tag zur Arbeit. = I'll pay fifty euros. I ride to work every day.
+A Und was gibst du mir für sie? Wohin fahrt ihr zwei? = And what will you give me for her? Where will you two go? | Abgemacht! Und das dritte Schloss? Probier mal deinen alten Schlüssel. Nein? Schade. = Deal! And the third lock? Try your old key. No? Pity. | Geld ist nicht alles. Was macht ihr zusammen? = Money isn't everything. What will you do together? | euro,bezahl,gebe,kostet; arbeit,schule,kurs,stadt,park,hafen,jeden,fahre,einkaufen
+W 🚲 | das Fahrrad = the bicycle | FAR-raht | Das Fahrrad heißt Helga. = The bicycle is called Helga.
+W 🔐 | das Schloss = the lock | shloss | Das Schloss hat keinen Schlüssel. = The lock has no key.
+W 🛑 | die Bremse = the brake | BREM-zeh | Die Bremse funktioniert nicht. = The brake doesn't work.
+W 🛞 | der Reifen = the tyre | RY-fen | Der Reifen braucht Luft. = The tyre needs air.
+W 🔦 | das Licht = the light | likht | Das Licht vorne ist neu. = The front light is new.
+W ⛑️ | der Helm = the helmet | helm | Trag bitte einen Helm! = Please wear a helmet!
+W 🎨 | die Farbe = the colour | FAR-beh | Die Farbe gefällt mir. = I like the colour.
+W 🔧 | reparieren = to repair | reh-pah-REE-ren | Ich kann die Kette reparieren. = I can repair the chain.
+W 👵 | alt = old | ahlt | Helga ist dreißig Jahre alt. = Helga is thirty years old.
+W 🛣️ | fahren = to ride, to drive | FAH-ren | Wir fahren heute zum Hafen. = We are riding to the harbour today.
+I A garage workshop: a proud mechanic beside an old bicycle in a faded colour, three locks on the frame, one flat tyre, a loose brake cable ready to repair, a small front light, a yellow helmet on the saddle, and a road outside inviting you to ride.
+P Things can have a story | When someone gives an object a name, it carries memories. Praise the story, not only the product, and the price becomes softer. You are buying trust as well as a bike.
+p Honest about faults | Many sellers in Germany tell you the faults first. That is meant to build trust, not to scare you.
+C Bike rules are real rules | Cyclists in Germany need working brakes, a bell and lights, and police do check. Riding on the wrong side or through a red light can cost you a fine.
+c The mechanical inspection | Cars must pass a regular safety test known as "der TÜV". Bikes do not, so ask before you buy.
+T OTHER | ich mag + Helga = I like + Helga | Ich mag Helga. = I like Helga. | "Ich mag" goes with people and things. For activities, use "gern". | Ich mag das Rad. = I like the bike. | Ich mag fahren Rad. = I like riding a bike. (wrong form)
+T PREP_CONTRACTION | zu + der Arbeit = to + work | zur Arbeit = to work | "Zu der" becomes "zur". You will say this one every morning. | Ich fahre mit dem Rad zur Arbeit. = I ride my bike to work. | Ich fahre mit dem Rad zu Arbeit. = I ride my bike to work. (wrong form)
+V Lach nicht über den Namen. Er meint es ernst. = Don't laugh at the name. He means it.
+B Das ist Schrott. Zehn Euro! = That's junk. Ten euros! | Sie ist schön, aber die Bremse ist kaputt. Geht es auch für fünfzig? = She's lovely, but the brake is broken. Would fifty work too? | Helga, hör nicht hin! = Helga, don't listen! | First a kind word, then the fault, then the price. That order works in every workshop.
+X Tobias, mein Rad macht ein komisches Geräusch! = Tobias, my bike is making a funny noise!
+L Hi, hier ist Tobias. Helga ist fertig. Die Bremse ist neu, und das Licht auch. Hol sie bitte heute vor sechs ab. = Hi, this is Tobias. Helga is ready. The brake is new, and so is the light. Please pick her up today before six. | What is new? | *The brake and the light; The tyre and the lock; The colour and the helmet
+R Kaufvertrag für Helga = Purchase contract for Helga | Preis: 50 Euro = Price: 50 euros | Schlösser: 3, Schlüssel: 2 = Locks: 3, keys: 2 | *Tobias darf Helga jede Nacht besuchen. = Tobias may visit Helga every night.
+Y Text Tobias after your first ride: where you rode, what works well and one thing that does not. | Bremse, gefahren | Hi Tobias, ich bin heute zum Hafen gefahren. Die Bremse ist super! Aber der Reifen braucht noch Luft. Danke! = Hi Tobias, I rode to the harbour today. The brake is great! But the tyre still needs air. Thanks!
+E Ask if something works | Funktioniert ___? = Does ___ work? | die Bremse = the brake; das Licht = the light; das Schloss = the lock
+K I ride to work every day. | Ich fahre = I ride / jeden Tag = every day / zur Arbeit. = to work.
+H Helga hat mehr Schlösser als meine Bank. = Helga has more locks than my bank. | Die Bremse macht Urlaub. Ich auch bald. = The brake is on holiday. Me too soon. | Bitte adoptiert Helga! = Please adopt Helga! | Tobias winkt noch. Tobias winkt immer noch. = Tobias is waving. Tobias is still waving.
+
+## A1-017 | Kontrolle in der S3 | train | Hamburg | On the S3 between Altona and Hammerbrook
+N Herr Brandt | m | Sie | Plain-clothes inspector with a calm voice. Has heard every excuse, including one about a duck.
+S Your ticket is on your phone. Your phone is at one percent. And the man in jeans who has just sat down next to you is holding up an inspector's card. You have one stop to stay polite, explain the problem and find a solution.
+O Guten Tag, die Fahrkarten, bitte. = Hello, tickets please.
+G Stay formal and calm, and say that you do have a ticket | Polite tone and a clear statement that a ticket exists. "Moment, Moment" says nothing. | Guten Tag. Ja, ich habe eine Fahrkarte im Handy. = Hello. Yes, I have a ticket on my phone.
+A Ihre Fahrkarte, bitte. Ich habe Zeit bis Hammerbrook. = Your ticket, please. I have time until Hammerbrook. | Schön. Dann möchte ich sie auch sehen. = Lovely. Then I would like to see it too. | Das habe ich nicht verstanden. Haben Sie eine Fahrkarte oder nicht? = I did not understand that. Do you have a ticket or not? | karte,ticket; habe,ja,hier,handy,app
+G Explain why you cannot show it right now | Says that the battery or phone is empty or off. "Es geht nicht" gives no cause. | Mein Handy ist aus. Der Akku ist leer. = My phone is off. The battery is empty.
+A Der Bildschirm ist schwarz. Was ist los? = The screen is black. What is going on? | Der Akku. Gestern war es eine Ente. Ihr Grund ist besser. = The battery. Yesterday it was a duck. Your reason is better. | „Es geht nicht“ höre ich hundertmal am Tag. Warum geht es nicht? = I hear "it doesn't work" a hundred times a day. Why doesn't it work? | akku,handy,telefon,batterie,strom; leer,aus,kaputt,tot,prozent,lad
+G Offer a solution | Suggests charging, showing the ticket later or writing down the name. Only apologising does not solve anything. | Kann ich die Fahrkarte morgen im Büro zeigen? = Can I show the ticket at the office tomorrow?
+A Und was machen wir jetzt, wir zwei? = And what do we do now, the two of us? | Einverstanden. Sie bekommen ein Papier. Und hier, mein Ladekabel. Zwei Minuten. = Agreed. You will get a paper. And here, my charging cable. Two minutes. | Entschuldigungen sind nett. Haben Sie auch eine Idee? = Apologies are nice. Do you also have an idea? | zeig,laden,ladekabel,kabel,später,morgen,büro,name,ausweis,schicken; kann,könnte,möchte,darf,ich
+W 📱 | das Handy = the mobile phone | HEN-dee | Mein Handy ist aus. = My phone is off.
+W 🔋 | der Akku = the battery | AH-koo | Der Akku ist fast leer. = The battery is almost empty.
+W 🔌 | das Kabel = the cable | KAH-bel | Haben Sie ein Kabel für mich? = Do you have a cable for me?
+W 🕵️ | der Kontrolleur = the inspector | kon-troll-UR | Der Kontrolleur trägt Jeans. = The inspector wears jeans.
+W 👖 | die Hose = the trousers | HOH-zeh | Seine Hose ist blau. = His trousers are blue.
+W ⚠️ | die Strafe = the fine | SHTRAH-feh | Die Strafe kostet sechzig Euro. = The fine is sixty euros.
+W 💺 | der Platz = the seat | plahts | Der Platz am Fenster ist frei. = The window seat is free.
+W 🛑 | die Haltestelle = the stop | HAHL-teh-shtell-eh | Die nächste Haltestelle ist Hammerbrook. = The next stop is Hammerbrook.
+W 👁️ | zeigen = to show | TSY-gen | Zeigen Sie mir bitte Ihre Karte. = Please show me your ticket.
+W ✅ | gültig = valid | GUEL-tikh | Die Karte ist heute gültig. = The ticket is valid today.
+I Inside a commuter train: an inspector in blue trousers holds up his badge, a passenger tries to show a black mobile phone with an empty battery sign, a cable dangling, a sign with a fine of 60 euros, a free window seat, and the next stop sliding past with a valid ticket poster.
+P Calm people look honest | An inspector judges your voice before your story. Speak a little slower than you feel, answer first with yes or no, and then give the reason. Long, fast explanations sound like excuses.
+p Offer the next step | "Was kann ich jetzt machen?" shows responsibility, and responsibility is what he wants to see.
+C Forgotten is not the same as missing | If you own a personal season ticket but cannot show it, you can usually bring it later and pay only a small fee instead of the full fine. The exact rule depends on the transport company.
+c Seats for those who need them | Seats marked for older, disabled or pregnant passengers must be given up when someone needs them.
+T PREP_CONTRACTION | in + dem Handy = in + the phone | im Handy = on the phone | A ticket stored in a "das" thing is "im" thing. | Die Karte ist im Handy. = The ticket is on the phone. | Die Karte ist in das Handy. = The ticket is on the phone. (wrong form)
+T OTHER | ich zeige + Ihnen + die Karte = I show + you + the ticket | Ich zeige Ihnen die Karte. = I'll show you the ticket. | First the person, then the thing. People come first in German, too. | Zeigen Sie mir den Ausweis. = Show me the ID card. | Zeigen Sie den Ausweis mir. = Show me the ID card. (unnatural order)
+V Erzählen Sie keine lange Geschichte. Er kennt schon die mit der Ente. = Don't tell a long story. He already knows the one with the duck.
+B Lassen Sie mich in Ruhe, ich habe bezahlt! = Leave me alone, I've paid! | Ich habe bezahlt. Kann ich Ihnen die Karte später zeigen? = I have paid. Can I show you the ticket later? | Ruhe gibt es nach der Fahrkarte. = You get peace after the ticket. | Both sentences say "I have paid". Only one of them keeps him on your side.
+X Nächste Haltestelle: Hammerbrook. Ausstieg links. = Next stop: Hammerbrook. Exit on the left.
+L Guten Tag, hier ist das Kundenbüro. Ihre Karte ist gültig. Sie bezahlen nur sieben Euro. Kommen Sie bitte bis Freitag. = Hello, this is the customer office. Your ticket is valid. You only pay seven euros. Please come by Friday. | How much do you have to pay? | Sixty euros; Nothing; *Seven euros
+R Papier vom Kontrolleur = The inspector's paper | Grund: Akku leer = Reason: battery empty | *Strafe: ein Lied singen = Fine: sing a song | Bitte zeigen Sie Ihre Karte im Büro. = Please show your ticket at the office.
+Y Write to the customer office: you had a ticket, say why you could not show it, and ask what to do. | Akku, Fahrkarte | Guten Tag, ich hatte eine Fahrkarte, aber mein Akku war leer. Ich kann die Karte jetzt zeigen. Was muss ich machen? = Hello, I had a ticket, but my battery was empty. I can show the ticket now. What do I have to do?
+E Say what is empty or off | ___ ist leer. = ___ is empty. | Der Akku = The battery; Die Flasche = The bottle; Der Zug = The train
+K The ticket is valid today. | Die Karte = The ticket / ist = is / heute = today / gültig. = valid.
+H Ein Prozent. EIN PROZENT! = One percent. ONE PERCENT! | Ich möchte die Geschichte mit der Ente hören. = I want to hear the story about the duck. | Er hat ein Ladekabel! Er ist ein Engel in Jeans! = He has a charger! He's an angel in jeans! | Ich habe auch schnell meine Karte gesucht. = I quickly looked for my ticket too.
+
+## A1-018 | Verloren zwischen zwei Brücken | street | Hamburg | The old warehouse district, fog
+N Frau Sommer | f | Sie | Retired sailor walking her dog in the fog. Gives directions like a captain.
+S Your phone is dead, the fog is thick, and every red-brick house in the Speicherstadt looks the same. In twenty minutes you have to be at the old coffee warehouse where a locker might fit the brass key. An old lady with a dog appears out of the fog.
+O Na, Sie sehen aus wie ein Schiff ohne Kapitän. Kann ich helfen? = Well, you look like a ship without a captain. Can I help?
+G Ask her the way politely | Entschuldigung or bitte, and a question about the way to a place, in Sie form. Naming a place without a question leaves her waiting. | Entschuldigung, wie komme ich zum Kaffeelager? = Excuse me, how do I get to the coffee warehouse?
+A Wohin soll die Reise gehen? = Where shall the journey go? | Ah, das alte Kaffeelager! Das kenne ich wie meine Kabine. = Ah, the old coffee warehouse! I know it like my cabin. | Nebel im Kopf? Sagen Sie mir Ihr Ziel. = Fog in your head? Tell me your destination. | wie,wo,weg,finde,suche; lager,brücke,bahnhof,kaffee,haus,straße,hafen
+G Repeat her directions back to her so you don't get lost | Repeats at least two steps with a direction word. Only "Ja, danke" shows her nothing. | Also zuerst über die Brücke und dann links. = So first over the bridge and then left.
+A Über die Brücke, dann links, dann das dritte Haus. Wiederholen Sie bitte! = Over the bridge, then left, then the third building. Please repeat! | Sehr gut! Sie dürfen auf mein Schiff. = Very good! You may come aboard my ship. | „Ja“ sagen alle, und dann fallen sie ins Wasser. Was machen Sie zuerst? = Everyone says "yes", and then they fall into the water. What do you do first? | brücke,links,dritte,haus,geradeaus; dann,zuerst,links,dritte,und
+G Tell her about the locker and ask if the building is still open | Mentions the locker, key or 1989 and asks about the building or time. A goodbye here misses the hint. | Dort ist ein altes Schließfach. Ist das Haus noch offen? = There is an old locker there. Is the building still open?
+A Was wollen Sie denn in dem alten Haus? = What do you want in that old building? | Bis achtzehn Uhr. Aber Vorsicht: Vor einer Stunde war schon ein Mann dort. Im grauen Mantel. = Until six. But careful: a man was there an hour ago. In a grey coat. | Dort gibt es nur Staub und Mäuse. Was suchen Sie genau? = There is only dust and mice there. What exactly are you looking for? | schließfach,schlüssel,fach,foto,1989,suche; offen,auf,geöffnet,geschlossen,zu,uhr,?
+W 🌉 | die Brücke = the bridge | BRUEK-eh | Gehen Sie über die Brücke. = Go over the bridge.
+W 🌫️ | der Nebel = the fog | NAY-bel | Der Nebel ist heute sehr dick. = The fog is very thick today.
+W 🗺️ | der Stadtplan = the city map | SHTAHT-plahn | Der Stadtplan ist nass. = The city map is wet.
+W 🐕 | der Hund = the dog | hoont | Der Hund kennt den Weg. = The dog knows the way.
+W 💧 | das Wasser = the water | VAHSS-er | Das Wasser ist kalt und dunkel. = The water is cold and dark.
+W 🧭 | der Weg = the way | vehk | Der Weg ist nicht weit. = It is not a long way.
+W ↪️ | die Ecke = the corner | EK-eh | Das Haus ist um die Ecke. = The building is around the corner.
+W ⬆️ | geradeaus = straight ahead | geh-RAH-deh-ows | Gehen Sie immer geradeaus. = Keep going straight ahead.
+W 📏 | weit = far | vite | Ist es noch weit? = Is it still far?
+W 🚪 | offen = open | OFF-en | Das Lager ist noch offen. = The warehouse is still open.
+I Thick fog between red-brick warehouses: an old lady with a sailor's cap and her dog pointing straight ahead over an iron bridge, dark water below, a wet city map in a traveller's hands, a lamp at the corner, a far open door glowing at the end of the way.
+P Repeat to be respected | Repeating instructions is not childish here. It tells people that you take their help seriously, and they will gladly correct you. "Also zuerst ..., dann ..." is a small sentence with a big effect.
+p Say it when you're lost | Asking for help early is seen as sensible. Pretending to know the way is what people find odd.
+C Speicherstadt | Hamburg's Speicherstadt is the largest warehouse district in the world that stands on oak piles. Coffee, tea, spices and carpets were stored there, and since 2015 it has been a UNESCO World Heritage Site.
+c A city of bridges | Hamburg has around 2,500 bridges, more than Venice and Amsterdam together.
+T PREP_TWOWAY_DIR | über + die Brücke = over + the bridge | über die Brücke = over the bridge | Crossing over something is movement, so "die" stays "die" and "der" becomes "den". | Gehen Sie über den Platz. = Go across the square. | Gehen Sie über der Platz. = Go across the square. (wrong form)
+T PREP_CONTRACTION | wie komme ich + zu dem ... = how do I get + to the ... | Wie komme ich zum Hafen? = How do I get to the harbour? | One sentence, any city: "Wie komme ich zum ... / zur ...?" | Wie komme ich zur Brücke? = How do I get to the bridge? | Wie komme ich nach die Brücke? = How do I get to the bridge? (wrong word)
+V Der Hund heißt Admiral. Grüßen Sie ihn zuerst. = The dog is called Admiral. Greet him first.
+B Wo Lager? = Where warehouse? | Entschuldigung, wo ist das Kaffeelager, bitte? = Excuse me, where is the coffee warehouse, please? | Ein Satz hat auch einen Motor, wissen Sie? = A sentence has an engine too, you know? | Two words are a signal, a sentence is a conversation. You will get more than a pointed finger.
+X Admiral! Lass den Schuh los! = Admiral! Let go of that shoe!
+L Hier ist das Kaffeelager. Wir sind bis achtzehn Uhr offen. Die Schließfächer sind im Keller, rechts neben der Treppe. = This is the coffee warehouse. We are open until six p.m. The lockers are in the basement, on the right next to the stairs. | Where are the lockers? | On the third floor; *In the basement; Next to the bridge
+R Schild am Kaffeelager = Sign at the coffee warehouse | Offen von 10 bis 18 Uhr = Open from 10 a.m. to 6 p.m. | *Bei Nebel ist das Haus unsichtbar. = In fog the building is invisible. | Schließfächer im Keller = Lockers in the basement
+Y Write directions for Aylin from the station to the warehouse, with at least two steps. | Brücke, links | Hi Aylin, geh zuerst über die Brücke. Dann gehst du links und immer geradeaus. Das Lager ist an der Ecke. = Hi Aylin, first go over the bridge. Then you go left and keep straight ahead. The warehouse is on the corner.
+E Ask the way | Wie komme ich ___? = How do I get ___? | zum Hafen = to the harbour; zur Brücke = to the bridge; nach Altona = to Altona
+K Go over the bridge and then left. | Gehen Sie = Go / über die Brücke = over the bridge / und dann = and then / links. = left.
+H Eine Kapitänin aus dem Nebel. Ich liebe Hamburg. = A captain out of the fog. I love Hamburg. | Admiral führt hier die Mission. = Admiral is leading this mission. | Der graue Mantel war schon da!!! = The grey coat was already there!!! | Dein Handy ist immer leer. Immer. = Your phone is always dead. Always.
+
+## A1-019 | Die Fähre, die keine Tour war | street | Hamburg | Harbour ferry 62 from Landungsbrücken
+N Mira Novak | f | du | Radio reporter with a microphone, a sandwich and a talent for asking the one question you did not expect.
+S In the locker there was only an old ferry timetable with one line circled in red: 62, 17:15. You jump on board and think it is a sightseeing tour. It is not. A young reporter puts a microphone under your nose, and she has the same timetable in her hand.
+O Hi! Ich bin Mira vom Radio. Bist du auch wegen 1989 hier? = Hi! I'm Mira from the radio. Are you here because of 1989 too?
+G Say hello casually and tell her who you are | Relaxed greeting with du-style and a name or role. Running away or "Kein Kommentar" ends the scene. | Hi Mira! Ich bin Sam, und ich wohne in Altona. = Hi Mira! I'm Sam, and I live in Altona.
+A Sag mal kurz, wer du bist. Das Mikrofon ist aus. Fast. = Just say who you are. The microphone is off. Almost. | Cool. Ich suche seit einem Jahr nach den Fünf. = Cool. I've been looking for the Five for a year. | Du bist ein Rätsel. Wie heißt du, und wo wohnst du? = You're a riddle. What's your name, and where do you live? | bin,heiße,name; altona,hamburg,wohne,komme,neu,radio
+G Describe what you can see from the ferry for her listeners | Names two things in view in sentences, such as ships, cranes, water or houses. "Es ist schön" paints no picture. | Ich sehe große Schiffe und viele Kräne. Der Himmel ist grau. = I see big ships and many cranes. The sky is grey.
+A Für die Leute am Radio: Was siehst du gerade? = For the people on the radio: what do you see right now? | Wow, ich rieche den Hafen! Du bist gut. = Wow, I can smell the harbour! You're good. | „Schön“ kann man im Radio nicht sehen. Was genau siehst du? = You can't see "nice" on the radio. What exactly do you see? | schiff,kran,kräne,wasser,haus,häuser,himmel,möwe,brücke,container,strand,boot; sehe,ist,sind,gibt,da
+G Agree on a plan with her: where and when you meet next | A place or a time plus a proposal to meet. "Bis dann" without a plan loses her. | Treffen wir uns morgen um drei am Hafen? = Shall we meet tomorrow at three at the harbour?
+A Nächster Halt Finkenwerder. Ich muss raus. Und wir? = Next stop Finkenwerder. I have to get off. And us? | Abgemacht. Und sag Erna nichts. Sie wirft mein Mikrofon ins Wasser. = Deal. And don't tell Erna. She'll throw my microphone into the water. | Schnell, das Schiff hält! Wann und wo? = Quick, the ferry is stopping! When and where? | morgen,montag,samstag,sonntag,heute,uhr,abend,woche; treffen,sehen,hafen,café,altona,komm,brücke
+W ⛴️ | die Fähre = the ferry | FAIR-eh | Die Fähre fährt um Viertel nach fünf. = The ferry leaves at quarter past five.
+W 🎤 | das Mikrofon = the microphone | mee-kroh-FOHN | Das Mikrofon ist noch an. = The microphone is still on.
+W 📻 | das Radio = the radio | RAH-dee-oh | Mira arbeitet beim Radio. = Mira works for the radio.
+W 🏗️ | der Kran = the crane | krahn | Der Kran hebt einen Container. = The crane lifts a container.
+W ☁️ | der Himmel = the sky | HIM-el | Der Himmel ist heute grau. = The sky is grey today.
+W 🌊 | der Fluss = the river | flooss | Der Fluss heißt Elbe. = The river is called the Elbe.
+W 👀 | sehen = to see | ZAY-en | Ich kann den Strand sehen. = I can see the beach.
+W 🤝 | treffen = to meet | TREFF-en | Wir treffen uns am Hafen. = We are meeting at the harbour.
+W ❓ | die Frage = the question | FRAH-geh | Ich habe nur eine Frage. = I have only one question.
+W 🌫️ | grau = grey | grow (like "now") | Der Mantel ist grau. = The coat is grey.
+I The deck of a harbour ferry on a wide river: a radio reporter holds out a microphone to ask a question, huge cranes and ships to see against a grey sky, an old timetable flapping in the wind, a small radio on the bench, two people meeting for the first time.
+P Curiosity is a compliment | Mira asks direct questions because she finds you interesting. You may answer with a question yourself: "Und du?" Those two words keep almost any German conversation alive.
+p Concrete plans count | "We should meet sometime" is often taken literally here. A day and a time show that you mean it.
+C A ferry as a bus | Harbour ferry 62 between Landungsbrücken and Finkenwerder is part of Hamburg's public transport. With a normal HVV ticket you get the view of a harbour tour for the price of a bus ride.
+c Beach in the city | Hamburg has a sandy beach on the Elbe called Övelgönne, where people barbecue and watch container ships pass.
+T OTHER | ich treffe + dich = I meet + you | Wir treffen uns. = We are meeting. | When both do it to each other, add "uns". It is the glue word for "each other". | Wir sehen uns morgen. = See you tomorrow. | Wir sehen morgen. = See you tomorrow. (incomplete)
+T PREP_CONTRACTION | an + dem Hafen = at + the harbour | am Hafen = at the harbour | "An dem" always shrinks to "am". It also works for days: "am Montag". | Wir treffen uns am Montag am Hafen. = We are meeting on Monday at the harbour. | Wir treffen uns an Montag. = We are meeting on Monday. (wrong form)
+V Das Mikrofon ist immer an. Immer. = The microphone is always on. Always.
+B Guten Tag, Frau Reporterin, ich gebe kein Interview. = Good day, Madam Reporter, I give no interviews. | Hi Mira, warum suchst du die Fünf? = Hi Mira, why are you looking for the Five? | Okay, dann rede ich mit der Möwe. = Okay, then I'll talk to the seagull. | A question back turns an interview into a friendship.
+X Möchte jemand mein Fischbrötchen? Die Möwe war schon dran. = Does anyone want my fish roll? The seagull has already had a go.
+L Hi, hier ist Mira. Ich kann morgen nicht um drei. Geht auch fünf Uhr? Ich warte im Café am Fischmarkt. = Hi, this is Mira. I can't make three tomorrow. Does five o'clock work too? I'll be waiting in the café at the fish market. | What is the new time? | *Five o'clock; Three o'clock; Quarter past five
+R Fahrplan Linie 62 = Timetable line 62 | Alle 15 Minuten ab Landungsbrücken = Every 15 minutes from Landungsbrücken | Fahrräder sind erlaubt. = Bicycles are allowed. | *Jede Fahrt dauert neun Tage. = Every trip takes nine days.
+Y Write Mira a message: confirm when and where you meet and tell her one thing you know about the photo. | treffen, Foto | Hi Mira, wir treffen uns morgen um fünf im Café. Auf dem Foto ist Jupp aus Köln. Mehr weiß ich noch nicht. = Hi Mira, we're meeting tomorrow at five in the café. Jupp from Cologne is in the photo. I don't know more yet.
+E Suggest a meeting | Treffen wir uns ___? = Shall we meet ___? | morgen um drei = tomorrow at three; am Hafen = at the harbour; nach der Arbeit = after work
+K We are meeting at the harbour tomorrow. | Wir treffen uns = We are meeting / morgen = tomorrow / am Hafen. = at the harbour.
+H Radio und Rätsel, ich bin dabei! = Radio and riddles, I'm in! | Hafentour zum Buspreis, genial! = Harbour tour for the price of a bus, brilliant! | Erna wirft das Mikrofon. Ich glaube es sofort. = Erna throws the microphone. I believe it at once. | „Fast aus“ heißt an. = "Almost off" means on.
+
+## A1-020 | Welcher Zugteil? | train | Hamburg | Platform at Ohlsdorf station, evening
+N Frau Brandt | f | Sie | Station announcer and platform guard, eight seconds from closing the doors. Loves short sentences.
+S Mira's plane from Köln lands in thirty minutes, and she is bringing news of Jupp. The S1 to the airport splits in Ohlsdorf: the front half goes to the airport, the back half goes somewhere else. You are in the wrong half, with Lukas's bike, and the doors are beeping.
+O Vorsicht! Der Zug wird hier geteilt. Wo wollen Sie hin? = Careful! The train is divided here. Where do you want to go?
+G Tell her politely where you need to go and why it is urgent | Destination plus a reason for the hurry, in polite form. "Schnell!" without a destination fails. | Ich muss zum Flughafen, bitte. Meine Freundin landet gleich. = I need to get to the airport, please. My friend is landing soon.
+A Wohin denn? Ich habe acht Sekunden. = Where to? I have eight seconds. | Dann sind Sie hier falsch. Das hier fährt nach Poppenbüttel. = Then you are in the wrong place. This one goes to Poppenbüttel. | Eile habe ich selbst. Wohin müssen Sie? = I am in a hurry myself. Where do you need to go? | flughafen,airport; freund,landet,flugzeug,gleich,spät,abholen,minuten,eilig,hole,wartet
+G Ask which part of the train is the right one | Asks about front or back, or which carriage. "Hilfe!" is not a question she can answer. | Fährt der vordere Teil zum Flughafen? = Does the front part go to the airport?
+A Der Zug hat zwei Teile. Fragen Sie schnell! = The train has two parts. Ask quickly! | Vorne! Die ersten drei Wagen. Laufen Sie! = At the front! The first three carriages. Run! | Vorne, hinten, oben, unten? Fragen Sie genau! = Front, back, top, bottom? Ask exactly! | vorn,vorder,hinten,hinter,teil,wagen,welch,richtig; ?,fährt,ist,wo,muss
+G Ask her to hold the door because of the bike | Polite request about the door with a reason such as the bike. A push without a word does not work. | Können Sie bitte die Tür aufhalten? Ich habe ein Fahrrad. = Can you please hold the door? I have a bicycle.
+A Moment, was ist das? Ein Fahrrad? = One moment, what is that? A bicycle? | Drei Sekunden. Weil Sie „bitte“ gesagt haben. Hopp! = Three seconds. Because you said "please". Hop! | Ich kann die Gedanken von Fahrrädern nicht lesen. Was soll ich tun? = I can't read the thoughts of bicycles. What should I do? | tür,warten,halten,moment,sekunde; bitte,können,könnten; fahrrad,rad,schwer,groß,freund,muss
+W ✈️ | das Flugzeug = the aeroplane | FLOOK-tsoyk | Das Flugzeug landet um acht. = The plane lands at eight.
+W 🚃 | der Wagen = the carriage | VAH-gen | Der erste Wagen ist richtig. = The first carriage is the right one.
+W ⏱️ | die Minute = the minute | mee-NOO-teh | Der Zug hält nur eine Minute. = The train only stops for one minute.
+W 👩‍🦰 | die Freundin = the (female) friend | FROYN-din | Meine Freundin kommt aus Köln. = My friend is coming from Cologne.
+W 💐 | die Blume = the flower | BLOO-meh | Diese Blume ist für Mira. = This flower is for Mira.
+W 🏃 | laufen = to run | LOW-fen (low like "now") | Wir müssen jetzt laufen! = We have to run now!
+W 🫱 | abholen = to pick up | AHP-hoh-len | Ich möchte Mira abholen. = I want to pick up Mira.
+W ⏩ | vorne = at the front | FOR-neh | Vorne ist noch Platz. = There is still room at the front.
+W ⏪ | hinten = at the back | HIN-ten | Hinten steigen viele Leute aus. = Many people are getting off at the back.
+W ✔️ | richtig = right, correct | RIKH-tikh | Ist das der richtige Zug? = Is this the right train?
+I A station platform in the evening with a train splitting in two: someone running with a bicycle past the last carriage at the back toward the front, a single flower in one hand to pick up a friend, a guard pointing out the right door, a clock showing the minute, and an aeroplane landing in the distance.
+P Short is kind under pressure | When time is short, a long polite sentence can be less polite than a short one. Destination, question, please: with three small pieces you show that you respect the other person's seconds.
+p "Bitte" is worth three seconds | A single polite word can win you time even when the rules are tight.
+C The train that splits | On Hamburg's line S1 toward the airport, the train is divided at Ohlsdorf. Only the front carriages go on to the airport, and the rest continues to Poppenbüttel. Even locals get this wrong.
+c Flowers at arrivals | Picking someone up at the airport or station is a warm gesture in Germany, and one flower is plenty.
+T PREP_CONTRACTION | zu + dem Flughafen = to + the airport | zum Flughafen = to the airport | Airports, stations and doctors all like "zum". | Dieser Zug fährt zum Flughafen. = This train goes to the airport. | Dieser Zug fährt zu Flughafen. = This train goes to the airport. (wrong form)
+T OTHER | ich muss + abholen = I must + pick up | Ich muss Mira abholen. = I have to pick up Mira. | After "muss", the action word stays whole and waits at the end. | Ich muss dich heute abholen. = I have to pick you up today. | Ich muss abholen dich heute. = I have to pick you up today. (wrong order)
+V Ich war hinten. Jetzt kenne ich Poppenbüttel sehr gut. = I was at the back. Now I know Poppenbüttel very well.
+B Halten Sie den Zug an, sofort! = Stop the train, now! | Bitte, nur eine Sekunde! Ist das der richtige Wagen? = Please, just one second! Is this the right carriage? | Ich halte hier gar nichts an. = I'm not stopping anything here. | Orders make her press the button. A tiny request makes her wait.
+X Zurückbleiben, bitte! = Stand back, please!
+L Hi, hier ist Mira! Ich bin gelandet. Ich warte am Ausgang bei den Taxis. Ich habe eine rote Mütze. Beeil dich! = Hi, this is Mira! I've landed. I'm waiting at the exit by the taxis. I have a red hat. Hurry up! | How will you recognise Mira? | By her red suitcase; By her microphone; *By her red hat
+R Schild in Ohlsdorf = Sign at Ohlsdorf | *Der Zug schwimmt weiter nach England. = The train swims on to England. | Vorne: Flughafen = Front: airport | Hinten: Poppenbüttel = Back: Poppenbüttel
+Y Text Mira: you are in the right train now, when you arrive and where she should wait. | richtigen, Minuten | Hi Mira, ich bin jetzt im richtigen Zug! Ich komme in zehn Minuten. Warte bitte am Ausgang. Ich habe eine Blume für dich. = Hi Mira, I'm in the right train now! I'll be there in ten minutes. Please wait at the exit. I have a flower for you.
+E Say where you need to go | Ich muss ___. = I have to go ___. | zum Flughafen = to the airport; zum Arzt = to the doctor; nach Hause = home
+K I have to pick up my friend. | Ich muss = I have to / meine Freundin = my friend / abholen. = pick up.
+H POPPENBÜTTEL! Jeder war schon mal aus Versehen dort. = POPPENBÜTTEL! Everyone has been there by accident. | Acht Sekunden und ein Fahrrad. Kino! = Eight seconds and a bicycle. Cinema! | „Bitte“ ist ein Zauberwort. = "Please" is a magic word. | Was weiß Mira über Jupp?! = What does Mira know about Jupp?!

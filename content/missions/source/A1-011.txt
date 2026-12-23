@@ -1,0 +1,184 @@
+## A1-011 | Sieben Brötchen und ein Irrtum | bakery | Hamburg | Corner bakery in Altona, Sunday 8 a.m.
+N Katrin Schulz | f | du | Baker with flour in her hair who says du to the whole street. Fast, funny, never forgets an order.
+S You promised the flat breakfast. The queue reaches the street, Katrin hears "siebzehn" instead of "sieben", and suddenly seventeen rolls are flying into the bag. Stop her before the flat eats bread until Thursday.
+O Moin moin, der Nächste! Was darf's sein? = Morning, next please! What can I get you?
+G Greet her in her own relaxed style and order rolls with a number | Friendly greeting, a number and rolls in one order. Pointing words such as "das da" are not enough. | Moin! Ich hätte gern sieben Brötchen, bitte. = Hi! I'd like seven rolls, please.
+A Was darf ich dir einpacken? = What can I pack for you? | Siebzehn, sofort! Große Familie, was? = Seventeen, right away! Big family, eh? | Hinter dir warten zwölf Leute. Was und wie viele? = Twelve people are waiting behind you. What and how many? | brötchen,croissant,brot,franzbrötchen; ein,zwei,drei,vier,fünf,sechs,sieben,acht,neun,zehn,2,3,4,5,6,7,8
+G Correct the number clearly before she closes the bag | Says it is not seventeen and gives the right number. Only "Stopp!" leaves her guessing. | Nein, nicht siebzehn! Nur sieben, bitte. = No, not seventeen! Only seven, please.
+A Siebzehn Stück, das macht acht Euro fünfzig! = Seventeen of them, that makes eight euros fifty! | Ha! Sieben! Der Ofen ist zu laut für meine Ohren. = Ha! Seven! The oven is too loud for my ears. | Ist etwas falsch? Sag mir die richtige Zahl! = Is something wrong? Tell me the right number! | nicht,nein,nur,falsch,zu viel; sieben,7
+G Ask for a tip: what is special in Hamburg? | Asks a real question about a speciality or recommendation in du form. Ordering more without asking misses it. | Was ist hier typisch? Hast du einen Tipp für mich? = What is typical here? Do you have a tip for me?
+A Noch was dazu? = Anything else with that? | Franzbrötchen! Zimt, Butter, Glück. Eins schenke ich dir. = Franzbrötchen! Cinnamon, butter, happiness. I'll give you one for free. | Ich habe dreißig Sachen hier. Was möchtest du wissen? = I have thirty things here. What do you want to know? | tipp,typisch,empfehl,spezial,besonder,lecker,hamburg,süß; was,welch,?,hast
+W 🥖 | das Brötchen = the bread roll | BRUHT-khen | Das Brötchen ist noch warm. = The roll is still warm.
+W 🍞 | das Brot = the bread | broht | Ein Brot kostet vier Euro. = A loaf of bread costs four euros.
+W 🏪 | die Bäckerei = the bakery | bek-er-EYE | Die Bäckerei öffnet um sieben. = The bakery opens at seven.
+W 🛍️ | die Tüte = the paper bag | TUE-teh | Ich brauche keine Tüte. = I don't need a bag.
+W 🔥 | der Ofen = the oven | OH-fen | Der Ofen ist sehr heiß. = The oven is very hot.
+W 🟤 | der Zimt = the cinnamon | tsimt | Mit Zimt schmeckt es besser. = It tastes better with cinnamon.
+W 🧍‍♀️ | die Schlange = the queue | SHLAHNG-eh | Die Schlange ist heute lang. = The queue is long today.
+W 🔆 | warm = warm | vahrm | Das Brot ist warm und frisch. = The bread is warm and fresh.
+W 😋 | schmecken = to taste (good) | SHMEK-en | Die Brötchen schmecken super. = The rolls taste great.
+W 7️⃣ | sieben = seven | ZEE-ben | Ich nehme sieben, bitte. = I'll take seven, please.
+I A corner bakery on a Sunday morning: a baker with flour in her hair pulls bread rolls from a hot oven, seven rolls spill out of a paper bag, a loaf of bread and cinnamon pastries to taste on the counter, warm light, and a long queue out of the door.
+P Speed is not coldness | In a full bakery, short sentences are polite because everyone behind you is waiting too. Know your order before it is your turn, say it in one breath, and you will look like a local.
+p Correct fast, smile once | A quick "Nein, nur sieben, bitte" is completely normal. Nobody loses face.
+C The Franzbrötchen | Hamburg's favourite pastry is the Franzbrötchen, a flat, buttery roll with cinnamon. You will see it in almost every bakery in the city, and people argue about who bakes the best.
+c Sunday rolls | Most shops are closed on Sundays, but bakeries may open for a few hours, so Sunday morning is roll time.
+T OTHER | ich habe gern = I like having | Ich hätte gern ... = I would like ... | "Ich hätte gern" is the magic key for every counter in Germany. | Ich hätte gern zwei Brötchen. = I would like two rolls. | Ich will zwei Brötchen. = I want two rolls. (too harsh)
+T ART_GENDER | das Brot + chen = the bread + small | das Brötchen = the bread roll | Everything that ends in "-chen" is small, cute and always a "das" word. | Das Mädchen isst das Brötchen. = The girl eats the roll. | Der Brötchen ist warm. = The roll is warm. (wrong form)
+V Sieben oder siebzehn? Sprich langsam, sonst brauchst du ein Auto. = Seven or seventeen? Speak slowly, or you'll need a car.
+B Geben Sie mir sofort sieben Brötchen, Frau Schulz! = Give me seven rolls at once, Ms Schulz! | Moin Katrin, sieben Brötchen bitte! = Hi Katrin, seven rolls please! | Frau Schulz? Ist meine Mutter hier? = Ms Schulz? Is my mother here? | The street says du to Katrin. A stiff order feels like a complaint.
+X Entschuldigung, ich war zuerst hier! = Excuse me, I was here first!
+L Moin, hier ist Katrin aus der Bäckerei. Deine Tasche liegt noch hier. Wir sind heute nur bis elf Uhr da. = Hi, this is Katrin from the bakery. Your bag is still here. We're only here until eleven today. | Why is Katrin calling? | You paid too little; *You forgot your bag; The rolls are ready
+R Angebot am Sonntag = Sunday offer | Fünf Brötchen: 2 Euro 50 = Five rolls: 2 euros 50 | Franzbrötchen: 1 Euro 80 = Franzbrötchen: 1 euro 80 | *Ein Kaffee: 180 Euro = One coffee: 180 euros
+Y Text the flat: breakfast is ready, say what you bought and how many. | Brötchen, sieben | Guten Morgen! Ich habe sieben Brötchen und ein Franzbrötchen. Kommt in die Küche, der Kaffee ist heiß! = Good morning! I have seven rolls and one Franzbrötchen. Come to the kitchen, the coffee is hot!
+E Order politely | Ich hätte gern ___, bitte. = I would like ___, please. | zwei Brötchen = two rolls; ein Brot = a loaf of bread; ein Franzbrötchen = a Franzbrötchen
+K I would like seven rolls, please. | Ich hätte gern = I would like / sieben Brötchen, = seven rolls / bitte. = please.
+H Siebzehn Brötchen sind kein Fehler, das ist ein Traum. = Seventeen rolls are not a mistake, they're a dream. | Die Schlange hinter dir atmet laut. = The queue behind you is breathing loudly. | Katrin hat Mehl im Haar und Gold im Herzen. = Katrin has flour in her hair and gold in her heart. | Franzbrötchen gratis! Hauptgewinn! = Free Franzbrötchen! Jackpot!
+
+## A1-012 | Zehn Minuten bis Ladenschluss | street | Hamburg | Supermarket in Altona, Saturday 9:50 p.m.
+N Herr Kowalski | m | Sie | Supermarket manager with a stopwatch voice. Has closed on time every day for eleven years.
+S Tomorrow is Sunday and every shop will be shut. Your list has four things on it, the lights are already going out aisle by aisle, and Herr Kowalski is standing at the door with the key. Find everything, and find out why he is hiding the last onions.
+O Guten Abend. Wir schließen in zehn Minuten. Suchen Sie etwas Bestimmtes? = Good evening. We close in ten minutes. Are you looking for something in particular?
+G Ask politely where to find something | Uses Entschuldigung or bitte and asks where a food is, with Sie if he is addressed. A food word alone is no question. | Entschuldigung, wo finde ich die Tomaten? = Excuse me, where do I find the tomatoes?
+A Sagen Sie mir, was Sie brauchen. Die Uhr läuft. = Tell me what you need. The clock is ticking. | Gang drei, links. Laufen Sie! Nein, gehen Sie. Laufen ist verboten. = Aisle three, on the left. Run! No, walk. Running is forbidden. | „Dings“ haben wir nicht. Was suchen Sie, bitte? = We don't have "thingy". What are you looking for, please? | wo,gibt es,haben sie,suche; tomate,zwiebel,reis,nudel,kartoffel,apfel,äpfel,brot,milch,käse,gemüse,obst,öl,salz,wasser
+G Say what you are cooking and what is still missing | Names a dish or purpose and one missing thing. "Ich brauche alles" does not help him. | Ich koche Suppe für Freunde. Mir fehlen noch Zwiebeln. = I'm making soup for friends. I still need onions.
+A So spät noch kochen? Für wen denn? = Cooking this late? For whom? | Suppe! Meine Frau macht auch Suppe. Gut, ich habe noch Zwiebeln. Unter der Kasse. = Soup! My wife makes soup too. Fine, I still have onions. Under the till. | Ich kann nur helfen, wenn ich es verstehe. Was kochen Sie, und was fehlt? = I can only help if I understand. What are you cooking, and what is missing? | koche,mache,suppe,salat,essen,abendessen,freunde; fehl,brauche,noch,kein
+G Pay and ask how you can pay before the till shuts | Asks about card or cash in a sentence. Holding out a phone in silence fails. | Kann ich mit Karte bezahlen? = Can I pay by card?
+A Das macht acht Euro zwölf. Noch zwei Minuten. = That's eight euros twelve. Two minutes left. | Ja. Piep. Geschafft, 21 Uhr 59. Wir sind Helden. = Yes. Beep. Done, 9:59 p.m. We are heroes. | Sie schauen mich nur an. Wie möchten Sie bezahlen? = You're just looking at me. How would you like to pay? | karte,bar,zahlen,bezahl,handy,geld
+W 🏬 | der Supermarkt = the supermarket | ZOO-per-markt | Der Supermarkt schließt um zehn. = The supermarket closes at ten.
+W 🍅 | die Tomate = the tomato | toh-MAH-teh | Die Tomate ist rot. = The tomato is red.
+W 🧅 | die Zwiebel = the onion | TSVEE-bel | Ich brauche eine Zwiebel für die Suppe. = I need an onion for the soup.
+W 🥔 | die Kartoffel = the potato | kar-TOFF-el | Die Kartoffel ist sehr groß. = The potato is very big.
+W 🍚 | der Reis = the rice | rice | Der Reis ist im Gang vier. = The rice is in aisle four.
+W 🍲 | die Suppe = the soup | ZOOP-eh | Die Suppe kocht schon. = The soup is already boiling.
+W 🧾 | die Kasse = the till | KAH-seh | Bitte gehen Sie zur Kasse. = Please go to the till.
+W 📝 | die Liste = the list | LIS-teh | Auf der Liste stehen vier Sachen. = There are four things on the list.
+W 💸 | bezahlen = to pay | beh-TSAH-len | Ich möchte mit Karte bezahlen. = I would like to pay by card.
+W 🔒 | geschlossen = closed | geh-SHLOSS-en | Am Sonntag ist alles geschlossen. = On Sunday everything is closed.
+I A supermarket late in the evening with half the lights out: a manager with a key at a door sign saying closed, a shopper with a list running to pay at the till, a basket with a tomato, an onion, a potato and a bag of rice, and a poster of a bowl of soup.
+P Precise time is a promise | When a shop closes at ten, the staff planned their evening around it. Say "Ich bin gleich fertig" (I'm nearly done), and you show that you respect their time. That one sentence often earns you two extra minutes.
+p Tell people why | "Ich koche für Freunde" gives him a reason to help, not just a request.
+C Sundays are closed | Supermarkets in Germany are closed on Sundays and public holidays, apart from a few exceptions such as shops in large stations. Saturday evening is therefore a small national race.
+c Pack like the wind | At the supermarket till you pack your own shopping, and the cashier will not slow down for you.
+T PREP_CONTRACTION | zu + der Kasse = to + the till | zur Kasse = to the till | "Zu der" is always spoken as one quick word: "zur". | Ich gehe jetzt zur Kasse. = I'm going to the till now. | Ich gehe jetzt zu die Kasse. = I'm going to the till now. (wrong form)
+T OTHER | eine Tomate, zwei ... = one tomato, two ... | zwei Tomaten = two tomatoes | Many food words that end in "-e" just add an "n" when there are more. | Ich kaufe drei Tomaten. = I'm buying three tomatoes. | Ich kaufe drei Tomate. = I'm buying three tomatoes. (wrong form)
+V Er ist streng, aber er mag Suppe. Sprich über Suppe. = He is strict, but he likes soup. Talk about soup.
+B Warten Sie, ich bin der Kunde! = Wait, I'm the customer! | Entschuldigung, ich brauche nur noch zwei Minuten. = Excuse me, I only need two more minutes. | Und ich bin der Mann mit dem Schlüssel. = And I am the man with the key. | "Customer is king" does not work well here. A small apology works at once.
+X Kasse zwei schließt jetzt! = Till two is closing now!
+L Liebe Kunden, der Supermarkt schließt in fünf Minuten. Bitte gehen Sie zur Kasse. Morgen ist Sonntag, wir öffnen am Montag um sieben. = Dear customers, the supermarket closes in five minutes. Please go to the till. Tomorrow is Sunday, we open on Monday at seven. | When does the shop open again? | On Sunday at seven; On Monday at five; *On Monday at seven
+R Kassenzettel = Receipt | Drei Zwiebeln: 0,90 Euro = Three onions: 0.90 euros | *Tomaten: 1 Stück, 40 Kilo = Tomatoes: 1 piece, 40 kilos | Reis: 1,99 Euro = Rice: 1.99 euros
+Y Write a shopping note for Lukas: the shop is closed tomorrow, ask him to buy three things today. | Kartoffeln, geschlossen | Hi Lukas, morgen ist alles geschlossen. Kannst du heute bitte Kartoffeln, Reis und Tomaten kaufen? Ich koche dann für uns. = Hi Lukas, everything is closed tomorrow. Can you please buy potatoes, rice and tomatoes today? Then I'll cook for us.
+E Ask where something is | Entschuldigung, wo finde ich ___? = Excuse me, where do I find ___? | den Reis = the rice; die Zwiebeln = the onions; das Brot = the bread
+K I would like to pay by card. | Ich möchte = I would like / mit Karte = by card / bezahlen. = to pay.
+H Laufen verboten, aber bitte schnell! = No running, but please hurry! | 21:59. Mein Puls ist 159. = 9:59 p.m. My pulse is 159. | Geheime Zwiebeln unter der Kasse! = Secret onions under the till! | Er lächelt! Nach elf Jahren! = He's smiling! After eleven years!
+
+## A1-013 | Der Pfandautomat schlägt zurück | street | Hamburg | Bottle return machine behind the supermarket
+N Aylin Demir | f | du | Flatmate with 84 empty bottles, two bags and very little time before her shift.
+S The flat saved bottles for three months to buy a birthday cake for Lukas. Then the machine swallows a bottle, flashes red and prints nothing. Aylin wants to kick it. You have a better plan: words.
+O Er hat meine Flasche gefressen! Hast du das gesehen? = It ate my bottle! Did you see that?
+G Calm Aylin down in a friendly way | Speaks to her with du and says something calming or offers help. Laughing or silence does not calm her. | Bleib ruhig, Aylin. Ich helfe dir. = Stay calm, Aylin. I'll help you.
+A Ich trete ihn jetzt! = I'm going to kick it now! | Okay. Ich atme. Aber der Automat hat angefangen! = Okay. I'm breathing. But the machine started it! | Sag was Nettes, sonst trete ich! = Say something nice or I'll kick it! | ruhig,helf,hilf,kein problem,warte,keine,langsam,zusammen,moment
+G Explain what is wrong with the machine so she can call someone | Says that it is broken, full or shows a red light, plus the missing slip or money. "Alles schlecht" gives no information. | Das Licht ist rot, und der Bon kommt nicht. = The light is red, and the slip isn't coming out.
+A Ich rufe den Mann vom Laden. Was sage ich ihm? = I'm calling the man from the shop. What do I tell him? | Perfekt! Er kommt. Und er bringt einen Stock mit. = Perfect! He's coming. And he's bringing a stick. | „Kaputt“ sagt er immer selbst. Was siehst du genau? = He always says "broken" himself. What exactly do you see? | rot,licht,voll,kaputt,geht nicht,funktioniert,flasche; bon,zettel,geld,kommt,flasche,nichts,nicht
+G Suggest what to do with the money | A suggestion with a purpose, such as a cake or present for Lukas. Just naming the sum is no plan. | Wir haben zwölf Euro! Wir kaufen einen Kuchen für Lukas. = We have twelve euros! Let's buy a cake for Lukas.
+A Zwölf Euro sechzig! Was machen wir damit? = Twelve euros sixty! What shall we do with it? | Ja! Und die sechzig Cent sind für den Stock-Mann. = Yes! And the sixty cents are for the stick man. | Geld ist schön. Aber wofür haben wir gesammelt? = Money is lovely. But what did we save up for? | kuchen,torte,geschenk,lukas,geburtstag,party,kaufen,eis
+W 🍾 | die Flasche = the bottle | FLAH-sheh | Die Flasche ist leer. = The bottle is empty.
+W ♻️ | das Pfand = the bottle deposit | pfahnt | Das Pfand ist 25 Cent. = The deposit is 25 cents.
+W 🥫 | die Dose = the can | DOH-zeh | Diese Dose ist aus Metall. = This can is made of metal.
+W 🎂 | der Kuchen = the cake | KOO-khen | Der Kuchen ist für Lukas. = The cake is for Lukas.
+W 🧃 | der Saft = the juice | zahft | In der Flasche war Saft. = There was juice in the bottle.
+W 🍺 | das Bier = the beer | beer | Das Bier ist kalt. = The beer is cold.
+W 🔴 | rot = red | roht | Das Licht ist rot. = The light is red.
+W 🪫 | kaputt = broken | kah-POOT | Der Automat ist schon wieder kaputt. = The machine is broken again.
+W 🔘 | der Knopf = the button | knopf | Drück den grünen Knopf! = Press the green button!
+W 🈳 | leer = empty | lehr | Alle Flaschen sind leer. = All the bottles are empty.
+I A bottle return machine with a red warning light and a big green button, broken and blinking, an angry young woman with bags of empty bottles for the deposit, a crushed can, an empty juice bottle, a beer crate, and a thought bubble with a birthday cake.
+P Anger at things is safe | People here may shout at a machine and be perfectly calm with you one second later. The anger is about the problem. Offer a next step instead of "relax", and you become the hero.
+p Say what you see | "The light is red" is stronger than "it is bad". Facts turn drama into a to-do list.
+C The bottle treasure | Many bottles and cans carry a deposit called "Pfand". You pay it at the till and get it back at the machine: 25 cents for most single-use bottles and cans, 8 or 15 cents for most reusable ones.
+c Leave it beside the bin | Many people put deposit bottles next to a public bin, so that someone who collects them does not have to reach inside.
+T OTHER | wir kaufen = we buy | Kaufen wir ...! = Let's buy ...! | Turn "wir kaufen" around and it becomes a suggestion. | Kaufen wir einen Kuchen! = Let's buy a cake! | Kaufen einen Kuchen wir! = Let's buy a cake! (wrong order)
+T PREP_ACC_FIXED | für + der Freund = for + the friend | für den Freund = for the friend | After "für", every "der" becomes "den". | Der Kuchen ist für den Mitbewohner. = The cake is for the flatmate. | Der Kuchen ist für der Mitbewohner. = The cake is for the flatmate. (wrong form)
+V Drück nie zweimal. Er merkt sich das. = Never press twice. It remembers that.
+B Beruhigen Sie sich bitte, Frau Demir. = Please calm yourself, Ms Demir. | Hey, atme mal. Wir schaffen das. = Hey, take a breath. We can do this. | Willst du mir auch noch eine Nummer geben? = Do you want to give me a queue number as well? | Formal words push a friend away exactly when she needs you close.
+X Sind Sie bald fertig? Ich habe nur eine Flasche! = Are you finished soon? I only have one bottle!
+L Hallo Aylin, hier ist der Supermarkt. Der Automat geht wieder. Wir haben noch eine Flasche von dir. Du bekommst 25 Cent. = Hi Aylin, this is the supermarket. The machine works again. We still have one of your bottles. You get 25 cents. | How much money does Aylin get? | *25 cents; 12 euros; 84 cents
+R Hinweis am Automaten = Notice on the machine | Bitte nur leere Flaschen. = Empty bottles only, please. | *Bitte die Katze zuerst einwerfen. = Please put the cat in first. | Den Bon an der Kasse zeigen. = Show the slip at the till.
+Y Write to the shop: the machine is broken, say what happened and what you want back. | Flasche, kaputt | Guten Tag, der Automat ist kaputt. Er hat meine Flasche, aber ich habe keinen Bon. Ich möchte bitte mein Pfand. = Hello, the machine is broken. It has my bottle, but I have no slip. I would like my deposit, please.
+E Say what is wrong | Der Automat ist ___. = The machine is ___. | kaputt = broken; voll = full; zu laut = too loud
+K The cake is for Lukas. | Der Kuchen = The cake / ist = is / für Lukas. = for Lukas.
+H Mensch gegen Maschine, Runde eins. = Human versus machine, round one. | 84 Flaschen, das ist ein Hobby. = 84 bottles, that's a hobby. | Der Stock-Mann ist mein Held. = The stick man is my hero. | Psst, Lukas schaut vielleicht zu! = Shh, Lukas may be watching!
+
+## A1-014 | Fischmarkt bei Sonnenaufgang | street | Hamburg | Hamburg fish market, 6 a.m.
+N Fisch-Kalle | m | du | Market crier with a voice like a ship's horn. Throws fish, jokes and discounts through the air.
+S You went to bed at two, and at six you are standing at the harbour because Erna has sent you to Fisch-Kalle. He knew her crane in 1989. But Kalle only talks to people who can haggle, and he starts at thirty euros.
+O Moin! Aal, Lachs, Krabben! Und du? Siehst müde aus, brauchst Fisch! = Morning! Eel, salmon, shrimps! And you? You look tired, you need fish!
+G Join his joking tone and say good morning | Relaxed greeting with humour or a reaction to being tired, no Sie. A silent nod gets no fish. | Moin Kalle! Ja, ich bin müde, aber ich habe Hunger! = Morning Kalle! Yes, I'm tired, but I'm hungry!
+A Bist du wach oder träumst du noch? = Are you awake or still dreaming? | Haha! Du gefällst mir. Hier, probier mal! = Haha! I like you. Here, try this! | Lauter! Die Möwen verstehen dich nicht! = Louder! The seagulls can't understand you! | moin,morgen,hallo,müde,wach,hunger,schlaf,fisch
+G Haggle: say the price is too high and offer your own | Rejects the price and names a lower sum. Asking "Wie viel?" again is not haggling. | Dreißig Euro ist zu teuer. Ich gebe dir fünfzehn. = Thirty euros is too expensive. I'll give you fifteen.
+A Die ganze Tüte, zehn Fische, nur dreißig Euro! = The whole bag, ten fish, only thirty euros! | Fünfzehn?! Au, mein Herz! Na gut, weil die Sonne scheint. = Fifteen?! Ouch, my heart! All right, because the sun is shining. | Ja oder nein? Mach mir einen Preis! = Yes or no? Make me a price! | teuer,viel,nein,weniger,billig; zehn,fünfzehn,zwanzig,zwölf,10,12,15,20,euro
+G Tell him who sent you and ask about 1989 | Mentions Erna or the crane and asks a question about the past or the photo. The name without a question brings no story. | Erna schickt mich. Kennst du die Leute auf dem Foto? = Erna sent me. Do you know the people in the photo?
+A So, fünfzehn Euro. Und warum bist du wirklich hier? = So, fifteen euros. And why are you really here? | Erna! Beste Frau im Hafen. Der da links ist Jupp aus Köln. Mehr sage ich nicht. = Erna! Best woman in the harbour. That one on the left is Jupp from Cologne. I'll say no more. | Keiner steht um sechs Uhr ohne Grund hier. Wer schickt dich? = Nobody stands here at six without a reason. Who sent you? | erna,petersen,kran; foto,kennst,1989,wer,leute,freunde,damals
+W 🐟 | der Fisch = the fish | fish | Der Fisch ist ganz frisch. = The fish is very fresh.
+W ⚓ | der Hafen = the harbour | HAH-fen | Der Hafen ist morgens laut. = The harbour is loud in the morning.
+W 🚢 | das Schiff = the ship | shif | Ein Schiff kommt aus China. = A ship is coming from China.
+W 🌅 | die Sonne = the sun | ZON-eh | Die Sonne kommt um sechs. = The sun comes up at six.
+W 🐦 | der Vogel = the bird | FOH-gel | Der Vogel will meinen Fisch! = The bird wants my fish!
+W 🏪 | der Markt = the market | markt | Der Markt ist nur am Sonntag. = The market is only on Sunday.
+W 🍌 | die Banane = the banana | bah-NAH-neh | Die Banane kostet nichts. = The banana costs nothing.
+W 💎 | teuer = expensive | TOY-er | Das ist mir zu teuer. = That is too expensive for me.
+W 🪙 | billig = cheap | BILL-ikh | Heute ist der Lachs billig. = Salmon is cheap today.
+W 🆕 | frisch = fresh | frish | Alles ist frisch, probier mal! = Everything is fresh, try some!
+I A harbour market at sunrise: a crier throws a fresh fish through the air, a cheap price sign and an expensive one, crates of bananas, a hungry bird diving down, a big ship in the background and the sun rising behind the cranes.
+P Play is a test of trust | Kalle's insults are a game. If you play back with a wink, you show that you are relaxed and equal. Taking it seriously is the only way to lose.
+p Offer a number | In a haggle, the person who names a clear number moves the talk forward.
+C The fish market | Hamburg's fish market opens on Sundays at dawn, from five in summer and seven in winter, and closes at half past nine. Late partygoers and early risers meet there for a fish roll.
+c The loudest win | The market criers are called "Marktschreier", and there are even competitions for them.
+T OTHER | zu + teuer = too + expensive | zu teuer = too expensive | "Zu" in front of a describing word means "too much of it". | Das ist zu viel für mich. = That is too much for me. | Das ist sehr teuer für mich zu. = That is too expensive for me. (wrong order)
+T ART_ACC_MASC | ich nehme + der Fisch = I take + the fish | ich nehme den Fisch = I'll take the fish | Pointing at a "der" thing you want? Say "den". | Ich nehme den Lachs. = I'll take the salmon. | Ich nehme der Lachs. = I'll take the salmon. (wrong form)
+V Zahl nie den ersten Preis. Und pass auf die Möwen auf. = Never pay the first price. And watch out for the seagulls.
+B Könnten Sie mir eventuell einen Rabatt gewähren? = Might you possibly grant me a discount? | Zu teuer, Kalle! Ich gebe dir zehn. = Too expensive, Kalle! I'll give you ten. | Hä? Bist du vom Finanzamt? = Huh? Are you from the tax office? | At the fish market, office German gets you a laugh, but no fish.
+X Achtung, fliegender Aal! = Watch out, flying eel!
+L Moin, Kalle hier. Du hast deine Bananen vergessen. Ich bin nächsten Sonntag wieder da, von fünf bis halb zehn. Tor drei. = Morning, Kalle here. You forgot your bananas. I'm back next Sunday, from five to half past nine. Gate three. | What did you leave at the market? | The fish; The photo; *The bananas
+R Preise am Stand = Prices at the stall | *Ein Lachs: kostenlos, aber nur für Möwen = One salmon: free, but only for seagulls | Krabben: 6 Euro = Shrimps: 6 euros | Zehn Bananen: 3 Euro = Ten bananas: 3 euros
+Y Text Erna's neighbour Lukas: you were at the market, what you bought and for how much. | Fisch, Markt | Moin Lukas, ich war auf dem Markt. Der Fisch hat nur fünfzehn Euro gekostet. Heute Abend koche ich! = Morning Lukas, I was at the market. The fish only cost fifteen euros. I'm cooking tonight!
+E Haggle | Das ist zu teuer. Ich gebe dir ___. = That's too expensive. I'll give you ___. | zehn Euro = ten euros; zwanzig Euro = twenty euros; die Hälfte = half
+K The fish is very fresh today. | Der Fisch = The fish / ist = is / heute = today / sehr frisch. = very fresh.
+H Kalle braucht kein Mikrofon. Kalle IST ein Mikrofon. = Kalle doesn't need a microphone. Kalle IS a microphone. | Au, mein Herz! Oscar für Kalle! = Ouch, my heart! Oscar for Kalle! | Jupp aus Köln. Die Spur ist heiß! = Jupp from Cologne. The trail is hot! | Die Möwe hat den besten Preis bekommen. = The seagull got the best price.
+
+## A1-015 | Kochen für alle | flat | Hamburg | The Altona kitchen on Saturday evening
+N Tobias Richter | m | du | Guest number one, hungry, emotional and allergic to nuts. Cries when food is good.
+S Eight guests, four plates, one hotplate, and it is Lukas's surprise birthday dinner. Tobias cannot eat nuts, Aylin eats no meat, and Herr Wagner has just come upstairs because of the noise. Save the evening: serve everyone, and turn the strictest man in the building into a guest.
+O Es riecht super! Aber sag mal, was ist da alles drin? = It smells great! But tell me, what's in it?
+G Tell Tobias what is in the dish and whether it is safe for him | Names two or more ingredients and says there are no nuts. "Alles gut" is not safe enough for an allergy. | Da sind Reis, Tomaten und Paprika drin. Keine Nüsse! = There's rice, tomatoes and peppers in it. No nuts!
+A Ich darf keine Nüsse essen. Was ist im Topf? = I can't eat nuts. What is in the pot? | Danke. Du hast mein Leben gerettet. Und mein Abendessen! = Thank you. You saved my life. And my dinner! | Ich muss das wissen, sonst rufe ich Aylin. Was genau ist drin? = I need to know, or I'll call Aylin. What exactly is in it? | reis,tomate,paprika,gemüse,kartoffel,zwiebel,käse,nudel,knoblauch,fisch,salz; nuss,nüsse
+G Ask a guest to do a job in the kitchen, in a friendly tone | A friendly request with du, bitte or kannst, and a concrete job. A bark such as "Teller!" spoils the party. | Kannst du bitte den Tisch decken? = Can you please set the table?
+A Ich habe zwei Hände und keine Aufgabe! = I have two hands and no job! | Jawohl! Vier Teller für acht Leute. Ich nehme eine Pfanne. = Yes sir! Four plates for eight people. I'll take a frying pan. | Sag mir, was ich machen soll. Ich stehe nur im Weg. = Tell me what to do. I'm just in the way. | tisch,teller,gabel,gläser,glas,salat,brot,topf,wasser,musik,kerze,schneid; bitte,kannst,könntest,magst,hol,deck,bring,stell,mach
+G Tell Tobias what to say to Herr Wagner at the door so that he stays | Suggests an invitation or an apology with a reason such as the birthday. "Ignorier ihn" makes the evening worse. | Sag ihm, Lukas hat Geburtstag. Er soll mit uns essen! = Tell him it's Lukas's birthday. He should eat with us!
+A Oh nein, Herr Wagner steht vor der Tür! Was sage ich ihm? = Oh no, Mr Wagner is at the door! What do I tell him? | Er kommt rein! Er hat Kuchen dabei! Er lächelt! Ich weine. = He's coming in! He has cake! He's smiling! I'm crying. | Ich kann nicht lügen! Gib mir einen guten Satz! = I can't lie! Give me a good sentence! | geburtstag,einlad,lad,essen,komm,rein,tut uns leid,entschuldig,leise,setz,teller
+W 🥜 | die Nuss = the nut | nooss | Eine Nuss ist gefährlich für Tobias. = A nut is dangerous for Tobias.
+W 🥩 | das Fleisch = the meat | flysh | Aylin isst kein Fleisch. = Aylin doesn't eat meat.
+W 🥬 | das Gemüse = the vegetables | geh-MUE-zeh | Das Gemüse kommt in den Topf. = The vegetables go into the pot.
+W 🍲 | der Topf = the pot | topf | Der Topf ist zu klein für acht Leute. = The pot is too small for eight people.
+W 🍳 | die Pfanne = the frying pan | PFAHN-eh | Die Pfanne ist sehr heiß. = The frying pan is very hot.
+W 🧂 | das Salz = the salt | zahlts | Gib mir bitte das Salz. = Please pass me the salt.
+W 🧑‍🤝‍🧑 | der Gast = the guest | gahst | Der Gast kommt um acht. = The guest comes at eight.
+W 🍽️ | der Tisch = the table | tish | Der Tisch ist zu klein für uns. = The table is too small for us.
+W 🎁 | das Geschenk = the present | geh-SHENK | Das Geschenk ist für Lukas. = The present is for Lukas.
+W 🙋 | einladen = to invite | INE-lah-den | Ich möchte dich einladen. = I would like to invite you.
+I A crowded kitchen party: a steaming pot of vegetables, a frying pan used as a plate, salt in the air, a sign that says no nuts and no meat, one guest wiping tears, a wrapped present on the table, and a strict caretaker at the door with a cake, being invited in.
+P Turn a complaint into an invitation | Someone who complains about noise often feels left out of the building. An honest "Sorry, please come in" solves the noise and the loneliness at the same time.
+p Give guests a job | Many Germans feel more at home at a party when they can help in the kitchen.
+C Bring something | If you are invited to dinner in Germany, bring a small thing: flowers, wine or a dessert. People often ask "Soll ich etwas mitbringen?" (Shall I bring something?)
+c "Guten Appetit" first | At the table people usually wait until everyone has food and somebody says "Guten Appetit".
+T OTHER | ich lade + ein = I invite | Ich lade dich ein. = I invite you. | "Einladen" splits in two. "Ein" runs to the end of the sentence. | Wir laden Herrn Wagner ein. = We are inviting Mr Wagner. | Wir einladen Herrn Wagner. = We are inviting Mr Wagner. (wrong form)
+T PREP_TWOWAY_DIR | auf + der Tisch (it goes there) = onto + the table | auf den Tisch = onto the table | Putting something onto a "der" place turns "der" into "den". | Stell den Topf auf den Tisch! = Put the pot on the table! | Stell den Topf auf dem Tisch! = Put the pot on the table! (wrong form)
+V Frag immer nach Allergien. Ich sage nur: Krankenwagen. = Always ask about allergies. I'll just say: ambulance.
+B Dann iss halt nichts! = Then just don't eat anything! | Für dich mache ich einen Teller ohne Nüsse. = I'll make you a plate without nuts. | Dann gehe ich jetzt nach Hause. = Then I'm going home now. | An allergy is not a mood. A plate made just for him says "you belong here".
+X Der Reis brennt an! Der Reis! = The rice is burning! The rice!
+L Hallo, hier ist Aylin. Ich komme später, so gegen neun. Bitte kein Fleisch für mich. Ich bringe das Geschenk für Lukas mit. = Hi, this is Aylin. I'm coming later, around nine. No meat for me, please. I'm bringing the present for Lukas. | What does Aylin say? | *She comes around nine without wanting meat; She cannot come; She brings the meat
+R Rezept für acht Gäste = Recipe for eight guests | Drei Zwiebeln und viel Gemüse = Three onions and lots of vegetables | Ein Kilo Reis = One kilo of rice | *Zwei Kilo Salz auf jeden Teller = Two kilos of salt on every plate
+Y Write an invitation to a neighbour: the day, the time, the reason, and ask about allergies. | Samstag, Nüsse | Lieber Herr Wagner, am Samstag um acht feiern wir Geburtstag. Möchten Sie mit uns essen? Dürfen Sie Nüsse essen? Wir freuen uns! = Dear Mr Wagner, we are celebrating a birthday on Saturday at eight. Would you like to eat with us? Are you allowed to eat nuts? We look forward to it!
+E Ask for help kindly | Kannst du bitte ___? = Can you please ___? | den Tisch decken = set the table; Wasser holen = get water; den Salat machen = make the salad
+K Put the pot on the table! | Stell = Put / den Topf = the pot / auf den Tisch! = on the table
+H Ich rieche das bis hierher. = I can smell it from here. | Tobias weint schon beim Reis. = Tobias is already crying at the rice. | Herr Wagner mit Kuchen! Das Ende einer Ära! = Mr Wagner with cake! The end of an era! | Die Pfanne ist ein Teller, wenn man daran glaubt. = A frying pan is a plate if you believe in it.

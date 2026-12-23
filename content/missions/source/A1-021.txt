@@ -1,0 +1,184 @@
+## A1-021 | Husten um neun | clinic | Hamburg | Night pharmacy in Altona, 9 p.m.
+N Dr. Hoffmann | m | Sie | Pharmacist on night duty behind a tiny window. Precise, patient, allergic to the word "irgendwas".
+S You ran after a train in the rain, and now you sound like a seal. Only one pharmacy is open tonight, and it serves customers through a window the size of a letter. Describe exactly what hurts, or you go home with foot cream.
+O Guten Abend. Nachtdienst. Was haben Sie für Beschwerden? = Good evening. Night duty. What symptoms do you have?
+G Greet him politely and say that you are ill | Polite greeting and a statement of being ill, in formal style. Coughing into the window is not a sentence. | Guten Abend. Ich bin krank und brauche Hilfe. = Good evening. I am ill and need help.
+A Sprechen Sie bitte ins Fenster. Wie geht es Ihnen? = Please speak into the window. How are you? | Das höre ich. Sie klingen wie ein Seehund. = I can hear that. You sound like a seal. | Ich höre nur Wind. Sind Sie krank? = I only hear wind. Are you ill? | krank,schlecht,nicht gut,erkältet,schmerz,weh,husten
+G Describe two symptoms precisely | Two different symptoms or body parts in sentences. "Irgendwas tut weh" is what he cannot stand. | Ich habe Husten, und mein Hals tut weh. = I have a cough, and my throat hurts.
+A Was genau tut Ihnen weh? = What exactly hurts? | Husten und Hals. Sehr gut beschrieben. Also, schlecht für Sie. = Cough and throat. Very well described. Well, bad for you. | „Irgendwas“ ist kein Organ. Wo genau? = "Something" is not an organ. Where exactly? | hals,kopf,bauch,husten,fieber,schnupfen,nase,ohr,rücken; und,auch,weh,habe
+G Ask how often you should take the medicine | A question about how often, how many or when. Taking the bag without asking is risky. | Wie oft muss ich die Tabletten nehmen? = How often do I have to take the tablets?
+A Hier sind Ihre Tabletten. Noch Fragen? = Here are your tablets. Any questions? | Dreimal am Tag, nach dem Essen. Und kein Zug mehr im Regen! = Three times a day, after meals. And no more trains in the rain! | Halt! Sie gehen, ohne zu fragen? Wann nehmen Sie die denn? = Stop! You're leaving without asking? When will you take them? | wie oft,wie viele,wann,vor,nach; nehmen,tablette,tag,essen,medizin,?
+W 🤧 | der Husten = the cough | HOOS-ten | Der Husten ist nachts schlimm. = The cough is bad at night.
+W 🌡️ | das Fieber = the fever | FEE-ber | Ich habe seit gestern Fieber. = I have had a fever since yesterday.
+W 🧣 | der Hals = the throat, the neck | hahls | Mein Hals tut weh. = My throat hurts.
+W 🤕 | der Kopf = the head | kopf | Mein Kopf ist heiß. = My head is hot.
+W 👃 | die Nase = the nose | NAH-zeh | Meine Nase ist rot. = My nose is red.
+W 💊 | die Tablette = the tablet | tah-BLET-eh | Nehmen Sie eine Tablette nach dem Essen. = Take one tablet after eating.
+W ⚕️ | die Apotheke = the pharmacy | ah-poh-TAY-keh | Die Apotheke hat heute Nachtdienst. = The pharmacy has night duty today.
+W 🍵 | der Tee = the tea | tay | Trinken Sie viel Tee. = Drink a lot of tea.
+W 🤒 | krank = ill | krahnk | Ich bin seit gestern krank. = I have been ill since yesterday.
+W 😣 | wehtun = to hurt | VAY-toon | Kann das wehtun? = Can that hurt?
+I A pharmacy at night with a glowing sign: a pharmacist behind a tiny window hands out a box of tablets, an ill customer with a red nose, a scarf around the throat where it hurts, a hand on the hot head, a thermometer showing fever, a cough cloud in the cold air, and a cup of steaming tea.
+P Precise words calm experts | Doctors and pharmacists listen for facts: where, since when, how strong. Three facts make them trust you, and trust gets you better advice. "Seit gestern" is worth more than "ganz schlimm".
+p Asking is part of the job | A pharmacist expects questions. Silence worries them more than ten "Wie oft?".
+C The pharmacy is not a drugstore | In Germany, medicine such as painkillers is sold only in an "Apotheke". Shampoo and toothpaste come from a "Drogerie". Both may sell cough sweets.
+c Somebody is always awake | Pharmacies take turns at night and on Sundays. Every pharmacy door shows which one is on duty nearby.
+T OTHER | mein Hals + wehtun = my throat + hurt | Mein Hals tut weh. = My throat hurts. | "Wehtun" splits: "tut" goes second, "weh" goes last. | Mein Kopf tut heute weh. = My head hurts today. | Mein Kopf wehtut heute. = My head hurts today. (wrong form)
+T PREP_DAT_FIXED | nach + das Essen = after + the meal | nach dem Essen = after eating | "Nach" always makes "das" and "der" into "dem". | Nach dem Essen trinke ich Tee. = After eating I drink tea. | Nach das Essen trinke ich Tee. = After eating I drink tea. (wrong form)
+V Sagen Sie nie „irgendwas“. Er macht das Fenster zu. = Never say "something". He closes the window.
+B Geben Sie mir irgendwas Starkes! = Give me something strong! | Ich habe Husten. Was können Sie mir empfehlen? = I have a cough. What can you recommend? | Stark ist nur der Kaffee. = The only strong thing here is the coffee. | Name the problem, then ask for a recommendation. That is exactly the conversation he is trained for.
+X Haben Sie auch Pflaster für Hunde? = Do you have plasters for dogs too?
+L Guten Abend, hier ist die Apotheke. Ihr Hustensaft ist da. Bitte nehmen Sie ihn nur abends, zehn Milliliter. Gute Besserung! = Good evening, this is the pharmacy. Your cough syrup is here. Please take it only in the evening, ten millilitres. Get well soon! | When do you take the syrup? | After breakfast; *Only in the evening; Three times a day
+R Packungsbeilage = Leaflet in the box | *Bitte auf den Kopf stellen und singen. = Please stand on your head and sing. | Dreimal am Tag eine Tablette = One tablet three times a day | Nach dem Essen nehmen = Take after eating
+Y Write to Lukas: you are ill, say what hurts, and ask him to bring something. | krank, Tee | Hi Lukas, ich bin krank. Mein Hals tut weh und ich habe Fieber. Kannst du mir bitte Tee kaufen? = Hi Lukas, I'm ill. My throat hurts and I have a fever. Can you please buy me some tea?
+E Say what hurts | Mein ___ tut weh. = My ___ hurts. | Hals = throat; Kopf = head; Bauch = stomach
+K Take one tablet after eating. | Nehmen Sie = Take / eine Tablette = one tablet / nach dem Essen. = after eating.
+H Ein Fenster so groß wie ein Brief! = A window as big as a letter! | Seehund-Husten, ich lache und fühle mich schlecht. = Seal cough, I'm laughing and I feel bad. | „Irgendwas“ ist kein Organ. Ich drucke das auf ein T-Shirt. = "Something" is not an organ. I'm printing that on a T-shirt. | Der graue Mantel hat dir den Regen geschickt. = The grey coat sent you the rain.
+
+## A1-022 | Das Gesetz im Wartezimmer | clinic | Hamburg | Waiting room of a doctor's practice
+N Frau Krüger | f | Sie | Receptionist who rules eleven chairs and one toy train. Notices everything.
+S You walk into the waiting room, say nothing, and eleven people stare at you. There is a secret law here, and you have just broken it. Fix the mistake, find out who is last in line, and swap places with a child who feels worse than you.
+O Guten Tag. Sind Sie zum ersten Mal bei uns? = Hello. Is this your first time with us?
+G Greet the room and the receptionist the way everyone expects | A greeting such as Guten Tag or Guten Morgen, said politely. Sitting down in silence is exactly the broken law. | Guten Tag zusammen! Ja, ich bin zum ersten Mal hier. = Hello everyone! Yes, this is my first time here.
+A Hier sagt man etwas, wenn man hereinkommt. = Here you say something when you come in. | Elf Köpfe nicken. Willkommen im Club. = Eleven heads nod. Welcome to the club. | Es ist sehr still. Fehlt da nicht ein Wort? = It is very quiet. Isn't there a word missing? | guten tag,guten morgen,hallo,moin,guten
+G Give your insurance card and say if you have an appointment | Mentions the card and the appointment, with a time or a no. "Karte" on its own does not open the file. | Hier ist meine Versicherungskarte. Ich habe einen Termin um zehn. = Here is my insurance card. I have an appointment at ten.
+A Ihre Karte bitte. Und wann ist Ihr Termin? = Your card please. And when is your appointment? | Um zehn. Dann sind Sie um elf dran. Willkommen in der Medizin. = At ten. Then it's your turn at eleven. Welcome to medicine. | Karte oder Termin, eins von beiden fehlt mir noch. = Card or appointment, I am still missing one of the two. | karte,versicherung; termin,uhr,ohne,kein
+G Offer your place to the child with the fever | Offers the turn or seat to the child, with a reason. Saying that the child is ill is only an observation. | Das Kind kann zuerst gehen. Es hat Fieber. = The child can go first. He has a fever.
+A Sie sind der Nächste. Aber der kleine Junge dort ist ganz heiß. = You are next. But the little boy over there is very hot. | Das ist sehr freundlich. Seine Mutter lächelt, und der Zug auf dem Teppich fährt wieder. = That is very kind. His mother is smiling, and the train on the carpet is running again. | Schön, dass Sie das sehen. Und was schlagen Sie vor? = Nice that you notice. And what do you suggest? | kind,junge,er,mutter; zuerst,vor,mein,platz,gehen,warte,später
+W 🩺 | der Arzt = the doctor | artst | Der Arzt kommt gleich. = The doctor is coming in a moment.
+W 🧒 | das Kind = the child | kint | Das Kind spielt mit dem Zug. = The child is playing with the train.
+W 👩 | die Mutter = the mother | MOOT-er | Die Mutter liest eine Zeitschrift. = The mother is reading a magazine.
+W 📰 | die Zeitschrift = the magazine | TSITE-shrift | Die Zeitschrift ist von 2019. = The magazine is from 2019.
+W 🧸 | das Spielzeug = the toy | SHPEEL-tsoyk | Das Spielzeug liegt auf dem Boden. = The toy is lying on the floor.
+W 🕙 | der Termin = the appointment | tehr-MEEN | Mein Termin ist um zehn Uhr. = My appointment is at ten o'clock.
+W 🤰 | der Bauch = the stomach | bowkh | Mein Bauch tut weh. = My stomach hurts.
+W 🪑 | sitzen = to sit | ZIT-sen | Hier sitzen elf Leute. = Eleven people are sitting here.
+W 🤫 | leise = quiet | LY-zeh | Bitte sprechen Sie leise. = Please speak quietly.
+W 1️⃣ | zuerst = first | tsoo-AIRST | Das Kind geht zuerst. = The child goes first.
+I A quiet waiting room where people sit in a circle: a child with a toy train going first toward the doctor's door, a mother with an old magazine, a man holding his stomach, a receptionist at a desk under a clock with an appointment book.
+P The greeting that nobody explains | In a waiting room, people say hello to everyone and goodbye when they leave, but nobody talks in between. The silence is not unfriendly. It gives everyone some privacy.
+p Fair order feels good | People watch the order in a queue closely. Giving up your place is therefore a gesture that everyone in the room notices.
+C The insurance card | Everyone living in Germany must have health insurance. With public insurance you hand over your card at the doctor's, and you usually pay nothing on the spot.
+c "Gesundheit!" | When someone sneezes, many people say "Gesundheit!", which means "health". Some etiquette guides now prefer a quiet moment instead, but you will hear it everywhere.
+T PREP_DAT_FIXED | zu + mein Termin = to + my appointment | zu meinem Termin = to my appointment | After "zu", the words "mein" and "ein" grow an "-em" for "der" and "das" things. | Ich komme zu meinem Termin. = I am coming to my appointment. | Ich komme zu mein Termin. = I am coming to my appointment. (wrong form)
+T OTHER | um + Uhr = at + o'clock | um zehn Uhr = at ten o'clock | Clock times take "um", days take "am". Two little words, and you are never late. | Der Termin ist am Montag um zehn. = The appointment is on Monday at ten. | Der Termin ist um Montag am zehn. = The appointment is on Monday at ten. (wrong words)
+V Sag „Guten Tag“. Ich habe es vergessen und alle haben mich angeschaut. = Say "Guten Tag". I forgot, and everyone stared at me.
+B Wann bin ich endlich dran? = When is it finally my turn? | Entschuldigung, wissen Sie, wie lange es noch dauert? = Excuse me, do you know how much longer it will take? | Endlich ist ein sehr kleines Wort mit viel Lärm. = "Finally" is a very small word with a lot of noise. | "Endlich" makes it a complaint. Asking how long it takes gets you a real answer.
+X Tschu-tschu! Aus dem Weg! = Choo-choo! Out of the way!
+L Guten Tag, hier ist die Praxis. Ihr Termin am Mittwoch ist leider nicht möglich. Können Sie am Donnerstag um acht Uhr kommen? = Hello, this is the practice. Unfortunately your appointment on Wednesday is not possible. Can you come on Thursday at eight? | What is the new suggestion? | *Thursday at eight; Wednesday at eight; Thursday at ten
+R Regeln im Wartezimmer = Waiting room rules | Bitte das Handy leise stellen. = Please put your phone on silent. | Kinder mit Fieber sagen bitte Bescheid. = Children with a fever, please let us know. | *Wer hustet, muss tanzen. = Anyone who coughs has to dance.
+Y Write to the practice: you want an appointment, say why, and suggest a day. | Termin, Bauch | Guten Tag, mein Bauch tut weh. Ich möchte bitte einen Termin. Haben Sie am Dienstag Zeit für mich? = Hello, my stomach hurts. I would like an appointment, please. Do you have time for me on Tuesday?
+E Say when your appointment is | Ich habe ___ einen Termin. = I have an appointment ___. | um zehn Uhr = at ten o'clock; am Montag = on Monday; heute = today
+K The child can go first. | Das Kind = The child / kann = can / zuerst = first / gehen. = go.
+H Elf Menschen, ein Blick. Gruselig. = Eleven people, one stare. Creepy. | Die Zeitschrift von 2019 ist ein Klassiker. = The magazine from 2019 is a classic. | Guten Tag gesagt, Level geschafft. = Said "Guten Tag", level complete. | Der kleine Junge bekommt mein Herz. = That little boy gets my heart.
+
+## A1-023 | Der Handtuch-Skandal | hallway | Hamburg | A gym in Altona
+N Nina Becker | f | du | Trainer with a whistle, a laugh like a siren and one sacred rule.
+S First training session, first alarm. You sit down on a machine, Nina's whistle screams, and the whole gym goes quiet: you have no towel. Behind the desk she also has a lost property box, and inside it lies a grey glove you have seen before.
+O Stopp! Ohne Handtuch geht hier gar nichts! = Stop! Nothing happens here without a towel!
+G Apologise casually and ask to borrow a towel | An informal sorry plus a request for a towel. Arguing about the rule does not get you one. | Oh, tut mir leid! Kannst du mir ein Handtuch geben? = Oh, sorry! Can you give me a towel?
+A Weißt du, warum ich pfeife? = Do you know why I'm whistling? | Kein Stress! Hier, das mit den Enten. Das nimmt sonst keiner. = No stress! Here, the one with the ducks. Nobody else takes it. | Reden macht die Bank nicht sauber. Was brauchst du? = Talking doesn't clean the bench. What do you need? | leid,sorry,entschuldig,oh; handtuch,tuch
+G Tell her your goal and how often you want to train | A goal such as strong, fit or a healthy back, plus how many times a week. "Sport machen" is not a goal. | Ich möchte fit werden. Ich komme zweimal pro Woche. = I want to get fit. I'll come twice a week.
+A Also, warum bist du hier? Was ist der Plan? = So, why are you here? What's the plan? | Zweimal! Montag Beine, Donnerstag Arme. Und Freitag Pizza. = Twice! Legs on Monday, arms on Thursday. And pizza on Friday. | Ein Plan hat ein Ziel und Tage. Fang noch mal an! = A plan has a goal and days. Start again! | fit,stark,rücken,gesund,abnehmen,laufen,muskel,kraft,schlank; mal,woche,tag,montag,dienstag,mittwoch,donnerstag,freitag,samstag
+G Ask about the grey glove in the lost property box | Asks whose glove it is or who left it, in du form. Just staring at the box tells her nothing. | Wem gehört der graue Handschuh da? = Who does that grey glove belong to?
+A Was schaust du so? In der Box ist nur alter Kram. = Why are you looking like that? There's only old stuff in the box. | Der? Von einem Mann im Mantel. Er wollte wissen, wann du trainierst. Ich habe nichts gesagt! = That one? From a man in a coat. He wanted to know when you train. I said nothing! | Hm? Da liegen Socken, Schuhe, alles. Was meinst du? = Hm? There are socks, shoes, everything. What do you mean? | handschuh; wem,wer,woher,gehört,von wem,?
+W 🧖 | das Handtuch = the towel | HAHNT-tookh | Das Handtuch liegt auf der Bank. = The towel is on the bench.
+W 🦵 | das Bein = the leg | bine | Mein Bein ist müde. = My leg is tired.
+W 💪 | der Arm = the arm | ahrm | Mein Arm tut weh. = My arm hurts.
+W 🔙 | der Rücken = the back | RUEK-en | Der Rücken ist heute dran. = Today it's the back's turn.
+W 🧤 | der Handschuh = the glove | HAHNT-shoo | Wem gehört der Handschuh? = Who does the glove belong to?
+W 👟 | der Schuh = the shoe | shoo | Dieser Schuh ist zu klein. = This shoe is too small.
+W 🏃‍♀️ | der Sport = the sport, exercise | shport | Ich mache gern Sport. = I like doing sport.
+W 🗓️ | die Woche = the week | VOKH-eh | Eine Woche hat sieben Tage. = A week has seven days.
+W 🦾 | stark = strong | shtark | Nina ist sehr stark. = Nina is very strong.
+W 🧼 | sauber = clean | ZOW-ber | Die Bank ist jetzt sauber. = The bench is clean now.
+I A lively gym: a strong trainer with a whistle points at an empty bench, a clean towel with ducks flies through the air, one person stretches a leg and an arm, another holds their back, a poster for a week of sport on the wall, and a box with one shoe and a grey glove.
+P Rules protect the group | The towel is not about you. It lets twenty strangers share one bench without thinking about it. When you follow a small rule without a debate, people read it as: you can be trusted with the big ones.
+p Sorry, and move on | A quick "Tut mir leid" closes the matter. Long apologies make it bigger than it was.
+C The holy towel | In German gyms you must put a towel on every bench or machine, and many gyms will send you home without one. In the sauna the rule is even stricter: no skin on the wood.
+c The sports club | Millions of people in Germany belong to a "Sportverein", a local club where a year of sport is often cheap.
+T OTHER | wem + gehören = to whom + belong | Wem gehört das? = Who does this belong to? | "Wem" asks for the owner. The answer uses "mir" or "dir". | Das Handtuch gehört mir. = The towel belongs to me. | Das Handtuch gehört ich. = The towel belongs to me. (wrong form)
+T PREP_TWOWAY_DIR | auf + die Bank (it goes there) = onto + the bench | auf die Bank = onto the bench | Laying something down is movement: "auf die". | Leg das Handtuch auf die Bank! = Put the towel on the bench! | Leg das Handtuch auf der Bank! = Put the towel on the bench! (wrong form)
+V Nimm das Enten-Handtuch. Mit Enten bist du sicher. = Take the duck towel. With ducks you are safe.
+B Ich bezahle hier, also setze ich mich, wohin ich will! = I pay here, so I sit where I want! | Ups, das wusste ich nicht. Hast du ein Handtuch für mich? = Oops, I didn't know that. Do you have a towel for me? | Und ich pfeife hier, so laut ich will! = And I whistle here as loudly as I want! | "Das wusste ich nicht" costs nothing and ends every argument about rules.
+X Wer hat meine Hanteln genommen? = Who took my dumbbells?
+L Hey, hier ist Nina. Am Montag ist kein Training, der Trainer ist krank. Komm am Dienstag um sieben Uhr abends. Und vergiss das Handtuch nicht! = Hey, this is Nina. There's no training on Monday, the trainer is ill. Come on Tuesday at seven in the evening. And don't forget the towel! | When is the training now? | Monday evening; Tuesday morning; *Tuesday evening
+R Regeln im Studio = Gym rules | Immer ein Handtuch benutzen = Always use a towel | *Nur mit Winterjacke trainieren = Train only in a winter jacket | Saubere Schuhe tragen = Wear clean shoes
+Y Text Nina: when you are coming next, what you want to train, and apologise once more for today. | Handtuch, Rücken | Hi Nina, tut mir leid wegen heute! Ich komme am Donnerstag mit Handtuch. Ich möchte den Rücken trainieren. = Hi Nina, sorry about today! I'm coming on Thursday with a towel. I'd like to train my back.
+E Say how often | Ich trainiere ___ pro Woche. = I train ___ a week. | einmal = once; zweimal = twice; dreimal = three times
+K I come twice a week. | Ich komme = I come / zweimal = twice / pro Woche. = a week.
+H Montag Beine, Freitag Pizza. Mein Lifestyle. = Legs on Monday, pizza on Friday. My lifestyle. | Das Enten-Handtuch ist jetzt berühmt. = The duck towel is famous now. | Schon wieder der Mantel! Und jetzt mit Handschuh! = The coat again! And now with a glove! | Ich habe beim Pfiff salutiert. = I saluted at the whistle.
+
+## A1-024 | Falsche Bahn | hallway | Hamburg | Indoor swimming pool, early morning
+N Herr Fischer | m | Sie | Lifeguard, seventy, former champion. Speaks only when it matters.
+S At seven in the morning the pool belongs to the fast ones, and you are floating on your back in lane one. A lady with a flower swimming cap has already overtaken you four times, sighing. Herr Fischer kneels at the edge. Find the right lane, and maybe a teacher.
+O Guten Morgen. Sie schwimmen in der schnellen Bahn, wissen Sie das? = Good morning. You are swimming in the fast lane, do you know that?
+G Say politely that you did not know and ask where you may swim | Friendly admission plus a question about the right lane. "Okay" without moving on solves nothing. | Oh, das wusste ich nicht. Wo darf ich schwimmen? = Oh, I did not know that. Where may I swim?
+A Die Dame mit den Blumen hat viermal geseufzt. = The lady with the flowers has sighed four times. | Bahn vier. Dort sind Sie der Schnellste. Neben den Enten. = Lane four. There you are the fastest. Next to the rubber ducks. | Und jetzt? Sie sind ja immer noch hier. = And now? You are still here. | wo,welche,bahn,darf,kann; schwimm,bahn,?
+G Tell him honestly how well you can swim | Says how well or how far they swim. "Gut" while sinking is not honest. | Ich kann schwimmen, aber nur langsam. = I can swim, but only slowly.
+A Können Sie denn gut schwimmen? Ehrlich, bitte. = Can you swim well, then? Honestly, please. | Ehrlich ist gut. Langsam ist auch gut. Untergehen ist nicht gut. = Honest is good. Slow is good too. Sinking is not good. | Ich habe Sie gesehen. Also noch einmal, ganz ehrlich. = I saw you. So once more, quite honestly. | schwimm,kann; langsam,nicht,ein bisschen,wenig,gut,nur,meter
+G Ask him for lessons and a time that fits you | Asks for a course or help and gives a day or time. A dreamy "irgendwann" makes no date. | Können Sie mir helfen? Ich habe am Dienstag Zeit. = Can you help me? I have time on Tuesday.
+A Ich habe früher Champions trainiert. = I used to train champions. | Dienstag, sieben Uhr. Bringen Sie Mut mit. Und eine Badekappe. = Tuesday, seven o'clock. Bring courage. And a swimming cap. | Hübsch. Möchten Sie etwas lernen, und wann? = Nice. Would you like to learn something, and when? | kurs,helfen,lernen,trainier,unterricht,zeigen; montag,dienstag,mittwoch,donnerstag,freitag,samstag,sonntag,morgen,uhr,zeit,woche
+W 🏊 | schwimmen = to swim | SHVIM-en | Ich möchte besser schwimmen. = I want to swim better.
+W 🏊‍♂️ | das Schwimmbad = the swimming pool | SHVIM-baht | Das Schwimmbad öffnet um sechs. = The swimming pool opens at six.
+W 🩱 | der Badeanzug = the swimsuit | BAH-deh-ahn-tsook | Der Badeanzug ist noch nass. = The swimsuit is still wet.
+W 👓 | die Brille = the glasses, the goggles | BRILL-eh | Ohne Brille sehe ich nichts. = Without goggles I can't see anything.
+W 🦆 | die Ente = the duck | EN-teh | Die Ente ist gelb. = The duck is yellow.
+W 👩‍🦳 | die Dame = the lady | DAH-meh | Die Dame schwimmt sehr schnell. = The lady swims very fast.
+W 🐢 | langsam = slow | LAHNG-zahm | Ich schwimme gern langsam. = I like swimming slowly.
+W 💦 | nass = wet | nahss | Meine Haare sind nass. = My hair is wet.
+W 🎓 | lernen = to learn | LEHR-nen | Man kann alles lernen. = You can learn anything.
+W 🌅 | früh = early | frue | Es ist noch sehr früh. = It is still very early.
+I An indoor swimming pool early in the morning: a lady in a flower cap and goggles races past a slow swimmer who wants to learn to swim, a yellow rubber duck floats beside them, a wet swimsuit hangs over the rail, and an old lifeguard kneels at the edge.
+P A sigh is a sentence | Some people will not tell you directly that you are in the way. A loud breath or a look at the clock does the talking. Take it as information, move a little, smile, and the tension is gone.
+p Honesty about ability earns help | Saying "Ich kann das noch nicht gut" makes people want to teach you.
+C The Seepferdchen | Children in Germany earn a small swimming badge with a seahorse on it, "das Seepferdchen", when they can jump in, swim 25 metres and pick something up from the water. Many adults still remember the day they got it.
+c Sort yourself by speed | Lap lanes are often marked "schnell" and "langsam". Swimmers keep to the right and go round in a circle.
+T OTHER | ich kann + schwimmen = I can + swim | Ich kann gut schwimmen. = I can swim well. | "Kann" takes second place, and the real action waits at the end in its full form. | Ich kann hier langsam schwimmen. = I can swim slowly here. | Ich kann schwimme hier langsam. = I can swim slowly here. (wrong form)
+T PREP_TWOWAY_LOC | in + die Bahn (you are there) = in + the lane | in der Bahn = in the lane | You are already in it, so "die" becomes "der". | Sie schwimmt in der ersten Bahn. = She swims in the first lane. | Sie schwimmt in die erste Bahn. = She swims in the first lane. (wrong form)
+V Bahn eins gehört der Dame mit den Blumen. Seit 1987. = Lane one belongs to the lady with the flowers. Since 1987.
+B Hier ist doch Platz für alle! = There's room for everyone here! | Entschuldigung, ich wechsle sofort die Bahn. = Excuse me, I'll change lanes right away. | Für alle, ja. Aber nicht vor ihr. = For everyone, yes. But not in front of her. | You may be right about the space. Moving first still wins you the whole pool.
+X Vorsicht! Arschbombe von links! = Careful! Cannonball from the left!
+L Guten Tag, hier ist das Schwimmbad. Der Kurs für Erwachsene beginnt am Dienstag um sieben. Er kostet neunzig Euro. Bitte bringen Sie eine Brille mit. = Hello, this is the swimming pool. The course for adults starts on Tuesday at seven. It costs ninety euros. Please bring goggles. | What should you bring? | A towel with ducks; *Goggles; Ninety metres of rope
+R Tafel am Becken = Board by the pool | Bahn 1: schnell = Lane 1: fast | Bahn 4: langsam = Lane 4: slow | *Bahn 5: nur für Haie = Lane 5: for sharks only
+Y Write an email to the pool: you want to join the course, say how well you swim and ask one question. | Kurs, schwimmen | Guten Tag, ich möchte den Kurs machen. Ich kann nur langsam schwimmen. Gibt es noch einen Platz am Dienstag? = Hello, I would like to do the course. I can only swim slowly. Is there still a place on Tuesday?
+E Say how you do something | Ich schwimme ___. = I swim ___. | langsam = slowly; gern = with pleasure; jeden Tag = every day
+K I would like to swim better. | Ich möchte = I would like / besser = better / schwimmen. = to swim.
+H Bahn eins seit 1987. Respekt vor der Legende. = Lane one since 1987. Respect the legend. | Neben den Gummienten. Mein Platz im Leben. = Next to the rubber ducks. My place in life. | Seufzer Nummer fünf ist geladen. = Sigh number five is loaded. | Herr Fischer hat dieses Trainer-Gesicht. Gänsehaut. = Herr Fischer has that coach face. Goosebumps.
+
+## A1-025 | Der gelbe Zettel | clinic | Hamburg | Dr. Yildiz's practice, Friday afternoon
+N Dr. Yildiz | f | Sie | Family doctor with warm hands and sharp questions. Can spot a fake illness from the door.
+S Your café trial shift is on Monday, your fever is back, and without a doctor's note you lose the job before it begins. Dr. Yildiz has seen three healthy "patients" today who just wanted a long weekend. You are really ill. Now you have to prove it, in German, at 38.9 degrees.
+O So, kommen Sie rein. Was führt Sie am Freitagnachmittag zu mir? = So, come in. What brings you to me on a Friday afternoon?
+G Describe your illness politely with since when and how it started | Symptom plus a time such as since Wednesday. "Mir geht es schlecht" alone sounds like the three before you. | Guten Tag. Ich habe seit Mittwoch Fieber und Husten. = Hello. I have had a fever and a cough since Wednesday.
+A Drei Leute hatten heute schon das „Wochenende“. Und Sie? = Three people have already had "the weekend" today. And you? | 38,9. Das Thermometer glaubt Ihnen. Ich auch. = 38.9. The thermometer believes you. So do I. | „Schlecht“ habe ich heute dreimal gehört. Was genau, und seit wann? = I have heard "bad" three times today. What exactly, and since when? | fieber,husten,hals,kopf,schmerz,weh,krank; seit,gestern,mittwoch,montag,dienstag,donnerstag,tagen,woche
+G Answer her questions about your habits | Says something true about sleep, drink, work or medicine in a full sentence. Only "ja" or "nein" gives her no picture. | Ich schlafe schlecht und ich trinke zu wenig. = I sleep badly and I drink too little.
+A Schlafen Sie genug? Trinken Sie genug? = Do you sleep enough? Do you drink enough? | Aha. Sie sind ehrlich. Zwei Liter Wasser am Tag, keine Diskussion. = I see. You are honest. Two litres of water a day, no discussion. | Ja, nein, vielleicht? Erzählen Sie mir ein bisschen mehr. = Yes, no, maybe? Tell me a bit more. | schlaf,trink,esse,arbeit,rauch,nehme,wasser,kaffee; ich,wenig,viel,nicht,gut,schlecht,nur
+G Ask for a sick note and explain what is happening on Monday | Asks for the note and mentions the job or Monday. Only saying "Zettel bitte" sounds like patient number three. | Ich habe am Montag einen Probetag. Können Sie mir bitte eine Krankschreibung geben? = I have a trial day on Monday. Can you please give me a sick note?
+A Also Bett, Tee und Ruhe. Brauchen Sie noch etwas? = So, bed, tea and rest. Do you need anything else? | Natürlich. Bis Mittwoch. Und ich rufe im Café an, der Chef ist mein Patient. = Of course. Until Wednesday. And I'll call the café, the boss is my patient. | Sie schauen auf den Kalender. Was ist denn am Montag? = You are looking at the calendar. What is on Monday? | krankschreib,zettel,attest,papier,bescheinigung; montag,arbeit,job,probe,café,chef
+W 🧾 | die Krankschreibung = the sick note | KRAHNK-shry-boong | Ich brauche eine Krankschreibung. = I need a sick note.
+W 🌡️ | das Thermometer = the thermometer | tehr-moh-MAY-ter | Das Thermometer zeigt 38,9. = The thermometer shows 38.9.
+W 🏥 | die Praxis = the doctor's practice | PRAHK-sis | Die Praxis ist bis fünf offen. = The practice is open until five.
+W 👄 | der Mund = the mouth | moont | Öffnen Sie bitte den Mund. = Please open your mouth.
+W 👂 | das Ohr = the ear | ohr | Mein Ohr tut auch weh. = My ear hurts too.
+W ❤️ | das Herz = the heart | hehrts | Ihr Herz ist ganz gesund. = Your heart is perfectly healthy.
+W 📞 | der Anruf = the phone call | AHN-roof | Ein Anruf genügt. = One phone call is enough.
+W 🛋️ | sich ausruhen = to rest | OWS-roo-en | Sie müssen sich jetzt ausruhen. = You have to rest now.
+W 🥦 | gesund = healthy | geh-ZOONT | Bald sind Sie wieder gesund. = Soon you will be healthy again.
+W 📆 | der Montag = Monday | MOHN-tahk | Am Montag muss ich arbeiten. = I have to work on Monday.
+I A doctor's practice: a doctor listens to the heart of a patient with an open mouth, a thermometer reads 38.9, one ear is red, a calendar on the wall marks Monday, a sick note waits for a stamp, a phone blinks with a call, and posters show how to rest and stay healthy.
+P Details build trust | People who exaggerate use big words. People who are really ill use small facts: since Wednesday, at night, on the left. Give a doctor three small facts and she will fight for you.
+p Being ill is not a weakness | Turning up at work with a fever is often seen as unfair to your colleagues, not as brave.
+C Staying home when you're ill | In Germany you must tell your employer at once when you are ill. For longer illness you need a doctor's certificate, and many companies ask for it from the fourth day. Your salary normally continues for up to six weeks.
+c The yellow slip | People still call the sick note "der gelbe Schein" (the yellow slip), although for people with public insurance it now travels digitally.
+T PREP_DAT_FIXED | seit + drei Tage = for + three days | seit drei Tagen = for three days | After "seit", several days need an extra "n": "Tagen". | Ich bin seit drei Tagen krank. = I have been ill for three days. | Ich bin seit drei Tage krank. = I have been ill for three days. (wrong form)
+T PREP_CONTRACTION | an + dem Montag = on + Monday | am Montag = on Monday | Every day of the week goes with "am". | Am Montag habe ich einen Probetag. = I have a trial day on Monday. | An Montag habe ich einen Probetag. = I have a trial day on Monday. (wrong form)
+V Ich habe gesagt: „Alles tut weh.“ Sie hat gesagt: „Dann tut nichts weh.“ = I said: "Everything hurts." She said: "Then nothing hurts."
+B Schreiben Sie mich einfach bis Freitag krank. = Just write me off sick until Friday. | Was meinen Sie, wie lange muss ich zu Hause bleiben? = What do you think, how long do I have to stay at home? | Bestellen Sie auch Pommes dazu? = Would you like fries with that? | Doctors decide, patients ask. "Was meinen Sie?" gives her back her job.
+X Frau Doktor, Ihr Mann ist am Telefon. Schon wieder. = Doctor, your husband is on the phone. Again.
+L Guten Tag, hier ist das Café Morgenrot. Dr. Yildiz hat angerufen. Kein Problem, Ihr Probetag ist jetzt am Donnerstag. Werden Sie gesund! = Hello, this is Café Morgenrot. Dr Yildiz called. No problem, your trial day is now on Thursday. Get well! | What happened to the trial day? | It was cancelled; It stays on Monday; *It moved to Thursday
+R Plan von Dr. Yildiz = Dr Yildiz's plan | *Zwei Liter Kaffee vor dem Schlafen = Two litres of coffee before sleeping | Viel Wasser und Tee trinken = Drink lots of water and tea | Bis Mittwoch zu Hause bleiben = Stay at home until Wednesday
+Y Write to the café: you are ill, since when, that you have a sick note, and ask for a new day. | krank, Krankschreibung | Guten Tag, ich bin leider seit Mittwoch krank. Ich habe eine Krankschreibung. Kann ich am Donnerstag kommen? Es tut mir leid. = Hello, unfortunately I have been ill since Wednesday. I have a sick note. Can I come on Thursday? I am sorry.
+E Say since when | Ich bin seit ___ krank. = I have been ill since ___. | gestern = yesterday; Mittwoch = Wednesday; einer Woche = a week ago
+K You have to rest now. | Sie müssen = You have to / sich = yourself / jetzt = now / ausruhen. = rest.
+H 38,9 und perfekte Sätze. Respekt! = 38.9 and perfect sentences. Respect! | „Bestellen Sie auch Pommes?“ Diese Ärztin! = "Would you like fries with that?" This doctor! | Das Thermometer ist der beste Zeuge. = The thermometer is the best witness. | Alle kennen alle in Altona. = Everyone knows everyone in Altona.

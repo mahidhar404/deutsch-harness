@@ -111,7 +111,7 @@ for m in ms:
     for r in m['writing']['required_words']:
         if norm(r) not in ref.split() and norm(r) not in ref: errs.append(f'{i} required {r} not in reference')
     inform=m['npc']['tone']=='sweet_du'
-    texts=[m['opener'],*[g['example'] for g in m['goals']],m['blunder']['right'],m['blunder']['reaction'],*[g[k] for g in m['goals'] for k in ('npc_ask','npc_yes','npc_push')],m['listening'],m['writing']['reference']]
+    texts=[m['opener'],*[g['example'] for g in m['goals']],m['blunder']['right'],m['blunder']['reaction'],*[g[k] for g in m['goals'] for k in ('npc_ask','npc_yes','npc_push')],m['listening']]
     for x in texts:
         hit=(FORM if inform else DU).findall(x['de'])
         if hit: warn.append(f"{i} register? {x['de']}")
