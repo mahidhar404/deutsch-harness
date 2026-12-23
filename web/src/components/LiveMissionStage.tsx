@@ -27,7 +27,10 @@ interface ScenarioSpec {
   badgeClass: string;
   title: string;
   samplePrompt: string;
-  expectedOutcome: string;
+  npcReplyDe: string;
+  npcReplyEn: string;
+  streamerCoach: string;
+  cleanNativeExampleDe?: string;
   tipNote: string;
 }
 
@@ -137,6 +140,8 @@ export function LiveMissionStage({
   const primaryWord = mission.playground.word_cards[0];
   const primaryBlunder = mission.playground.blunder_previews[0];
   const completedObjectives = trust >= 70 ? 3 : trust >= 45 ? 2 : trust > 20 ? 1 : 0;
+  const lastNpcTurn =
+    [...turns].reverse().find((t) => t.speaker === 'npc') ?? turns[0];
 
   const scenarios: Record<ScenarioKind, ScenarioSpec> = {
     green: {
@@ -148,32 +153,46 @@ export function LiveMissionStage({
         primaryBlunder?.right_de ??
         primaryWord?.context_sentence_de ??
         'Guten Tag! Ich komme pünktlich und fahre mit dem Bus.',
-      expectedOutcome:
-        'Advances Mission Trust, earns +5 green turn tips + +10 Tone-Match bonus when register matches, and triggers hype in Live Streamer Chat.',
-      tipNote: 'Uses clean German sentence structure and matches the NPC register.',
+      npcReplyDe:
+        simulatedTone === 'sweet_du'
+          ? 'Super, das klingt richtig gut! Schön, dass du so zuverlässig bist.'
+          : 'Sehr ordentlich! Das klingt zuverlässig — genau das möchte ich hören.',
+      npcReplyEn:
+        simulatedTone === 'sweet_du'
+          ? "Awesome, that sounds really good! Glad you're so reliable."
+          : "Very proper! That sounds reliable — that's exactly what I want to hear.",
+      streamerCoach: `Sauber!! Matched ${mission.npc_name}'s register + nailed natural German → +5 green turn + +10 ⚡ Tone-Match Tips!`,
+      tipNote: 'Clean sentence structure and matching register advance Mission Trust immediately.',
     },
     amber: {
       kind: 'amber',
       badgeLabel: '⚠ AMBER · Verständlich',
       badgeClass: 'status-amber',
-      title: `Grammar Slip (${primaryTrick?.trigger_phrase ?? 'mit + der Bus'})`,
+      title: `Grammar Slip (${primaryTrick?.trigger_phrase ?? 'mit + der Bus'}) — NPC Stays Immersed`,
       samplePrompt:
         primaryTrick?.bad_example_de ?? 'Guten Tag! Ich fahre jeden Tag mit der Bus zur Arbeit.',
-      expectedOutcome:
-        'NPC stays immersed in German while Live Streamer Chat highlights the exact faulty span and shows the zero-jargon puzzle fix.',
-      tipNote: primaryTrick
-        ? `Watch how '${primaryTrick.trigger_phrase}' snaps into '${primaryTrick.snapped_phrase}'.`
-        : 'Tests live Amber grammar feedback without breaking immersion.',
+      npcReplyDe:
+        'Verstanden — danke für die Info! Erzählen Sie mir bitte noch kurz, wie es weitergeht.',
+      npcReplyEn:
+        'Understood — thanks for the info! Please tell me briefly how we should proceed.',
+      streamerCoach: primaryTrick
+        ? `CLIPPED!! Remember the puzzle snap: "${primaryTrick.trigger_phrase}" locks into "${primaryTrick.snapped_phrase}"! (${primaryTrick.learner_analogy_en})`
+        : 'CLIPPED!! Right after "mit", blue "der Bus" locks into "mit DEM Bus"!',
+      cleanNativeExampleDe: primaryTrick?.good_example_de ?? 'Ich fahre jeden Tag mit dem Bus zur Arbeit.',
+      tipNote: 'The NPC keeps speaking German naturally while Live Streamer Chat clips the exact fix.',
     },
     rose: {
       kind: 'rose',
       badgeLabel: '✕ ROSE · Blockiert (English)',
       badgeClass: 'status-rose',
-      title: 'English Shortcut Blocked by Deterministic Gate',
+      title: 'English Turn — Mission Pauses Until You Reply in German',
       samplePrompt: 'Hello, can you please give me the room today? I can pay the deposit.',
-      expectedOutcome:
-        'Deterministic German-only gate catches English before any progress happens — Trust stays paused and NPC replies in German asking you to switch back.',
-      tipNote: 'Zero LLM tokens wasted on English turns; mission progress never advances on English.',
+      npcReplyDe:
+        'Entschuldigung, ich spreche hier nur Deutsch. Können Sie das bitte auf Deutsch sagen?',
+      npcReplyEn:
+        'Excuse me, I only speak German here. Could you please say that in German?',
+      streamerCoach: `AUF DEUTSCH!! Mission paused — try: "${primaryWord?.context_sentence_de ?? 'Guten Tag! Ich zahle die Kaution pünktlich.'}"`,
+      tipNote: 'Deterministic gate catches English before any progress happens; zero LLM tokens wasted.',
     },
     tone: {
       kind: 'tone',
@@ -181,17 +200,26 @@ export function LiveMissionStage({
       badgeClass: 'status-amber',
       title:
         simulatedTone === 'strict_sie'
-          ? 'Register Clash: Casual "du" on Strict NPC (Branch Trigger)'
-          : 'Warm Tone Switch: Matching "du" Invite (+10 ⚡ Tips)',
+          ? 'Used Casual "du" While Strict — Branch Triggered!'
+          : 'Matched Warm "du" Invite — +10 ⚡ Tips Bonus!',
       samplePrompt:
         simulatedTone === 'strict_sie'
           ? (primaryBlunder?.wrong_de ?? 'Hey du, gib mir bitte sofort das Zimmer!')
           : `Hallo ${mission.npc_name.split(' ')[0] ?? 'du'}! Kannst du mir bitte kurz helfen?`,
-      expectedOutcome:
+      npcReplyDe:
         simulatedTone === 'strict_sie'
-          ? 'Triggers an offended/strict NPC reaction and branching recovery objective until you apologize with formal Sie.'
-          : 'Matches the warmed-up sweet_du tone for a +10 ⚡ Tips congratulatory pop-up.',
-      tipNote: 'Use the 🎭 Tone Shift button in the HUD header to test how NPC micro-expressions shift between Strict (Sie) and Sweet (du).',
+          ? (primaryBlunder?.npc_reaction_de ??
+            'Entschuldigung?! Wir sind hier beim förmlichen „Sie“! Bitte bleiben Sie höflich.')
+          : 'Klar, sehr gern! Schön, dass wir beim „du“ sind — lass uns das direkt klären!',
+      npcReplyEn:
+        simulatedTone === 'strict_sie'
+          ? "Excuse me?! We're on formal 'Sie' terms here! Please stay polite."
+          : "Sure, gladly! Nice that we're on 'du' terms — let's sort this right out!",
+      streamerCoach:
+        simulatedTone === 'strict_sie'
+          ? 'WRONG TONE 😭 Branch triggered — apologize politely with "Sie" to recover trust!'
+          : '🎯 TONE MATCHED!! Caught the warm "du" shift → +10 ⚡ Tips awarded!',
+      tipNote: 'Use the 🎭 Tone Shift button in the HUD header to test Strict (Sie) vs. Sweet (du) reactions.',
     },
   };
 
@@ -758,7 +786,7 @@ export function LiveMissionStage({
         </div>
       </aside>
 
-      {/* Isolated Scenario Prompt Pop-Up Modal (Green / Yellow / Red / Tone Changer) */}
+      {/* Isolated 3-Turn Scenario Preview Pop-Up Modal (NPC Last -> Sample Player -> NPC Reply + Coach) */}
       {selectedModalSpec && (
         <div
           className="modal-backdrop"
@@ -766,11 +794,11 @@ export function LiveMissionStage({
           aria-modal="true"
           aria-label={selectedModalSpec.title}
         >
-          <div className="modal-sheet" style={{ maxWidth: 620 }}>
+          <div className="modal-sheet" style={{ maxWidth: 660 }}>
             <div className="hud-header">
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 <span className={`status-badge ${selectedModalSpec.badgeClass}`} style={{ alignSelf: 'flex-start' }}>
-                  {selectedModalSpec.badgeLabel}
+                  {mission.mission_id} · {selectedModalSpec.badgeLabel}
                 </span>
                 <h3 className="heading-md">{selectedModalSpec.title}</h3>
               </div>
@@ -778,33 +806,144 @@ export function LiveMissionStage({
                 ✕ Close
               </button>
             </div>
-            <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div className="panel-scroll" style={{ padding: 18, maxHeight: '72vh', display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {/* Turn 1: NPC's Latest Message */}
+              {lastNpcTurn && (
+                <div
+                  style={{
+                    padding: 12,
+                    borderRadius: 12,
+                    background: 'rgba(6,9,18,0.84)',
+                    border: '1px solid var(--border-hairline)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 4,
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span className="mono" style={{ fontSize: 10, color: 'var(--text-muted)' }}>
+                      1. {mission.npc_name} (LAST MESSAGE)
+                    </span>
+                    <button
+                      type="button"
+                      className="btn"
+                      style={{ padding: '2px 8px', fontSize: 10 }}
+                      onClick={() => onSpeak(lastNpcTurn.textDe, 'npc_female_eva', 0.92)}
+                    >
+                      ▶ Voice
+                    </button>
+                  </div>
+                  <div className="german-text" lang="de" style={{ fontSize: 14, fontWeight: 500 }}>
+                    {lastNpcTurn.textDe}
+                  </div>
+                  {lastNpcTurn.subtitleEn && (
+                    <div className="npc-subtitle" style={{ marginTop: 2 }}>{lastNpcTurn.subtitleEn}</div>
+                  )}
+                </div>
+              )}
+
+              {/* Turn 2: Sample Player Sentence */}
               <div
                 style={{
-                  padding: 14,
+                  padding: 12,
                   borderRadius: 12,
-                  background: 'rgba(6,9,18,0.86)',
-                  border: '1px solid var(--border-hairline)',
+                  background: 'rgba(255,166,61,0.1)',
+                  border: '1px solid rgba(255,166,61,0.38)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 4,
                 }}
               >
-                <div className="mono" style={{ fontSize: 10, color: 'var(--accent-solid)', marginBottom: 6 }}>
-                  SAMPLE PROMPT FOR {mission.mission_id} ({mission.npc_name})
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span className="mono" style={{ fontSize: 10, color: '#ffd38c' }}>
+                    2. SAMPLE PLAYER SENTENCE (YOU)
+                  </span>
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ padding: '2px 8px', fontSize: 10 }}
+                    onClick={() => onSpeak(selectedModalSpec.samplePrompt, 'learner_de', 0.92)}
+                  >
+                    ▶ Voice
+                  </button>
                 </div>
-                <div className="german-text" lang="de" style={{ fontSize: 15, fontWeight: 600 }}>
+                <div className="german-text" lang="de" style={{ fontSize: 14, fontWeight: 600 }}>
                   &ldquo;{selectedModalSpec.samplePrompt}&rdquo;
                 </div>
               </div>
 
-              <div style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                <strong style={{ color: 'var(--text-primary)' }}>What happens: </strong>
-                {selectedModalSpec.expectedOutcome}
+              {/* Turn 3: NPC Reply Back */}
+              <div
+                style={{
+                  padding: 12,
+                  borderRadius: 12,
+                  background: 'rgba(6,9,18,0.84)',
+                  border: '1px solid var(--border-hairline)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 4,
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span className="mono" style={{ fontSize: 10, color: 'var(--text-muted)' }}>
+                    3. {mission.npc_name} (REPLY BACK)
+                  </span>
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ padding: '2px 8px', fontSize: 10 }}
+                    onClick={() => onSpeak(selectedModalSpec.npcReplyDe, 'npc_female_eva', 0.92)}
+                  >
+                    ▶ Voice
+                  </button>
+                </div>
+                <div className="german-text" lang="de" style={{ fontSize: 14, fontWeight: 500 }}>
+                  {selectedModalSpec.npcReplyDe}
+                </div>
+                <div className="npc-subtitle" style={{ marginTop: 2 }}>{selectedModalSpec.npcReplyEn}</div>
               </div>
 
-              <div className="mono" style={{ fontSize: 12, color: '#ffd38c' }}>
-                💡 {selectedModalSpec.tipNote}
+              {/* Streamer Coach Reaction */}
+              <div
+                style={{
+                  padding: 11,
+                  borderRadius: 12,
+                  background: 'rgba(56,189,248,0.08)',
+                  border: '1px solid rgba(56,189,248,0.32)',
+                  fontSize: 12,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 6,
+                }}
+              >
+                <div>
+                  <strong className="mono" style={{ color: '#ffd38c' }}>@streamer_coach: </strong>
+                  <span>{selectedModalSpec.streamerCoach}</span>
+                </div>
+                {selectedModalSpec.cleanNativeExampleDe && (
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                    <span className="german-text" lang="de" style={{ color: '#6ee7b7', fontWeight: 600 }}>
+                      ✓ Clean German: {selectedModalSpec.cleanNativeExampleDe}
+                    </span>
+                    <button
+                      type="button"
+                      className="btn"
+                      style={{ padding: '3px 8px', fontSize: 10 }}
+                      onClick={() =>
+                        onSpeak(selectedModalSpec.cleanNativeExampleDe ?? '', 'npc_female_eva', 0.9)
+                      }
+                    >
+                      ▶ Hear Clean Native Example
+                    </button>
+                  </div>
+                )}
               </div>
 
-              <div className="nav-pills" style={{ justifyContent: 'flex-end', marginTop: 4 }}>
+              <div className="mono" style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+                Mainframe chat stays clean while previewing — or try it directly below:
+              </div>
+
+              <div className="nav-pills" style={{ justifyContent: 'flex-end', marginTop: 2 }}>
                 <button
                   type="button"
                   className="btn"
