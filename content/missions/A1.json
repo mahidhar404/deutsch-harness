@@ -1276,8 +1276,8 @@
      "en": "Don't just stand there. What do you want?"
     },
     "npc_yes": {
-     "de": "Ja, frei. Meine Stiefel gehen schon weg.",
-     "en": "Yes, free. My boots are already leaving."
+     "de": "Ja, frei. Ich nehme meine Stiefel weg.",
+     "en": "Yes, free. I'll move my boots."
     },
     "npc_push": {
      "de": "Kaffee? Stuhl? Foto? Frag doch einfach!",
