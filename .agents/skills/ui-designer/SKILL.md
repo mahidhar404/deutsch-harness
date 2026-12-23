@@ -40,11 +40,13 @@ Microsoft HAX patterns), `interview_prep/roles/ai-product-manager/questions.md`
 1. **Zero Heavy 3D / WebGL**:
    - Do NOT add `three.js`, `react-three-fiber`, or continuous WebGL render loops.
    - Use pure **SVG + GPU-composited CSS `transform`/`opacity`** (e.g., a calm revolving globe/ring motif while speaking/listening) that pauses cleanly under `prefers-reduced-motion`.
-2. **Editorial Dark-Ground System**:
-   - **Dark ground** (`#06070D`) with crisp translucent card surfaces, subtle 1px hairlines, and generous whitespace.
-   - **One warm signature accent**: saffron-to-gold gradient (`#FF8A2B` -> `#FFC947`) on at most one focal element per screen (active state or primary CTA).
+2. **Bright, Playful System** (Mahi's direction, 2026-12-23; replaces the dark editorial theme):
+   - **Light ground**: sky tint `#DDF3FF`, white cards, navy ink `#1F2A56`. Tokens live in `web/src/styles/theme.css`.
+   - **One loud primary per screen**: sunny yellow `#FFC933` with a chunky pressed edge. Each CEFR band has its own world colour on the map.
+   - **Pictures everywhere**: characters, scenes, cities and word objects are inline SVG in `web/src/art/` (the backend serves only `index.html` and `/assets`, so files in `web/public` would not load).
+   - **Celebrate real progress**: day streak, sounds and confetti are welcome, but only for something the learner actually did.
    - **Reserved German gender colors**: blue for `der`, rose for `die`, jade for `das` — never reused for generic accents or loaders.
-   - **Type scale**: bold geometric display headings, clean sans-serif body, monospace for FSRS intervals, telemetry latencies, and eval metrics.
+   - **Type scale**: Fredoka for headings and buttons, Nunito for body text, both self-hosted.
 3. **German-First Layout Hygiene**:
    - Never truncate learner-facing German; test every chip, button, and card against `Krankenversicherungskarte`.
    - Zero badge overlaps, zero nested `<button>` elements, semantic accessible controls, clean responsive spacing from 900px to 1440px+.
@@ -53,4 +55,4 @@ Microsoft HAX patterns), `interview_prep/roles/ai-product-manager/questions.md`
 
 1. **Mission Board**: Character-arc map of unlocked Main Story + Side Missions scaling Easy → Hard (with integrated in-world Listening/Reading/Writing briefings and zero future spoilers).
 2. **Training Playground → Live Mission + Streamer Chat**: Begins with the English-guided **Training Playground** (mission vocabulary cards, plain-English grammar explainer, playable pronunciation audio), then transitions cleanly into the German-only NPC conversation + subtle **Green / Amber / Rose** live turn indicator + 3-Objective Goal Meter + Seal-the-Deal writing beat + right-rail **Live Streamer Chat** (2–3 crisp viewer reactions with clickable rule breakdowns & playable native German clips) + one-word lifebuoy + clean `WordCard` popups.
-3. **B1 Readiness (`Me`)**: Editorial data dashboard for honest Goethe B1 syllabus % covered, German-only turn rate, clean grammar rate by `rule_id`, FSRS exam-day recall forecast (zero streaks/points/confetti), and live model/RAG latency telemetry.
+3. **B1 Readiness (`Me`)**: Editorial data dashboard for honest Goethe B1 syllabus % covered, German-only turn rate, clean grammar rate by `rule_id`, FSRS exam-day recall forecast, and live model/RAG latency telemetry.

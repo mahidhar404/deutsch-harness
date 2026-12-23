@@ -180,24 +180,29 @@ export interface CoCreateResponse {
   content_hash: string;
 }
 
+/** Mirrors `BossExamEngine.public_exam_payload` (answer keys are stripped on the server). */
 export interface BossExamPublic {
   exam_id: string;
+  mission_id: string;
   cefr: CefrBand;
+  band_index: number;
   title: string;
-  listening_transcript_de: string;
+  listening_voice_note_de: string;
   listening_question_en: string;
   listening_options: string[];
-  reading_passage_de: string;
+  reading_doc_title: string;
   reading_clauses_de: string[];
   writing_prompt_en: string;
-  min_words: number;
+  required_target_words: string[];
 }
 
 export interface BossExamGradeResponse {
   mission_id: string;
   passed: boolean;
+  /** Fraction from 0 to 1. */
   score: number;
-  feedback: string;
+  /** One line per exam section. */
+  feedback: string[];
   next_recommended_mission: string;
 }
 
@@ -234,13 +239,18 @@ export interface TtsResponse {
 }
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const resp = await fetch(url, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(init?.headers ?? {}),
-    },
-  });
+  let resp: Response;
+  try {
+    resp = await fetch(url, {
+      ...init,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(init?.headers ?? {}),
+      },
+    });
+  } catch {
+    throw new Error('The simulator is not answering.');
+  }
   if (!resp.ok) {
     let detail = `HTTP ${resp.status}`;
     try {

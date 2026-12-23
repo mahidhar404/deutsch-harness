@@ -1,0 +1,63 @@
+/** Four example turns the learner can listen to, borrow, or try out live. */
+
+import type { MissionPublic } from '../../lib/api';
+import { cleanTip } from '../../lib/content';
+
+export interface Idea {
+  key: 'good' | 'slip' | 'english' | 'tone';
+  tab: string;
+  title: string;
+  line: string;
+  lineEn: string;
+  replyDe: string;
+  replyEn: string;
+  replyMood: 'sweet' | 'neutral' | 'skeptical' | 'offended';
+  tip: string;
+  betterDe?: string;
+}
+
+export function ideasFor(mission: MissionPublic, tone: 'sie' | 'du'): Idea[] {
+  const pg = mission.playground;
+  const word = pg.word_cards[0];
+  const trick = pg.puzzle_tricks[0];
+  const blunder = pg.blunder_previews[0];
+  const du = tone === 'du';
+  const example = word?.context_sentence_de ?? 'Ich komme pünktlich zum Termin.';
+  const exampleEn = word?.context_sentence_en ?? 'I will be on time for the appointment.';
+  return [
+    {
+      key: 'good', tab: 'Sounds natural', title: 'A clean German sentence',
+      line: example, lineEn: exampleEn,
+      replyDe: du ? 'Super, das klingt richtig gut!' : 'Sehr gut, das klingt zuverlässig.',
+      replyEn: du ? 'Great, that sounds really good!' : 'Very good, that sounds reliable.',
+      replyMood: 'sweet',
+      tip: 'Clear German in the right tone builds trust. Matching the tone also earns 10 tips.',
+    },
+    {
+      key: 'slip', tab: 'A small slip', title: 'Understandable, with one mistake',
+      line: trick?.bad_example_de ?? 'Ich fahre mit der Bus zur Arbeit.', lineEn: 'They will understand you, but one word is off.',
+      replyDe: du ? 'Verstanden, danke! Erzähl mir bitte noch mehr.' : 'Verstanden, danke! Erzählen Sie mir bitte noch mehr.',
+      replyEn: 'Understood, thanks! Please tell me more.',
+      replyMood: 'neutral',
+      tip: trick ? cleanTip(trick.learner_analogy_en) : '“mit” turns “der” into “dem”.',
+      betterDe: trick?.good_example_de ?? 'Ich fahre mit dem Bus zur Arbeit.',
+    },
+    {
+      key: 'english', tab: 'English', title: 'English pauses the mission',
+      line: 'Hello, can you please help me today?', lineEn: 'Nobody here answers in English.',
+      replyDe: 'Auf Deutsch, bitte!', replyEn: 'In German, please!',
+      replyMood: 'skeptical',
+      tip: 'Nothing is lost. Answer in German and the conversation goes on.',
+      betterDe: example,
+    },
+    {
+      key: 'tone', tab: 'Wrong tone', title: 'When the tone is off',
+      line: blunder?.wrong_de ?? 'Hey du, gib mir das!', lineEn: blunder?.explanation_en ?? 'Too casual for someone you just met.',
+      replyDe: blunder?.npc_reaction_de ?? 'Moment mal, bitte bleiben Sie höflich!',
+      replyEn: 'They are not amused.',
+      replyMood: 'offended',
+      tip: 'Say sorry in their tone and carry on. They forgive quickly.',
+      betterDe: blunder?.right_de ?? 'Entschuldigung, können Sie mir bitte helfen?',
+    },
+  ];
+}

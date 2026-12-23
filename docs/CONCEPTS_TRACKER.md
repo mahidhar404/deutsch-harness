@@ -109,4 +109,4 @@
 | [ ] | **Okapi BM25 + Dense Cosine RRF (`k=60`)** | Combining exact German word/rule matching with 768-d semantic embeddings via Reciprocal Rank Fusion + calibrated abstention floor | `backend/rag.py` |
 | [ ] | **Verified-Only Eval Regression Gate** | Reporting unverified draft cases separately while gating CI merges strictly on human-verified cases (`verified=True`) | `evals/metrics.py`, `evals/gate.py` |
 | [ ] | **Single Service Gateway AST Boundary** | Enforcing via AST that ONLY `backend/service.py` imports `agent/` and ONLY `backend/store.py`/`smoke.py` import `chromadb` | `backend/tests/test_backend_boundaries.py` |
-| [ ] | **Draft-Preservation UX Invariant** | Clearing the learner's typed German input ONLY after confirmed HTTP 200 so a transient network/LLM error never wipes their sentence | `web/src/components/LiveMissionStage.tsx` |
+| [ ] | **Draft-Preservation UX Invariant** | Clearing the learner's typed German input ONLY after confirmed HTTP 200 so a transient network/LLM error never wipes their sentence | `web/src/screens/LiveScreen.tsx` |
