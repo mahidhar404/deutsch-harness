@@ -249,6 +249,13 @@ def build_default_model_router() -> FailoverModelRouter:
     return FailoverModelRouter(providers)
 
 
+def _about_npc(mission: MissionBlueprint) -> str:
+    """Name and pronoun of the character, so that nobody calls Frau Lindner "er"."""
+    pronoun = {"m": "a man: er, ihm, ihn, sein", "f": "a woman: sie, ihr, ihre"}
+    known = pronoun.get(mission.npc_gender)
+    return f"{mission.npc_name}, {known}" if known else mission.npc_name
+
+
 class MissionService:
     """Single backend -> agent orchestrator powering Stages 0, A, B, C, and D."""
 
@@ -745,6 +752,7 @@ class MissionService:
                 npc_hidden_tone=mission.initial_hidden_tone,
                 active_rules_context=rules_ctx,
                 open_goals=open_goals,
+                npc_about=_about_npc(mission),
             )
         except StructuredValidationError as exc:
             self._log_telemetry("streamer_coach", mission.mission_id, exc.telemetry)
@@ -843,6 +851,12 @@ class MissionService:
             if said_before
             else f"The scene plan for this moment: {script_de}"
         ]
+        if said_before and progress.turns:
+            notes.append(
+                "The learner is stuck. Do not repeat your last questions, which were: "
+                f"{progress.turns[-1].npc_de} React to a detail the learner just gave, then ask "
+                "for only one small thing that leads to the next job."
+            )
         if not turn.tone_ok:
             notes.append("The learner used the wrong tone. React to that first.")
         else:
@@ -1226,9 +1240,7 @@ class MissionService:
                     schema=schema, part=about, context=told + fixes, content_check=part_problem
                 )
                 self._log_telemetry("co_create_mission", key, ans.telemetry)
-                review = self._harness.check_part(
-                    story=story if parts else context, part=ans.data.model_dump_json()
-                )
+                review = self._harness.check_part(story=told, part=ans.data.model_dump_json())
             except StructuredValidationError as exc:
                 self._log_telemetry("co_create_mission", key, exc.telemetry)
                 return None, exc.telemetry.provider

@@ -430,6 +430,9 @@ def test_the_character_is_told_not_to_repeat_a_planned_line(
     first, second = (str(call) for call in npc.calls)
     assert f"The scene plan for this moment: {push}" in first
     assert f"You already said: {push}" in second
+    assert "The learner is stuck." in second
+    # The viewers must know that Frau Lindner is a woman.
+    assert "Frau Lindner, a woman" in str(coach.calls[0])
 
 
 def test_e6_6_co_create_refuses_offline_faking(isolated_chroma: Path, tmp_path: Path) -> None:

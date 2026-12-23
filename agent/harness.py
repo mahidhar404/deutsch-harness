@@ -98,7 +98,7 @@ class MissionHarness:
         )
         return self._validator.generate_validated(client=self._npc_client, request=request)
 
-    def run_streamer_coach(
+    def run_streamer_coach(  # noqa: PLR0913 - one call, keyword only
         self,
         *,
         learner_message: str,
@@ -106,10 +106,12 @@ class MissionHarness:
         npc_hidden_tone: NpcToneState,
         active_rules_context: str,
         open_goals: str = "",
+        npc_about: str = "",
     ) -> Answer[CorrectionResult]:
         """Grade the learner turn in a fresh isolated context with zero NPC prompt/CoT leak."""
         user_prompt = "\n\n".join(
             [
+                wrap_untrusted("npc_about", npc_about or "(unknown)"),
                 wrap_untrusted("npc_hidden_tone", npc_hidden_tone),
                 wrap_untrusted("active_rules", active_rules_context or "(none)"),
                 wrap_untrusted("open_goals", open_goals or "(none)"),
