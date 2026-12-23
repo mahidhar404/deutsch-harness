@@ -855,7 +855,8 @@ class MissionService:
             notes.append(
                 "The learner is stuck. Do not repeat your last questions, which were: "
                 f"{progress.turns[-1].npc_de} React to a detail the learner just gave, then ask "
-                "for only one small thing that leads to the next job."
+                "for only one small thing that leads to the next job. Ask for nothing the job does "
+                "not need, such as a name."
             )
         if not turn.tone_ok:
             notes.append("The learner used the wrong tone. React to that first.")
@@ -871,6 +872,9 @@ class MissionService:
             f"{goals[open_after[0]].goal_en}"
             if open_after
             else "Every goal is met. Wrap up warmly and say goodbye."
+            if progress.open_goals
+            else "Every goal was met before and you already said goodbye. Answer what the learner "
+            "just said in one short sentence that fits it. No new goodbye and no question."
         )
         memory = self._retriever.retrieve_episodic_memory(
             query=text_de,
