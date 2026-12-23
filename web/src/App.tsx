@@ -1,401 +1,197 @@
-/** DeutschHarness — Root React 19 Application (Stages 0, A, B, C, D + Switcher + Co-Create). */
+/** App shell: routing, navigation, shared services, and the learner's saved place. */
 
-import { useCallback, useEffect, useState } from 'react';
-import {
-  api,
-  type BoardState,
-  type HealthState,
-  type MissionPublic,
-  type SealVerdict,
-  type VoiceProfile,
-} from './lib/api';
-import { CoCreateModal } from './components/CoCreateModal';
-import { LiveMissionStage } from './components/LiveMissionStage';
-import { MissionSwitcherModal } from './components/MissionSwitcherModal';
-import { PlaygroundStage } from './components/PlaygroundStage';
-import { LedgerStage, SealTheDealStage } from './components/SealAndLedgerStages';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { api, type BoardState, type HealthState, type MissionPublic, type MissionTrack } from './lib/api';
+import { AppContext, readStreak, STAGES, touchStreak, type AppServices, type Stage } from './lib/app';
+import { BANDS, cleanTitle } from './lib/content';
+import { isMuted, setMuted } from './lib/sound';
+import { useSpeech } from './lib/speech';
+import { usePersisted } from './lib/storage';
+import { Bruno } from './art/Bruno';
+import { BriefScreen } from './screens/BriefScreen';
+import { CoCreateDialog } from './screens/CoCreateDialog';
+import { LessonScreen } from './screens/LessonScreen';
+import { LiveScreen } from './screens/LiveScreen';
+import { MapScreen } from './screens/MapScreen';
+import { ReviewScreen } from './screens/ReviewScreen';
+import { SealScreen } from './screens/SealScreen';
+import { Icon, type IconName } from './ui/Icon';
 
-type Stage = 'brief' | 'playground' | 'live' | 'seal' | 'ledger';
+type Route = { page: 'map' } | { page: 'review' } | { page: 'mission'; id: string; stage: Stage };
+
+function parseHash(hash: string): Route {
+  const [page, id, stage] = hash.replace(/^#\/?/, '').split('/');
+  if (page === 'review') return { page: 'review' };
+  if (page === 'm' && id) return { page: 'mission', id: decodeURIComponent(id), stage: STAGES.find((s) => s === stage) ?? 'brief' };
+  return { page: 'map' };
+}
+
+const go = (path: string): void => { window.location.hash = `#/${path}`; };
+const missionPath = (id: string, stage: Stage = 'brief'): string => `m/${encodeURIComponent(id)}/${stage}`;
+
+const STAGE_TABS: readonly { stage: Stage; label: string; icon: IconName }[] = [
+  { stage: 'brief', label: 'Meet', icon: 'flag' }, { stage: 'lesson', label: 'Learn', icon: 'puzzle' },
+  { stage: 'live', label: 'Talk', icon: 'chat' }, { stage: 'seal', label: 'Finish', icon: 'star' },
+];
+
+/**
+ * Opening a mission freezes its content for good, and the server does not check whether it is
+ * unlocked. So a typed or old link must be checked here first.
+ */
+async function canOpen(id: string, customIds: readonly string[]): Promise<boolean> {
+  if (customIds.includes(id)) return true;
+  const band = BANDS.find((b) => id.startsWith(`${b}-`));
+  if (!band) return false;
+  for (const track of ['core_sequential', 'revision'] satisfies MissionTrack[]) {
+    const row = (await api.listBandMissions(band, track)).find((r) => r.mission_id === id);
+    if (row) return row.status !== 'locked';
+  }
+  return false;
+}
 
 export function App() {
+  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
   const [board, setBoard] = useState<BoardState | null>(null);
   const [health, setHealth] = useState<HealthState | null>(null);
   const [mission, setMission] = useState<MissionPublic | null>(null);
-  const [stage, setStage] = useState<Stage>('brief');
-  const [switcherOpen, setSwitcherOpen] = useState(false);
-  const [coCreateOpen, setCoCreateOpen] = useState(false);
-  const [pocketNotes, setPocketNotes] = useState<string[]>([]);
-  const [toast, setToast] = useState<string | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [customIds, setCustomIds] = usePersisted<string[]>('custom-missions', []);
+  const [bootError, setBootError] = useState<string | null>(null);
+  const [missionError, setMissionError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [creating, setCreating] = useState(false);
+  const [quiet, setQuiet] = useState(isMuted);
+  const [streak, setStreak] = useState(readStreak);
+  const [notice, setNotice] = useState<{ text: string; id: number } | null>(null);
 
-  const showToast = useCallback((msg: string) => {
-    setToast(msg);
-    window.setTimeout(() => {
-      setToast((curr) => (curr === msg ? null : curr));
-    }, 3400);
-  }, []);
+  const toast = useCallback((text: string) => setNotice({ text, id: Date.now() }), []);
+  useEffect(() => {
+    if (!notice) return;
+    const t = window.setTimeout(() => setNotice(null), 3800);
+    return () => window.clearTimeout(t);
+  }, [notice]);
+
+  const noVoice = useCallback(() => toast('This browser has no voice for German. You can still read along.'), [toast]);
+  const { speak, stop, speaking } = useSpeech(noVoice);
+  const markActive = useCallback(() => setStreak(touchStreak()), []);
+  const services = useMemo<AppServices>(() => ({ speak, speaking, stopSpeaking: stop, toast, markActive }), [speak, speaking, stop, toast, markActive]);
 
   const refreshBoard = useCallback(async () => {
     const [b, h] = await Promise.all([api.getBoard(), api.getHealth()]);
     setBoard(b);
     setHealth(h);
-    return b;
   }, []);
-
-  const loadMission = useCallback(async (missionId: string) => {
-    setLoadError(null);
-    try {
-      const m = await api.openMission(missionId);
-      setMission(m);
-      setPocketNotes([]);
-      setStage('brief');
-    } catch (err: unknown) {
-      setLoadError(err instanceof Error ? err.message : 'Failed to load mission.');
-    }
-  }, []);
+  /** A background refresh. If it fails, the numbers on screen simply stay as they were. */
+  const softRefresh = useCallback(() => { refreshBoard().catch(() => undefined); }, [refreshBoard]);
 
   useEffect(() => {
-    refreshBoard()
-      .then((b) => loadMission(b.recommended_mission_id))
-      .catch((err: unknown) => {
-        setLoadError(err instanceof Error ? err.message : 'Backend API unreachable.');
-      });
-  }, [refreshBoard, loadMission]);
+    setBootError(null);
+    refreshBoard().catch((err: unknown) => setBootError(err instanceof Error ? err.message : 'No connection.'));
+  }, [refreshBoard, attempt]);
 
-  /** Dual-mode German speech: tries local Piper WAV first, falls back cleanly to browser de-DE TTS. */
-  const handleSpeak = useCallback(
-    (text: string, voice: VoiceProfile, rate = 0.95) => {
-      const cleaned = text.trim();
-      if (!cleaned) return;
-      api
-        .synthesizeTts(cleaned, voice, rate)
-        .then((res) => {
-          if (res.available && res.audio_url) {
-            const audio = new Audio(res.audio_url);
-            audio.play().catch(() => {
-              if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(cleaned);
-                utter.lang = 'de-DE';
-                utter.rate = rate;
-                window.speechSynthesis.speak(utter);
-              }
-            });
-            return;
-          }
-          if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            window.setTimeout(() => {
-              const utter = new SpeechSynthesisUtterance(cleaned);
-              utter.lang = 'de-DE';
-              utter.rate = rate;
-              window.speechSynthesis.speak(utter);
-            }, 45);
-            showToast(`🔊 Speaking (${rate}x): ${cleaned}`);
-          }
-        })
-        .catch(() => {
-          if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(cleaned);
-            utter.lang = 'de-DE';
-            utter.rate = rate;
-            window.speechSynthesis.speak(utter);
-          }
-        });
-    },
-    [showToast],
-  );
+  useEffect(() => {
+    const onHash = () => { stop(); setRoute(parseHash(window.location.hash)); };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, [stop]);
 
-  function handleTogglePocketNote(note: string) {
-    setPocketNotes((prev) => {
-      if (prev.includes(note)) return prev.filter((item) => item !== note);
-      const maxNotes = mission?.playground.max_pocket_notes ?? 3;
-      if (prev.length >= maxNotes) {
-        showToast(`Phone Pocket full (max ${maxNotes} notes). Unpin one first.`);
-        return prev;
+  const wantedId = route.page === 'mission' ? route.id : null;
+  useEffect(() => {
+    if (!wantedId || mission?.mission_id === wantedId) return;
+    let live = true;
+    setMissionError(null);
+    (async () => {
+      if (!(await canOpen(wantedId, customIds))) {
+        if (!live) return;
+        toast('That mission is still locked. Here’s the map.');
+        go('map');
+        return;
       }
-      return [...prev, note];
-    });
+      const m = await api.openMission(wantedId);
+      if (live) setMission(m);
+    })().catch((err: unknown) => { if (live) setMissionError(err instanceof Error ? err.message : 'No connection.'); });
+    return () => { live = false; };
+  }, [wantedId, mission?.mission_id, customIds, toast, attempt]);
+
+  const pageKey = route.page === 'mission' ? `${route.id}/${route.stage}` : route.page;
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [pageKey]);
+
+  const openMission = (id: string) => go(missionPath(id));
+  const shown = route.page === 'mission' && mission?.mission_id === route.id ? mission : null;
+  const inLesson = shown !== null && route.page === 'mission' && route.stage === 'lesson';
+  const goStage = (stage: Stage) => { if (shown) go(missionPath(shown.mission_id, stage)); };
+
+  function toggleSound() {
+    setMuted(!quiet);
+    setQuiet(!quiet);
+    if (!quiet) stop();
   }
 
-  function handleMissionPassed(verdict: SealVerdict) {
-    showToast(`🏆 ${verdict.feedback_en}`);
-    void refreshBoard();
-    setStage('ledger');
-  }
+  const failure = bootError ?? (route.page === 'mission' && !shown ? missionError : null);
+  const talkTarget = mission?.mission_id ?? board?.recommended_mission_id;
 
   return (
-    <div className="app-shell">
-      {/* Top Glass Editorial Bar */}
-      <header className="top-bar">
-        <div className="brand-cluster">
-          <div className="brand-mark">DH</div>
-          <div>
-            <h1 className="brand-title">DeutschHarness · A1→C2 Mission Engine</h1>
-            <div className="brand-meta">
-              <span className="live-dot" />
-              <span>{mission ? `${mission.mission_id} · ${mission.cefr}` : 'Loading...'}</span>
-              {mission?.lifecycle_state === 'published_immutable' && (
-                <span className="status-badge status-green">🔒 Eval-Verified &amp; Frozen</span>
-              )}
-              {mission?.is_boss_exam && (
-                <span className="status-badge status-amber">👑 Goethe Boss Exam</span>
-              )}
-              {board && <span>⚡ {board.ledger_summary.tips_balance} Tips</span>}
-              {health && (
-                <span>
-                  Chroma: {health.collections.story ?? 0} Missions · Chain:{' '}
-                  {health.event_chain_valid ? 'SHA-256 ✓' : 'ERR'}
-                </span>
-              )}
+    <AppContext.Provider value={services}>
+      <div className={`app ${inLesson ? 'app-focus' : ''}`}>
+        <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
+        <nav className="nav" aria-label="Main">
+          <button type="button" className="logo" onClick={() => go('map')} aria-label="Deutsch, home"><Bruno /><span>Deutsch</span></button>
+          <button type="button" className={`nav-link ${route.page === 'map' ? 'is-on' : ''}`} aria-current={route.page === 'map' ? 'page' : undefined} onClick={() => go('map')}><Icon name="map" size={26} /><span>Map</span></button>
+          <button type="button" className={`nav-link ${route.page === 'mission' ? 'is-on' : ''}`} aria-current={route.page === 'mission' ? 'page' : undefined} disabled={!talkTarget} onClick={() => { if (talkTarget) openMission(talkTarget); }}><Icon name="chat" size={26} /><span>Mission</span></button>
+          <button type="button" className={`nav-link ${route.page === 'review' ? 'is-on' : ''}`} aria-current={route.page === 'review' ? 'page' : undefined} onClick={() => go('review')}><Icon name="cards" size={26} /><span>Review</span></button>
+          <button type="button" className="nav-link" onClick={() => setCreating(true)}><Icon name="wand" size={26} /><span>Create</span></button>
+        </nav>
+
+        <div className="page">
+          <header className="topbar">
+            <div className="topbar-title">{shown ? <><b>{cleanTitle(shown.title)}</b><small>{shown.mission_id}</small></> : null}</div>
+            <div className="stats">
+              <span className="stat stat-flame" title="Days in a row"><Icon name="flame" /> {streak}<span className="sr"> day streak</span></span>
+              <span className="stat stat-bolt" title="Tips to spend"><Icon name="bolt" /> {board?.ledger_summary.tips_balance ?? 0}<span className="sr"> tips</span></span>
+              <button type="button" className="icon-btn" aria-pressed={quiet} aria-label={quiet ? 'Turn sound on' : 'Turn sound off'} onClick={toggleSound}><Icon name={quiet ? 'mute' : 'speaker'} /></button>
             </div>
-          </div>
+          </header>
+          {shown && route.page === 'mission' && !inLesson && (
+            <nav className="stages" aria-label="Mission steps">
+              {STAGE_TABS.map((t) => <button key={t.stage} type="button" className={route.stage === t.stage ? 'is-on' : ''} aria-current={route.stage === t.stage ? 'step' : undefined} onClick={() => goStage(t.stage)}><Icon name={t.icon} /> {t.label}</button>)}
+            </nav>
+          )}
+
+          <main id="main" tabIndex={-1}>
+            {failure ? (
+              <div className="loading">
+                <Bruno mood="oops" />
+                <h1>I can’t reach the simulator</h1>
+                <p>Check that it is running on your computer, then try again. ({failure})</p>
+                <button type="button" className="btn btn-sun" onClick={() => setAttempt((n) => n + 1)}>Try again</button>
+              </div>
+            ) : !board || (route.page === 'mission' && !shown) ? (
+              <div className="loading"><Bruno mood="think" /><p>Getting everything ready…</p></div>
+            ) : route.page === 'map' ? (
+              <MapScreen board={board} customIds={customIds} onOpen={openMission} onCoCreate={() => setCreating(true)} />
+            ) : route.page === 'review' ? (
+              <ReviewScreen board={board} health={health} mission={mission} streak={streak} onReplay={() => { if (mission) openMission(mission.mission_id); }} onNext={() => openMission(board.recommended_mission_id)} />
+            ) : shown && route.stage === 'brief' ? (
+              <BriefScreen key={shown.mission_id} mission={shown} onGo={goStage} />
+            ) : shown && route.stage === 'lesson' ? (
+              <LessonScreen key={shown.mission_id} mission={shown} onGo={goStage} />
+            ) : shown && route.stage === 'live' ? (
+              <LiveScreen key={shown.mission_id} mission={shown} tips={board.ledger_summary.tips_balance} onBoardRefresh={softRefresh} onGo={goStage} />
+            ) : shown ? (
+              <SealScreen key={shown.mission_id} mission={shown} onPassed={softRefresh} onGo={goStage} onOpen={openMission} onReview={() => go('review')} />
+            ) : null}
+          </main>
         </div>
 
-        <div className="nav-pills">
-          <button type="button" className="btn" onClick={() => setSwitcherOpen(true)}>
-            🗺️ Switch Mission (600)
-          </button>
-          <button
-            type="button"
-            className="btn"
-            style={{ borderColor: 'rgba(56,189,248,0.45)', color: '#7dd3fc' }}
-            onClick={() => setCoCreateOpen(true)}
-          >
-            ✨ Co-Create
-          </button>
-          <button
-            type="button"
-            className={`btn ${stage === 'brief' ? 'btn-ghost-active' : ''}`}
-            onClick={() => setStage('brief')}
-          >
-            0. Mission Brief
-          </button>
-          <button
-            type="button"
-            className={`btn ${stage === 'playground' ? 'btn-ghost-active' : ''}`}
-            onClick={() => setStage('playground')}
-          >
-            A. Playground
-          </button>
-          <button
-            type="button"
-            className={`btn ${stage === 'live' ? 'btn-ghost-active' : ''}`}
-            onClick={() => setStage('live')}
-          >
-            B. Live Mission
-          </button>
-          <button
-            type="button"
-            className={`btn ${stage === 'seal' ? 'btn-ghost-active' : ''}`}
-            onClick={() => setStage('seal')}
-          >
-            C. Seal-the-Deal
-          </button>
-          <button
-            type="button"
-            className={`btn ${stage === 'ledger' ? 'btn-ghost-active' : ''}`}
-            onClick={() => setStage('ledger')}
-          >
-            D. Ledger
-          </button>
-        </div>
-      </header>
-
-      {loadError && (
-        <div className="card" style={{ borderColor: 'rgba(251,113,133,0.45)' }}>
-          <div className="eyebrow" style={{ color: 'var(--rose)' }}>Connection Error</div>
-          <p style={{ margin: 0 }}>{loadError}</p>
-        </div>
-      )}
-
-      {/* STAGE 0: Mission Briefing */}
-      {stage === 'brief' && mission && (
-        <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 14, borderBottom: '1px solid var(--border-hairline)', paddingBottom: 14 }}>
-            <div style={{ flex: '1 1 420px' }}>
-              <div className="eyebrow">
-                Stage 0 · {mission.arc_name} · {mission.track === 'core_sequential' ? `Core Track (${mission.band_index} of 50)` : `Revision Track (#${mission.band_index})`}
-              </div>
-              <h2 className="heading-xl german-text">{mission.title}</h2>
-              <p style={{ color: 'var(--text-secondary)', maxWidth: 740, marginTop: 8, lineHeight: 1.55 }}>
-                {mission.npc_persona}
-              </p>
-            </div>
-            <div style={{ padding: 14, borderRadius: 14, background: 'rgba(6,9,18,0.82)', border: '1px solid var(--border-hairline)', minWidth: 240 }}>
-              <div className="mono" style={{ fontSize: 10, color: 'var(--text-muted)' }}>TARGET NPC</div>
-              <div style={{ fontWeight: 700, fontSize: 16, color: '#ffd38c', marginTop: 2 }}>{mission.npc_name}</div>
-              <div className="mono" style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 4 }}>
-                Hidden Vibe: Strict (Sie) ↔ Sweet (du)
-              </div>
-              <div className="mono" style={{ fontSize: 11, color: 'var(--green)', marginTop: 2 }}>
-                Reward: +10 ⚡ Tone Bonus + 6 Ledger Updates
-              </div>
-              <div className="mono" style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 6 }}>
-                Hash: {mission.content_hash}
-              </div>
-            </div>
-          </div>
-
-          <div className="grid-2">
-            {/* Left: 3 Checklist Goals */}
-            <div style={{ padding: 16, borderRadius: 14, background: 'rgba(6,9,18,0.72)', border: '1px solid var(--border-hairline)', display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div className="eyebrow" style={{ color: 'var(--green)' }}>
-                What You Must Do to Win (Your 3 Checklist Goals)
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {mission.objectives_en.map((obj, idx) => (
-                  <div
-                    key={obj}
-                    style={{
-                      padding: '10px 12px',
-                      borderRadius: 10,
-                      background: 'rgba(15,23,42,0.75)',
-                      border: '1px solid var(--border-hairline)',
-                      fontSize: 13,
-                      lineHeight: 1.45,
-                    }}
-                  >
-                    <strong style={{ color: '#ffd38c', marginRight: 6 }}>{idx + 1}.</strong>
-                    {obj}
-                  </div>
-                ))}
-              </div>
-              <div style={{ marginTop: 6 }}>
-                <div className="mono" style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 6 }}>
-                  CULTURAL CODEX TAGS FOR THIS SCENE
-                </div>
-                <div className="nav-pills">
-                  {mission.cultural_codex_keys.map((tag) => (
-                    <span key={tag} className="tag-pill">
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Lukas's Suggestions & 4-Stage Training Roadmap */}
-            <div style={{ padding: 16, borderRadius: 14, background: 'rgba(6,9,18,0.72)', border: '1px solid rgba(56,189,248,0.3)', display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div className="eyebrow" style={{ color: '#7dd3fc' }}>
-                Lukas&apos;s Suggestions &amp; How You Train Before Playing
-              </div>
-              <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
-                <strong style={{ color: '#ffd38c' }}>Lukas: </strong>
-                {mission.playground.mentor_intro_en.replace(/^Lukas:\s*/i, '')}
-              </p>
-              <ol style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 7, fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-                <li>
-                  <strong style={{ color: 'var(--text-primary)' }}>Stage A — GTA Training Playground:</strong>{' '}
-                  Tap objects in the Memory Palace, hear the rejected voicemail, master words 1-by-1, learn unique puzzle tricks &amp; blunders, assemble Lego sentences, pin Phone Notes, and survive the 10s Rapid-Fire + distraction!
-                </li>
-                <li>
-                  <strong style={{ color: 'var(--text-primary)' }}>Stage B — Live LLM Mission (Sprechen):</strong>{' '}
-                  Talk in German (smaller English subtitles beneath NPC lines, dual voice playback, hidden Strict/Sweet tone for +10 Tips, Live Streamer Chat &amp; Prompt Lab).
-                </li>
-                <li>
-                  <strong style={{ color: 'var(--text-primary)' }}>Stage C — Multi-Modal Seal-the-Deal:</strong>{' '}
-                  Clear Listening (<em>Hören</em>), spot the sneaky document trap (<em>Lesen</em>), write a structured paragraph (<em>Schreiben</em>), and lock everything into FSRS-5.
-                </li>
-                <li>
-                  <strong style={{ color: 'var(--text-primary)' }}>Stage D — 6-Section Ledger &amp; Revision DB:</strong>{' '}
-                  Every encountered word, trick, clip, codex rule, and paragraph is stored forever for on-demand FSRS-5 revision.
-                </li>
-              </ol>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, paddingTop: 12, borderTop: '1px solid var(--border-hairline)' }}>
-            <span className="mono" style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-              Passed all 5 pre-publication eval checks · Frozen permanently on first view ({mission.lifecycle_state})
-            </span>
-            <div className="nav-pills">
-              <button type="button" className="btn" onClick={() => setStage('live')}>
-                Jump Straight to Live Mission
-              </button>
-              <button type="button" className="btn btn-focal" onClick={() => setStage('playground')}>
-                Start Stage A: Training Playground (Word 1 of {mission.playground.word_cards.length}) →
-              </button>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* STAGE A */}
-      {stage === 'playground' && mission && (
-        <PlaygroundStage
-          key={mission.mission_id}
-          mission={mission}
-          onSpeak={handleSpeak}
-          pocketNotes={pocketNotes}
-          onTogglePocketNote={handleTogglePocketNote}
-          onEnterLiveMission={() => setStage('live')}
-        />
-      )}
-
-      {/* STAGE B */}
-      {stage === 'live' && mission && board && (
-        <LiveMissionStage
-          key={mission.mission_id}
-          mission={mission}
-          tipsBalance={board.ledger_summary.tips_balance}
-          pocketNotes={pocketNotes}
-          onSpeak={handleSpeak}
-          onBoardRefresh={() => {
-            void refreshBoard();
-          }}
-          onProceedToSeal={() => setStage('seal')}
-          onToast={showToast}
-        />
-      )}
-
-      {/* STAGE C */}
-      {stage === 'seal' && mission && (
-        <SealTheDealStage
-          key={mission.mission_id}
-          mission={mission}
-          onSpeak={handleSpeak}
-          onMissionPassed={handleMissionPassed}
-        />
-      )}
-
-      {/* STAGE D */}
-      {stage === 'ledger' && board && (
-        <LedgerStage
-          board={board}
-          activeMission={mission}
-          onSpeak={handleSpeak}
-          onToast={showToast}
-          onOpenSwitcher={() => setSwitcherOpen(true)}
-          onReplayMission={() => {
-            if (mission) void loadMission(mission.mission_id);
-          }}
-        />
-      )}
-
-      {switcherOpen && mission && (
-        <MissionSwitcherModal
-          currentMissionId={mission.mission_id}
-          onSelectMission={(mid) => {
-            void loadMission(mid);
-          }}
-          onClose={() => setSwitcherOpen(false)}
-        />
-      )}
-
-      {coCreateOpen && (
-        <CoCreateModal
-          defaultBand={mission?.cefr ?? board?.active_cefr ?? 'A1'}
-          onMissionCreated={(mid) => {
-            void refreshBoard();
-            void loadMission(mid);
-          }}
-          onClose={() => setCoCreateOpen(false)}
-        />
-      )}
-
-      {toast && <div className="toast-banner">{toast}</div>}
-    </div>
+        {creating && (
+          <CoCreateDialog
+            defaultBand={mission?.cefr ?? board?.active_cefr ?? 'A1'}
+            onCreated={(id) => { setCustomIds((ids) => (ids.includes(id) ? ids : [...ids, id])); softRefresh(); }}
+            onOpen={(id) => { setCreating(false); openMission(id); }}
+            onClose={() => setCreating(false)}
+          />
+        )}
+        <div className="toast-zone" aria-live="polite">{notice && <div key={notice.id} className="toast">{notice.text}</div>}</div>
+      </div>
+    </AppContext.Provider>
   );
 }

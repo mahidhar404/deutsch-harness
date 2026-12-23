@@ -572,3 +572,19 @@ DeutschHarness is now a complete full-stack AI-native German mission engine on b
 2. **Fail-Fast & XML Breakout Defense (Phase 3 Layer 2 Critic):** Caught non-retryable `401`/`403` retry amplification and sibling-tag XML injection -> fixed with fail-fast `ModelClientError`, full `html.escape`, and `ContextVar` router provenance (`7.0/10` → `9.5/10`).
 3. **Pedagogical Case & Register Bugs (Phase 2 Live Vertex + Layer 2 Critic):** First seeder pass failed `0/5` live due to nominative template slotting (`"bringen Sie der Termin"`) and `sweet_du`/`Sie` audio clashes -> fixed with 10 typed German `_ScenarioSpec` templates, 8 rule-matched `_TrickFamily` examples, and informal `du` voice scripts (`0/5` → `5/5`, `8.8/10` avg).
 4. **Event Payload Alignment (Phase 6 Integration Test):** Caught payload key mismatches between `MissionService` and `events.py` (`skill` vs `kind`, `bonus_tips`, `cost`, `exam_id`) before shipping.
+
+
+---
+
+# Chapter 7: The Playful Front End
+
+## 1. What Changed
+The whole learner-facing app in `web/` was redrawn. The backend and its API did not change.
+- **`web/src/art/`**: every picture is code (inline SVG), so characters can blink, talk and change mood, and nothing has to be downloaded.
+- **`web/src/screens/`**: map, brief, lesson, live conversation, finish and review. The address bar says where you are (`#/m/A1-001/live`), so reload and the back button work.
+- **`web/src/lib/storage.ts`**: saves your place, chat, drafts and answers in the browser. Keys include the mission's `content_hash`, so old progress never lands on different content.
+
+## 2. Catches Worth Remembering
+1. **A type that lies is worse than no type.** The old boss exam screen expected fields the server never sent, so TypeScript was happy and the voice note could never play. Types at an API edge have to be checked against a real response.
+2. **Opening a mission is a write.** The first `GET /api/mission/{id}` freezes it for good and does not check the lock, so the app checks before following a typed link.
+3. **Clear the draft only after success.** The message box is emptied after the server replies, never before.
