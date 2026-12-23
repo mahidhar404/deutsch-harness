@@ -5,7 +5,7 @@ import { api, type LiveProgress, type MissionPublic, type SealTheDealPublic } fr
 import { missionKey, useApp, type Stage } from '../lib/app';
 import { pictureFor, placeOf, voiceOf, wordsOf } from '../lib/content';
 import { playSfx } from '../lib/sound';
-import { clearStored, usePersisted } from '../lib/storage';
+import { clearStored, readStored, usePersisted } from '../lib/storage';
 import { Bruno } from '../art/Bruno';
 import { Character } from '../art/Characters';
 import { Picture } from '../art/Objects';
@@ -110,7 +110,11 @@ export function SealScreen({ mission, onPassed, onGo, onOpen, onReview }: SealSc
   const step = Math.min(2, Math.max(0, answers.step));
   const goTo = (n: number) => setAnswers((a) => ({ ...a, step: n }));
 
-  const english = (word: string) => mission.playground.word_cards.find((w) => wordsOf(w.german_word).includes(word.toLowerCase()))?.english_meaning ?? '';
+  const cardOf = (word: string) => mission.playground.word_cards.find((w) => wordsOf(w.german_word).includes(word.toLowerCase()));
+  const english = (word: string) => cardOf(word)?.english_meaning ?? '';
+  const lastLine = readStored<{ turns: { who: string; de: string; en?: string }[] }>(missionKey(mission, 'live'), { turns: [] }).turns.filter((t) => t.who === 'npc').at(-1);
+  // A boss exam is a test, so it names the words but gives no example.
+  const clues = mission.is_boss_exam ? [] : targets.filter((t) => !t.hit).flatMap((t) => cardOf(t.word) ?? []);
 
   async function submit() {
     if (busy) return;
@@ -233,12 +237,25 @@ export function SealScreen({ mission, onPassed, onGo, onOpen, onReview }: SealSc
         <section className="card seal-card">
           <h2>Write to {mission.npc_name}</h2>
           <p className="lead">{exam.writing_prompt_en}</p>
+          {lastLine && (
+            <div className="last-line">
+              <Character name={mission.npc_name} gender={mission.npc_gender} disc className="turn-face" />
+              <div className="msg msg-npc"><b>{mission.npc_name} said last</b><p><German text={lastLine.de} />{lastLine.en && <small className="under">{lastLine.en}</small>}</p></div>
+              <Speak text={lastLine.de} voice={voice} />
+            </div>
+          )}
           <textarea lang="de" rows={5} value={answers.text} aria-label="Your German text" placeholder="Schreib auf Deutsch…" autoCorrect="off" spellCheck={false} onChange={(e) => setAnswers((a) => ({ ...a, text: e.target.value }))} />
           <UmlautKeys onKey={(k) => setAnswers((a) => ({ ...a, text: a.text + k }))} />
           <ul className="must" aria-label="What your text needs">
             <li className={words.length >= MIN_WORDS ? 'is-done' : ''}><Icon name={words.length >= MIN_WORDS ? 'check' : 'pencil'} size={16} /> {words.length} {words.length === 1 ? 'word' : 'words'}, at least {MIN_WORDS}</li>
             {targets.map((t) => <li key={t.word} className={t.hit ? 'is-done' : ''}><Icon name={t.hit ? 'check' : 'pencil'} size={16} /> <span>uses “<span lang="de">{t.word}</span>”{english(t.word) && ` (${english(t.word)})`}</span></li>)}
           </ul>
+          {clues.length > 0 && (
+            <div className="clues">
+              <b>{clues.length === 1 ? 'Clue for the word you still need' : 'Clues for the words you still need'}</b>
+              {clues.map((w) => <p key={w.word_id}><Picture emoji={w.emoji} name={pictureFor(w.german_word, w.english_meaning)} /><span><German text={w.context_sentence_de} /><small className="under">{w.context_sentence_en}</small></span></p>)}
+            </div>
+          )}
           {error && <Notice icon="x" tone="coral"><p role="alert">{error}</p></Notice>}
           <div className="row">
             <button type="button" className="btn btn-white" onClick={() => goTo(1)}>Back</button>

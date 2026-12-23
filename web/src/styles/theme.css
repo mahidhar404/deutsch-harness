@@ -440,6 +440,13 @@ textarea:focus-visible, input[type='search']:focus-visible { border-color: var(-
 .letter { background: #fffaf0; border: 3px solid #f0dfbd; border-radius: 10px; padding: 20px; display: grid; gap: 10px; }
 .clause { text-align: left; padding: 13px 16px; border-radius: 12px; font-weight: 600; border: 3px solid transparent; min-height: 52px; background: var(--white); }
 .clause:hover { border-color: #a9cdec; }
+.last-line { display: flex; gap: 12px; align-items: center; text-align: left; }
+.last-line .turn-face { flex: none; }
+.last-line .msg { flex: 1; min-width: 0; display: block; background: #edf3f9; }
+.last-line p { margin: 0; }
+.clues { display: grid; gap: 10px; text-align: left; background: var(--sun-soft, #fff3c9); border-radius: 18px; padding: 14px 16px; }
+.clues p { display: flex; gap: 12px; align-items: center; margin: 0; }
+.clues svg, .clues img { width: 44px; height: 44px; flex: none; }
 .must { display: flex; flex-wrap: wrap; gap: 8px; }
 .must li { display: flex; gap: 6px; align-items: center; background: #edf3f9; border-radius: 99px; padding: 6px 14px; font-weight: 700; font-size: .95rem; }
 .must .is-done { background: var(--leaf-soft); color: var(--leaf-deep); }
