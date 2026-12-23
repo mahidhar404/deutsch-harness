@@ -12,7 +12,7 @@ from backend.campaign import InsightCard
 from backend.insights import InsightLibrary
 from backend.seed_campaign import archive_record, mission_from_record
 from backend.service import MissionService
-from backend.store import Store
+from backend.store import Record, Store
 from backend.web import create_app
 
 
@@ -86,3 +86,11 @@ def test_facts_read_before_views_were_saved_are_added_once(isolated_chroma: Path
     changed = replace(changed, playground=replace(changed.playground, culture=(card,)))
     store.append("story_runs", archive_record(changed))
     assert "An older fact" in {row["title"] for row in MissionService(store).seen_insights()}
+
+
+def test_older_story_records_that_are_no_missions_are_passed_over(isolated_chroma: Path) -> None:
+    store = Store(isolated_chroma)
+    store.put("story", [Record(id="day-01", document="Day 1", metadata={"kind": "day"})])
+    client = TestClient(create_app(service=MissionService(store)))
+    assert client.get("/api/mission/A1-001").status_code == 200
+    assert client.get("/api/daily", params={"mission_id": "A1-001"}).json()["culture"]

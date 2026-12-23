@@ -111,10 +111,14 @@ class InsightLibrary:
     def facts(self, facts: Sequence[Fact]) -> None:
         self._facts = {f.fact_id: f for f in facts}
 
+    def _story_missions(self) -> list[Record]:
+        """Older data also holds days, places and people of the first story in this collection."""
+        return [rec for rec in self._store.list_records("story") if "payload" in rec.metadata]
+
     def refresh(self) -> None:
         """Read the missions again, for example after a new one was created."""
         self._facts, self._topics = {}, {}
-        for rec in self._store.list_records("story"):
+        for rec in self._story_missions():
             mission = mission_from_record(rec)
             topic = _tokens(mission.title, mission.story_en, mission.place_en)
             self._topics[mission.mission_id] = (mission.global_order, topic)
@@ -165,9 +169,7 @@ class InsightLibrary:
         opened = [
             rec for rec in self._store.list_records("story_runs") if "payload" in rec.metadata
         ]
-        opened += [
-            rec for rec in self._store.list_records("story") if rec.metadata.get("first_viewed_at")
-        ]
+        opened += [rec for rec in self._story_missions() if rec.metadata.get("first_viewed_at")]
         for rec in opened:
             mission = mission_from_record(rec)
             if not mission.first_viewed_at:
