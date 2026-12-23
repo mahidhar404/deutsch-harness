@@ -14,6 +14,7 @@ from agent.models import FailoverModelRouter, OfflineBackupClient
 from agent.stub import StubModelClient
 from backend.events import append_event
 from backend.exams import SECRET_EXAM_KEYS
+from backend.goals import is_real_message
 from backend.mcp_server import JanaMcpServer
 from backend.seed_campaign import CampaignSeeder, MissionPublicationGate
 from backend.service import MissionService, _offline_backup_lookup
@@ -291,7 +292,10 @@ def test_co_create_builds_a_playable_mission(isolated_chroma: Path, tmp_path: Pa
         {k: raw[k] for k in finish_keys},
     ]
     client = _client(
-        Store(isolated_chroma), tmp_path, [json.dumps(p, ensure_ascii=False) for p in parts], []
+        Store(isolated_chroma),
+        tmp_path,
+        [json.dumps(p, ensure_ascii=False) for p in parts],
+        ['{"problems": []}'] * len(parts),
     )
     body = {"scenario_pitch": "My aunt's bag got lost on the way", "cefr": "A2"}
     made = client.post("/api/missions/co-create", json=body).json()
@@ -318,14 +322,19 @@ def test_create_teaches_its_own_practice_only_after_a_clean_check(
         **{k: raw[k] for k in ("tricks", "pattern", "blunder")},
         "lego": {"chunks": chunks, "target_en": "The phone is broken."},
     }
+    words = {"words": raw["words"], "picture_prompt_en": raw["picture_prompt_en"]}
     npc = [
         {**{k: raw[k] for k in core}, "title_en": "My Broken Phone"},
-        {"words": raw["words"], "picture_prompt_en": raw["picture_prompt_en"]},
+        words,
+        words,
         {k: raw[k] for k in (*finish, "lukas_psychology", "culture")},
         practice,
         practice,
     ]
-    checks = [{"problems": ["tricks.0.bad is correct German"]}, {"problems": []}]
+    ok: dict[str, list[str]] = {"problems": []}
+    wrong_word = {"problems": ["words.3.de: it is der Kundenservice, not die Kundenservice"]}
+    # The words are sent back once, and so is the practice.
+    checks = [ok, wrong_word, ok, ok, {"problems": ["tricks.0.bad is correct German"]}, ok]
     client = _client(
         Store(isolated_chroma),
         tmp_path,
@@ -344,7 +353,7 @@ def test_a_correction_needs_a_second_opinion(
 ) -> None:
     flagged = json.loads(_coach())
     flagged |= {"status": "amber", "span": "schön", "correction_de": "Das Wetter ist gut."}
-    second = {"reason_en": "Checked.", "original_is_wrong": wrong}
+    second = {"reason_en": "Checked.", "original_is_wrong": wrong, "tone_is_wrong": False}
     client = _client(
         Store(isolated_chroma),
         tmp_path,
@@ -354,6 +363,73 @@ def test_a_correction_needs_a_second_opinion(
     said = _say(client, "Guten Tag, das Wetter ist heute schön.")
     assert said["status"] == status
     assert bool(said["correction_de"]) is wrong
+
+
+@pytest.mark.parametrize(
+    ("text", "real"),
+    [
+        ("Kaputt ist mein Koffer leider auch.", True),
+        ("Ich suche mein Koffer.", True),
+        ("Der Zug fährt um acht Uhr ab.", True),
+        ("Meine Schwester wohnt in Köln.", True),
+        ("Der Koffer, die Tasche, das Foto", False),
+        ("Mein Koffer blau und alt sehr", False),
+        ("Koffer blau alt kaputt nicht", False),
+    ],
+)
+def test_a_sentence_is_told_apart_from_a_list_of_words(text: str, real: bool) -> None:
+    assert (is_real_message(text, "A1", "Hallo") is None) is real
+
+
+def test_create_never_publishes_words_that_stay_wrong(
+    isolated_chroma: Path, tmp_path: Path
+) -> None:
+    raw = load_stories()["A1-001"]
+    core = ["title_de", "city", "place_en", "scene", "npc", "story_en", "opener", "goals"]
+    story = {**{k: raw[k] for k in core}, "title_en": "My Broken Phone"}
+    words = {"words": raw["words"], "picture_prompt_en": raw["picture_prompt_en"]}
+    client = _client(
+        Store(isolated_chroma),
+        tmp_path,
+        [json.dumps(p, ensure_ascii=False) for p in (story, words, words, words)],
+        ['{"problems": []}', *['{"problems": ["die Kundenservice is wrong"]}'] * 3],
+    )
+    body = {"scenario_pitch": "My new phone is broken", "cefr": "A1"}
+    assert client.post("/api/missions/co-create", json=body).status_code == 503
+    assert client.get("/api/missions/A1/custom").json() == []
+
+
+@pytest.mark.parametrize("rude", [False, True])
+def test_a_tone_warning_without_du_or_sie_needs_a_second_opinion(
+    isolated_chroma: Path, tmp_path: Path, rude: bool
+) -> None:
+    second = {"reason_en": "Checked.", "original_is_wrong": False, "tone_is_wrong": rude}
+    client = _client(
+        Store(isolated_chroma),
+        tmp_path,
+        [_npc("Aha.")],
+        [_coach(tone_ok=False), json.dumps(second)],
+    )
+    said = _say(client, "Kaputt ist mein Koffer leider auch.")
+    assert said["tone_ok"] is not rude
+    assert said["status"] == ("amber" if rude else "green")
+    assert "list of words" not in said["still_missing_en"]
+
+
+def test_the_character_is_told_not_to_repeat_a_planned_line(
+    isolated_chroma: Path, tmp_path: Path
+) -> None:
+    push = str(load_stories()["A1-001"]["goals"][0]["npc_push"]["de"])
+    npc = StubModelClient([_npc(push), _npc("Aha.")], provider_tier="stub")
+    coach = StubModelClient([_coach(), _coach()], provider_tier="stub")
+    service = MissionService(Store(isolated_chroma), model_client=npc, coach_client=coach)
+    tts = PiperSpeechSynthesizer(models_dir=tmp_path / "none", cache_dir=tmp_path / "c")
+    client = TestClient(create_app(service=service, tts=tts))
+    for text in ("Guten Tag, ich habe eine Frage.", "Ich bin heute sehr müde."):
+        _say(client, text)
+    first, second = (str(call) for call in npc.calls)
+    assert f"The scene plan for this moment: {push}" in first
+    assert f"You already said: {push}" in second
 
 
 def test_e6_6_co_create_refuses_offline_faking(isolated_chroma: Path, tmp_path: Path) -> None:

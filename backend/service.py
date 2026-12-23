@@ -18,10 +18,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal, cast
 
+from pydantic import BaseModel
+
 from agent.contracts import (
     DEFAULT_VERTEX_MODEL,
     DEFAULT_VERTEX_THINKING_LEVEL,
     Answer,
+    CorrectionResult,
     ModelClient,
     ModelTelemetry,
     ProviderTier,
@@ -104,7 +107,7 @@ AI_NAMES: dict[ProviderTier, str] = {
     "vertex_ai": "Google Vertex",
     "ollama_local": "Local AI",
 }
-PRACTICE_TRIES = 2
+PART_TRIES = 3
 AI_CHOICE_FILE = "ai_choice.txt"
 
 
@@ -671,8 +674,10 @@ class MissionService:
         turn = judged or self._judge_without_ai(mission, progress, rules)
         with ThreadPoolExecutor(max_workers=1) as pool:
             # The reply does not depend on the correction, so both can be worked on at once.
+            # After a wrong tone the correction shows the right form, so it always stays.
+            doubtful = turn.tone_ok and bool(turn.correction_de)
             check = (
-                pool.submit(self._ask_slip, req.learner_text, turn) if turn.correction_de else None
+                pool.submit(self._ask_slip, mission, req.learner_text, turn) if doubtful else None
             )
             reply = (
                 self._reply_with_ai(mission, req.learner_text, progress, turn) if judged else None
@@ -682,10 +687,16 @@ class MissionService:
             reply = self._scripted_reply(mission, progress, turn)
         return self._save_turn(mission, req.learner_text, turn, reply)
 
-    def _ask_slip(self, text_de: str, turn: JudgedTurn) -> Answer[SlipCheck] | None:
+    def _ask_slip(
+        self, mission: MissionBlueprint, text_de: str, turn: JudgedTurn | CorrectionResult
+    ) -> Answer[SlipCheck] | None:
+        why = turn.why_en if isinstance(turn, JudgedTurn) else turn.explanation_en
         try:
             return self._harness.check_slip(
-                text_de=text_de, correction_de=turn.correction_de, why_en=turn.why_en
+                text_de=text_de,
+                tone=mission.initial_hidden_tone,
+                correction_de=turn.correction_de or "",
+                why_en=why,
             )
         except StructuredValidationError:
             return None
@@ -701,8 +712,8 @@ class MissionService:
             return turn
         return replace(
             turn,
-            status="green" if turn.tone_ok else turn.status,
-            why_en="" if turn.tone_ok else turn.why_en,
+            status="green",
+            why_en="",
             correction_de="",
             span="",
             rule_id="NONE",
@@ -743,6 +754,12 @@ class MissionService:
             return None
         data = ans.data
         tone_ok = data.tone_ok and rules.tone_slip is None
+        if not data.tone_ok and rules.tone_slip is None:
+            # The rules saw no wrong "du" or "Sie". A tone warning then needs a second opinion.
+            check = self._ask_slip(mission, text_de, data)
+            if check is not None:
+                self._log_telemetry("tone_check", mission.mission_id, check.telemetry)
+                tone_ok = check.telemetry.provider != OFFLINE_TIER and not check.data.tone_is_wrong
         thin = is_real_message(text_de, mission.cefr, last_line)
         earned: tuple[int, ...] = ()
         if tone_ok and thin is None:
@@ -819,7 +836,13 @@ class MissionService:
             mission, progress, turn.earned, None if turn.tone_ok else turn.span or "tone"
         )
         open_after = [idx for idx in progress.open_goals if idx not in turn.earned]
-        notes = [f"The scene plan for this moment: {script_de}"]
+        said_before = any(script_de in past.npc_de for past in progress.turns)
+        notes = [
+            f"You already said: {script_de} Do not say it again. Ask for the same in new words, "
+            "and answer what the learner just said."
+            if said_before
+            else f"The scene plan for this moment: {script_de}"
+        ]
         if not turn.tone_ok:
             notes.append("The learner used the wrong tone. React to that first.")
         if turn.missing_en:
@@ -1138,26 +1161,13 @@ class MissionService:
         provider = ""
         context = f"CEFR level: {cefr}\nSituation: {cleaned}"
         for key, schema, about in STORY_PARTS:
-            so_far = json.dumps(parts.get("core", {}), ensure_ascii=False)
-            try:
-                ans = self._harness.write_story_part(
-                    schema=schema,
-                    part=about,
-                    context=f"{context}\nThe story so far: {so_far}" if parts else context,
-                    content_check=part_problem,
-                )
-            except StructuredValidationError as exc:
-                self._log_telemetry("co_create_mission", key, exc.telemetry)
+            part, provider = self._write_checked_part(key, schema, about, context, parts)
+            if part is None:
                 msg = (
                     "The AI could not finish this story. Please try again, or word it differently."
                 )
-                raise RuntimeError(msg) from exc
-            self._log_telemetry("co_create_mission", key, ans.telemetry)
-            provider = ans.telemetry.provider
-            if provider == OFFLINE_TIER:
-                msg = "The AI stopped answering, so no mission was created. Please try again."
                 raise RuntimeError(msg)
-            parts[key] = ans.data.model_dump()
+            parts[key] = part.model_dump()
 
         parts["words"]["words"] = finish_words(parts["words"]["words"])
         practice = self._write_practice(parts, context) or practice_from_library(
@@ -1189,38 +1199,55 @@ class MissionService:
             "content_hash": published.content_hash,
         }
 
+    def _write_checked_part[T: BaseModel](
+        self,
+        key: str,
+        schema: type[T],
+        about: str,
+        context: str,
+        parts: dict[str, dict[str, Any]],
+    ) -> tuple[T | None, str]:
+        """Let the AI write one part until a second call finds no mistake in it.
+
+        Returns None when it never gets there: a mission with wrong German is not published.
+        """
+        known = {k: parts[k] for k in ("core", "words") if k in parts}
+        story = json.dumps(known, ensure_ascii=False)
+        told = f"{context}\nThe story so far: {story}" if parts else context
+        fixes = ""
+        for _ in range(PART_TRIES):
+            try:
+                ans = self._harness.write_story_part(
+                    schema=schema, part=about, context=told + fixes, content_check=part_problem
+                )
+                self._log_telemetry("co_create_mission", key, ans.telemetry)
+                review = self._harness.check_part(
+                    story=story if parts else context, part=ans.data.model_dump_json()
+                )
+            except StructuredValidationError as exc:
+                self._log_telemetry("co_create_mission", key, exc.telemetry)
+                return None, exc.telemetry.provider
+            self._log_telemetry("co_create_mission", f"{key}_check", review.telemetry)
+            if OFFLINE_TIER in (ans.telemetry.provider, review.telemetry.provider):
+                return None, OFFLINE_TIER
+            if not review.data.problems:
+                return ans.data, ans.telemetry.provider
+            fixes = (
+                f"\nYour last version: {ans.data.model_dump_json()}"
+                f"\nKeep what is right and fix these mistakes: {review.data.problems}"
+            )
+        return None, ""
+
     def _write_practice(
         self, parts: dict[str, dict[str, Any]], context: str
     ) -> dict[str, Any] | None:
-        """Practice that fits the story, if a second check finds nothing wrong. Otherwise None."""
+        """Practice that fits the story, or None when the AI cannot write it without mistakes."""
         if self._primary_client.provider_tier == "ollama_local":
             return None  # The small local model taught wrong German here.
-        story = json.dumps([parts["core"], parts["words"]], ensure_ascii=False)
-        problems: list[str] = []
-        for _ in range(PRACTICE_TRIES):
-            fixes = f"\nAvoid these problems of the last version: {problems}" if problems else ""
-            try:
-                ans = self._harness.write_story_part(
-                    schema=StoryPractice,
-                    part=PRACTICE_ABOUT,
-                    context=f"{context}\nThe story so far: {story}{fixes}",
-                    content_check=part_problem,
-                )
-                self._log_telemetry("co_create_mission", "practice", ans.telemetry)
-                practice = as_practice(ans.data)
-                review = self._harness.check_practice(
-                    story=story, practice=json.dumps(practice, ensure_ascii=False)
-                )
-            except StructuredValidationError as exc:
-                self._log_telemetry("co_create_mission", "practice", exc.telemetry)
-                return None
-            self._log_telemetry("co_create_mission", "practice_check", review.telemetry)
-            if OFFLINE_TIER in (ans.telemetry.provider, review.telemetry.provider):
-                return None
-            problems = review.data.problems
-            if not problems:
-                return practice
-        return None
+        part, _ = self._write_checked_part(
+            "practice", StoryPractice, PRACTICE_ABOUT, context, parts
+        )
+        return as_practice(part) if part else None
 
     def _custom_records(self) -> list[Record]:
         recs = self._store.list_records("story")

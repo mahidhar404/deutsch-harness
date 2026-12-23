@@ -210,6 +210,11 @@ PRACTICE_ABOUT = (
 )
 
 
+def _marked(bad: dict[str, str]) -> dict[str, str]:
+    """Without a note, the English line of a wrong sentence looks just like the right one."""
+    return bad if "(" in bad["en"] else {**bad, "en": f"{bad['en']} (wrong form)"}
+
+
 def as_practice(part: StoryPractice) -> dict[str, Any]:
     """Bring an AI-written practice set into the agreed story format."""
     raw = part.model_dump()
@@ -217,7 +222,7 @@ def as_practice(part: StoryPractice) -> dict[str, Any]:
     target = {"de": " ".join(c["de"] for c in chunks), "en": raw["lego"]["target_en"]}
     return {
         **raw,
-        "tricks": [{**t, "rule_id": "OTHER"} for t in raw["tricks"]],
+        "tricks": [{**t, "rule_id": "OTHER", "bad": _marked(t["bad"])} for t in raw["tricks"]],
         "lego": {"en": target["en"], "chunks": chunks, "target": target},
     }
 

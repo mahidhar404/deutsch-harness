@@ -24,7 +24,7 @@ from agent.contracts import (
     ModelClient,
     NpcReply,
     NpcToneState,
-    PracticeReview,
+    PartReview,
     SlipCheck,
     ValidationRequest,
     WritingReview,
@@ -56,7 +56,7 @@ class MissionHarness:
         self._writing_prompt = load_instruction("writing_judge", instructions_dir)
         self._story_prompt = load_instruction("story_writer", instructions_dir)
         self._slip_prompt = load_instruction("slip_checker", instructions_dir)
-        self._practice_prompt = load_instruction("practice_checker", instructions_dir)
+        self._mission_check_prompt = load_instruction("mission_checker", instructions_dir)
 
     @property
     def npc_prompt_hash(self) -> str:
@@ -143,13 +143,16 @@ class MissionHarness:
         )
         return self._validator.generate_validated(client=self._coach_client, request=request)
 
-    def check_slip(self, *, text_de: str, correction_de: str, why_en: str) -> Answer[SlipCheck]:
-        """Ask in a fresh context whether a correction is needed at all."""
+    def check_slip(
+        self, *, text_de: str, tone: NpcToneState, correction_de: str, why_en: str
+    ) -> Answer[SlipCheck]:
+        """Ask in a fresh context whether the language or the tone is really wrong."""
         request = ValidationRequest(
             schema=SlipCheck,
             system_prompt=self._slip_prompt.content,
             user_prompt="\n\n".join(
                 [
+                    wrap_untrusted("npc_hidden_tone", tone),
                     wrap_untrusted("learner_input", text_de),
                     wrap_untrusted("proposed_correction", f"{correction_de}\n{why_en}"),
                 ]
@@ -158,13 +161,13 @@ class MissionHarness:
         )
         return self._validator.generate_validated(client=self._coach_client, request=request)
 
-    def check_practice(self, *, story: str, practice: str) -> Answer[PracticeReview]:
-        """List what is wrong with an AI-written practice set, in a fresh context."""
+    def check_part(self, *, story: str, part: str) -> Answer[PartReview]:
+        """List what is wrong with one AI-written mission part, in a fresh context."""
         request = ValidationRequest(
-            schema=PracticeReview,
-            system_prompt=self._practice_prompt.content,
+            schema=PartReview,
+            system_prompt=self._mission_check_prompt.content,
             user_prompt="\n\n".join(
-                [wrap_untrusted("story", story), wrap_untrusted("practice", practice)]
+                [wrap_untrusted("story", story), wrap_untrusted("new_part", part)]
             ),
             thinking_level=self._coach_client.thinking_level,
             max_tokens=DEFAULT_MISSION_GEN_MAX_TOKENS,

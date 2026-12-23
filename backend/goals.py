@@ -23,6 +23,20 @@ MAX_CLEAN_TURN_TRUST = 20
 MAX_GOALS_PER_TURN = 2
 MIN_UNIQUE_RATIO = 0.7
 MIN_SENTENCE_GLUE = 2
+# "Der Koffer, die Tasche, das Foto" has many small words and is still only a list.
+_ARTICLES = frozenset({"der", "die", "das", "den", "dem", "ein", "eine", "einen", "und", "mein"})
+MIN_VERB = 4
+# Common words that end in t like "wohnt" but are no verbs.
+_T_WORDS = frozenset(
+    {"nicht", "jetzt", "seit", "kaputt", "laut", "leicht", "schlecht", "nett", "echt", "weit"}
+    | {"bunt", "vielleicht", "bekannt", "acht", "samt", "sonst", "selbst", "zuerst", "zuletzt"}
+    | {"meist", "erst", "fast", "fest", "dort", "sofort", "insgesamt", "überhaupt", "kalt"}
+)
+# One of these is enough to show that someone does something: it is no bare list of words.
+_SENTENCE_SIGNS = frozenset(
+    {"ich", "du", "er", "es", "wir", "ihr", "man", "ist", "sind", "bin", "bist", "war", "gibt"}
+    | {"habe", "hast", "hat", "haben", "kann", "können", "muss", "möchte", "geht", "kommt"}
+)
 MAX_ECHO_RATIO = 0.8
 
 # A message shorter than this cannot earn a goal. One-word answers are still fine as small talk.
@@ -159,6 +173,12 @@ def tone_slip(text_de: str, tone: ToneRegister) -> str | None:
     return match.group(1) if match else None
 
 
+def _has_he_she_verb(text_de: str) -> bool:
+    """See the verb in "Der Zug fährt ab": small first letter, ends in t, no known other word."""
+    words = [w for w in tokenize_german(text_de) if w not in _T_WORDS and len(w) >= MIN_VERB]
+    return any(w[0].islower() and w.endswith("t") for w in words)
+
+
 def is_real_message(text_de: str, cefr: CefrBand, last_npc_line: str) -> str | None:
     """Return why a message is too thin to earn a goal, or None when it is a real attempt."""
     tokens = [fold(t) for t in tokenize_german(text_de)]
@@ -168,7 +188,9 @@ def is_real_message(text_de: str, cefr: CefrBand, last_npc_line: str) -> str | N
     unique = set(tokens)
     if len(unique) / len(tokens) < MIN_UNIQUE_RATIO:
         return "You repeated the same words. Say something new."
-    if len(detect_german_turn(text_de).german_hits) < MIN_SENTENCE_GLUE:
+    hits = [h for h in detect_german_turn(text_de).german_hits if fold(h) not in _ARTICLES]
+    glued = len(hits) >= MIN_SENTENCE_GLUE
+    if not glued and not unique & _SENTENCE_SIGNS and not _has_he_she_verb(text_de):
         return "That is a list of words. Make it a sentence, with someone doing something."
     echoed = {fold(t) for t in tokenize_german(last_npc_line)}
     if len(unique & echoed) / len(unique) >= MAX_ECHO_RATIO:

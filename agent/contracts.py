@@ -121,10 +121,11 @@ class SlipCheck(BaseModel):
 
     reason_en: str = Field(min_length=1)
     original_is_wrong: bool
+    tone_is_wrong: bool
 
 
-class PracticeReview(BaseModel):
-    """Everything that is wrong with an AI-written practice set. Empty means it can be taught."""
+class PartReview(BaseModel):
+    """Everything that is wrong with one AI-written part. Empty means it can be taught."""
 
     problems: list[str] = Field(default_factory=list, max_length=12)
 
