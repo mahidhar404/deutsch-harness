@@ -1,0 +1,184 @@
+## A1-036 | Die falsche Jacke | street | Hamburg | A café terrace by the Alster, sudden rain
+N Jonas Pohl | m | du | Forgetful medical student wearing your jacket and wondering why there is a brass key in the pocket.
+S A gust of wind, a wall of rain, and everyone runs inside and grabs a yellow raincoat. Two hours later you put your hand in the pocket and find somebody else's chewing gum. The brass key is in your jacket, and your jacket is walking around the lake on somebody else's shoulders.
+O Hey, warte mal! Kann es sein, dass du meine Jacke anhast? = Hey, wait! Could it be that you're wearing my jacket?
+G React in a relaxed, friendly way | An easygoing, informal answer that confirms the mix-up. Accusing him of stealing ruins it. | Ja, ich glaube schon! Und du hast meine, oder? = Yes, I think so! And you have mine, don't you?
+A Meine hat nämlich ein Loch, und diese hier nicht. = Because mine has a hole, and this one doesn't. | Haha, gelb und gelb. In Hamburg haben alle die gleiche! = Haha, yellow and yellow. In Hamburg everyone has the same one! | Hm? Ich stehe hier im Regen. Deine Jacke oder meine? = Hm? I'm standing in the rain here. Your jacket or mine? | ja,glaube,stimmt,jacke,meine,deine,oh
+G Prove which jacket is yours | Two features such as size, colour inside, a button or something in the pocket. "Die gelbe" describes both. | Meine ist größer, und in der Tasche ist ein alter Schlüssel. = Mine is bigger, and there is an old key in the pocket.
+A Und woher weiß ich, welche deine ist? = And how do I know which one is yours? | Stimmt, ein Schlüssel! Ich dachte schon, ich habe jetzt ein Schloss mit Turm. = Right, a key! I was starting to think I owned a castle with a tower. | Gelb sind sie beide. Was ist bei deiner anders? = They're both yellow. What's different about yours? | groß,größer,klein,kleiner,neu,alt,knopf,rot,blau,loch,innen,name; schlüssel,tasche,kaugummi,zettel,knopf,kapuze,innen
+G Invite him to swap somewhere dry and warm | A suggestion with a place or drink. Swapping without a word in the rain is a missed friendship. | Komm, wir gehen ins Café. Ich lade dich auf einen Tee ein. = Come on, let's go to the café. I'll buy you a tea.
+A Okay, tauschen wir. Aber hier? Ich habe Wasser in den Schuhen. = Okay, let's swap. But here? I've got water in my shoes. | Gerne! Übrigens, ein Mann wollte mir für den Schlüssel hundert Euro geben. Komisch, oder? = Love to! By the way, a man wanted to give me a hundred euros for the key. Strange, isn't it? | Ich friere. Hast du eine Idee, wo es warm ist? = I'm freezing. Any idea where it's warm? | café,drinnen,haus,rein,bahnhof,zu mir,kaffee,tee,kakao; komm,gehen,lade,trinken,wollen,lass,möchtest
+W 🧥 | die Jacke = the jacket | YAH-keh | Die Jacke gehört nicht mir. = The jacket isn't mine.
+W 🌧️ | der Regen = the rain | RAY-gen | Der Regen hört nicht auf. = The rain isn't stopping.
+W 💨 | der Wind = the wind | vint | Der Wind ist heute stark. = The wind is strong today.
+W ☂️ | der Regenschirm = the umbrella | RAY-gen-shirm | Der Regenschirm ist schon kaputt. = The umbrella is already broken.
+W 🏞️ | der See = the lake | zay | Der See heißt Alster. = The lake is called the Alster.
+W 🧢 | die Mütze = the hat, the cap | MUET-seh | Meine Mütze ist weg. = My hat is gone.
+W 🍬 | der Kaugummi = the chewing gum | KOW-goom-ee | Der Kaugummi ist alt. = The chewing gum is old.
+W 🥶 | kalt = cold | kahlt | Mir ist kalt. = I am cold.
+W 🔄 | tauschen = to swap | TOW-shen | Wollen wir tauschen? = Shall we swap?
+W 🧍 | anziehen = to put on | AHN-tsee-en | Ich muss etwas Warmes anziehen. = I have to put on something warm.
+I A lakeside café terrace in heavy rain and wind: two strangers about to swap identical yellow jackets, one shivering and cold, trying to put on a sleeve, a broken umbrella flying off, a lost hat on the ground, chewing gum in one palm and a brass key in the other, sailing boats on the lake behind.
+P Start with a mistake, not a crime | "Kann es sein, dass ...?" is a small masterpiece. It lets the other person be confused instead of guilty. Use it whenever you suspect something but want to stay friends.
+p Laugh about the weather together | Shared bad weather is the fastest way to feel like a team with a stranger.
+C There is no bad weather | A popular German saying goes: "Es gibt kein schlechtes Wetter, nur falsche Kleidung" (there is no bad weather, only the wrong clothes). In Hamburg, people say it with water in their shoes.
+c Schmuddelwetter | Hamburg's grey, wet and windy days have their own name: "Schmuddelwetter", which means something like grubby weather.
+T OTHER | mir + ist + kalt = to me + is + cold | Mir ist kalt. = I am cold. | For feeling cold or hot, use "mir". "Ich bin kalt" sounds as if you have no heart. | Ist dir auch kalt? = Are you cold too? | Bist du auch kalt? = Are you cold too? (sounds unkind)
+T OTHER | groß + er = big + more | größer als = bigger than | Add "-er" to compare, and use "als" for "than". | Meine Jacke ist größer als deine. = My jacket is bigger than yours. | Meine Jacke ist mehr groß als deine. = My jacket is bigger than yours. (wrong form)
+V Schreib deinen Namen in die Jacke. Wie im Kindergarten. = Write your name in the jacket. Like in kindergarten.
+B Dieb! Gib mir sofort meine Jacke! = Thief! Give me my jacket at once! | Kann es sein, dass wir die Jacken getauscht haben? = Could it be that we swapped jackets? | Hä? Du hast doch auch meine an! = Huh? You're wearing mine too! | Two people made the same mistake. "Wir" shares it fairly.
+X Achtung, dein Schirm fliegt zu den Schwänen! = Watch out, your umbrella is flying to the swans!
+L Hi, hier ist Jonas. Ich habe noch deine Mütze. Ich bin morgen ab zwölf in der Bibliothek. Und der Mann mit den hundert Euro war wieder da. = Hi, this is Jonas. I still have your hat. I'm in the library tomorrow from twelve. And the man with the hundred euros was here again. | Where can you get your hat? | *At the library; At the café; At the swimming pool
+R Zettel im Café = Note in the café | Gefunden: eine gelbe Jacke = Found: one yellow jacket | In der Tasche: Kaugummi = In the pocket: chewing gum | *Belohnung: das Café gehört jetzt Ihnen = Reward: the café is yours now
+Y Write a notice for the café board: you have the wrong jacket, describe yours, and say how to reach you. | Jacke, Schlüssel | Hallo, ich habe die falsche Jacke! Meine ist gelb und groß. In der Tasche ist ein Schlüssel. Bitte ruf mich an. Danke! = Hello, I have the wrong jacket! Mine is yellow and big. There is a key in the pocket. Please call me. Thanks!
+E Say how you feel | Mir ist ___. = I feel ___. | kalt = cold; warm = warm; schlecht = sick
+K My jacket is bigger than yours. | Meine Jacke = My jacket / ist = is / größer = bigger / als deine. = than yours.
+H Das ist Hamburg: zehn Leute, eine Jacke. = That's Hamburg: ten people, one jacket. | Ein Schloss mit Turm! Jonas ist süß. = A castle with a tower! Jonas is sweet. | Hundert Euro für einen Schlüssel. Seidel ist nervös. = A hundred euros for a key. Seidel is nervous. | Der arme Schirm. Er war so jung. = The poor umbrella. It was so young.
+
+## A1-037 | Der Platz im Kino | hallway | Hamburg | Small cinema, row seven, lights going down
+N Tobias Richter | m | du | Film lover with a bucket of popcorn who cries during the adverts.
+S Row seven, seats eight and nine. A film from 1990 is on tonight, and Mira says that one scene was shot in the old harbour, with the blue painting on a wall. But somebody is asleep on your seat, the film is starting, and the person has a hat over their face.
+O Pst! Da schläft einer auf unserem Platz! Was machen wir jetzt? = Psst! Someone's asleep in our seat! What do we do now?
+G Suggest to Tobias what to do | A clear suggestion in du or wir form. "Keine Ahnung" leaves you standing in the aisle. | Wir fragen ihn einfach. Oder wir nehmen die Plätze daneben. = We'll just ask him. Or we take the seats next to it.
+A Ich wecke ihn nicht. Er träumt vielleicht was Schönes! = I'm not waking him. He might be having a nice dream! | Du bist mutig. Ich halte das Popcorn. = You're brave. I'll hold the popcorn. | Der Film fängt an! Sag was! = The film is starting! Say something! | frag,wecken,platz,plätze,daneben,andere,setz,sitz,nehmen,personal,sagen
+G Show that the seat is yours, using the ticket | Mentions row or seat number and that it is yours. Shaking the sleeper is not an argument. | Hier steht es: Reihe sieben, Platz acht. Das ist unser Platz. = It says here: row seven, seat eight. That's our seat.
+A Bist du sicher? Vielleicht sind wir falsch. = Are you sure? Maybe we're wrong. | Oh! Er hat die Augen offen. Es ist Fisch-Kalle! Er riecht auch so. = Oh! His eyes are open. It's Fisch-Kalle! He smells like it too. | Woher weißt du das? Schau doch mal auf die Karte. = How do you know? Have a look at the ticket. | reihe,sieben,acht,neun,nummer,karte,ticket; platz,unser,mein,hier,sitz
+G Tell him afterwards how you liked the film and what you noticed | An opinion plus one thing seen in the film. "War okay" makes Tobias cry in the wrong way. | Der Film war spannend! Ich habe das blaue Bild an der Wand gesehen. = The film was exciting! I saw the blue painting on the wall.
+A Taschentuch? Nein? Ich brauche drei. Wie fandest du ihn? = Tissue? No? I need three. How did you like it? | Ja! Das Haus im Bild! Und die Frau davor, das war Marlene Voss, sagt Kalle. = Yes! The house in the painting! And the woman in front of it, that was Marlene Voss, says Kalle. | War er gut oder schlecht? Und hast du etwas gesehen? = Was it good or bad? And did you see anything? | film,schön,gut,spannend,traurig,lustig,langweilig,toll,gefallen; bild,haus,hafen,frau,wand,blau,gesehen,szene,kran
+W 🎬 | der Film = the film | film | Der Film ist von 1990. = The film is from 1990.
+W 🎥 | das Kino = the cinema | KEE-noh | Das Kino ist heute voll. = The cinema is full today.
+W 🍿 | das Popcorn = the popcorn | POP-korn | Das Popcorn ist süß. = The popcorn is sweet.
+W 7️⃣ | die Reihe = the row | RY-eh | Unsere Reihe ist ganz vorne. = Our row is right at the front.
+W 😢 | weinen = to cry | VY-nen | Tobias muss immer weinen. = Tobias always has to cry.
+W 🤧 | das Taschentuch = the tissue | TAH-shen-tookh | Hast du ein Taschentuch? = Do you have a tissue?
+W 🎞️ | die Szene = the scene | STSAY-neh | Die Szene spielt im Hafen. = The scene takes place in the harbour.
+W 🎭 | der Schauspieler = the actor | SHOW-shpee-ler (show like "now") | Der Schauspieler spricht sehr leise. = The actor speaks very quietly.
+W 😮 | spannend = exciting | SHPAHN-ent | Das Ende ist sehr spannend. = The ending is very exciting.
+W 😞 | traurig = sad | TROW-rikh (like "now") | Das Lied am Ende ist traurig. = The song at the end is sad.
+I A small old cinema: an exciting film with a harbour scene on the screen with a blue painting and a famous actor, a sad young man about to cry into a tissue, a giant bucket of popcorn, row seven with its number glowing, and a sleeping man with a hat over his face in the wrong seat.
+P Strangers and seats | Sitting in the wrong seat is a small thing, but numbers matter here. Show the ticket, smile, and say "Ich glaube, das ist unser Platz". The words "ich glaube" make it easy for the other person to stand up without losing face.
+p Tears are allowed | Showing feelings at films, football and weddings is completely fine, even for people who otherwise seem cool.
+C Sweet or salty? | At German cinemas, popcorn is traditionally sweet, although many now sell salty as well. If you don't say which one you want, expect a sugary surprise.
+c Dubbed voices | Foreign films are normally shown with German voices. Look for "OV" (original version) or "OmU" (original with subtitles) if you want to hear the real ones.
+T OTHER | ich habe + gesehen = I have + seen | Ich habe einen Film gesehen. = I saw a film. | The past of "sehen" is "gesehen", and it waits at the end. | Wir haben die Szene gesehen. = We saw the scene. | Wir haben gesehen die Szene. = We saw the scene. (wrong order)
+T PREP_CONTRACTION | in + das Kino (going) = to + the cinema | ins Kino = to the cinema | Going out always sounds like "ins": ins Kino, ins Theater, ins Café. | Gehen wir heute ins Kino? = Shall we go to the cinema today? | Gehen wir heute in Kino? = Shall we go to the cinema today? (wrong form)
+V Nimm Taschentücher mit. Nicht für dich. Für Tobias. = Take tissues along. Not for you. For Tobias.
+B Hey! Aufstehen! Das ist MEIN Platz! = Hey! Get up! That is MY seat! | Entschuldigung, ich glaube, das ist unser Platz. = Excuse me, I think this is our seat. | Was? Wo? Ist der Fisch schon verkauft? = What? Where? Is the fish sold already? | Waking someone with a shout makes the whole row dislike you. "Ich glaube" does it quietly.
+X Pssst! Der Film läuft! = Shhh! The film is on!
+L Hallo, hier ist das Kino. Wir haben einen Hut in Reihe sieben gefunden. Er riecht nach Fisch. Wir haben täglich ab fünfzehn Uhr geöffnet. = Hello, this is the cinema. We found a hat in row seven. It smells of fish. We are open daily from 3 p.m. | What was found? | A phone; *A hat; A tissue
+R Kinokarte = Cinema ticket | Reihe 7, Platz 8 = Row 7, seat 8 | Beginn: 20 Uhr 15 = Start: 8:15 p.m. | *Schlafen im Kino: 5 Euro pro Traum = Sleeping in the cinema: 5 euros per dream
+Y Write Mira about the film: how it was, what you saw on the wall, and who was in it. | Film, Bild | Hi Mira, der Film war spannend und ein bisschen traurig. An der Wand war das blaue Bild! Und die Frau davor war Marlene Voss. = Hi Mira, the film was exciting and a bit sad. The blue painting was on the wall! And the woman in front of it was Marlene Voss.
+E Say how something was | Der Film war ___. = The film was ___. | spannend = exciting; langweilig = boring; sehr lustig = very funny
+K I saw the blue painting. | Ich habe = I have / das blaue Bild = the blue painting / gesehen. = seen.
+H Popcorn: 0. Tobias: 1. = Popcorn: 0. Tobias: 1. | Fisch-Kalle im Kino, das riecht nach Drama. = Fisch-Kalle at the cinema, that smells of drama. | MARLENE VOSS. Merkt euch den Namen! = MARLENE VOSS. Remember that name! | Ich habe auch schon bei der Werbung geweint. = I cried during the adverts too.
+
+## A1-038 | Das Handy am See | street | Hamburg | By the lake, then on the phone from Aylin's mobile
+N Oma Gerda | f | Sie | Cheerful retired teacher who has found your phone and answers every call as if it were a quiz show.
+S Your phone is gone: the photo of the key, Mira's number, everything. Aylin lends you hers. You call your own number, and a stranger picks up. She is in a very good mood, she is sitting somewhere by the lake, and she wants to test you before she says where.
+O Hallo, hier spricht das verlorene Handy! Wer möchte mich wiederhaben? = Hello, this is the lost phone speaking! Who would like to have me back?
+G Say politely who you are and that it is your phone | Name and ownership in a polite sentence. "Hallo? Hallo?" is what everyone says to her. | Guten Tag, ich heiße Sam. Das ist mein Handy. = Hello, my name is Sam. That is my phone.
+A Das kann ja jeder sagen! Mit wem spreche ich? = Anyone can say that! Who am I talking to? | Sam! Sehr gut. Sie haben schon hundert Punkte. = Sam! Very good. You already have a hundred points. | Hallo hallo! Ein Name wäre schön. = Hello hello! A name would be nice. | heiße,name,bin,hier ist,spricht; mein,handy,telefon,gehört,verloren
+G Describe the phone so that she believes you | A colour, a crack, the case or the picture on the screen. "Es ist schwarz und viereckig" fits a chocolate bar. | Die Hülle ist grün, und auf dem Display ist ein Hund. = The case is green, and there is a dog on the screen.
+A Zweite Runde! Wie sieht es aus, Ihr Handy? = Round two! What does it look like, your phone? | Richtig! Der Hund heißt sicher Bruno. Er schaut so. = Correct! The dog must be called Bruno. He has that look. | Noch genauer! Was sehe ich, wenn ich es umdrehe? = More precisely! What do I see when I turn it over? | hülle,display,bildschirm,foto,bild,kratzer,riss,sticker,hintergrund,farbe; blau,rot,grün,gelb,schwarz,weiß,hund,kaputt,alt,neu,klein,groß,freunde
+G Agree on where to meet and offer a thank-you | Place plus time, and a small thank-you. Hanging up happy but without a place means no phone. | Können wir uns in zehn Minuten am Café treffen? Ich lade Sie auf ein Eis ein! = Can we meet at the café in ten minutes? I'll treat you to an ice cream!
+A Gewonnen! Und wie kommt der Preis jetzt zu Ihnen? = You've won! And how does the prize get to you now? | Ein Eis! Schoko und Zitrone. Ich sitze unter dem großen Baum. Und jemand hat angerufen, ein Herr Schmitz, sehr nett. = An ice cream! Chocolate and lemon. I'm sitting under the big tree. And someone called, a Mr Schmitz, very nice. | Wo und wann, bitte? Der Akku hat noch drei Prozent! = Where and when, please? The battery has three percent left! | café,baum,see,brücke,bahnhof,bank,park,hier,dort,wo; minuten,uhr,gleich,jetzt,heute,sofort,wann
+W 🌳 | der Baum = the tree | bowm (like "now") | Ich sitze unter dem Baum. = I am sitting under the tree.
+W 🪑 | die Bank = the bench | bahnk | Die Bank steht am Wasser. = The bench is by the water.
+W ⛵ | das Boot = the boat | boht | Ein Boot fährt vorbei. = A boat is going past.
+W 🦢 | der Schwan = the swan | shvahn | Der Schwan ist nicht nett. = The swan is not nice.
+W 📱 | das Display = the screen | dis-PLAY | Das Display hat einen Riss. = The screen has a crack.
+W 🍋 | die Zitrone = the lemon | tsee-TROH-neh | Ich nehme Zitrone und Schokolade. = I'll have lemon and chocolate.
+W 👵 | die Oma = the grandma | OH-mah | Die Oma ist achtzig Jahre alt. = The grandma is eighty years old.
+W 🔎 | finden = to find | FIN-den | Ich kann mein Telefon nicht finden. = I can't find my phone.
+W 😵 | verlieren = to lose | fehr-LEER-en | Ich möchte es nicht verlieren. = I don't want to lose it.
+W ☎️ | anrufen = to call, to phone | AHN-roo-fen | Kannst du mich anrufen? = Can you call me?
+I A lakeside park: a cheerful grandma on a bench under a big tree holds a green phone with a cracked screen to her ear to answer a call, a lemon ice cream in her other hand, an angry swan at her feet, a small boat sailing by, and in the distance somebody searching the grass to find what they could not afford to lose.
+P Trust, then test | A stranger who finds your phone is usually on your side, but wants to be sure. Her questions are fairness toward the real owner. Play along cheerfully, and thank her at the end with something small.
+p Say your name first | On the phone, people in Germany often answer with their surname instead of hello. Give yours, too.
+C Lost and found | German cities have a "Fundbüro", a lost property office, where people hand in umbrellas, phones and sometimes false teeth. There is even a legal finder's reward for valuable things.
+c The swans of the Alster | Hamburg's Alster swans have their own official caretaker, "der Schwanenvater", who brings them to winter quarters every November.
+T OTHER | ich rufe + an = I call | Ich rufe dich an. = I'll call you. | "Anrufen" splits. The person you call sits in the middle, "an" closes the sentence. | Rufen Sie mich bitte an! = Please call me! | Anrufen Sie mich bitte! = Please call me! (wrong form)
+T PREP_TWOWAY_LOC | unter + der Baum = under + the tree | unter dem Baum = under the tree | Sitting under something and not moving: "der" becomes "dem". | Die Oma sitzt unter dem Baum. = The grandma is sitting under the tree. | Die Oma sitzt unter den Baum. = The grandma is sitting under the tree. (wrong form)
+V Sie fragt nach dem Bild auf dem Display. Ich wusste es nicht. Es war mein eigenes. = She asks about the picture on the screen. I didn't know. It was my own.
+B Geben Sie mir mein Handy, oder ich rufe die Polizei! = Give me my phone or I'll call the police! | Vielen Dank, dass Sie rangegangen sind! = Thank you so much for picking up! | Die Polizei? Womit denn, mein Kind? Ich habe doch Ihr Handy. = The police? With what, my dear? I have your phone. | She did you a favour by answering. Thank her first and the rest is easy.
+X Hau ab, du Schwan! Das ist mein Eis! = Go away, you swan! That's my ice cream!
+L Hallo, hier ist Jupp Schmitz aus Köln! Ich habe Ihre Nummer von Mira. Kommen Sie im Januar nach Köln, ich zeige Ihnen etwas. Aber erzählen Sie es nicht dem Mann im grauen Mantel. = Hello, this is Jupp Schmitz from Cologne! I have your number from Mira. Come to Cologne in January, I'll show you something. But don't tell the man in the grey coat. | When should you come to Cologne? | In June; Tomorrow; *In January
+R Fundbüro = Lost property office | *Verlorene Kinder bitte in Kiste 3 = Lost children in box 3, please | Handys: Schalter 2 = Phones: counter 2 | Geöffnet Montag bis Freitag = Open Monday to Friday
+Y Write to Oma Gerda: thank her, say how happy you are, and invite her for another ice cream. | gefunden, Eis | Liebe Gerda, vielen Dank! Sie haben mein Handy gefunden, und ich bin so glücklich. Möchten Sie am Samstag wieder ein Eis essen? = Dear Gerda, thank you so much! You found my phone, and I am so happy. Would you like to have an ice cream again on Saturday?
+E Say where something is | Ich sitze ___. = I am sitting ___. | unter dem Baum = under the tree; auf der Bank = on the bench; am Wasser = by the water
+K Can you call me? | Kannst = Can / du = you / mich = me / anrufen? = call?
+H Hundert Punkte! Oma Gerda moderiert mein Leben. = A hundred points! Oma Gerda is hosting my life. | Der Schwan ist der wahre Gegner. = The swan is the real opponent. | JUPP HAT ANGERUFEN! = JUPP CALLED! | Drei Prozent. Es sind immer drei Prozent. = Three percent. It is always three percent.
+
+## A1-039 | Die Lampe vom Flohmarkt | street | Hamburg | Flea market in the Schanze district, Saturday
+N Herr Janssen | m | Sie | Dealer in old things who knows a story for every object, and not all of them are true.
+S Between broken dolls and brass trumpets stands an ugly lamp with a blue shade. On the shade somebody has painted a house, the same house as in the film. Herr Janssen sees your eyes light up, and the price climbs by twenty euros per second. Behind you a man in grey gloves is reaching for the lamp.
+O Ein schönes Stück, nicht wahr? Aus einem echten Palast. Vierzig Euro! = A lovely piece, isn't it? From a real palace. Forty euros!
+G Ask politely where the lamp really comes from | A polite question about the origin. Nodding at the palace story costs you twenty euros. | Entschuldigung, woher kommt die Lampe wirklich? = Excuse me, where does the lamp really come from?
+A Der König hat bei diesem Licht gelesen! = The king read by this light! | Na schön. Aus einem Keller im Hafen, von einer alten Frau mit Kranführerschein. = Oh, all right. From a cellar in the harbour, from an old woman with a crane licence. | Sie lächeln so. Glauben Sie mir etwa nicht? = You are smiling like that. Don't you believe me? | woher,wem,wer,wirklich,palast,stimmt,echt,wahr; ?,lampe,kommt,ist
+G Find a fault and use it to get a better price | A fault such as broken, old, missing bulb, plus a lower offer. A fault without an offer is only a complaint. | Das Kabel ist kaputt. Ich gebe Ihnen zwanzig Euro. = The cable is broken. I'll give you twenty euros.
+A Sechzig Euro. Der Herr hinter Ihnen will sie auch! = Sixty euros. The gentleman behind you wants it too! | Zwanzig? Sie haben Augen wie ein Adler und ein Herz wie Eis. Fünfundzwanzig! = Twenty? You have eyes like an eagle and a heart of ice. Twenty-five! | Reden Sie nur oder kaufen Sie auch? Was stimmt nicht damit, und was zahlen Sie? = Are you only talking, or buying too? What's wrong with it, and what will you pay? | kaputt,alt,loch,fehlt,schmutzig,hässlich,kabel,geht nicht,birne; euro,zehn,fünfzehn,zwanzig,dreißig,gebe,zahle
+G Close the deal quickly before the man in gloves does | A clear yes with payment, taking it now. "Ich überlege noch" gives the lamp to Seidel. | Gut, fünfundzwanzig. Ich bezahle bar und nehme sie sofort mit. = Good, twenty-five. I'll pay cash and take it with me right now.
+A Fünfundzwanzig. Oder der Herr mit den Handschuhen? = Twenty-five. Or the gentleman with the gloves? | Verkauft! Tut mir leid, mein Herr. Vielleicht eine Trompete? = Sold! Sorry, sir. A trumpet, perhaps? | Er hat schon das Geld in der Hand! Ja oder nein? = He already has the money in his hand! Yes or no? | nehme,kaufe,ja,gut,einverstanden,verkauft,abgemacht; bar,bezahl,euro,sofort,jetzt,mit,zahle
+W 🧺 | der Flohmarkt = the flea market | FLOH-markt | Der Flohmarkt ist jeden Samstag. = The flea market is every Saturday.
+W 🎺 | die Trompete = the trumpet | trom-PAY-teh | Die Trompete ist aus Köln. = The trumpet is from Cologne.
+W 🪆 | die Puppe = the doll | POOP-eh | Die Puppe hat nur ein Auge. = The doll has only one eye.
+W 👁️ | das Auge = the eye | OW-geh | Mein Auge ist gut, ich sehe alles. = My eye is good, I see everything.
+W ✋ | die Hand = the hand | hahnt | Er hat Geld in der Hand. = He has money in his hand.
+W 👑 | der König = the king | KUH-nikh | Der König war nie hier. = The king was never here.
+W 🏰 | der Palast = the palace | pah-LAHST | Das ist kein Palast, das ist ein Keller. = That is no palace, that is a cellar.
+W 🪜 | der Keller = the cellar | KEL-er | Im Keller war es dunkel. = It was dark in the cellar.
+W 👹 | hässlich = ugly | HESS-likh | Die Lampe ist hässlich, aber besonders. = The lamp is ugly but special.
+W 🌃 | dunkel = dark | DOONG-kel | Ohne Lampe ist es dunkel. = Without a lamp it is dark.
+I A crowded flea market: an ugly old lamp with a small painted house on its dark blue shade, a dealer dressed almost like a king with his hand held out, a doll with one eye, a brass trumpet, a picture of a palace, a box of things from a cellar, and a gloved hand reaching in from the side.
+P The good flaw | Pointing out a fault is not an insult at a flea market. It is the language of the game: you show that you have looked closely. Say it kindly, make an offer at once, and both sides can win.
+p Don't hurry your face | If you look in love with the lamp, you have already paid too much.
+C Flea market rules | At German flea markets you are expected to bargain, but with humour and respect. The best things are gone by nine, and the best prices come just before closing.
+c Sperrmüll treasures | People put old furniture on the street for bulky waste collection, called "Sperrmüll". Many flats are furnished with such finds, although in some towns taking things is officially not allowed.
+T OTHER | ich nehme + mit = I take + along | Ich nehme die Lampe mit. = I'll take the lamp with me. | "Mitnehmen" splits. "Mit" waits for the thing and closes the sentence. | Nimmst du mich mit? = Will you take me along? | Mitnimmst du mich? = Will you take me along? (wrong form)
+T PREP_DAT_FIXED | aus + ein Keller = out of + a cellar | aus einem Keller = from a cellar | "Aus" turns "ein" into "einem" for "der" and "das" things. | Sie kommt aus einem Haus im Hafen. = It comes from a house in the harbour. | Sie kommt aus ein Haus im Hafen. = It comes from a house in the harbour. (wrong form)
+V Der Palast ist immer gelogen. Frag nach dem Keller. = The palace is always a lie. Ask about the cellar.
+B Diese Lampe ist Müll. Fünf Euro, mehr nicht! = This lamp is rubbish. Five euros, no more! | Sie ist besonders, aber das Kabel ist kaputt. Zwanzig? = It's special, but the cable is broken. Twenty? | Müll? Der König hört das! = Rubbish? The king can hear that! | First "besonders", then "kaputt", then the number. It is a dance in three steps.
+X Trompeten! Kaufen Sie Trompeten! Töröö! = Trumpets! Buy trumpets! Toot toot!
+L Hier ist Janssen vom Flohmarkt. Der Herr mit den Handschuhen war wieder da. Er bietet dreihundert Euro für Ihre Lampe. Ich sage nur: Schauen Sie mal unter den Schirm. = This is Janssen from the flea market. The gentleman with the gloves was here again. He is offering three hundred euros for your lamp. I'll just say: take a look under the shade. | What is Janssen's hint? | *Look under the lampshade; Sell the lamp quickly; Buy the trumpet as well
+R Schild am Stand = Sign at the stall | *Kinder werden gegen Trompeten getauscht. = Children are swapped for trumpets. | Nur Barzahlung = Cash only | Gekauft ist gekauft. = Bought is bought.
+Y Write to Mira about the lamp: where you found it, what is painted on it, and who else wanted it. | Lampe, Haus | Hi Mira, ich habe auf dem Flohmarkt eine Lampe gefunden. Auf der Lampe ist das blaue Haus! Seidel wollte sie auch, aber ich war schneller. = Hi Mira, I found a lamp at the flea market. The blue house is on the lamp! Seidel wanted it too, but I was faster.
+E Name a fault | Das ___ ist kaputt. = The ___ is broken. | Kabel = cable; Licht = light; Glas = glass
+K I'll take the lamp with me. | Ich nehme = I take / die Lampe = the lamp / sofort = right away / mit. = with me.
+H Kranführerschein! Das war Ernas Lampe! = Crane licence! That was Erna's lamp! | Die Puppe schaut mich an. Hilfe. = The doll is looking at me. Help. | Ein Herz wie Eis. Größtes Kompliment. = A heart of ice. Biggest compliment. | Seidel mit Trompete. Das will ich sehen. = Seidel with a trumpet. I want to see that.
+
+## A1-040 | Ein Tag am Meer | street | Hamburg | Beach at St. Peter-Ording, wind force six
+N Herr Claasen | m | Sie | Beach chair keeper, face like leather, heart like butter. Knows tides, and knows when somebody is lying about sunscreen.
+S Lukas's birthday wish: a day by the sea with everyone. But the train was late, there is only one beach chair left, and Erna's note says "Ask Claasen at the North Sea, he drove the boat". The water is leaving. In two hours it comes back, fast.
+O Moin. Ohne Strandkorb fliegen Sie heute weg. Was kann ich für Sie tun? = Morning. Without a beach chair you'll blow away today. What can I do for you?
+G Rent the last beach chair politely, for the right number of people | A polite request with a number of people or hours. Pointing at the chair in the wind does nothing. | Guten Tag! Wir möchten bitte den Strandkorb, für vier Personen. = Hello! We would like the beach chair please, for four people.
+A Einer ist noch da. Für wie viele Leute? = There is one left. For how many people? | Vier Leute in einem Korb. Das nennt man Freundschaft. = Four people in one chair. That is called friendship. | Der Wind nimmt Ihre Worte mit. Noch mal bitte: Was und für wie viele? = The wind is taking your words. Once more please: what, and for how many? | strandkorb,korb,mieten,möchte,nehme,hätte; eine,zwei,drei,vier,fünf,person,leute,stunde,tag,uns
+G Ask when the water comes back and where it is safe to walk | Questions about tide time or a safe path. Running into the mudflats without asking is dangerous. | Wann kommt das Wasser zurück? Und wo dürfen wir laufen? = When does the water come back? And where may we walk?
+A Das Wasser geht gerade weg. Schön, nicht? Und gefährlich. = The water is just going out. Beautiful, isn't it? And dangerous. | Um 15 Uhr. Um 14 Uhr sind Sie alle hier bei mir. Alle. Auch der, der weint. = At three. At two you are all back here with me. All of you. Including the one who cries. | Alle wollen baden, keiner fragt. Fällt Ihnen eine wichtige Frage ein? = Everyone wants to bathe, nobody asks. Can you think of an important question? | wann,wo,wie lange,wie spät,darf,gefährlich; wasser,meer,flut,laufen,gehen,watt,zurück,schwimmen,sicher
+G Give him greetings from Erna and ask about the boat in 1989 | Mentions Erna and asks about the boat or that night. A greeting without a question gets you only a smile. | Schöne Grüße von Erna! Sind Sie 1989 mit dem Boot gefahren? = Warm greetings from Erna! Did you drive the boat in 1989?
+A Sie sind nicht nur zum Baden hier. Das sehe ich. = You are not here just to bathe. I can see that. | Ja. Eine Kiste, fünf Menschen, kein Licht. Dann ging die Kiste nach Köln, zu Jupp. = Yes. One box, five people, no light. Then the box went to Cologne, to Jupp. | Ein Name, bitte. Wer schickt Sie, und was wollen Sie wissen? = A name, please. Who sent you, and what do you want to know? | erna,petersen,grüße; boot,1989,kiste,nacht,damals,gefahren,schiff,foto
+W 🏖️ | der Strand = the beach | shtrahnt | Der Strand ist zwölf Kilometer lang. = The beach is twelve kilometres long.
+W 🧺 | der Strandkorb = the hooded beach chair | SHTRAHNT-korp | Der Strandkorb kostet zwölf Euro. = The beach chair costs twelve euros.
+W 🌊 | das Meer = the sea | mehr | Das Meer ist heute wild. = The sea is wild today.
+W 🐚 | die Muschel = the shell | MOOSH-el | Ich habe eine Muschel für dich. = I have a shell for you.
+W 🏜️ | der Sand = the sand | zahnt | Der Sand ist überall. = The sand is everywhere.
+W 🦀 | die Krabbe = the shrimp, the small crab | KRAHB-eh | Die Krabbe läuft weg. = The crab is running away.
+W 🧴 | die Sonnencreme = the sunscreen | ZON-en-kraym | Die Sonnencreme ist leer. = The sunscreen is empty.
+W ⚠️ | gefährlich = dangerous | geh-FAIR-likh | Das Watt ist manchmal gefährlich. = The mudflats are sometimes dangerous.
+W 🏊 | baden = to bathe, to go swimming | BAH-den | Heute kann man nicht baden. = You can't go swimming today.
+W ☀️ | das Wetter = the weather | VET-er | Das Wetter ist nicht so schlecht. = The weather is not so bad.
+I A huge North Sea beach in stormy weather: four friends squeezed into one striped hooded beach chair, a weathered keeper pointing at the wild sea, warning signs marking dangerous mudflats, a tiny crab on the sand beside a shell and an empty tube of sunscreen, a brave dog trying to bathe in a puddle.
+P Few words, full meaning | On the coast "Nicht schlecht" can be the highest praise you will ever get, and "Kann man machen" is a yes. Listen for the small tone, not for big words, and never fill the silence just because it is there.
+p Respect the expert | When someone who knows the sea gives you a time, being early is the only polite answer.
+C Walking on the sea floor | At low tide on the North Sea coast the water disappears and you can walk on the seabed, "das Watt". The Wadden Sea is a UNESCO World Heritage Site. The tide returns fast, so people go far out only with a guide.
+c The Strandkorb | The hooded wicker beach chair was invented in 1882 in Rostock, for a lady with rheumatism who still wanted to sit by the sea.
+T PREP_CONTRACTION | an + das Meer (going) = to + the sea | ans Meer = to the sea | Going to the edge of a "das" thing sounds like "ans". When you are there, it is "am". | Wir fahren ans Meer. = We are going to the sea. | Wir fahren zum am Meer. = We are going to the sea. (wrong form)
+T OTHER | wir sind + gefahren = we are + driven | Wir sind gefahren. = We went. | For going from A to B, the past uses "sein": ich bin, wir sind. | Wir sind ans Meer gefahren. = We went to the sea. | Wir haben ans Meer gefahren. = We went to the sea. (wrong form)
+V Wenn er sagt „um zwei zurück“, dann sei um zehn vor zwei zurück. = If he says "back at two", be back at ten to two.
+B Ach, das bisschen Wasser! = Oh, that little bit of water! | Danke für die Warnung. Wir sind um zwei zurück. = Thanks for the warning. We'll be back at two. | Das bisschen Wasser hat schon Traktoren gefressen. = That little bit of water has eaten tractors. | Never laugh at a warning about the sea. A clear promise with a time is what he needs to hear.
+X Tobias weint! Eine Möwe hat sein Brötchen! = Tobias is crying! A seagull has his roll!
+L Hier ist Claasen. Sie haben einen Schuh bei mir vergessen. Noch etwas: Der Mann mit dem Mantel hat ein Boot gemietet. Aber ich habe ihm die falsche Uhrzeit gesagt. = This is Claasen. You forgot a shoe here. One more thing: the man with the coat rented a boat. But I told him the wrong time. | What did Claasen do? | He rented a boat for you; *He told Seidel the wrong time; He lost his shoe
+R Regeln am Strand = Beach rules | Bei Flut nicht ins Watt gehen = Do not walk on the mudflats when the tide comes in | Hunde an die Leine = Dogs on a lead | *Sand bitte vorher waschen = Please wash the sand first
+Y Write Erna a postcard from the sea: the weather, what you did, and one line about Claasen. | Meer, Wetter | Liebe Erna, wir sind am Meer! Das Wetter ist wild, aber schön. Wir haben Muscheln gefunden. Herr Claasen grüßt Sie herzlich. = Dear Erna, we are at the sea! The weather is wild but beautiful. We found shells. Mr Claasen sends you warm greetings.
+E Say where you are going | Wir fahren ___. = We are going ___. | ans Meer = to the sea; nach Köln = to Cologne; an den Strand = to the beach
+K We went to the sea. | Wir sind = We (have) / ans Meer = to the sea / gefahren. = gone.
+H Vier Leute, ein Strandkorb, null Sonnencreme. = Four people, one beach chair, zero sunscreen. | „Auch der, der weint.“ Armer Tobias! = "Including the one who cries." Poor Tobias! | Falsche Uhrzeit für Seidel! Claasen, du Fuchs! = Wrong time for Seidel! Claasen, you fox! | Köln, wir kommen! = Cologne, here we come!

@@ -25,3 +25,7 @@ What they hid: "Das blaue Haus", a painting by Marlene Voss, an East German pain
 - Missions 51-100 per level are SIDE STORIES: 10 strands of 5, each strand follows one character.
 - A1 German: short main clauses, present tense, a few "möchte/kann/muss". A2: perfect tense, weil/dass/wenn. B1: relative clauses, would-forms, polite pushback. B2: argument, passive. C1: nuance, idiom. C2: rhetoric, irony.
 - sweet_du missions: never formal Sie. strict_sie: never du. Facts must be true and not stereotypes.
+## Facts already told (A1)
+- You live in Altona, 3rd floor, WG with Lukas and Aylin. Herr Wagner caretaker. Erna Petersen ground floor (78). Frau Weber is landlady AND owner of Café Morgenrot, where you work Mon/Wed/Fri 8-2 from A1-030. Tobias sold you the bike Helga. Katrin Schulz baker (du). Fisch-Kalle at the fish market named Jupp from the photo. Mira found you on ferry 62, knows "die Fünf". Dr. Yildiz GP. Mehmet barber. Nina gym. Herr Fischer swim teacher.
+- Herr Seidel = grey coat, rents number 11 on the 5th floor, opened the parcel Jupp sent (a small picture). Frau Weber refused to let him see your flat (A1-030).
+- Coffee warehouse locker (A1-018) held only a ferry timetable. Erna invited you for coffee on Sunday (A1-033 pays this off). Your own original suitcase is back.

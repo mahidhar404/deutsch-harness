@@ -1,0 +1,184 @@
+## A1-031 | Zu früh gratuliert | flat | Hamburg | The kitchen, Tuesday 11:40 p.m.
+N Lukas Meier | m | du | Birthday child in twenty minutes and secretly the most superstitious person in Hamburg.
+S Lukas turns thirty at midnight. You meet him in the kitchen, throw your arms open and shout "Alles Gute!" twenty minutes too early. His face turns white. In Germany that brings bad luck, he says, and he means it. You have until midnight to repair his future.
+O Nein! Nicht vor Mitternacht! Willst du, dass mein Jahr kaputtgeht? = No! Not before midnight! Do you want my year to be ruined?
+G Calm him down with humour and a friendly apology | An informal sorry plus a calming or funny idea. Repeating "Alles Gute" makes it worse. | Oh nein, tut mir leid! Ich habe nichts gesagt. Du hast nichts gehört! = Oh no, sorry! I said nothing. You heard nothing!
+A Hast du das gerade wirklich gesagt? = Did you really just say that? | Haha, okay. Meine Ohren sind neu. Neustart! = Haha, okay. My ears are new. Restart! | Sag nicht noch mal „Alles Gute“! Sag was anderes! = Don't say "Alles Gute" again! Say something else! | leid,sorry,entschuldig,nichts,vergiss,warte,vergessen
+G Ask what he wishes for this year | A question about a wish or plan for the new year of his life. Talking about your own birthday misses him. | Was wünschst du dir für das neue Jahr? = What do you wish for in the new year?
+A Noch zehn Minuten. Reden wir über was Schönes. = Ten more minutes. Let's talk about something nice. | Ich wünsche mir eine Reise ans Meer. Mit euch. Und ein Fahrrad, das nicht klaut. = I wish for a trip to the sea. With all of you. And a bike that doesn't get stolen. | Hm. Frag mich doch mal was über mein Jahr! = Hm. Why don't you ask me something about my year! | wünsch,wunsch,möchtest,willst,plan,träum; was,?
+G Wait for midnight, then congratulate him properly | A real birthday wish with something personal in it. A single "Glückwunsch" is what the card already says. | Alles Gute zum Geburtstag, Lukas! Du bist ein toller Freund. = Happy birthday, Lukas! You are a great friend.
+A Drei, zwei, eins ... Mitternacht! Und? = Three, two, one ... midnight! And? | Jetzt darfst du! Ich werde dreißig und weine in meinen Kakao. = Now you may! I'm turning thirty and crying into my cocoa. | Zwölf Uhr! Jetzt, jetzt! Und bitte mit Herz! = Twelve o'clock! Now, now! And with heart, please! | alles gute,glückwunsch,geburtstag,gratulier; du,dir,freund,beste,lukas,dein
+W 🎂 | der Geburtstag = the birthday | geh-BOORTS-tahk | Mein Geburtstag ist im Mai. = My birthday is in May.
+W 🎆 | die Mitternacht = midnight | MIT-er-nahkht | Um Mitternacht essen wir Kuchen. = At midnight we eat cake.
+W 🕯️ | die Kerze = the candle | KEHR-tseh | Die Kerze ist schon an. = The candle is already lit.
+W 🎈 | der Luftballon = the balloon | LOOFT-bah-long | Der Luftballon ist geplatzt. = The balloon has burst.
+W 🍫 | die Schokolade = the chocolate | shoh-koh-LAH-deh | Die Schokolade ist für dich. = The chocolate is for you.
+W 📅 | das Jahr = the year | yahr | Das Jahr war sehr schön. = The year was very nice.
+W 💌 | die Einladung = the invitation | INE-lah-doong | Die Einladung liegt auf dem Tisch. = The invitation is on the table.
+W 🎉 | feiern = to celebrate | FY-ern | Wir feiern in der Küche. = We are celebrating in the kitchen.
+W 🌠 | wünschen = to wish | VUEN-shen | Ich wünsche dir viel Glück. = I wish you lots of luck.
+W 😁 | glücklich = happy | GLUEK-likh | Heute bin ich glücklich. = Today I am happy.
+I A dark kitchen close to midnight: a chocolate birthday cake with one lit candle, a clock at 23:40, a balloon tied to the fridge, a handwritten invitation, a calendar with a new year circled, friends hiding behind the door to celebrate, and a young man who closes his eyes to wish, looking happy and nervous.
+P Superstition with a smile | Many Germans who laugh at superstition still refuse an early birthday wish. It touches an old feeling: don't be too sure of good luck before it is here. Respect the little ritual and you show that you care.
+p Birthday people pay | At work and among friends, the person with the birthday usually brings the cake or pays the round.
+C Never too early | Wishing someone a happy birthday before the day is considered bad luck in Germany. That is why friends like to celebrate into the birthday, "reinfeiern", and wait for midnight together.
+c The song in two languages | At German parties you may hear "Zum Geburtstag viel Glück", which uses the tune of "Happy Birthday".
+T PREP_CONTRACTION | zu + dem Geburtstag = for + the birthday | zum Geburtstag = for the birthday | Good wishes travel with "zum". | Alles Gute zum Geburtstag! = Happy birthday! | Alles Gute zu Geburtstag! = Happy birthday! (wrong form)
+T OTHER | ich wünsche + dir = I wish + you | Ich wünsche dir viel Glück. = I wish you lots of luck. | Whoever receives the wish is "dir" for a friend and "Ihnen" for a stranger. | Wir wünschen dir ein schönes Jahr. = We wish you a lovely year. | Wir wünschen dich ein schönes Jahr. = We wish you a lovely year. (wrong form)
+V Ich habe es 2019 zu früh gesagt. Er hatte dann ein Jahr lang Pech mit Fahrrädern. = I said it too early in 2019. Then he had bad luck with bikes for a whole year.
+B Das ist doch nur Aberglaube. Alles Gute! = That's just superstition. Happy birthday! | Okay, ich warte. Noch zwanzig Minuten. Möchtest du Kakao? = Okay, I'll wait. Twenty more minutes. Would you like cocoa? | Du bist schuld, wenn mein Reifen platzt! = It's your fault if my tyre bursts! | Being right is not the point. Waiting together with a cocoa is the present.
+X Psst! Er hört uns hinter der Tür! = Shh! He can hear us behind the door!
+L Hallo Lukas, hier ist deine Mutter! Alles Liebe zum Geburtstag! Papa und ich kommen am Sonntag um drei. Wir bringen eine Überraschung mit. = Hello Lukas, this is your mother! Lots of love on your birthday! Dad and I are coming on Sunday at three. We're bringing a surprise. | When do his parents come? | On Tuesday at midnight; *On Sunday at three; On Saturday at three
+R Einladung = Invitation | Ich werde dreißig! = I'm turning thirty! | Wir feiern am Samstag ab 20 Uhr. = We are celebrating on Saturday from 8 p.m. | *Bitte bringt keine gute Laune mit. = Please don't bring a good mood.
+Y Write a birthday card for Lukas: a wish, one thing you like about him, and a promise. | Geburtstag, wünsche | Lieber Lukas, alles Gute zum Geburtstag! Ich wünsche dir viel Glück. Du bist immer lustig. Im Sommer fahren wir ans Meer! = Dear Lukas, happy birthday! I wish you lots of luck. You are always funny. In summer we'll go to the sea!
+E Wish someone something | Ich wünsche dir ___. = I wish you ___. | viel Glück = lots of luck; ein schönes Jahr = a lovely year; gute Besserung = a good recovery
+K At midnight we eat cake. | Um Mitternacht = At midnight / essen = eat / wir = we / Kuchen. = cake.
+H ZWANZIG MINUTEN! So knapp! = TWENTY MINUTES! So close! | Er ist kreidebleich, haha. = He's as white as chalk, haha. | Ich warte auch immer bis Mitternacht. Sicher ist sicher. = I always wait until midnight too. Better safe than sorry. | Mama von Lukas, wir lieben Sie! = Lukas's mum, we love you!
+
+## A1-032 | Der Hund im Aufzug | hallway | Hamburg | The lift, stuck between floors two and three
+N Frau Blum | f | Sie | Elegant neighbour from the fourth floor, afraid of small spaces. Owner of Bruno, a dog the size of a sofa.
+S The lift works again. For four minutes. Then it stops between two floors, with you, Frau Blum, a melting ice cream and a very big dog who has decided to sit on your foot. The emergency button answers, but only in German.
+O Oh nein. Wir stehen. Bruno, bleib! Haben Sie auch Angst? = Oh no. We've stopped. Bruno, stay! Are you scared too?
+G Calm Frau Blum politely | Something calming to her in Sie form. Talking only about your ice cream leaves her alone with the fear. | Keine Angst, Frau Blum. Es kommt gleich Hilfe. = Don't be afraid, Ms Blum. Help is coming soon.
+A Die Wände kommen näher. Kommen sie näher? = The walls are coming closer. Are they coming closer? | Danke. Sie haben eine schöne Stimme. Bruno findet das auch. = Thank you. You have a lovely voice. Bruno thinks so too. | Sagen Sie bitte etwas. Irgendwas. Ich zähle die Wände. = Please say something. Anything. I'm counting the walls. | angst,ruhig,hilfe,gleich,keine sorge,atmen,gut,zusammen
+G Tell the emergency line where you are and how many you are | Place such as lift, street or floor plus the number of people. "Hilfe!" does not bring the technician to the right door. | Wir sind im Aufzug, im zweiten Stock. Wir sind zwei Personen und ein Hund. = We are in the lift, on the second floor. We are two people and a dog.
+A Hören Sie? Der Notruf spricht! Sagen Sie ihm, wo wir sind! = Do you hear? The emergency line is speaking! Tell them where we are! | „Der Techniker kommt in zwanzig Minuten.“ Zwanzig! Bruno, atme! = "The technician is coming in twenty minutes." Twenty! Bruno, breathe! | „Bitte sagen Sie Ort und Personen.“ Sagen Sie es ihm! = "Please state place and number of people." Tell them! | aufzug,lift,stock,straße,haus,altona; zwei,2,personen,hund,frau,leute
+G Pass the time: ask her a friendly question about Bruno or her life | A personal but polite question. Counting the minutes aloud does not distract her. | Wie alt ist Bruno? Und was frisst er gern? = How old is Bruno? And what does he like to eat?
+A Reden wir. Bitte. Über irgendetwas. = Let's talk. Please. About anything. | Neun! Und er liebt Käse. Übrigens, ein Herr hat gestern nach Erna gefragt. Mit Fernglas. = Nine! And he loves cheese. By the way, a gentleman asked about Erna yesterday. With binoculars. | Fragen Sie mich etwas, sonst höre ich nur den Motor. = Ask me something, or I'll only hear the motor. | wie,was,wo,wann,warum,haben sie,ist; bruno,hund,er,sie,ihr,wohnen,?
+W 🐶 | das Tier = the animal | teer | Das Tier ist sehr groß. = The animal is very big.
+W 🍦 | das Eis = the ice cream | ice | Mein Eis schmilzt! = My ice cream is melting!
+W 🦶 | der Fuß = the foot | fooss | Der Hund sitzt auf meinem Fuß. = The dog is sitting on my foot.
+W 👜 | die Handtasche = the handbag | HAHNT-tah-sheh | Die Handtasche ist sehr elegant. = The handbag is very elegant.
+W 🚨 | der Notruf = the emergency call | NOHT-roof | Der Notruf ist der rote Knopf. = The emergency call is the red button.
+W 🧑‍🔧 | der Techniker = the technician | TEKH-nee-ker | Der Techniker kommt gleich. = The technician is coming soon.
+W 😨 | die Angst = the fear | ahngst | Ich habe keine Angst. = I am not afraid.
+W 🐘 | groß = big | grohss | Bruno ist zu groß für den Aufzug. = Bruno is too big for the lift.
+W 😌 | ruhig = calm | ROO-ikh | Bleiben Sie bitte ruhig. = Please stay calm.
+W 2️⃣ | zwei = two | tsvy | Wir sind zwei Personen. = We are two people.
+I Inside a small old lift: an elegant lady clutching her handbag with fear on her face, a big dog, a huge animal, sitting on the foot of a calm young person with a melting ice cream, two floor numbers lit above the door, a red emergency call button, and the technician's boots visible through the gap.
+P Fear needs company, not facts | "Es ist nichts" rarely calms anyone. "Ich bin auch hier" does. In a tight moment, a German stranger may suddenly tell you half a life story. Listen. By the time the door opens you will be neighbours for real.
+p Useful small talk | Dogs, weather and the building are safe topics with neighbours. Money and age are not.
+C Dogs belong everywhere | Dogs are allowed in many German restaurants, shops and trains. Owners pay a yearly dog tax, "die Hundesteuer", and many dogs go to dog school.
+c Greeting in the lift | People usually say hello when they step into a lift, look at the door, and say goodbye when they leave.
+T ART_ACC_MASC | ich habe + ein Hund = I have + a dog | ich habe einen Hund = I have a dog | When you have a "der" thing or animal, "ein" becomes "einen". | Frau Blum hat einen Hund. = Ms Blum has a dog. | Frau Blum hat ein Hund. = Ms Blum has a dog. (wrong form)
+T PREP_TWOWAY_LOC | in + der Aufzug = in + the lift | im Aufzug = in the lift | You are stuck there, so it is "im". | Wir sind im Aufzug. = We are in the lift. | Wir sind in den Aufzug. = We are in the lift. (wrong form)
+V Fragen Sie nach Bruno. Dann vergisst sie den Aufzug. = Ask about Bruno. Then she forgets the lift.
+B Ihr Hund riecht. = Your dog smells. | Bruno ist ein ruhiger Hund, oder? = Bruno is a calm dog, isn't he? | Und Sie riechen nach Erdbeere. = And you smell of strawberry. | True is not always useful. In a closed lift, choose the kind truth.
+X Hallo? Ist da jemand im Aufzug? = Hello? Is someone in the lift?
+L Hier ist der Notruf. Der Techniker ist auf dem Weg. Er kommt in zwanzig Minuten. Bitte öffnen Sie die Tür nicht selbst. = This is the emergency line. The technician is on his way. He'll be there in twenty minutes. Please do not open the door yourself. | What must you not do? | *Open the door yourself; Press the red button; Talk to the technician
+R Schild im Aufzug = Sign in the lift | Höchstens 4 Personen = Maximum 4 people | *Bei Notfall bitte springen = In an emergency, please jump | Roter Knopf: Notruf = Red button: emergency call
+Y Write to Herr Wagner: the lift is broken again, say who was inside and how long you waited. | Aufzug, Hund | Guten Tag Herr Wagner, der Aufzug ist wieder kaputt. Frau Blum, ihr Hund und ich waren zwanzig Minuten drin. Bitte rufen Sie den Techniker. = Hello Mr Wagner, the lift is broken again. Ms Blum, her dog and I were inside for twenty minutes. Please call the technician.
+E Say where you are | Wir sind ___. = We are ___. | im Aufzug = in the lift; im zweiten Stock = on the second floor; im Keller = in the cellar
+K The technician is coming soon. | Der Techniker = The technician / kommt = is coming / gleich. = soon.
+H Bruno ist das ganze Meme. = Bruno is the whole meme. | R.I.P. Eis. = RIP ice cream. | Fernglas?! Seidel, wir sehen dich! = Binoculars?! Seidel, we see you! | Ich habe jetzt auch Angst und sitze auf dem Sofa. = Now I'm scared too, and I'm sitting on the sofa.
+
+## A1-033 | Kaffee und Kuchen um vier | flat | Hamburg | Erna's living room, Sunday 4 p.m. sharp
+N Frau Petersen | f | Sie | Erna, dressed up, best porcelain on the table. She has waited 37 years to tell this story and still pretends that she does not want to.
+S Erna said four o'clock, alone, with the key. There is apple cake, the curtains are closed, and on the wall hangs a photo of a harbour crane with a tiny woman inside. Eat, listen, ask the right question, and you will learn what the key opens.
+O Punkt vier. Sie können die Uhr lesen, sehr gut. Nehmen Sie Sahne? = Four on the dot. You can tell the time, very good. Do you take cream?
+G Be a polite guest: thank her and praise the cake | Thanks plus a compliment about the cake or home in formal style. Asking about the key first is what impatient people do. | Vielen Dank für die Einladung. Der Kuchen ist sehr lecker! = Thank you for the invitation. The cake is very tasty!
+A Erst Kuchen, dann Geschichten. So ist die Regel. = First cake, then stories. That is the rule. | Meine Mutter hat ihn auch so gemacht. Noch ein Stück? Das war keine Frage. = My mother made it like this too. Another slice? That was not a question. | Sie schauen auf meine Schublade, nicht auf den Kuchen. Schmeckt er nicht? = You are looking at my drawer, not at the cake. Don't you like it? | dank,einladung,schön; kuchen,lecker,schmeckt,gut,kaffee
+G Ask about the crane or her work in the harbour | A question about her past job. "Und der Schlüssel?" skips the person behind the key. | Haben Sie früher auf dem Kran gearbeitet? = Did you use to work on the crane?
+A Sie schauen immer auf das Foto an der Wand. = You keep looking at the photo on the wall. | Zweiundzwanzig Jahre! Vierzig Meter hoch, und unten nur Männer mit offenen Mündern. = Twenty-two years! Forty metres up, and below me only men with open mouths. | Schauen kann jeder. Fragen Sie ruhig. = Anyone can look. Go ahead and ask. | kran,hafen,arbeit,beruf,foto,früher; haben sie,waren sie,wie,was,wann,?
+G Ask what the key opens and promise to be careful | A question about the key plus a promise or reason for trust. A demand makes her put the cake away. | Was öffnet der Schlüssel? Ich sage es niemandem. = What does the key open? I won't tell anyone.
+A So. Und jetzt legen Sie ihn auf den Tisch. = So. And now put it on the table. | Eine Kiste aus Holz. In der Kiste war ein Bild, so schön wie ein blauer Abend. Mehr am nächsten Sonntag. = A wooden box. Inside was a painting, as beautiful as a blue evening. More next Sunday. | Ich habe 37 Jahre nichts gesagt. Warum soll ich Ihnen vertrauen? = I have said nothing for 37 years. Why should I trust you? | schlüssel,öffnet,kiste,tür,was; niemand,versprech,vorsichtig,geheim,vertrauen,sage,helfe,leise
+W 🍎 | der Apfel = the apple | AHP-fel | Der Apfel kommt aus dem Alten Land. = The apple comes from the Altes Land.
+W 🍶 | die Sahne = the cream | ZAH-neh | Die Sahne ist ganz frisch. = The cream is very fresh.
+W 🍥 | das Stück = the piece | shtuek | Möchten Sie noch ein Stück? = Would you like another piece?
+W 🛋️ | das Sofa = the sofa | ZOH-fah | Das Sofa ist älter als ich. = The sofa is older than me.
+W 🧶 | die Decke = the blanket | DEK-eh | Die Decke ist aus Wolle. = The blanket is made of wool.
+W 🗄️ | die Schublade = the drawer | SHOOP-lah-deh | In der Schublade liegt ein Brief. = There is a letter in the drawer.
+W 🤐 | das Geheimnis = the secret | geh-HIME-nis | Das ist unser Geheimnis. = That is our secret.
+W 🪵 | das Holz = the wood | holts | Die Kiste ist aus Holz. = The box is made of wood.
+W 📖 | erzählen = to tell | ehr-TSAY-len | Frau Petersen kann gut erzählen. = Ms Petersen is good at telling stories.
+W 🤤 | lecker = tasty | LEK-er | Der Apfelkuchen ist sehr lecker. = The apple cake is very tasty.
+I An old lady's living room at four in the afternoon: she lifts a finger to tell a story, a piece of tasty apple cake with cream on fine porcelain, a wool blanket on an old sofa, a half-open drawer, a carved wood box, a red apple in a bowl, a brass key on the table and a secret letter peeking out.
+P Trust grows at the pace of cake | Many older Germans share important things late and only once. The slow start, the second slice and the small questions are a quiet test. Whoever can wait is allowed to know.
+p Praise, but once | "Sehr lecker" said once with a real smile is better than five loud compliments.
+C Kaffee und Kuchen | Coffee and cake in the afternoon, usually between three and four, is a weekend ritual in many families. If someone invites you "zum Kaffee", expect cake, and arrive on time.
+c The Altes Land | The "Altes Land" near Hamburg is one of the largest fruit-growing areas in Europe, famous for its apples and cherries.
+T PREP_DAT_FIXED | aus + das Holz = out of + the wood | aus Holz = made of wood | For what something is made of, use "aus" and leave the little word out. | Der Tisch ist aus Holz. = The table is made of wood. | Der Tisch ist von Holz. = The table is made of wood. (wrong word)
+T OTHER | ich habe + gearbeitet = I have + worked | Ich habe gearbeitet. = I worked. | To talk about the past, put "habe" second and the "ge-" word at the end. | Ich habe im Hafen gearbeitet. = I worked in the harbour. | Ich habe gearbeitet im Hafen. = I worked in the harbour. (unusual order)
+V Iss zwei Stücke. Bei einem Stück erzählt sie nur vom Wetter. = Eat two pieces. With one piece she only talks about the weather.
+B Was ist jetzt mit dem Schlüssel? = So what about the key now? | Der Kuchen schmeckt wunderbar. Ist das ein altes Rezept? = The cake tastes wonderful. Is it an old recipe? | Der Schlüssel hat 37 Jahre gewartet. Er kann noch Kaffee trinken. = The key has waited 37 years. It can have a coffee first. | Going straight to business at the coffee table feels cold. Honour the cake, and the story will follow.
+X Miau! Oh, das ist nur meine Uhr. Sie klingt wie eine Katze. = Meow! Oh, that is only my clock. It sounds like a cat.
+L Hier ist Erna Petersen. Sie haben Ihre Mütze auf dem Sofa vergessen. Und noch etwas: Sprechen Sie im Treppenhaus nicht über das Bild! = This is Erna Petersen. You forgot your hat on the sofa. And one more thing: don't talk about the painting in the stairwell! | What does Erna warn you about? | The hat on the stairs; The cake with cream; *Talking about the painting in the stairwell
+R Ernas Apfelkuchen = Erna's apple cake | Sechs Äpfel, vier Eier = Six apples, four eggs | Eine Stunde im Ofen = One hour in the oven | *Zwölf Jahre warten, dann essen = Wait twelve years, then eat
+Y Write Frau Petersen a thank-you card: thank her, praise the cake, and ask if you may come again. | Kuchen, Sonntag | Liebe Frau Petersen, vielen Dank für den schönen Nachmittag. Der Kuchen war sehr lecker. Darf ich am Sonntag wiederkommen? = Dear Ms Petersen, thank you for the lovely afternoon. The cake was very tasty. May I come again on Sunday?
+E Praise something | Der Kuchen ist ___. = The cake is ___. | sehr lecker = very tasty; ganz frisch = very fresh; wunderbar = wonderful
+K I worked in the harbour. | Ich habe = I have / im Hafen = in the harbour / gearbeitet. = worked.
+H Erna auf dem Kran, vierzig Meter hoch. QUEEN. = Erna on the crane, forty metres up. QUEEN. | Ein Bild so schön wie ein blauer Abend ... = A painting as beautiful as a blue evening ... | Noch ein Stück. Das war keine Frage! = Another slice. That was not a question! | Ich will jetzt sofort Apfelkuchen. = I want apple cake right now.
+
+## A1-034 | Die Bohrmaschine am Sonntag | hallway | Hamburg | Outside your door, Sunday 10:05 a.m.
+N Herr Wagner | m | Sie | Caretaker in slippers, holding the house rules in one hand and his Sunday egg in the other.
+S One little hole for one little shelf. You switch on the drill, and three seconds later the whole building is knocking. It is Sunday. Herr Wagner is at the door, his egg is getting cold, and you did not know the holiest rule in Germany.
+O Hören Sie das? Nein? Genau. So klingt der Sonntag! Bis eben. = Do you hear that? No? Exactly. That is what Sunday sounds like! Until just now.
+G Apologise politely and stop at once | Formal apology and a promise to stop. "Nur ein Loch" is the sentence he hates most. | Das tut mir leid, Herr Wagner. Ich höre sofort auf. = I am sorry, Mr Wagner. I'll stop at once.
+A War das eine Bohrmaschine? Am Sonntag? = Was that a drill? On a Sunday? | Gut. Meine Frau darf jetzt wieder atmen. = Good. My wife may breathe again. | Das ist keine Antwort. Machen Sie weiter oder hören Sie auf? = That is no answer. Are you carrying on or stopping? | leid,entschuldig,verzeih; auf,nicht mehr,stopp,fertig,sofort,später,morgen
+G Ask when you are allowed to drill | A question about the permitted days or hours. A wild guess would bring him back next week. | Wann darf ich denn bohren? = When may I drill, then?
+A Und der Rest vom Regal? = And the rest of the shelf? | Montag bis Samstag, acht bis zwanzig Uhr. Mittags bitte Pause, da schläft das Baby im zweiten Stock. = Monday to Saturday, eight to eight. A break at midday please, the baby on the second floor is asleep. | Raten Sie nicht. Fragen Sie mich einfach. = Don't guess. Just ask me. | wann,welche,uhr,um wie viel; darf,kann,bohren,arbeiten,machen
+G Offer something to make up for it | A small offer such as coffee, rolls or help. Saying sorry a third time changes nothing. | Möchten Sie einen Kaffee? Ihr Ei ist ja jetzt kalt. = Would you like a coffee? Your egg is cold now, after all.
+A Mein Ei war sechs Minuten perfekt. Jetzt ist es kalt. = My egg was perfect at six minutes. Now it is cold. | Hm. Schwarz, ohne Zucker. Und am Montag helfe ich Ihnen mit dem Loch. Das ist ja schief. = Hm. Black, no sugar. And on Monday I'll help you with that hole. It is crooked, you know. | Ich stehe hier mit einem traurigen Ei. Fällt Ihnen etwas ein? = I am standing here with a sad egg. Does anything come to mind? | kaffee,tee,brötchen,ei,kuchen,helfen,frühstück,einlad,kochen; möchten,darf,kann,mache,bringe,gebe,koche,ihnen,sie
+W 🛠️ | die Bohrmaschine = the drill | BOHR-mah-shee-neh | Die Bohrmaschine ist zu laut. = The drill is too loud.
+W 🕳️ | das Loch = the hole | lokh | Das Loch ist schief. = The hole is crooked.
+W 🔨 | der Hammer = the hammer | HAHM-er | Der Hammer gehört Tobias. = The hammer belongs to Tobias.
+W 🧱 | die Wand = the wall | vahnt | Die Wand ist sehr dünn. = The wall is very thin.
+W 😴 | der Sonntag = Sunday | ZON-tahk | Der Sonntag ist zum Ausruhen da. = Sunday is there for resting.
+W 👶 | das Baby = the baby | BAY-bee | Das Baby schläft jetzt. = The baby is asleep now.
+W 🩴 | der Hausschuh = the slipper | HOWS-shoo | Ein Hausschuh ist grün. = One slipper is green.
+W 🔊 | laut = loud | lowt (low like "now") | Bitte nicht so laut! = Not so loud, please!
+W 🚫 | verboten = forbidden | fehr-BOH-ten | Das ist am Sonntag verboten. = That is forbidden on Sunday.
+W 👂 | hören = to hear | HUH-ren | Ich höre nichts mehr. = I don't hear anything any more.
+I A stairwell on a sunny Sunday: a caretaker in slippers with a boiled egg and the house rules, a red-faced neighbour with a loud drill and a hammer, a crooked hole in the wall, a forbidden sign with a crossed-out drill, a baby waking up behind a door and neighbours cupping their ears to hear.
+P Quiet as a gift to everyone | Sunday rest is not about controlling you. It is the one day when nobody has to compete, hurry or repair. Whoever protects the silence protects a feeling from childhood. Accept that, and you may find that you like it too.
+p "Sofort" is a peace word | The moment you say "Ich höre sofort auf", nine out of ten arguments are finished.
+C Ruhezeit | Loud work such as drilling and mowing the lawn is not allowed on Sundays and public holidays, and at night quiet is expected from about ten to six. House rules may add a midday break.
+c Sunday in the constitution | The protection of Sunday as a day of rest is written into the German constitution.
+T OTHER | ich höre + auf = I stop | Ich höre sofort auf. = I'll stop at once. | "Hören" is to hear, but "aufhören" is to stop. Listen for the little "auf" at the end. | Der Regen hört auf. = The rain is stopping. | Der Regen aufhört. = The rain is stopping. (wrong form)
+T OTHER | am Sonntag + man darf nicht = on Sunday + one may not | Am Sonntag darf man nicht bohren. = You may not drill on Sunday. | "Man" means people in general. It is the perfect word for rules. | Hier darf man nicht rauchen. = You may not smoke here. | Hier man darf nicht rauchen. = You may not smoke here. (wrong order)
+V Sag nie: „Es ist nur ein kleines Loch.“ = Never say: "It's only a little hole."
+B Ich bin gleich fertig, nur noch fünf Minuten! = I'm nearly done, just five more minutes! | Oh, das wusste ich nicht. Ich mache morgen weiter. = Oh, I didn't know. I'll carry on tomorrow. | In fünf Minuten habe ich den Mietvertrag hier. = In five minutes I'll have the rental contract here. | "Just five minutes" sounds like "my shelf is more important than all of you". Stopping at once makes you a neighbour.
+X Danke! Endlich Ruhe! = Thank you! Quiet at last!
+L Guten Tag, hier Wagner. Ich komme am Montag um neun mit meiner Wasserwaage. Machen Sie bitte vorher kein Loch! = Hello, Wagner here. I'm coming on Monday at nine with my spirit level. Please don't make any holes before then! | What does Herr Wagner ask? | Bring him an egg; *Make no holes before Monday at nine; Drill at midday
+R Hausordnung, Seite 2 = House rules, page 2 | Ruhezeit: 22 bis 6 Uhr = Quiet time: 10 p.m. to 6 a.m. | Sonntags kein Lärm = No noise on Sundays | *Atmen nur mit Erlaubnis = Breathing only with permission
+Y Write a notice for the neighbours: apologise for the noise on Sunday and say when you will continue. | Lärm, Montag | Liebe Nachbarn, der Lärm am Sonntag tut mir sehr leid. Ich kenne die Regel jetzt. Ich mache am Montag ab neun Uhr weiter. = Dear neighbours, I am very sorry about the noise on Sunday. I know the rule now. I will continue on Monday from nine.
+E Say what is not allowed | Am Sonntag darf man nicht ___. = On Sunday you may not ___. | bohren = drill; hämmern = hammer; staubsaugen = vacuum
+K I'll stop at once. | Ich = I / höre = stop (first part) / sofort = at once / auf. = stop (second part)
+H Drei Sekunden bohren, dreißig Nachbarn an der Tür. = Three seconds of drilling, thirty neighbours at the door. | Gerechtigkeit für das Ei! = Justice for the egg! | Der grüne Hausschuh macht mir Angst. = The green slipper scares me. | Wagner hilft mit dem Loch! Er mag dich! = Wagner is helping with the hole! He likes you!
+
+## A1-035 | Das Fest im Hof | hallway | Hamburg | Courtyard party with fairy lights
+N Frau Weber | f | Sie | Landlady with a glass of apple juice and a list of tenants. She gives a speech once a year. This year she wants you to give it.
+S The whole building is in the courtyard: grill, fairy lights, Bruno, the baby from the second floor. Then the lights go out, only for a minute, and when they come back the door to Erna's flat is open. Frau Weber presses a glass into your hand: "Keep everyone here and calm. Say something. Now!"
+O Schnell, bitte. Alle schauen her. Sie haben das Wort! = Quickly, please. Everyone is looking. The floor is yours!
+G Greet all the neighbours politely and introduce yourself | Addresses the whole group and says who they are. Speaking only to Frau Weber leaves the crowd restless. | Guten Abend, liebe Nachbarn! Ich heiße Sam und wohne im dritten Stock. = Good evening, dear neighbours! My name is Sam and I live on the third floor.
+A Lauter! Hinten bei den Würstchen hört man nichts. = Louder! They can't hear you at the back by the sausages. | Sehr gut. Alle schauen zu Ihnen und nicht zur Tür. = Very good. Everyone is looking at you and not at the door. | Die Leute werden unruhig. Sagen Sie Hallo, zu allen! = People are getting restless. Say hello, to everyone! | nachbar,alle,zusammen,liebe,abend; heiße,ich bin,wohne,name
+G Thank two people in the building by name and say what for | Two names or roles and at least one reason. "Danke an alle" is over in one second. | Danke an Herrn Wagner für das Schild und an Frau Blum für den Kuchen! = Thanks to Mr Wagner for the sign and to Ms Blum for the cake!
+A Weiter, weiter! Danken Sie jemandem, das dauert schön lange. = Go on, go on! Thank somebody, that takes nice and long. | Herr Wagner wischt sich die Augen. Er sagt, es ist der Rauch. = Mr Wagner is wiping his eyes. He says it's the smoke. | Wem genau, und wofür? Wir brauchen noch eine Minute! = Whom exactly, and what for? We need another minute! | dank; wagner,petersen,erna,blum,bruno,lukas,aylin,weber,tobias,yildiz,hausmeister; für,hilf,hat,haben,weil
+G Ask everyone to stay and suggest a song, a toast or a dance | An invitation to the group to do something together. Announcing a burglar would start a panic. | Bleiben Sie bitte alle hier! Wir singen jetzt zusammen ein Lied. = Please all stay here! We are going to sing a song together now.
+A Tobias ist an der Tür. Noch eine Minute, bitte! = Tobias is at the door. One more minute, please! | Alle singen! Und Tobias hat ihn: keinen Mann, aber einen grauen Knopf. = Everyone is singing! And Tobias has got it: no man, but a grey button. | Zwei Leute gehen schon! Geben Sie ihnen etwas zu tun! = Two people are already leaving! Give them something to do! | sing,lied,tanz,trink,prost,musik,spiel,essen,grill,foto,gläser; wir,alle,bleib,bitte,zusammen,lassen
+W 🎪 | das Fest = the party, the festival | fest | Das Fest ist im Hof. = The party is in the courtyard.
+W 🏡 | der Hof = the courtyard | hohf | Im Hof stehen viele Tische. = There are many tables in the courtyard.
+W 🌭 | die Wurst = the sausage | voorst | Die Wurst ist gleich fertig. = The sausage is nearly ready.
+W 🔥 | der Grill = the grill, the barbecue | gril | Der Grill ist schon heiß. = The grill is already hot.
+W 🥔 | der Kartoffelsalat = the potato salad | kar-TOFF-el-zah-laht | Der Kartoffelsalat ist von Erna. = The potato salad is by Erna.
+W 🎶 | das Lied = the song | leet | Das Lied kennen alle. = Everybody knows the song.
+W 💃 | tanzen = to dance | TAHN-tsen | Bruno will auch tanzen. = Bruno wants to dance too.
+W 🎤 | singen = to sing | ZING-en | Wir singen zusammen. = We sing together.
+W 👨‍👩‍👧‍👦 | alle = everyone | AH-leh | Alle sind heute hier. = Everyone is here today.
+W 🥳 | lustig = funny, fun | LOOS-tikh | Der Abend ist sehr lustig. = The evening is great fun.
+I A courtyard party under fairy lights where everyone sings a song with raised glasses: a hot grill with a sausage, a big bowl of potato salad, a funny huge dog trying to dance, a landlady holding a list, a speaker standing on a crate, and in the dark background one door standing open.
+P Thank people for something exact | A general "thank you all" is polite and quickly forgotten. "Thank you for the sign on my bell" goes straight to the heart, because it shows that you noticed. Caretakers in particular are rarely thanked.
+p Look at the glasses | When Germans say "Prost", they look each other in the eye. Looking away is felt as a small insult.
+C Everyone brings a salad | At many courtyard and garden parties the host provides the grill and every guest brings something, very often a potato salad. In the north it is often made with mayonnaise, in the south with broth.
+c European Neighbours' Day | Each year in late May or early June, many German cities celebrate the "Tag der Nachbarn", with tables in courtyards and streets.
+T PREP_ACC_FIXED | danke + für + der Kuchen = thanks + for + the cake | danke für den Kuchen = thanks for the cake | "Für" turns "der" into "den", even in a speech. | Danke für den schönen Abend! = Thank you for the lovely evening! | Danke für der schöne Abend! = Thank you for the lovely evening! (wrong form)
+T OTHER | wir + singen + zusammen = we + sing + together | Jetzt singen wir zusammen. = Now we sing together. | When "jetzt" opens the sentence, "wir" hops behind the action. | Jetzt tanzen alle. = Now everyone dances. | Jetzt alle tanzen. = Now everyone dances. (wrong order)
+V Danke dem Hausmeister. Er tut dann drei Wochen lang alles für dich. = Thank the caretaker. He'll do anything for you for three weeks.
+B Achtung, ein Dieb ist im Haus! = Attention, there's a thief in the building! | Kommen Sie alle zum Grill! Es gibt noch Würstchen! = Come to the grill, everyone! There are still sausages! | Um Gottes willen! Das Baby! Die Handtaschen! = For heaven's sake! The baby! The handbags! | A crowd follows a clear, happy instruction. A shock sends thirty people running to the very door you want to protect.
+X Bruno hat die Würstchen! Alle Würstchen! = Bruno has the sausages! All the sausages!
+L Hier ist Weber. Bei Frau Petersen fehlt nichts, nur die Schublade war offen. Das Schloss tauschen wir am Montag. Gut gemacht heute Abend. = This is Weber. Nothing is missing from Ms Petersen's flat, only the drawer was open. We'll change the lock on Monday. Well done tonight. | What was missing from Erna's flat? | A painting; A key; *Nothing
+R Einladung zum Hoffest = Invitation to the courtyard party | *Bitte bringen Sie eine Waschmaschine mit. = Please bring a washing machine. | Samstag ab 18 Uhr = Saturday from 6 p.m. | Grill und Getränke sind da. = Grill and drinks are provided.
+Y Write a message to all neighbours: thank them for the party, name one nice moment, and ask them to lock their doors. | Fest, Tür | Liebe Nachbarn, danke für das schöne Fest! Das Lied war wunderbar. Bitte schließen Sie nachts immer die Tür. Bis bald! = Dear neighbours, thank you for the lovely party! The song was wonderful. Please always lock the door at night. See you soon!
+E Say thank you for something | Danke für ___! = Thank you for ___! | den Abend = the evening; die Hilfe = the help; das Essen = the food
+K We are singing a song together now. | Wir singen = We are singing / jetzt = now / zusammen = together / ein Lied. = a song.
+H Eine Rede ohne Plan, vor dreißig Leuten. Ich hätte geweint. = A speech with no plan, in front of thirty people. I would have cried. | „Es ist der Rauch.“ Klar, Herr Wagner. = "It's the smoke." Sure, Mr Wagner. | EIN GRAUER KNOPF! = A GREY BUTTON! | Bruno hat gewonnen. Ende. = Bruno won. The end.
