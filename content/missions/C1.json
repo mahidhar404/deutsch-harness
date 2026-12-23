@@ -9095,5 +9095,2313 @@
     "en": "THE BARREL ISN'T CLOSED! WHAT'S IN THE BARREL?!"
    }
   ]
+ },
+ {
+  "mission_id": "C1-021",
+  "cefr": "C1",
+  "chapter": "The world of knowledge",
+  "chapter_index": 5,
+  "title_en": "The Thesis Defence",
+  "title_de": "Die Doktorprüfung",
+  "city": "München",
+  "place_en": "University on Geschwister-Scholl-Platz, seminar room, the evening before",
+  "scene": "office",
+  "goals": [
+   {
+    "goal_en": "Ask a critical examination question about her thesis",
+    "pass_if_en": "Hard on the subject, polite in tone. Attack an assumption, not her.",
+    "example": {
+     "de": "Sie sprechen von einem Streik, aber niemand hat die Arbeit niedergelegt. Woran machen Sie fest, dass es sich um Widerstand handelte und nicht bloß um schlechte Laune?",
+     "en": "You speak of a strike, but nobody stopped working. On what do you base the claim that this was resistance and not merely a bad mood?"
+    },
+    "npc_ask": {
+     "de": "Frag mich das Schlimmste. Aber siezen, bitte, wir sind im Senatssaal.",
+     "en": "Ask me the worst. But with \"Sie\", please, we're in the Senate Hall."
+    },
+    "npc_yes": {
+     "de": "Ha! Genau DIE! Davon träume ich seit März. Also: Sie arbeiteten, aber sie grüßten nicht mehr. Dreihundert Leute, sechs Wochen lang, kein einziges „Guten Morgen“. Der alte Huber hat es sogar notiert: „Man schweigt mich an.“",
+     "en": "Ha! THAT very one! I've been dreaming of that since March. Well: they worked, but they no longer said hello. Three hundred people, for six weeks, not a single \"good morning\". Old Huber even made a note of it: \"They're being silent at me.\""
+    },
+    "npc_push": {
+     "de": "„Worum geht es in Ihrer Arbeit?“ Das fragt meine Oma. Und sie fragt es härter.",
+     "en": "\"What's your thesis about?\" My gran asks that. And she asks it harder."
+    },
+    "must_include": [
+     [
+      "woran",
+      "wie",
+      "inwiefern",
+      "warum",
+      "wieso",
+      "weshalb",
+      "welche",
+      "womit"
+     ],
+     [
+      "belegen",
+      "beweis",
+      "streik",
+      "these",
+      "quelle",
+      "annahme",
+      "behaupten",
+      "widerstand",
+      "festmachen",
+      "begründ",
+      "sicher",
+      "schließen",
+      "machen sie",
+      "schweigen"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Give her a sentence for the moment when she doesn't know the answer",
+    "pass_if_en": "She goes blank easily. The sentence should buy time and still sound sovereign.",
+    "example": {
+     "de": "Sag einfach: „Das ist eine Frage, die über mein Material hinausgeht, aber ich kann sagen, was dafür spräche.“ Dann hast du drei Sekunden gewonnen und klingst trotzdem ehrlich.",
+     "en": "Just say: \"That's a question which goes beyond my material, but I can say what would speak in favour.\" Then you've gained three seconds and you still sound honest."
+    },
+    "npc_ask": {
+     "de": "Und wenn ich etwas nicht weiß? Ich werde dann rot und sage auf Baskisch „Entschuldigung“.",
+     "en": "And if I don't know something? I go red then and say sorry in Basque."
+    },
+    "npc_yes": {
+     "de": "„Über mein Material hinaus.“ Oh, das ist gut. Das klingt, als hätte das Material Schuld. Ich schreibe es mir auf die Hand. Auf beide.",
+     "en": "\"Beyond my material.\" Oh, that's good. That sounds as if the material were to blame. I'm writing it on my hand. On both."
+    },
+    "npc_push": {
+     "de": "„Du weißt doch alles!“ Danke, Mama. Und was SAGE ich?",
+     "en": "\"But you know everything!\" Thanks, Mum. And what do I SAY?"
+    },
+    "must_include": [
+     [
+      "sag",
+      "sagst",
+      "antworte",
+      "satz",
+      "könntest",
+      "formulier",
+      "einfach",
+      "zum beispiel"
+     ],
+     [
+      "frage",
+      "material",
+      "ehrlich",
+      "zeit",
+      "interessant",
+      "offen",
+      "weiterforschen",
+      "gewinnst",
+      "darüber hinaus",
+      "weiß ich nicht",
+      "noch",
+      "vermuten",
+      "spräche"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Earn the page: ask precisely about the stocktaking books of autumn 1972",
+    "pass_if_en": "You don't want gossip, you want an entry. Which object, which year, which remark?",
+    "example": {
+     "de": "Mich interessiert der Herbst 1972. Taucht dort ein Fass auf, das gezählt, aber nie verkauft wurde?",
+     "en": "I'm interested in the autumn of 1972. Does a barrel turn up there that was counted but never sold?"
+    },
+    "npc_ask": {
+     "de": "Gut, verdient ist verdient. Was willst du aus den Büchern wissen? Genau, bitte, es sind vierundneunzig Bände.",
+     "en": "Fine, a deal's a deal. What do you want to know from the books? Be precise, please, there are ninety-four volumes."
+    },
+    "npc_yes": {
+     "de": "... Woher weißt du das? Meine Lieblingsfußnote! Nummer 212! „Ein Fass, Keller drei, nicht zu veräußern.“ Es steht in jedem Jahr. In JEDEM. Und immer in derselben Handschrift. Bis letzten August.",
+     "en": "... How do you know that? My favourite footnote! Number 212! \"One barrel, cellar three, not to be disposed of.\" It's there every year. EVERY one. And always in the same handwriting. Until last August."
+    },
+    "npc_push": {
+     "de": "„Irgendwas über Theresa“? Vierundneunzig Bände, mein Schatz. Irgendwas wiegt vierzig Kilo.",
+     "en": "\"Something or other about Theresa\"? Ninety-four volumes, my dear. Something or other weighs forty kilos."
+    },
+    "must_include": [
+     [
+      "1972",
+      "neunzehnhundertzweiundsiebzig",
+      "herbst",
+      "sommer",
+      "jahr",
+      "damals"
+     ],
+     [
+      "fass",
+      "eintrag",
+      "keller",
+      "gezählt",
+      "verkauft",
+      "vermerk",
+      "inventar",
+      "bestand",
+      "bücher",
+      "buch",
+      "gegenstand",
+      "seite",
+      "handschrift"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "die Doktorarbeit",
+    "en": "the doctoral thesis",
+    "phonetic": "DOK-tor-ar-bite",
+    "emoji": "🎓",
+    "sentence": {
+     "de": "Ihre Doktorarbeit hat 412 Seiten und einen Fettfleck.",
+     "en": "Her doctoral thesis has 412 pages and one grease stain."
+    }
+   },
+   {
+    "de": "die These",
+    "en": "the thesis, the claim",
+    "phonetic": "TAY-zeh",
+    "emoji": "💡",
+    "sentence": {
+     "de": "Eine These muss man angreifen können.",
+     "en": "One has to be able to attack a thesis."
+    }
+   },
+   {
+    "de": "die Fußnote",
+    "en": "the footnote",
+    "phonetic": "FOOS-noh-teh",
+    "emoji": "🦶",
+    "sentence": {
+     "de": "Das Beste steht in der Fußnote.",
+     "en": "The best thing's in the footnote."
+    }
+   },
+   {
+    "de": "das Inventar",
+    "en": "the inventory",
+    "phonetic": "in-ven-TAR",
+    "emoji": "📦",
+    "sentence": {
+     "de": "Im Inventar steht ein Fass zu viel.",
+     "en": "There's one barrel too many in the inventory."
+    }
+   },
+   {
+    "de": "der Widerstand",
+    "en": "the resistance",
+    "phonetic": "VEE-der-shtahnt",
+    "emoji": "✊",
+    "sentence": {
+     "de": "Widerstand kann auch leise sein.",
+     "en": "Resistance can be quiet too."
+    }
+   },
+   {
+    "de": "die Forschungslücke",
+    "en": "the gap in the research",
+    "phonetic": "FOR-shoongs-lue-keh",
+    "emoji": "🕳️",
+    "sentence": {
+     "de": "In dieser Forschungslücke hat sie fünf Jahre gewohnt.",
+     "en": "She lived in this research gap for five years."
+    }
+   },
+   {
+    "de": "stichhaltig",
+    "en": "sound, well-founded",
+    "phonetic": "SHTIKH-hal-tikh",
+    "emoji": "🪨",
+    "sentence": {
+     "de": "Ein stichhaltiges Argument braucht keine Lautstärke.",
+     "en": "A sound argument doesn't need volume."
+    }
+   },
+   {
+    "de": "untermauern",
+    "en": "to underpin, to support",
+    "phonetic": "oon-ter-MOW-ern",
+    "emoji": "🧱",
+    "sentence": {
+     "de": "Sie untermauert alles mit Zahlen.",
+     "en": "She underpins everything with figures."
+    }
+   },
+   {
+    "de": "der Eintrag",
+    "en": "the entry",
+    "phonetic": "INE-trahk",
+    "emoji": "🗃️",
+    "sentence": {
+     "de": "Der Eintrag wiederholt sich seit 1972.",
+     "en": "The entry's been repeated since 1972."
+    }
+   },
+   {
+    "de": "der Aussetzer",
+    "en": "the blank, the blackout",
+    "phonetic": "OWS-zet-ser",
+    "emoji": "😨",
+    "sentence": {
+     "de": "Ein Aussetzer dauert drei Sekunden und fühlt sich an wie ein Jahr.",
+     "en": "A blank lasts three seconds and feels like a year."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "PREP_DAT_FIXED",
+    "trigger": {
+     "de": "etwas festmachen an + Verhalten",
+     "en": "to pin something on + behaviour"
+    },
+    "snapped": {
+     "de": "Woran machen Sie das fest?",
+     "en": "What do you base that on?"
+    },
+    "why_en": "The most elegant doubt in German. \"Woran\" asks for the hook on which the claim hangs.",
+    "good": {
+     "de": "Ich mache es am Tonfall fest.",
+     "en": "I base it on the tone of voice."
+    },
+    "bad": {
+     "de": "Ich mache es auf den Tonfall fest.",
+     "en": "I base it on the tone of voice. (wrong connecting word)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "es ist verboten, + zu verkaufen",
+     "en": "it's forbidden + to sell"
+    },
+    "snapped": {
+     "de": "Das Fass ist nicht zu verkaufen.",
+     "en": "The barrel isn't to be sold."
+    },
+    "why_en": "\"Ist zu\" plus an action: official German for \"must\" or \"can\". With \"nicht\" it's a prohibition in a dinner jacket.",
+    "good": {
+     "de": "Die Tür ist zu schließen.",
+     "en": "The door is to be closed."
+    },
+    "bad": {
+     "de": "Die Tür ist zu geschlossen.",
+     "en": "The door is to be closed. (wrong form at the end)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Attack the assumption, not the person",
+    "text_en": "\"What makes you so sure?\" is a slap. \"On what do you base this?\" is a lamp. The same doubt, but one of them makes the other person want to answer."
+   },
+   {
+    "title": "A sentence for the void",
+    "text_en": "Blanks last three seconds when you've got a prepared sentence and thirty when you haven't. Learn one that's true in every situation, and your head uses the time to come back."
+   }
+  ],
+  "culture": [
+   {
+    "title": "The home-made hat",
+    "text_en": "After passing their examination, German doctoral graduates often receive a hat made by their colleagues, decorated with jokes about their years in the laboratory or library. Some are drawn through town in a handcart."
+   },
+   {
+    "title": "\"Doctor\" on your ID",
+    "text_en": "A German doctorate can be entered in the passport and identity card, although it's an academic degree and not part of the name. Many holders still leave it off their doorbell."
+   }
+  ],
+  "npc": {
+   "name": "Itziar Etxeberria",
+   "gender": "f",
+   "persona_en": "Historian from Bilbao, 31, five years on one strike. Knows everything about 1972 and has forgotten how one breathes.",
+   "tone": "sweet_du"
+  },
+  "story_en": "Itziar has to defend her doctoral thesis tomorrow: \"The Silent Strike. Work and Refusal in the Munich Breweries, 1972.\" You found her because she's the only person in the world who's read the Huber brewery's stocktaking books, all of them, voluntarily. She'll tell you everything. But first you've got to play the examination board and ask her the questions she's afraid of. In exchange for every good question there's one page from the books.",
+  "opener": {
+   "de": "Setz dich dorthin und schau streng. Nein, strenger. So hat mich gerade mein Zahnarzt angeschaut. Perfekt. Erste Frage, bitte.",
+   "en": "Sit down over there and look strict. No, stricter. That's how my dentist looked at me just now. Perfect. First question, please."
+  },
+  "picture_prompt_en": "A seminar room at dusk turned into a mock courtroom: a nervous young historian with writing on both hands behind a tower of ninety-four old ledgers of inventory, a friend at a high table putting on a strict face with a blanket as a gown, her thesis bound in blue with a grease stain, a tiny footnote on the page growing legs and glowing, an entry for one barrel drawn again and again in the same handwriting down the decades, a bridge with one plank missing labelled as a gap in the research, a small brick wall holding up a light bulb as a claim, a row of old brewery workers with folded arms silently resisting in a photo, a heavy sound stone among balloons, and a thought bubble with a television gone blank.",
+  "voicemail": {
+   "de": "Frag nach dem, was gezählt, aber nie verkauft wurde.",
+   "en": "Ask about what was counted but never sold."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Ich finde deine These ehrlich gesagt falsch.",
+    "en": "To be honest, I find your thesis wrong."
+   },
+   "right": {
+    "de": "An einer Stelle konnte ich dir nicht folgen: Seite achtzig.",
+    "en": "There was one point where I couldn't follow you: page eighty."
+   },
+   "reaction": {
+    "de": "Falsch. Am Abend vorher. Reichst du mir bitte die Papiertüte zum Atmen?",
+    "en": "Wrong. The evening before. Would you pass me the paper bag to breathe into?"
+   },
+   "why_en": "The night before nobody needs a verdict. \"Konnte ich dir nicht folgen\" names the weak spot and leaves her time to repair it."
+  },
+  "interruption": {
+   "de": "Kling, kling. Hier schließt in zehn Minuten das Gebäude. Wer dann noch streikt, streikt im Dunkeln.",
+   "en": "Jingle, jingle. The building's closing in ten minutes. Anyone still on strike then will be striking in the dark."
+  },
+  "listening": {
+   "de": "BESTANDEN! Mit Auszeichnung! Der Vorsitzende hat gefragt, was der Streik gebracht habe, und ich hatte einen Aussetzer, und dann habe ich deinen Satz gesagt, und er hat GENICKT! Jetzt sitze ich mit einem Hut aus Bierdeckeln in einem Leiterwagen. Hör zu, wegen Fußnote 212: Der Streik hat angefangen, weil der alte Huber einen Lehrling entlassen hat. Einen Fassmacher aus Trabzon. Alle dreihundert haben für IHN geschwiegen.",
+   "en": "PASSED! With distinction! The chairman asked what the strike had achieved, and I went blank, and then I said your sentence and he NODDED! Now I'm sitting in a handcart in a hat made of beer mats. Listen, about footnote 212: the strike began because old Huber dismissed an apprentice. A cooper from Trabzon. All three hundred kept silent for HIM.",
+   "question_en": "Why did the workers stop greeting old Huber?",
+   "options": [
+    "Because he'd cut their wages",
+    "Because he'd dismissed a young cooper",
+    "Because he never greeted them"
+   ],
+   "correct_index": 1
+  },
+  "reading": {
+   "title": {
+    "de": "Bestandsbuch, Herbst 1972",
+    "en": "Stocktaking book, autumn 1972"
+   },
+   "clauses": [
+    {
+     "de": "Fässer, Eiche, vierhundertzwölf Stück",
+     "en": "Barrels, oak, four hundred and twelve"
+    },
+    {
+     "de": "Ein Fass, Keller drei, nicht zu veräußern",
+     "en": "One barrel, cellar three, not to be disposed of"
+    },
+    {
+     "de": "Grüße: keine erhalten",
+     "en": "Greetings: none received"
+    }
+   ],
+   "trap_index": 2
+  },
+  "writing": {
+   "prompt_en": "Write a footnote and a short acknowledgement for the printed version of Itziar's thesis: factual, with one human sentence at the end.",
+   "required_words": [
+    "Inventar",
+    "Widerstand"
+   ],
+   "reference": {
+    "de": "Das Fass in Keller drei erscheint seit 1972 in jedem Inventar der Brauerei, stets mit dem Vermerk, es sei nicht zu veräußern. Eine Erklärung dafür enthalten die Akten nicht. Ob auch darin eine Form von Widerstand lag, muss offen bleiben. Ich danke allen, die mir ihr Schweigen erklärt haben.",
+    "en": "Since 1972 the barrel in cellar three has appeared in every inventory of the brewery, always with the note that it's not to be disposed of. The files contain no explanation for this. Whether there was a form of resistance in that too must remain open. I thank everyone who explained their silence to me."
+   }
+  },
+  "pattern": {
+   "label_en": "Official instructions",
+   "template": {
+    "de": "Die ___.",
+    "en": "The ___."
+   },
+   "options": [
+    {
+     "de": "Tür ist zu schließen",
+     "en": "door is to be closed"
+    },
+    {
+     "de": "Rechnung ist zu zahlen",
+     "en": "bill is to be paid"
+    },
+    {
+     "de": "Schuhe sind auszuziehen",
+     "en": "shoes are to be taken off"
+    }
+   ]
+  },
+  "lego": {
+   "en": "What do you base that on?",
+   "chunks": [
+    {
+     "de": "Woran",
+     "en": "On what"
+    },
+    {
+     "de": "machen Sie",
+     "en": "do you make"
+    },
+    {
+     "de": "das",
+     "en": "that"
+    },
+    {
+     "de": "fest?",
+     "en": "fast?"
+    }
+   ],
+   "target": {
+    "de": "Woran machen Sie das fest?",
+    "en": "What do you base that on?"
+   }
+  },
+  "viewers": [
+   {
+    "de": "Dreihundert Leute, kein „Guten Morgen“. Härtester Streik ALLER ZEITEN.",
+    "en": "Three hundred people, no \"good morning\". Toughest strike OF ALL TIME."
+   },
+   {
+    "de": "Lieblingsfußnote Nummer 212, ich will ein T-Shirt.",
+    "en": "Favourite footnote number 212, I want a T-shirt."
+   },
+   {
+    "de": "„Irgendwas wiegt vierzig Kilo“",
+    "en": "\"Something or other weighs forty kilos\""
+   },
+   {
+    "de": "Bis LETZTEN AUGUST! Sie hat das Fass jedes Jahr GEZÄHLT!",
+    "en": "Until LAST AUGUST! She COUNTED the barrel every year!"
+   }
+  ]
+ },
+ {
+  "mission_id": "C1-022",
+  "cefr": "C1",
+  "chapter": "The world of knowledge",
+  "chapter_index": 5,
+  "title_en": "The Plagiarism Allegation",
+  "title_de": "Der Plagiatsvorwurf",
+  "city": "München",
+  "place_en": "Café in Schwabing, corner table, two coffees going cold, one novel",
+  "scene": "bakery",
+  "goals": [
+   {
+    "goal_en": "Confront him with the matching sentence without convicting him in advance",
+    "pass_if_en": "Quote, compare, ask. Leave him one honourable way out.",
+    "example": {
+     "de": "Auf Seite 112 steht: „Mittwochs bin ich eine andere, da rechnet niemand mit mir.“ Denselben Satz habe ich im Oktober auf Band gehört. Ich bin nicht hier, um zu urteilen, ich würde es gern verstehen.",
+     "en": "On page 112 it says: \"On Wednesdays I'm someone else, nobody reckons with me then.\" I heard the same sentence on tape in October. I'm not here to judge, I'd like to understand it."
+    },
+    "npc_ask": {
+     "de": "Nun? Kommen Sie als Kollege oder als Rechnung?",
+     "en": "Well? Have you come as a colleague or as an invoice?"
+    },
+    "npc_yes": {
+     "de": "„Verstehen.“ Das Wort stand in keiner der vier Zeitungen. ... Gut. Ja. Der Satz ist von ihr. Aber fragen Sie sich einmal, warum sie ihn bei Ihnen WIEDERHOLT hat. Wort für Wort. Drei Jahre nach mir.",
+     "en": "\"Understand.\" That word wasn't in any of the four newspapers. ... Fine. Yes. The sentence is hers. But ask yourself for once why she REPEATED it to you. Word for word. Three years after me."
+    },
+    "npc_push": {
+     "de": "„Sie haben gestohlen!“ Vom Dieb haben Sie nun alles gehört. Guten Tag.",
+     "en": "\"You stole!\" Well, that's all you'll hear from the thief. Good day."
+    },
+    "must_include": [
+     [
+      "seite",
+      "satz",
+      "band",
+      "wörtlich",
+      "wort für wort",
+      "steht",
+      "kapitel",
+      "zitat"
+     ],
+     [
+      "verstehen",
+      "erklären",
+      "wie kommt",
+      "frage",
+      "nicht urteilen",
+      "vielleicht",
+      "grund",
+      "zufall",
+      "kollege",
+      "wieso",
+      "warum",
+      "gern",
+      "würde"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Find out why he really gave up",
+    "pass_if_en": "He's vain and ashamed. A compliment that's true opens more than a threat does.",
+    "example": {
+     "de": "Kapitel sieben ist das beste im ganzen Buch, und ich glaube, es ist auch das ehrlichste. Hat es etwas damit zu tun, warum Sie damals aufgehört haben?",
+     "en": "Chapter seven's the best in the whole book, and I believe it's also the most honest. Does it have something to do with why you stopped back then?"
+    },
+    "npc_ask": {
+     "de": "Sie haben es gelesen. Ganz? Die Kritikerin der „Abendzeitung“ hat nach dem Klappentext aufgegeben.",
+     "en": "You've read it. All of it? The critic from the \"Abendzeitung\" gave up after the blurb."
+    },
+    "npc_yes": {
+     "de": "... Das ehrlichste. ... Ich habe damals etwas gefunden und es ihr gesagt. Ich war stolz auf mich, verstehen Sie? Sie wurde ganz ruhig und sagte: „Herr Reiser, wenn Sie das drucken, verliert eine Frau ihre Mutter.“ Da habe ich gekündigt. Und drei Jahre lang keinen Satz geschrieben.",
+     "en": "... The most honest. ... Back then I found something out and told her. I was proud of myself, you see? She went very calm and said: \"Herr Reiser, if you print that, a woman will lose her mother.\" So I resigned. And didn't write a sentence for three years."
+    },
+    "npc_push": {
+     "de": "„Schönes Cover.“ Das Cover ist von einer Maschine. Wie Ihr Kompliment.",
+     "en": "\"Nice cover.\" The cover's by a machine. Like your compliment."
+    },
+    "must_include": [
+     [
+      "kapitel",
+      "buch",
+      "roman",
+      "gelesen",
+      "satz",
+      "schön",
+      "beste",
+      "ehrlich",
+      "berührt",
+      "stark"
+     ],
+     [
+      "aufgehört",
+      "damals",
+      "grund",
+      "warum",
+      "gekündigt",
+      "gegangen",
+      "passiert",
+      "zusammenhang",
+      "herausgefunden",
+      "zu tun",
+      "verschwiegen"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Propose a solution both can live with",
+    "pass_if_en": "The sentence is Theresa's, the scandal hurts everyone. What does he admit, and what does he get in return? Concretely.",
+    "example": {
+     "de": "Mein Vorschlag wäre: Sie räumen den einen Satz öffentlich ein, und in der zweiten Auflage steht ein Dank. Dafür zieht der Verlag die Klage zurück. Und Sie geben mir, was Sie damals mitgenommen haben.",
+     "en": "My suggestion would be: you admit to the one sentence publicly, and the second edition contains an acknowledgement. In return the publisher withdraws the lawsuit. And you give me what you took with you back then."
+    },
+    "npc_ask": {
+     "de": "Frau Achebe-Stern will mich vor Gericht sehen. Ich besitze zwei Jacken und einen Kater. Was will sie pfänden?",
+     "en": "Frau Achebe-Stern wants to see me in court. I own two jackets and a tomcat. What's she going to seize?"
+    },
+    "npc_yes": {
+     "de": "Einen Satz einräumen. Ich habe mein Leben lang um Sätze gekämpft, da kann ich auch einmal einen zurückgeben. ... Mitgenommen? Sie sind besser als ich. Hier. Band dreizehn. Ich hatte es nie jemandem gesagt.",
+     "en": "Admit to one sentence. All my life I've fought for sentences, so for once I can give one back. ... Took with me? You're better than I am. Here. Tape thirteen. I'd never told anyone."
+    },
+    "npc_push": {
+     "de": "„Einigen Sie sich irgendwie.“ Irgendwie ist kein Verlag und keine Uhrzeit.",
+     "en": "\"Come to some agreement or other.\" Some or other isn't a publisher, nor a time of day."
+    },
+    "must_include": [
+     [
+      "vorschlag",
+      "könnten",
+      "würde",
+      "wäre",
+      "wenn",
+      "falls",
+      "einigen",
+      "angebot"
+     ],
+     [
+      "satz",
+      "einräumen",
+      "zugeben",
+      "danksagung",
+      "dank",
+      "auflage",
+      "klage",
+      "öffentlich",
+      "dafür",
+      "band",
+      "quelle",
+      "kennzeichnen",
+      "zurück",
+      "verlag",
+      "nennen"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "das Plagiat",
+    "en": "the (act of) plagiarism",
+    "phonetic": "plah-gee-AHT",
+    "emoji": "🗞️",
+    "sentence": {
+     "de": "Ein Plagiat erkennt man oft am besten Satz.",
+     "en": "You can often recognise plagiarism by the best sentence."
+    }
+   },
+   {
+    "de": "abschreiben",
+    "en": "to copy (from someone); to write off",
+    "phonetic": "AHP-shry-ben",
+    "emoji": "✂️",
+    "sentence": {
+     "de": "Wer abschreibt, sollte wenigstens nur Gutes abschreiben.",
+     "en": "Anyone who copies should at least only copy good things."
+    }
+   },
+   {
+    "de": "der Wortlaut",
+    "en": "the exact wording",
+    "phonetic": "VORT-lowt",
+    "emoji": "📜",
+    "sentence": {
+     "de": "Es kommt auf den Wortlaut an.",
+     "en": "It depends on the exact wording."
+    }
+   },
+   {
+    "de": "der Urheber",
+    "en": "the author, the originator",
+    "phonetic": "OOR-hay-ber",
+    "emoji": "🖋️",
+    "sentence": {
+     "de": "Urheber dieses Satzes ist eine Brauerin.",
+     "en": "The author of this sentence is a brewer."
+    }
+   },
+   {
+    "de": "die Eitelkeit",
+    "en": "the vanity",
+    "phonetic": "EYE-tel-kite",
+    "emoji": "🦚",
+    "sentence": {
+     "de": "Seine Eitelkeit trägt Cord.",
+     "en": "His vanity wears corduroy."
+    }
+   },
+   {
+    "de": "einräumen",
+    "en": "to admit, to concede",
+    "phonetic": "INE-roy-men",
+    "emoji": "🙇",
+    "sentence": {
+     "de": "Er räumt einen Satz ein, mehr nicht.",
+     "en": "He admits to one sentence, no more."
+    }
+   },
+   {
+    "de": "aufdecken",
+    "en": "to uncover",
+    "phonetic": "OWF-dek-en",
+    "emoji": "🔎",
+    "sentence": {
+     "de": "Er wollte etwas aufdecken und hat sich dann geschämt.",
+     "en": "He wanted to uncover something and was then ashamed."
+    }
+   },
+   {
+    "de": "die Klage",
+    "en": "the lawsuit; the lament",
+    "phonetic": "KLAH-geh",
+    "emoji": "⚖️",
+    "sentence": {
+     "de": "Die Klage liegt schon im Briefkasten.",
+     "en": "The lawsuit's already in the letter box."
+    }
+   },
+   {
+    "de": "der Klappentext",
+    "en": "the blurb (on a book)",
+    "phonetic": "KLAHP-en-text",
+    "emoji": "📚",
+    "sentence": {
+     "de": "Der Klappentext verspricht mehr als das Buch.",
+     "en": "The blurb promises more than the book."
+    }
+   },
+   {
+    "de": "die Anführungszeichen",
+    "en": "the quotation marks",
+    "phonetic": "AHN-fue-roongs-tsy-khen",
+    "emoji": "❝",
+    "sentence": {
+     "de": "Zwei Anführungszeichen hätten alles gerettet.",
+     "en": "Two quotation marks would've saved everything."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "denselben Satz, and not a similar one",
+     "en": "the very same sentence"
+    },
+    "snapped": {
+     "de": "Denselben Satz habe ich schon gehört.",
+     "en": "I've heard the very same sentence before."
+    },
+    "why_en": "\"Derselbe\" is one and the same, \"der gleiche\" is just like it. Two people can wear the gleiche jacket, but only in turns dieselbe.",
+    "good": {
+     "de": "Wir wohnen im selben Haus.",
+     "en": "We live in the same house."
+    },
+    "bad": {
+     "de": "Wir wohnen in der selbe Haus.",
+     "en": "We live in the same house. (wrong form)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "hätten gerettet, though they didn't",
+     "en": "would have saved"
+    },
+    "snapped": {
+     "de": "Zwei Zeichen hätten alles gerettet.",
+     "en": "Two marks would've saved everything."
+    },
+    "why_en": "\"Hätte\" plus the finished form: a past that never happened. Regret and irony live here.",
+    "good": {
+     "de": "Das hätte ich nie gedacht.",
+     "en": "I'd never have thought that."
+    },
+    "bad": {
+     "de": "Das würde ich nie gedacht.",
+     "en": "I'd never have thought that. (needs \"hätte\")"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Quote, don't accuse",
+    "text_en": "Put the two sentences side by side and stay silent. Evidence that lies on the table works without your voice, and the other person can explain instead of defending."
+   },
+   {
+    "title": "Praise what's true",
+    "text_en": "Vain people notice false compliments at once, they're connoisseurs. A specific, true one, \"chapter seven's the most honest\", gets past every suit of armour."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Seventy years after death",
+    "text_en": "In Germany a text is protected by copyright until seventy years after its author's death. After that anyone may print it, stage it or set it to music without asking."
+   },
+   {
+    "title": "Titles that were taken away",
+    "text_en": "Several German politicians have lost their doctorates because of copied passages, including a minister of defence and even a minister of education. Volunteers had compared the texts line by line on the internet."
+   }
+  ],
+  "npc": {
+   "name": "Anton Reiser",
+   "gender": "m",
+   "persona_en": "Writer, 55, your predecessor, corduroy jacket, speaks as if every sentence were being recorded. Was once almost famous.",
+   "tone": "strict_sie"
+  },
+  "story_en": "A novel has appeared: \"The Woman Who Didn't Count\". Chapter seven contains sentences that Theresa spoke onto YOUR tapes, word for word. Publisher Achebe-Stern's furious and talks of plagiarism and lawyers. The author is Anton Reiser, the ghostwriter who gave up before you. He's agreed to see you, \"but without a recorder and without cake\". There are two slices of cake on the table.",
+  "opener": {
+   "de": "Sie sind also der Mensch, der länger geblieben ist als ich. Setzen Sie sich. Sagen Sie das Wort ruhig, das mit P. Es steht heute in vier Zeitungen.",
+   "en": "So you're the person who's stayed longer than I did. Sit down. Go ahead and say the word, the one with P. It's in four newspapers today."
+  },
+  "picture_prompt_en": "A literary café in Schwabing in rainy afternoon light: a writer in worn corduroy with a peacock's feather of vanity in his buttonhole, across from him a visitor laying a novel next to a cassette, one identical sentence shining in both with a golden thread between them, two quotation marks floating above the table like small lost birds, a pair of scissors and a glue stick beside the cake for copied lines, a lawsuit in a grey envelope serving as a coaster, a lamp lifting the edge of a tablecloth to uncover something, a second edition still in the printing press visible through the window, a woman's silhouette as the originator speaking into a microphone in the coffee steam, a magnifying glass on the exact wording, and a hand admitting something by pushing over tape thirteen, a blurb peeling off the back cover.",
+  "voicemail": {
+   "de": "Lob nur, was stimmt. Er merkt es sonst sofort.",
+   "en": "Praise only what's true. Otherwise he'll notice at once."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Geben Sie doch zu, dass Sie ein Plagiator sind!",
+    "en": "Admit it, you're a plagiarist!"
+   },
+   "right": {
+    "de": "Ein Satz in Ihrem Buch gehört jemand anderem. Darüber möchte ich reden.",
+    "en": "One sentence in your book belongs to somebody else. That's what I'd like to talk about."
+   },
+   "reaction": {
+    "de": "Plagiator. Das ist kein Vorwurf, das ist ein Beruf. Ich habe schon einen.",
+    "en": "Plagiarist. That's not an accusation, that's a profession. I've already got one."
+   },
+   "why_en": "Labels make people fight for their whole self. A sentence is small enough to give back."
+  },
+  "interruption": {
+   "de": "Klirr! Zweimal Apfelstrudel, ohne Rosinen, mit Entschuldigung. Der Chef hat Ihr Buch gelesen und sagt, der Schluss ist besser als der Strudel.",
+   "en": "Clink! Two apple strudels, no raisins, with an apology. The boss has read your book and says the ending's better than the strudel."
+  },
+  "listening": {
+   "de": "Reiser. Ich habe eben der Zeitung diktiert: „Einen Satz auf Seite 112 verdanke ich einer Frau, die besser erzählt als ich.“ Danach konnte ich zum ersten Mal seit Jahren wieder schreiben. Zu Band dreizehn: Hören Sie es allein. Es ist kein Interview, sie hat bloß vergessen, das Gerät auszuschalten. Man hört eine Schublade, Papier, und dann liest sie vor. Es klingt wie ein Geburtstagsbrief. Der dreißigste.",
+   "en": "Reiser. I've just dictated to the newspaper: \"One sentence on page 112 I owe to a woman who tells stories better than I do.\" After that I was able to write again for the first time in years. About tape thirteen: listen to it alone. It's not an interview, she merely forgot to switch the machine off. You hear a drawer, paper, and then she reads aloud. It sounds like a birthday letter. The thirtieth.",
+   "question_en": "What can be heard on tape thirteen?",
+   "options": [
+    "An argument with Anton Reiser",
+    "Theresa reading a birthday letter aloud",
+    "A business meeting about the brewery"
+   ],
+   "correct_index": 1
+  },
+  "reading": {
+   "title": {
+    "de": "Korrekturzettel, zweite Auflage",
+    "en": "Correction slip, second edition"
+   },
+   "clauses": [
+    {
+     "de": "Der Satz auf Seite 112 stammt von Theresa H.",
+     "en": "The sentence on page 112 is by Theresa H."
+    },
+    {
+     "de": "Der Rest ist leider von mir.",
+     "en": "The rest is by me, unfortunately."
+    },
+    {
+     "de": "Autor und Verlag danken herzlich.",
+     "en": "The author and the publisher express their sincere thanks."
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Write the public statement for Anton Reiser: admit it clearly, no excuses, with dignity.",
+   "required_words": [
+    "Wortlaut",
+    "Urheber"
+   ],
+   "reference": {
+    "de": "In meinem Roman steht auf Seite 112 ein Satz, der nicht von mir ist. Ich habe ihn im Wortlaut übernommen, ohne ihn zu kennzeichnen. Urheber ist eine Frau, deren Vertrauen ich damit verletzt habe. Es gab dafür Gründe, aber keine Entschuldigung. In der nächsten Auflage bekommt sie den Satz zurück, in Anführungszeichen.",
+    "en": "In my novel there's a sentence on page 112 which isn't mine. I adopted it word for word without marking it. Its author is a woman whose trust I violated by doing so. There were reasons for that, but no excuse. In the next edition she'll get the sentence back, in quotation marks."
+   }
+  },
+  "pattern": {
+   "label_en": "A past that never happened",
+   "template": {
+    "de": "Das hätte ich nie ___.",
+    "en": "I'd never have ___."
+   },
+   "options": [
+    {
+     "de": "gedacht",
+     "en": "thought that"
+    },
+    {
+     "de": "gesagt",
+     "en": "said that"
+    },
+    {
+     "de": "geglaubt",
+     "en": "believed that"
+    }
+   ]
+  },
+  "lego": {
+   "en": "I've heard the very same sentence before.",
+   "chunks": [
+    {
+     "de": "Denselben Satz",
+     "en": "The very same sentence"
+    },
+    {
+     "de": "habe ich",
+     "en": "have I"
+    },
+    {
+     "de": "schon",
+     "en": "already"
+    },
+    {
+     "de": "gehört.",
+     "en": "heard."
+    }
+   ],
+   "target": {
+    "de": "Denselben Satz habe ich schon gehört.",
+    "en": "I've heard the very same sentence before."
+   }
+  },
+  "viewers": [
+   {
+    "de": "„Ohne Kuchen.“ Zwei Stück Kuchen auf dem Tisch.",
+    "en": "\"Without cake.\" Two slices of cake on the table."
+   },
+   {
+    "de": "Seine Eitelkeit trägt CORD. Notiert.",
+    "en": "His vanity wears CORDUROY. Noted."
+   },
+   {
+    "de": "„Verliert eine Frau ihre Mutter.“ Oh. OH. Er wusste es.",
+    "en": "\"A woman will lose her mother.\" Oh. OH. He knew."
+   },
+   {
+    "de": "Der DREISSIGSTE Geburtstagsbrief! Es gibt also mindestens dreißig!",
+    "en": "The THIRTIETH birthday letter! So there are at least thirty!"
+   }
+  ]
+ },
+ {
+  "mission_id": "C1-023",
+  "cefr": "C1",
+  "chapter": "The world of knowledge",
+  "chapter_index": 5,
+  "title_en": "The Experiment That Failed Twice",
+  "title_de": "Das zweimal gescheiterte Experiment",
+  "city": "München",
+  "place_en": "Brewing laboratory in Freising, just outside the city, forty test tubes, one of them's bubbling",
+  "scene": "clinic",
+  "goals": [
+   {
+    "goal_en": "Describe the two failures objectively, step by step, without blaming Quirin",
+    "pass_if_en": "What was done, what happened, what remained open. \"Hat nicht geklappt\" won't do in a lab.",
+    "example": {
+     "de": "Beim ersten Mal wurde die Hefe zu warm zugegeben, und der Sud begann zu riechen. Beim zweiten Mal wurde alles richtig gemacht, und trotzdem ist nichts passiert. Genau das finde ich auffällig.",
+     "en": "The first time the yeast was added too warm and the brew began to smell. The second time everything was done right and nevertheless nothing happened. That's precisely what I find striking."
+    },
+    "npc_ask": {
+     "de": "Quirins Protokoll besteht aus einem traurigen Gesicht. Zweimal. Erzähl du mir, was passiert ist.",
+     "en": "Quirin's report consists of a sad face. Twice. You tell me what happened."
+    },
+    "npc_yes": {
+     "de": "Zu warm. Klassiker. Aber der zweite, ja! „Alles richtig, und nichts passiert.“ Das ist der spannendste Satz in der Wissenschaft! Dann fehlt nämlich etwas, das nicht im Rezept steht.",
+     "en": "Too warm. Classic. But the second one, yes! \"Everything right, and nothing happened.\" That's the most exciting sentence in science! Because then something's missing that isn't in the recipe."
+    },
+    "npc_push": {
+     "de": "„Quirin ist halt Quirin.“ Das ist wahr, aber nicht messbar.",
+     "en": "\"Quirin's just Quirin.\" That's true, but not measurable."
+    },
+    "must_include": [
+     [
+      "wurde",
+      "wurden",
+      "zuerst",
+      "beim ersten",
+      "beim zweiten",
+      "danach",
+      "versuch",
+      "zweimal",
+      "erste"
+     ],
+     [
+      "warm",
+      "temperatur",
+      "hefe",
+      "geruch",
+      "roch",
+      "nichts",
+      "passiert",
+      "trotzdem",
+      "richtig",
+      "gegoren",
+      "sud",
+      "schritt",
+      "obwohl",
+      "auffällig",
+      "wasser"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Put forward a hypothesis about what's missing",
+    "pass_if_en": "The recipe comes from a cooper, not a brewer. Draw a conclusion and phrase it as a conjecture, not as a fact.",
+    "example": {
+     "de": "Könnte es am Holz liegen? Das Rezept stammt von einem Fassmacher. Vielleicht hat er einfach vorausgesetzt, dass man es in seinem Fass braut, und es deshalb nicht aufgeschrieben.",
+     "en": "Could it be down to the wood? The recipe comes from a cooper. Perhaps he simply took it for granted that one would brew it in his barrel, and so didn't write it down."
+    },
+    "npc_ask": {
+     "de": "Was steht in keinem Rezept, weil der Schreiber es für selbstverständlich hielt? Denk laut. Hier darf man falsch denken, wir haben Handschuhe an.",
+     "en": "What isn't in any recipe because the writer took it for granted? Think aloud. You're allowed to think wrongly here, we've got gloves on."
+    },
+    "npc_yes": {
+     "de": "Das HOLZ! ... Im Holz leben sie! Wilde Hefen, jahrzehntelang! Er hat das Fass nicht erwähnt, weil es für ihn wie ein Topf war! Und wir haben in STAHL gebraut! ... Ich brauche ein Stück von diesem Fass. Eine Daube. Einen Span. Egal.",
+     "en": "The WOOD! ... They live in the wood! Wild yeasts, for decades! He didn't mention the barrel because to him it was like a saucepan! And we brewed in STEEL! ... I need a piece of that barrel. A stave. A splinter. Doesn't matter."
+    },
+    "npc_push": {
+     "de": "„Vielleicht das Wetter?“ Wir sind im Keller, amigo. Hier gibt es kein Wetter.",
+     "en": "\"Perhaps the weather?\" We're in the basement, amigo. There's no weather here."
+    },
+    "must_include": [
+     [
+      "könnte",
+      "vielleicht",
+      "vermutlich",
+      "möglicherweise",
+      "vermute",
+      "liegt es",
+      "wäre es möglich",
+      "ich glaube",
+      "was wenn"
+     ],
+     [
+      "holz",
+      "fass",
+      "eiche",
+      "stahl",
+      "daube",
+      "wild",
+      "küfer",
+      "fassmacher",
+      "gefäß",
+      "behälter",
+      "keller"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Explain \"stir on Wednesdays\" to her and motivate her for a third attempt",
+    "pass_if_en": "It isn't chemistry, it's a love story. Tell just enough, and get her to go on.",
+    "example": {
+     "de": "Ich fürchte, der Mittwoch hat mit Chemie nichts zu tun. Mittwochs konnte sie aus dem Haus, also hat er mittwochs gerührt. Aber ein Rezept, auf das jemand so lange gewartet hat, verdient doch einen dritten Versuch, oder?",
+     "en": "I'm afraid the Wednesday has nothing to do with chemistry. On Wednesdays she could get out of the house, so he stirred on Wednesdays. But a recipe someone's waited for so long surely deserves a third attempt, doesn't it?"
+    },
+    "npc_ask": {
+     "de": "Und dann noch dieser Satz: „Mittwochs rühren.“ Ich habe drei Wochen lang Mondphasen verglichen. MONDPHASEN. Mein Institut lacht.",
+     "en": "And then there's this sentence: \"Stir on Wednesdays.\" I compared phases of the moon for three weeks. PHASES OF THE MOON. My institute's laughing."
+    },
+    "npc_yes": {
+     "de": "... Weil sie mittwochs aus dem Haus konnte. ... Ich habe einen Verliebten mit einem Mikroskop untersucht. ... Dritter Versuch. Natürlich. Rosalinde ist auch dafür, schau, sie blubbert.",
+     "en": "... Because on Wednesdays she could get out of the house. ... I examined a man in love with a microscope. ... Third attempt. Of course. Rosalinde's in favour too, look, she's bubbling."
+    },
+    "npc_push": {
+     "de": "„Ist halt so ein Spruch“? Ich habe einen MONDKALENDER gekauft!",
+     "en": "\"It's just a saying\"? I bought a MOON CALENDAR!"
+    },
+    "must_include": [
+     [
+      "mittwoch",
+      "treffen",
+      "liebe",
+      "verliebt",
+      "haus",
+      "sehen",
+      "chemie",
+      "heimlich"
+     ],
+     [
+      "versuch",
+      "noch einmal",
+      "drittes",
+      "dritten",
+      "weiter",
+      "lohnt",
+      "verdient",
+      "aufgeben",
+      "geben wir",
+      "wagen",
+      "schaffen",
+      "wer wenn nicht",
+      "probieren"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "die Hefe",
+    "en": "the yeast",
+    "phonetic": "HAY-feh",
+    "emoji": "🧫",
+    "sentence": {
+     "de": "Die Hefe lebt, also hat sie auch Launen.",
+     "en": "Yeast's alive, so it has moods too."
+    }
+   },
+   {
+    "de": "das Reagenzglas",
+    "en": "the test tube",
+    "phonetic": "ray-ah-GENTS-glahs",
+    "emoji": "🧪",
+    "sentence": {
+     "de": "Reagenzglas siebzehn heißt Rosalinde.",
+     "en": "Test tube seventeen's called Rosalinde."
+    }
+   },
+   {
+    "de": "die Hypothese",
+    "en": "the hypothesis",
+    "phonetic": "hue-poh-TAY-zeh",
+    "emoji": "🔭",
+    "sentence": {
+     "de": "Eine Hypothese darf falsch sein, aber nicht vage.",
+     "en": "A hypothesis may be wrong, but not vague."
+    }
+   },
+   {
+    "de": "die Gärung",
+    "en": "the fermentation",
+    "phonetic": "GAIR-oong",
+    "emoji": "🫧",
+    "sentence": {
+     "de": "Die Gärung beginnt immer, wenn niemand hinschaut.",
+     "en": "The fermentation always begins when nobody's looking."
+    }
+   },
+   {
+    "de": "das Mikroskop",
+    "en": "the microscope",
+    "phonetic": "mee-kroh-SKOHP",
+    "emoji": "🔬",
+    "sentence": {
+     "de": "Unter dem Mikroskop sieht Bier aus wie ein Volksfest.",
+     "en": "Under the microscope beer looks like a funfair."
+    }
+   },
+   {
+    "de": "der Fehlschlag",
+    "en": "the failure",
+    "phonetic": "FAYL-shlahk",
+    "emoji": "💥",
+    "sentence": {
+     "de": "Zwei Fehlschläge sind auch ein Ergebnis.",
+     "en": "Two failures are a result too."
+    }
+   },
+   {
+    "de": "die Abweichung",
+    "en": "the deviation",
+    "phonetic": "AHP-vy-khoong",
+    "emoji": "📏",
+    "sentence": {
+     "de": "Die kleinste Abweichung erzählt die größte Geschichte.",
+     "en": "The smallest deviation tells the biggest story."
+    }
+   },
+   {
+    "de": "der Sud",
+    "en": "the brew, the batch (of beer)",
+    "phonetic": "zoot",
+    "emoji": "🥘",
+    "sentence": {
+     "de": "Der erste Sud roch nach nassem Hund.",
+     "en": "The first brew smelled of wet dog."
+    }
+   },
+   {
+    "de": "die Zutat",
+    "en": "the ingredient",
+    "phonetic": "TSOO-taht",
+    "emoji": "🌿",
+    "sentence": {
+     "de": "Die wichtigste Zutat steht nicht im Rezept.",
+     "en": "The most important ingredient isn't in the recipe."
+    }
+   },
+   {
+    "de": "voraussetzen",
+    "en": "to take for granted, to presuppose",
+    "phonetic": "for-OWS-zet-sen",
+    "emoji": "🤷",
+    "sentence": {
+     "de": "Er hat das Fass einfach vorausgesetzt.",
+     "en": "He simply took the barrel for granted."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "PREP_DAT_FIXED",
+    "trigger": {
+     "de": "es liegt an + das Holz",
+     "en": "it's down to + the wood"
+    },
+    "snapped": {
+     "de": "Es liegt am Holz.",
+     "en": "It's down to the wood."
+    },
+    "why_en": "Searching for a cause? \"Woran liegt es?\" and \"Es liegt an\". One pair for faults, moods and broken lifts.",
+    "good": {
+     "de": "Das liegt am Wetter.",
+     "en": "That's because of the weather."
+    },
+    "bad": {
+     "de": "Das liegt auf dem Wetter.",
+     "en": "That's because of the weather. (wrong connecting word)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "die Hefe wurde zugegeben, nobody named",
+     "en": "the yeast was added"
+    },
+    "snapped": {
+     "de": "Die Hefe wurde zu warm zugegeben.",
+     "en": "The yeast was added too warm."
+    },
+    "why_en": "\"Wurde\" leaves out the culprit. In a lab it's precise, in a kitchen it's diplomatic.",
+    "good": {
+     "de": "Das Glas wurde zerbrochen.",
+     "en": "The glass was broken."
+    },
+    "bad": {
+     "de": "Das Glas wurde zerbrechen.",
+     "en": "The glass was broken. (wrong form at the end)"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "\"Everything right, and still nothing\"",
+    "text_en": "That's not the end, that's a lead. If you've made no mistake, something's missing that nobody mentioned because it seemed too obvious. Ask for the obvious."
+   },
+   {
+    "title": "Conjectures open doors",
+    "text_en": "\"Could it be that ...\" invites others to think along. A finished claim invites them only to contradict. In labs, families and meetings the question gets further."
+   }
+  ],
+  "culture": [
+   {
+    "title": "The hill with the oldest barrel",
+    "text_en": "The brewery on the Weihenstephan hill in Freising traces its licence back to the year 1040 and calls itself the oldest in the world that's still working. Next door, students from many countries take degrees in brewing."
+   },
+   {
+    "title": "Journals for failures",
+    "text_en": "Researchers in Germany and elsewhere have started publishing failed experiments on purpose, so that others needn't repeat them. There are even evenings on stage where people tell their finest flops."
+   }
+  ],
+  "npc": {
+   "name": "Dr. Nayeli Ramírez",
+   "gender": "f",
+   "persona_en": "Yeast researcher from Oaxaca, 36, gives her cultures first names. Has published more failures than others have results.",
+   "tone": "sweet_du"
+  },
+  "story_en": "Quirin wants to brew Kemal's old recipe again, for the tapping in September. Officially it's an experiment by the university in Freising, unofficially an apology to his mother. It's failed twice. The first batch smelled of wet dog, the second of nothing at all. Dr. Ramírez has forty test tubes, two failures and a suspicion. Quirin's surfing \"to think\". So you're standing in the lab in a white coat that's much too big.",
+  "opener": {
+   "de": "Sag Hallo zu Rosalinde, Rohr siebzehn. Sie ist die Einzige, die noch lebt. Die anderen hat der Mittwoch umgebracht.",
+   "en": "Say hello to Rosalinde, tube seventeen. She's the only one still alive. Wednesday killed the others."
+  },
+  "picture_prompt_en": "A brewing laboratory in a vaulted basement: a radiant yeast researcher in goggles introducing test tube seventeen, which is bubbling and wearing a tiny crown, thirty-nine silent tubes beside it, a visitor in a white coat with sleeves far too long, two cauldrons of failed brew, one smelling of a wet dog drawn in the steam, the other giving off an empty speech bubble, a microscope through which yeast cells dance like a funfair, a blackboard with a hypothesis and a sketch of an oak barrel, a moon calendar in the bin, an old recipe with a heart instead of a full stop, a ruler showing a tiny deviation, fermentation foam climbing over the edge of a glass, a saucepan everybody takes for granted, and a missing ingredient as a wooden silhouette on the shelf.",
+  "voicemail": {
+   "de": "Er war Fassmacher, kein Brauer. Was hat er nicht aufgeschrieben?",
+   "en": "He was a cooper, not a brewer. What didn't he write down?"
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Quirin hat es zweimal vermasselt.",
+    "en": "Quirin messed it up twice."
+   },
+   "right": {
+    "de": "Der Sud ist zweimal gescheitert, und wir wissen noch nicht, woran.",
+    "en": "The brew has failed twice, and we don't yet know why."
+   },
+   "reaction": {
+    "de": "Vermasselt. Schreib das mal in eine Fachzeitschrift.",
+    "en": "Messed it up. Try writing that in a specialist journal."
+   },
+   "why_en": "Blame ends research. \"Wir wissen noch nicht, woran\" turns a guilty person into a joint riddle."
+  },
+  "interruption": {
+   "de": "Blubb. Blubb-blubb. ... PSST! Rohr achtzehn! Achtzehn lebt auch! Willkommen zurück, Hildegard!",
+   "en": "Blub. Blub-blub. ... SHH! Tube eighteen! Eighteen's alive too! Welcome back, Hildegard!"
+  },
+  "listening": {
+   "de": "Nayeli hier, es ist Mitternacht, und ich tanze! Ein Pfleger vom Klinikum hat mir einen Umschlag gebracht, von einem Herrn Aydın. Darin war eine alte Daube, zwanzig Zentimeter, die lag auf seinem Nachttisch. Ich habe daran gekratzt, nur ein bisschen, und jetzt ist Rohr siebzehn übergelaufen! Auf dem Zettel stand: „Für den Jungen. Er soll mittwochs rühren, wenn er jemanden hat.“",
+   "en": "Nayeli here, it's midnight and I'm dancing! A nurse from the hospital brought me an envelope from a Herr Aydın. In it was an old stave, twenty centimetres long, it was lying on his bedside table. I scratched it, just a little, and now tube seventeen's overflowed! The note said: \"For the boy. He should stir on Wednesdays, if he's got somebody.\"",
+   "question_en": "What brought the yeast to life?",
+   "options": [
+    "Something from an old barrel stave",
+    "A new steel tank",
+    "The right phase of the moon"
+   ],
+   "correct_index": 0
+  },
+  "reading": {
+   "title": {
+    "de": "Laborzettel, Reagenzglas siebzehn",
+    "en": "Lab slip, test tube seventeen"
+   },
+   "clauses": [
+    {
+     "de": "Name der Kultur: Rosalinde",
+     "en": "Name of the culture: Rosalinde"
+    },
+    {
+     "de": "Dritter Versuch, Beginn Mittwoch",
+     "en": "Third attempt, starting on Wednesday"
+    },
+    {
+     "de": "Bitte nicht erschrecken, sie ist kitzlig",
+     "en": "Please don't startle her, she's ticklish"
+    }
+   ],
+   "trap_index": 2
+  },
+  "writing": {
+   "prompt_en": "Write the lab report on attempts one to three: factual, impersonal, with a cautious conclusion.",
+   "required_words": [
+    "Fehlschlag",
+    "Hypothese"
+   ],
+   "reference": {
+    "de": "Der erste Sud wurde bei zu hoher Temperatur angesetzt und musste verworfen werden. Der zweite blieb trotz korrekter Durchführung ohne Gärung. Aus diesem Fehlschlag ergab sich die Hypothese, dass eine wesentliche Zutat im Holz des ursprünglichen Fasses lebte. Der dritte Versuch scheint dies zu bestätigen. Er ist um Mitternacht übergelaufen.",
+    "en": "The first brew was started at too high a temperature and had to be discarded. The second remained without fermentation despite being carried out correctly. This failure gave rise to the hypothesis that an essential ingredient lived in the wood of the original barrel. The third attempt seems to confirm this. It overflowed at midnight."
+   }
+  },
+  "pattern": {
+   "label_en": "Find the cause",
+   "template": {
+    "de": "Das liegt ___.",
+    "en": "That's because of ___."
+   },
+   "options": [
+    {
+     "de": "am Wetter",
+     "en": "the weather"
+    },
+    {
+     "de": "am Holz",
+     "en": "the wood"
+    },
+    {
+     "de": "an mir",
+     "en": "me"
+    }
+   ]
+  },
+  "lego": {
+   "en": "It's down to the wood.",
+   "chunks": [
+    {
+     "de": "Es",
+     "en": "It"
+    },
+    {
+     "de": "liegt",
+     "en": "lies"
+    },
+    {
+     "de": "am",
+     "en": "with the"
+    },
+    {
+     "de": "Holz.",
+     "en": "wood."
+    }
+   ],
+   "target": {
+    "de": "Es liegt am Holz.",
+    "en": "It's down to the wood."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Sie hat MONDPHASEN verglichen. Es war LIEBE.",
+    "en": "She compared PHASES OF THE MOON. It was LOVE."
+   },
+   {
+    "de": "Rosalinde und Hildegard, beste Nebenrollen dieser Staffel.",
+    "en": "Rosalinde and Hildegard, best supporting roles this season."
+   },
+   {
+    "de": "Quirins Protokoll: trauriges Gesicht. Zweimal.",
+    "en": "Quirin's report: sad face. Twice."
+   },
+   {
+    "de": "„Mittwochs rühren, wenn er jemanden hat.“ KEMAL, du Poet!",
+    "en": "\"Stir on Wednesdays, if he's got somebody.\" KEMAL, you poet!"
+   }
+  ]
+ },
+ {
+  "mission_id": "C1-024",
+  "cefr": "C1",
+  "chapter": "The world of knowledge",
+  "chapter_index": 5,
+  "title_en": "The Industry Money",
+  "title_de": "Das Geld der Industrie",
+  "city": "München",
+  "place_en": "Private bank on Lenbachplatz, a conference room with a painting that costs more than the building",
+  "scene": "bank",
+  "goals": [
+   {
+    "goal_en": "Ask what's expected in return, elegantly but unmistakably",
+    "pass_if_en": "She'll say \"nothing\". Name the coincidence of dates politely and ask her to help you understand.",
+    "example": {
+     "de": "Drei Millionen sind eine sehr herzliche Freundschaft. Verstehen Sie mich bitte nicht falsch, aber die Verlängerung wird im selben Monat fällig, in dem die Familie abstimmt. Wie würden Sie das jemandem erklären, der misstrauischer ist als wir?",
+     "en": "Three million's a very warm friendship. Please don't get me wrong, but the extension falls due in the same month in which the family votes. How would you explain that to somebody who's more suspicious than we are?"
+    },
+    "npc_ask": {
+     "de": "Bedingungen? Aber nein. Die Forschung ist frei. Wir freuen uns nur, wenn man sich gelegentlich an uns erinnert.",
+     "en": "Conditions? But no. Research is free. We're merely pleased if one remembers us occasionally."
+    },
+    "npc_yes": {
+     "de": "... Jemandem, der misstrauischer ist. ... Sie sind geübt. Nun, ich würde ihm sagen, dass Freunde einander eben nicht im Weg stehen. Vor allem nicht im September.",
+     "en": "... To somebody more suspicious. ... You're practised. Well, I'd tell them that friends simply don't stand in each other's way. Especially not in September."
+    },
+    "npc_push": {
+     "de": "„Ist das Bestechung?“ Ein hässliches Wort für einen so schönen Raum.",
+     "en": "\"Is this bribery?\" An ugly word for such a beautiful room."
+    },
+    "must_include": [
+     [
+      "erwarten",
+      "gegenleistung",
+      "bedingung",
+      "dafür",
+      "wunsch",
+      "verpflicht",
+      "erklären",
+      "wie würden",
+      "was genau",
+      "zusammenhang"
+     ],
+     [
+      "september",
+      "abstimm",
+      "verkauf",
+      "zufall",
+      "zeitpunkt",
+      "monat",
+      "familie",
+      "brauerei",
+      "millionen",
+      "falsch",
+      "termin",
+      "anteil"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Decline the condition and keep the door open for clean money",
+    "pass_if_en": "Clear no to the link, friendly yes to research. Without moralising.",
+    "example": {
+     "de": "Die Forschung und die Brauerei sind für uns zwei verschiedene Briefumschläge, und so soll es bleiben. Wenn Ihre Stiftung die Studie weiterhin fördern möchte, ohne Kalender und ohne Erinnerung, dann sehr gern.",
+     "en": "For us research and the brewery are two different envelopes, and that's how it's to stay. If your foundation wants to go on funding the study, without a calendar and without a reminder, then with great pleasure."
+    },
+    "npc_ask": {
+     "de": "Überlegen Sie es sich in Ruhe. Zwölf Arbeitsplätze, das ist ja auch eine Verantwortung, nicht wahr?",
+     "en": "Take your time to think it over. Twelve jobs, that's a responsibility too, isn't it?"
+    },
+    "npc_yes": {
+     "de": "Zwei Umschläge. ... Hübsch gesagt. Ich fürchte, unser Vorstand besitzt nur eine Schublade. ... Aber ich habe Sie verstanden. Und ganz unter uns: Ich hätte an Ihrer Stelle dasselbe gesagt. Vor zwanzig Jahren.",
+     "en": "Two envelopes. ... Prettily put. I'm afraid our board only possesses one drawer. ... But I've understood you. And just between us: in your place I'd have said the same. Twenty years ago."
+    },
+    "npc_push": {
+     "de": "„Wir sind nicht käuflich!“ Das sagt man meistens kurz vor dem Preis.",
+     "en": "\"We can't be bought!\" People mostly say that shortly before the price."
+    },
+    "must_include": [
+     [
+      "nicht",
+      "ohne",
+      "kein",
+      "ablehn",
+      "leider",
+      "trennen",
+      "getrennt",
+      "unabhängig"
+     ],
+     [
+      "forschung",
+      "gern",
+      "wenn",
+      "weiterhin",
+      "stiftung",
+      "offen",
+      "bereit",
+      "fördern",
+      "transparent",
+      "vertrag",
+      "studie",
+      "zwei",
+      "freuen"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Give Valerie, outside in the corridor, the honest view of her options",
+    "pass_if_en": "Twelve jobs, three million, one conscience. No pathos: consequences, alternatives, first step.",
+    "example": {
+     "de": "Wenn Sie ablehnen, fehlen im Oktober zwölf Gehälter, das ist die Wahrheit. Wenn Sie annehmen, liest bei jeder Zeile der Verdacht mit. Ich würde es heute noch der Universität melden und dann bei den öffentlichen Stellen anklopfen.",
+     "en": "If you decline, twelve salaries will be missing in October, that's the truth. If you accept, suspicion will be reading along with every line. I'd report it to the university today and then knock on the doors of the public funding bodies."
+    },
+    "npc_ask": {
+     "de": "Kommen Sie kurz auf den Gang. ... Ich habe zwölf Leute. Einer hat Zwillinge. Sagen Sie mir nicht, was richtig ist, das weiß ich. Sagen Sie mir, was es kostet.",
+     "en": "Come out into the corridor for a moment. ... I've got twelve people. One of them has twins. Don't tell me what's right, I know that. Tell me what it costs."
+    },
+    "npc_yes": {
+     "de": "... Danke, dass Sie die Gehälter zuerst genannt haben. Alle anderen fangen mit der Moral an. ... Heute noch melden. Gut. Und dann rufe ich meine Mutter an. Ach so. Geht ja nicht.",
+     "en": "... Thank you for mentioning the salaries first. Everyone else starts with the morals. ... Report it today. Right. And then I'll ring my mother. Oh. I can't, can I."
+    },
+    "npc_push": {
+     "de": "„Folgen Sie Ihrem Herzen.“ Ein Muskel. Er pumpt. Er berät nicht.",
+     "en": "\"Follow your heart.\" A muscle. It pumps. It doesn't give advice."
+    },
+    "must_include": [
+     [
+      "wenn",
+      "falls",
+      "einerseits",
+      "sonst",
+      "bedeutet",
+      "kostet",
+      "würde"
+     ],
+     [
+      "stellen",
+      "gehälter",
+      "leute",
+      "zwölf",
+      "melden",
+      "universität",
+      "antrag",
+      "öffentlich",
+      "verdacht",
+      "ruf",
+      "alternative",
+      "förderung",
+      "ehrlich",
+      "vertrauen",
+      "mitarbeiter",
+      "übergang"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "die Fördergelder",
+    "en": "the funding",
+    "phonetic": "FER-der-gel-der",
+    "emoji": "💶",
+    "sentence": {
+     "de": "Ohne Fördergelder steht das Labor im Dunkeln.",
+     "en": "Without funding the lab's left in the dark."
+    }
+   },
+   {
+    "de": "die Stiftung",
+    "en": "the foundation; the endowment",
+    "phonetic": "SHTIF-toong",
+    "emoji": "🏛️",
+    "sentence": {
+     "de": "Die Stiftung hat einen harmlosen Namen und ein großes Konto.",
+     "en": "The foundation has a harmless name and a big account."
+    }
+   },
+   {
+    "de": "die Unabhängigkeit",
+    "en": "the independence",
+    "phonetic": "OON-ahp-hen-gikh-kite",
+    "emoji": "🕊️",
+    "sentence": {
+     "de": "Unabhängigkeit ist teuer, das Gegenteil ist teurer.",
+     "en": "Independence is expensive, the opposite's more expensive."
+    }
+   },
+   {
+    "de": "der Hintergedanke",
+    "en": "the ulterior motive",
+    "phonetic": "HIN-ter-geh-dahn-keh",
+    "emoji": "🎭",
+    "sentence": {
+     "de": "Ich frage ohne Hintergedanken. Fast.",
+     "en": "I'm asking without an ulterior motive. Almost."
+    }
+   },
+   {
+    "de": "beeinflussen",
+    "en": "to influence",
+    "phonetic": "beh-INE-floo-sen",
+    "emoji": "🧲",
+    "sentence": {
+     "de": "Niemand glaubt, dass man ihn beeinflussen kann.",
+     "en": "Nobody believes they can be influenced."
+    }
+   },
+   {
+    "de": "fällig",
+    "en": "due, payable",
+    "phonetic": "FEL-ikh",
+    "emoji": "📅",
+    "sentence": {
+     "de": "Die Verlängerung ist im September fällig.",
+     "en": "The extension's due in September."
+    }
+   },
+   {
+    "de": "der Lehrstuhl",
+    "en": "the (professor's) chair",
+    "phonetic": "LAYR-shtool",
+    "emoji": "🪑",
+    "sentence": {
+     "de": "Einen Lehrstuhl kann man stiften, ein Ergebnis nicht.",
+     "en": "You can endow a chair, but not a result."
+    }
+   },
+   {
+    "de": "der Geldgeber",
+    "en": "the financial backer",
+    "phonetic": "GELT-gay-ber",
+    "emoji": "🤵",
+    "sentence": {
+     "de": "Der Geldgeber lächelt und schaut auf den Kalender.",
+     "en": "The financial backer smiles and looks at the calendar."
+    }
+   },
+   {
+    "de": "die Zuwendung",
+    "en": "the donation; the affection",
+    "phonetic": "TSOO-ven-doong",
+    "emoji": "🧾",
+    "sentence": {
+     "de": "Das Wort Zuwendung meint Geld und Zärtlichkeit.",
+     "en": "The word \"Zuwendung\" means money and tenderness."
+    }
+   },
+   {
+    "de": "die Zwickmühle",
+    "en": "the dilemma, the catch-22",
+    "phonetic": "TSVIK-mue-leh",
+    "emoji": "🪤",
+    "sentence": {
+     "de": "Zwölf Gehälter oder ein gutes Gewissen: eine Zwickmühle.",
+     "en": "Twelve salaries or a clear conscience: a dilemma."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "an Ihrer Stelle + ich würde",
+     "en": "in your place + I would"
+    },
+    "snapped": {
+     "de": "An Ihrer Stelle hätte ich dasselbe gesagt.",
+     "en": "In your place I'd have said the same."
+    },
+    "why_en": "Advice in someone else's shoes. Softer than \"Sie sollten\", because you put the shoes on first.",
+    "good": {
+     "de": "An deiner Stelle würde ich warten.",
+     "en": "If I were you I'd wait."
+    },
+    "bad": {
+     "de": "In deiner Stelle würde ich warten.",
+     "en": "If I were you I'd wait. (wrong connecting word)"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "verstehen Sie mich nicht falsch, + aber",
+     "en": "don't get me wrong, + but"
+    },
+    "snapped": {
+     "de": "Verstehen Sie mich nicht falsch.",
+     "en": "Don't get me wrong."
+    },
+    "why_en": "The cushion before an uncomfortable question. Use it once per conversation, the second time it's a warning.",
+    "good": {
+     "de": "Versteh mich nicht falsch!",
+     "en": "Don't get me wrong!"
+    },
+    "bad": {
+     "de": "Versteh mir nicht falsch!",
+     "en": "Don't get me wrong! (wrong form of \"me\")"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Lend your suspicion to a third person",
+    "text_en": "\"How would you explain this to someone more suspicious than us?\" asks the hardest question without wearing it yourself. The other person answers the absent sceptic, and tells you the truth."
+   },
+   {
+    "title": "Name the price first",
+    "text_en": "If someone's facing a hard decision, begin with what it costs. Those who start with the principle sound right and unhelpful. Those who start with the salaries are believed."
+   }
+  ],
+  "culture": [
+   {
+    "title": "A country of foundations",
+    "text_en": "Germany has more than 25,000 foundations with legal capacity. They pay for research, theatres, hospitals and scholarships. The oldest still working today were founded in the Middle Ages."
+   },
+   {
+    "title": "Who pays for the laboratories",
+    "text_en": "A large share of research at German universities is paid for by outside funds. Most of it comes from public bodies that have applications examined by independent experts, a smaller part from companies."
+   }
+  ],
+  "npc": {
+   "name": "Marguerite Oyelaran",
+   "gender": "f",
+   "persona_en": "Head of the \"Globra Foundation for Memory and Enjoyment\", 52, grey silk, never says \"money\", always says \"possibility\".",
+   "tone": "strict_sie"
+  },
+  "story_en": "Valerie Huber's largest research project is about memory. Three million euros, four years, twelve jobs. Yesterday she discovered who's behind the modest foundation that pays for it: Globra, the drinks group that wants to buy the family brewery. Coincidentally, the extension's due now. Coincidentally, there's a vote among the siblings in September. Valerie's asked you to come along, \"because I tend to become a scalpel\". The coffee's excellent. That's already suspicious.",
+  "opener": {
+   "de": "Wie schön, dass Sie Zeit gefunden haben. Wir betrachten uns ja nicht als Geldgeber. Wir betrachten uns als Freunde des Erinnerns.",
+   "en": "How lovely that you found the time. You see, we don't regard ourselves as financial backers. We regard ourselves as friends of remembering."
+  },
+  "picture_prompt_en": "A private bank's silk-grey conference room with an enormously expensive painting of one single dot: an elegant foundation lady pouring perfect coffee, a cool neurologist holding her cup like a scalpel, a companion placing two separate envelopes on the table, golden funding falling from the ceiling lamp like snow with tiny price tags, a calendar with the month of September circled as due, an empty professor's chair wrapped with a bow, a magnet hidden under the tablecloth influencing a row of paper clips, a white dove of independence on the window ledge with an unlocked cage, a fox's shadow behind the friendly smile as an ulterior motive, suspicious eyes in the biscuit tin, a donation box with a heart, a finger of discretion on the lips of a marble bust, and twelve small desks in the bubble above the coffee, a financial backer's portrait on the wall, a board of directors squeezed into one drawer, a tiny mill with two doors that both close, as a dilemma.",
+  "voicemail": {
+   "de": "Frag, wie sie es einem Misstrauischen erklären würde.",
+   "en": "Ask how she'd explain it to someone suspicious."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Behalten Sie Ihr schmutziges Geld!",
+    "en": "Keep your dirty money!"
+   },
+   "right": {
+    "de": "Ihr Angebot ist großzügig, und gerade deshalb müssen wir es ablehnen.",
+    "en": "Your offer's generous, and that's precisely why we have to decline it."
+   },
+   "reaction": {
+    "de": "Schmutzig. Es ist frisch gewaschen, das kann ich Ihnen versichern.",
+    "en": "Dirty. It's freshly laundered, I can assure you."
+   },
+   "why_en": "Outrage makes you the problem. \"Gerade deshalb\" turns her own generosity into the reason, and there's no answer to that."
+  },
+  "interruption": {
+   "de": "Klopf, klopf. Verzeihung, die Handwerker. Das Bild hängt verkehrt herum. Seit 2009. Dürften wir kurz?",
+   "en": "Knock, knock. Excuse me, the workmen. The picture's hanging upside down. Since 2009. May we just?"
+  },
+  "listening": {
+   "de": "Valerie Huber. Gemeldet. Abgelehnt. Drei Millionen in zwei Wörtern, so schnell war ich noch nie arm. Die Universität überbrückt sechs Monate, die Zwillinge sind gerettet. Und dann rief Frau Oyelaran privat an. Sie rät mir, im Vertrag mit Globra den Anhang vier zu lesen, „falls Ihr Bruder ihn übersehen hat“. Warum hilft sie uns? Sie sagte: „Meine Großmutter hatte auch eine Brauerei. In Abeokuta.“",
+   "en": "Valerie Huber. Reported. Declined. Three million in two words, I've never been poor so fast. The university's bridging six months, the twins are saved. And then Frau Oyelaran rang privately. She advises me to read appendix four in the contract with Globra, \"in case your brother's overlooked it\". Why's she helping us? She said: \"My grandmother had a brewery too. In Abeokuta.\"",
+   "question_en": "What does Frau Oyelaran advise?",
+   "options": [
+    "Reading appendix four of the contract",
+    "Accepting the money after all",
+    "Speaking to Korbinian's bank"
+   ],
+   "correct_index": 0
+  },
+  "reading": {
+   "title": {
+    "de": "Einladung der Globra-Stiftung",
+    "en": "Invitation from the Globra foundation"
+   },
+   "clauses": [
+    {
+     "de": "Thema: Vom Wert des Erinnerns",
+     "en": "Topic: on the value of remembering"
+    },
+    {
+     "de": "Erinnerungen bitte an der Garderobe abgeben",
+     "en": "Please hand in memories at the cloakroom"
+    },
+    {
+     "de": "Um Antwort wird bis Freitag gebeten.",
+     "en": "A reply is requested by Friday."
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Write the letter of refusal on Valerie's behalf: grateful, brief, with a reason nobody can misunderstand.",
+   "required_words": [
+    "Unabhängigkeit",
+    "Stiftung"
+   ],
+   "reference": {
+    "de": "Sehr geehrte Frau Oyelaran, für die Großzügigkeit Ihrer Stiftung danke ich Ihnen aufrichtig. Gerade weil das Angebot so weit geht, kann ich es nicht annehmen. Eine Studie über das Erinnern verliert ihren Wert, wenn man bei jeder Zeile an den Absender denkt. Die Unabhängigkeit meiner Mitarbeiter ist nicht fällig, auch nicht im September. Mit freundlichen Grüßen, Valerie Huber",
+    "en": "Dear Frau Oyelaran, I thank you sincerely for the generosity of your foundation. Precisely because the offer goes so far, I can't accept it. A study about remembering loses its value if one thinks of the sender with every line. My staff's independence isn't due for payment, not even in September. Yours sincerely, Valerie Huber"
+   }
+  },
+  "pattern": {
+   "label_en": "Advice in someone's shoes",
+   "template": {
+    "de": "An deiner Stelle würde ich ___.",
+    "en": "If I were you I'd ___."
+   },
+   "options": [
+    {
+     "de": "warten",
+     "en": "wait"
+    },
+    {
+     "de": "schweigen",
+     "en": "keep quiet"
+    },
+    {
+     "de": "ablehnen",
+     "en": "decline"
+    }
+   ]
+  },
+  "lego": {
+   "en": "Don't get me wrong.",
+   "chunks": [
+    {
+     "de": "Verstehen",
+     "en": "Understand"
+    },
+    {
+     "de": "Sie",
+     "en": "you"
+    },
+    {
+     "de": "mich",
+     "en": "me"
+    },
+    {
+     "de": "nicht falsch.",
+     "en": "not wrongly."
+    }
+   ],
+   "target": {
+    "de": "Verstehen Sie mich nicht falsch.",
+    "en": "Don't get me wrong."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Sie sagt nie „Geld“. Sie sagt „Möglichkeit“. Mein Vermieter soll das auch lernen.",
+    "en": "She never says \"money\". She says \"possibility\". My landlord should learn that too."
+   },
+   {
+    "de": "Das Bild hängt seit 2009 VERKEHRT HERUM.",
+    "en": "The picture's been hanging UPSIDE DOWN since 2009."
+   },
+   {
+    "de": "„Ein Muskel. Er pumpt. Er berät nicht.“ Valerie, Königin.",
+    "en": "\"A muscle. It pumps. It doesn't give advice.\" Valerie, queen."
+   },
+   {
+    "de": "ANHANG VIER! Lies ANHANG VIER!",
+    "en": "APPENDIX FOUR! Read APPENDIX FOUR!"
+   }
+  ]
+ },
+ {
+  "mission_id": "C1-025",
+  "cefr": "C1",
+  "chapter": "The world of knowledge",
+  "chapter_index": 5,
+  "title_en": "The Public Lecture",
+  "title_de": "Der öffentliche Vortrag",
+  "city": "München",
+  "place_en": "Great lecture hall of the university, 800 seats, a skylight, one glass of water",
+  "scene": "office",
+  "goals": [
+   {
+    "goal_en": "Win over the hall with your first sentences",
+    "pass_if_en": "No \"Vielen Dank für die Einladung\". Start with a picture, a claim or a question that makes 800 people think of themselves.",
+    "example": {
+     "de": "Denken Sie bitte an Ihren schönsten Kindergeburtstag. Haben Sie ihn vor Augen? Gut. Mindestens die Hälfte davon ist erfunden, und zwar von Ihnen.",
+     "en": "Please think of your nicest childhood birthday. Can you picture it? Good. At least half of it's made up, and by you, what's more."
+    },
+    "npc_ask": {
+     "de": "Achthundert Menschen, ein Glas Wasser. Man hört schon das Husten. Fangen Sie an!",
+     "en": "Eight hundred people, one glass of water. You can already hear the coughing. Begin!"
+    },
+    "npc_yes": {
+     "de": "... Kein Gong. Und kein Husten. In Reihe zwölf streitet schon ein Ehepaar über einen Clown. Weiter so!",
+     "en": "... No gong. And no coughing. In row twelve a couple's already quarrelling over a clown. Keep going!"
+    },
+    "npc_push": {
+     "de": "GONG! „Es ist mir eine Ehre.“ Ihnen vielleicht. Dem Publikum ist es eine Stunde.",
+     "en": "GONG! \"It's an honour for me.\" For you, perhaps. For the audience it's an hour."
+    },
+    "must_include": [
+     [
+      "stellen sie sich",
+      "denken sie",
+      "erinnern sie",
+      "kennen sie",
+      "haben sie",
+      "wissen sie",
+      "was wäre",
+      "schließen sie"
+     ],
+     [
+      "erinner",
+      "gedächtnis",
+      "erfunden",
+      "lüge",
+      "lügt",
+      "wahr",
+      "kindheit",
+      "geburtstag",
+      "vergessen",
+      "ihr",
+      "falsch",
+      "kopf",
+      "hälfte"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Explain how memory works, with a comparison from everyday life",
+    "pass_if_en": "Valerie's slide says \"Rekonsolidierung episodischer Inhalte\". Say it so that an eleven-year-old nods.",
+    "example": {
+     "de": "Das Gedächtnis ist kein Fotoalbum, es ist eher wie ein Rezept von der Oma. Jedes Mal, wenn man es nachkocht, ändert man ein bisschen. Und irgendwann schwört man, die Oma hätte schon immer Curry hineingetan.",
+     "en": "Memory isn't a photo album, it's more like a recipe from your gran. Every time you cook it you change a little. And at some point you swear your gran always put curry in it."
+    },
+    "npc_ask": {
+     "de": "Auf der Folie steht „Rekonsolidierung episodischer Inhalte“. Meine Hand liegt am Gong.",
+     "en": "On the slide it says \"reconsolidation of episodic contents\". My hand's on the gong."
+    },
+    "npc_yes": {
+     "de": "HA! Curry! ... Die Elfjährige in der ersten Reihe hat genickt, und ihr Großvater auch, und der war früher Minister. Sie dürfen den Gong einmal selbst schlagen.",
+     "en": "HA! Curry! ... The eleven-year-old in the front row nodded, and so did her grandfather, and he used to be a minister. You may hit the gong once yourself."
+    },
+    "npc_push": {
+     "de": "GONG! „Das ist ein komplexer Prozess.“ Alles ist ein komplexer Prozess. Auch Schuhe binden.",
+     "en": "GONG! \"That's a complex process.\" Everything's a complex process. Tying your shoes too."
+    },
+    "must_include": [
+     [
+      "wie",
+      "vergleich",
+      "stellen sie sich vor",
+      "als ob",
+      "ähnlich",
+      "so wie"
+     ],
+     [
+      "gedächtnis",
+      "erinner",
+      "jedes mal",
+      "verändert",
+      "ändert",
+      "rezept",
+      "bild",
+      "kochen",
+      "neu",
+      "erzählen",
+      "kopie",
+      "geschichte",
+      "film",
+      "album",
+      "schublade",
+      "puzzle"
+     ]
+    ]
+   },
+   {
+    "goal_en": "Answer the question from the back row, before 800 people",
+    "pass_if_en": "The lady in the hat asks something only one person can ask. Answer honestly for the hall, and secretly for her.",
+    "example": {
+     "de": "Nein, ich glaube nicht, dass eine erfundene Erinnerung immer eine Lüge ist. Manchmal ist sie ein Mantel, den man jemandem umhängt, damit er nicht friert. Aber irgendwann wird es Sommer, und dann darf man ihn auch wieder abnehmen.",
+     "en": "No, I don't believe that an invented memory's always a lie. Sometimes it's a coat you put round somebody so that they don't freeze. But at some point summer comes, and then you may take it off again."
+    },
+    "npc_ask": {
+     "de": "Eine Frage aus der letzten Reihe, ganz links. Die Dame fragt: „Und wenn jemand seit vierundfünfzig Jahren eine falsche Erinnerung pflegt, aus Liebe: Ist das dann noch eine Lüge?“ ... Oh. Es ist sehr still geworden.",
+     "en": "A question from the back row, far left. The lady asks: \"And if someone's been nursing a false memory for fifty-four years, out of love: is that still a lie, then?\" ... Oh. It's gone very quiet."
+    },
+    "npc_yes": {
+     "de": "... Meine Damen und Herren. Ich ... Entschuldigung. Applaus, bitte. ... Wo ist die Dame hin? Da lag doch eben noch ein Hut.",
+     "en": "... Ladies and gentlemen. I ... excuse me. Applause, please. ... Where's the lady gone? There was a hat there just now."
+    },
+    "npc_push": {
+     "de": "GONG! Politikerantwort! Die Dame hat Sie etwas gefragt.",
+     "en": "GONG! Politician's answer! The lady asked you something."
+    },
+    "must_include": [
+     [
+      "lüge",
+      "liebe",
+      "schützen",
+      "schutz",
+      "wahrheit",
+      "erinnerung",
+      "erfunden",
+      "falsch"
+     ],
+     [
+      "aber",
+      "irgendwann",
+      "manchmal",
+      "mut",
+      "jemand",
+      "verdient",
+      "ende",
+      "zeit",
+      "mantel",
+      "dürfen",
+      "warten",
+      "erzählen",
+      "nie zu spät",
+      "glaube"
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "de": "der Vortrag",
+    "en": "the lecture, the talk",
+    "phonetic": "FOR-trahk",
+    "emoji": "🎤",
+    "sentence": {
+     "de": "Ein guter Vortrag beginnt nicht mit dem Vortragenden.",
+     "en": "A good talk doesn't begin with the speaker."
+    }
+   },
+   {
+    "de": "der Hörsaal",
+    "en": "the lecture hall",
+    "phonetic": "HER-zahl",
+    "emoji": "🏟️",
+    "sentence": {
+     "de": "Der Hörsaal ist bis auf den letzten Platz besetzt.",
+     "en": "The lecture hall's full down to the last seat."
+    }
+   },
+   {
+    "de": "anschaulich",
+    "en": "vivid, graphic",
+    "phonetic": "AHN-show-likh",
+    "emoji": "🖼️",
+    "sentence": {
+     "de": "Erklären Sie es bitte anschaulich, nicht richtig. Oder beides.",
+     "en": "Please explain it vividly, not correctly. Or both."
+    }
+   },
+   {
+    "de": "der Fachjargon",
+    "en": "the technical jargon",
+    "phonetic": "FAKH-zhar-gong",
+    "emoji": "🗣️",
+    "sentence": {
+     "de": "Fachjargon ist ein Zaun mit Doktortitel.",
+     "en": "Jargon's a fence with a doctorate."
+    }
+   },
+   {
+    "de": "der Laie",
+    "en": "the layperson",
+    "phonetic": "LYE-eh",
+    "emoji": "🧍",
+    "sentence": {
+     "de": "Der Laie stellt die besseren Fragen.",
+     "en": "The layperson asks the better questions."
+    }
+   },
+   {
+    "de": "verblüffen",
+    "en": "to amaze, to baffle",
+    "phonetic": "fehr-BLUEF-en",
+    "emoji": "😲",
+    "sentence": {
+     "de": "Ihre Antwort hat den ganzen Saal verblüfft.",
+     "en": "Her answer amazed the whole hall."
+    }
+   },
+   {
+    "de": "die Pointe",
+    "en": "the punchline",
+    "phonetic": "poh-ANG-teh",
+    "emoji": "🎯",
+    "sentence": {
+     "de": "Vor der Pointe macht man eine Pause.",
+     "en": "Before the punchline you pause."
+    }
+   },
+   {
+    "de": "der Erzähler",
+    "en": "the storyteller, the narrator",
+    "phonetic": "ehr-TSAY-ler",
+    "emoji": "🧠",
+    "sentence": {
+     "de": "Unser Kopf ist ein Erzähler, kein Archiv.",
+     "en": "Our head's a storyteller, not an archive."
+    }
+   },
+   {
+    "de": "der Gong",
+    "en": "the gong",
+    "phonetic": "gong",
+    "emoji": "🛎️",
+    "sentence": {
+     "de": "Der Gong ertönt bei jedem Fremdwort.",
+     "en": "The gong sounds at every foreign word."
+    }
+   },
+   {
+    "de": "erfunden",
+    "en": "made up, invented",
+    "phonetic": "ehr-FOON-den",
+    "emoji": "🧥",
+    "sentence": {
+     "de": "Erfunden heißt nicht automatisch gelogen.",
+     "en": "Made up doesn't automatically mean lied."
+    }
+   }
+  ],
+  "tricks": [
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "jedes Mal, wenn + man kocht es",
+     "en": "every time + you cook it"
+    },
+    "snapped": {
+     "de": "Jedes Mal, wenn man es erzählt, ändert es sich.",
+     "en": "Every time you tell it, it changes."
+    },
+    "why_en": "\"Als\" is once in the past, \"wenn\" is again and again. With \"jedes Mal\" it can only be \"wenn\".",
+    "good": {
+     "de": "Immer wenn ich lüge, werde ich rot.",
+     "en": "Whenever I lie I go red."
+    },
+    "bad": {
+     "de": "Immer als ich lüge, werde ich rot.",
+     "en": "Whenever I lie I go red. (needs \"wenn\")"
+    }
+   },
+   {
+    "rule_id": "OTHER",
+    "trigger": {
+     "de": "erfunden, und zwar von Ihnen",
+     "en": "made up, and by you, what's more"
+    },
+    "snapped": {
+     "de": "Es ist erfunden, und zwar von Ihnen.",
+     "en": "It's made up, and by you, what's more."
+    },
+    "why_en": "\"Und zwar\" adds the detail that hits home. A pause before it doubles the effect.",
+    "good": {
+     "de": "Ich komme, und zwar sofort.",
+     "en": "I'm coming, and right away at that."
+    },
+    "bad": {
+     "de": "Ich komme, und zwar ich sofort komme.",
+     "en": "I'm coming, and right away at that. (nothing is repeated after \"und zwar\")"
+    }
+   }
+  ],
+  "lukas_psychology": [
+   {
+    "title": "Begin with them, not with yourself",
+    "text_en": "The first sentence decides whether 800 brains go on or off. Give them a task about their own life, and the audience is working for you before it's noticed."
+   },
+   {
+    "title": "One picture per idea",
+    "text_en": "Pick a single comparison and stay in it. A recipe that changes is enough. If you add a river, a hard drive and an onion, all four sink."
+   }
+  ],
+  "culture": [
+   {
+    "title": "Science for a beer",
+    "text_en": "In Germany researchers explain their work in pubs, planetariums and even swimming baths. In \"science slams\" they have ten minutes each, and the audience votes. The format was invented in Darmstadt in 2006."
+   },
+   {
+    "title": "The long night",
+    "text_en": "Once a year, in many German cities, museums or laboratories stay open until after midnight. One ticket is valid for everything, including the bus, and at one in the morning children are dissecting flowers."
+   }
+  ],
+  "npc": {
+   "name": "Prof. Dr. Giulia Rautenberg",
+   "gender": "f",
+   "persona_en": "Physicist and host of the evening series \"Understood in 30 Minutes\", 61, silver trainers, a gong, no mercy for foreign words.",
+   "tone": "strict_sie"
+  },
+  "story_en": "BOSS MISSION. \"How Memory Lies\", a public lecture with Prof. Dr. Valerie Huber, sold out. At a quarter to seven Valerie loses her voice. Completely. She presses her slides into your hand and writes on a slip: \"You've been listening to a liar for eight months. You can do this.\" Eight hundred people are waiting. Professor Rautenberg has a gong and uses it for every sentence that nobody understands. And in the back row, on the far left, there's a lady in a very large hat.",
+  "opener": {
+   "de": "Sie sind nicht Frau Huber. Macht nichts, die Leute sind wegen des Themas hier und wegen des Gongs. Erster Satz sitzt oder Gong. Bitte!",
+   "en": "You're not Frau Huber. Never mind, the people are here because of the topic and because of the gong. First sentence hits home or gong. Off you go!"
+  },
+  "picture_prompt_en": "A great old lecture hall under a night-blue skylight, eight hundred faces: a stand-in speaker at the front in a warm cone of light with a glass of water, a silver-haired physicist in silver trainers beside a huge golden gong with the mallet raised, vivid pictures rising from the speaker's hands like steam: a birthday clown, a grandmother's pot with curry flying in, a coat laid round small shoulders, a memory shaped like a cook with a book, a fence made of technical jargon collapsing, an eleven-year-old layperson nodding in the front row, a couple amazed and quarrelling, a pause hanging in the air before the punchline, half a photo album painted in with invented colours, and in the last row on the far left a lady with a very large hat and a finger behind her left ear, already half in shadow next to the exit, a storyteller by the fire inside a head.",
+  "voicemail": {
+   "de": "Letzte Reihe, ganz links. Sie hört nur auf einem Ohr. Sprich deutlich.",
+   "en": "Back row, far left. She only hears with one ear. Speak clearly."
+  },
+  "blunder": {
+   "wrong": {
+    "de": "Meine Damen und Herren, ich bin leider nur der Ersatz.",
+    "en": "Ladies and gentlemen, unfortunately I'm only the substitute."
+   },
+   "right": {
+    "de": "Frau Huber hat ihre Stimme verloren. Heute Abend leihe ich ihr meine.",
+    "en": "Frau Huber has lost her voice. This evening I'm lending her mine."
+   },
+   "reaction": {
+    "de": "GONG! Niemand hat Eintritt für „leider“ bezahlt!",
+    "en": "GONG! Nobody paid admission for \"unfortunately\"!"
+   },
+   "why_en": "Making yourself small makes the evening small for everybody. \"Ich leihe ihr meine Stimme\" turns an emergency into a gesture."
+  },
+  "interruption": {
+   "de": "GOOOONG! Verzeihung! Verzeihung. Der war für mich. Ich hatte „Paradigma“ gedacht.",
+   "en": "GOOOONG! Sorry! Sorry. That one was for me. I'd thought \"paradigm\"."
+  },
+  "listening": {
+   "de": "Hier Rautenberg, mit Gong und Gänsehaut. Der Hausmeister hat in der letzten Reihe einen Hut gefunden, Größe achtundfünfzig, ohne Bissspuren. Innen steckt ein Zettel, ich lese vor: „Gut geredet. Der Mantel ist schwer geworden. Ich brauche noch den Sommer. Gebt dem Kemal die Suppe nicht so heiß.“ Können Sie damit etwas anfangen? Ich kann es nicht, und ich verstehe Quantenphysik.",
+   "en": "Rautenberg here, with gong and goose pimples. The caretaker found a hat in the back row, size fifty-eight, without bite marks. There's a note inside, I'll read it out: \"Well spoken. The coat's grown heavy. I still need the summer. Don't give Kemal his soup so hot.\" Does that mean anything to you? It doesn't to me, and I understand quantum physics.",
+   "question_en": "What does the note in the hat show?",
+   "options": [
+    "That the lady didn't like the lecture",
+    "That somebody has stolen the hat",
+    "That Theresa was there and knows about Kemal"
+   ],
+   "correct_index": 2
+  },
+  "reading": {
+   "title": {
+    "de": "Programm der Vortragsreihe",
+    "en": "Programme of the lecture series"
+   },
+   "clauses": [
+    {
+     "de": "Beginn neunzehn Uhr, Einlass achtzehn Uhr",
+     "en": "Starts at 7 p.m., doors open at 6 p.m."
+    },
+    {
+     "de": "Fremdwörter bitte ausschalten",
+     "en": "Please switch off foreign words"
+    },
+    {
+     "de": "Der Eintritt ist frei, um Spenden wird gebeten.",
+     "en": "Admission is free, donations are welcome."
+    }
+   ],
+   "trap_index": 1
+  },
+  "writing": {
+   "prompt_en": "Write the announcement text for the lecture on the university's website: vivid, no jargon, with a punchline.",
+   "required_words": [
+    "Erzähler",
+    "erfunden"
+   ],
+   "reference": {
+    "de": "Erinnern Sie sich an Ihren ersten Schultag? Sind Sie sicher? Unser Gedächtnis speichert nicht, es erzählt, und wie jeder gute Erzähler schmückt es aus. An diesem Abend erfahren Sie, wie viel von Ihrem Leben erfunden ist und warum das kein Grund zur Sorge ist. Bitte kommen Sie pünktlich. Sie werden später schwören, Sie wären es gewesen.",
+    "en": "Do you remember your first day at school? Are you sure? Our memory doesn't store, it tells stories, and like every good storyteller it embellishes. On this evening you'll learn how much of your life is made up and why that's no reason to worry. Please come on time. Later you'll swear that you did."
+   }
+  },
+  "pattern": {
+   "label_en": "Again and again",
+   "template": {
+    "de": "Immer wenn ich ___, werde ich rot.",
+    "en": "Whenever I ___ I go red."
+   },
+   "options": [
+    {
+     "de": "lüge",
+     "en": "lie"
+    },
+    {
+     "de": "singe",
+     "en": "sing"
+    },
+    {
+     "de": "gewinne",
+     "en": "win"
+    }
+   ]
+  },
+  "lego": {
+   "en": "It's made up, and by you.",
+   "chunks": [
+    {
+     "de": "Es ist",
+     "en": "It is"
+    },
+    {
+     "de": "erfunden,",
+     "en": "made up,"
+    },
+    {
+     "de": "und zwar",
+     "en": "and that"
+    },
+    {
+     "de": "von Ihnen.",
+     "en": "by you."
+    }
+   ],
+   "target": {
+    "de": "Es ist erfunden, und zwar von Ihnen.",
+    "en": "It's made up, and by you."
+   }
+  },
+  "viewers": [
+   {
+    "de": "Der Ehekrach wegen des CLOWNS. Reihe zwölf, ihr seid ich.",
+    "en": "The marital row over the CLOWN. Row twelve, you're me."
+   },
+   {
+    "de": "GONG für „leider“! Ich brauche diesen Gong im Büro.",
+    "en": "GONG for \"unfortunately\"! I need this gong at the office."
+   },
+   {
+    "de": "DER HUT! LETZTE REIHE! LINKS! SIE WAR DA!",
+    "en": "THE HAT! BACK ROW! LEFT! SHE WAS THERE!"
+   },
+   {
+    "de": "„Ich brauche noch den Sommer.“ Dann bekommst du den Sommer, Theresa.",
+    "en": "\"I still need the summer.\" Then you shall have the summer, Theresa."
+   }
+  ]
  }
 ]
