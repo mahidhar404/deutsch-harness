@@ -29,7 +29,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 TurnStatus = Literal["green", "amber", "rose"]
 NpcToneState = Literal["strict_sie", "sweet_du"]
@@ -65,6 +65,11 @@ class StreamerChatMessage(BaseModel):
     tone: Literal["green", "amber", "rose", "neutral"]
     clip_rule_id: str | None = None
 
+    @field_validator("handle")
+    @classmethod
+    def _always_with_at_sign(cls, value: str) -> str:
+        return value if value.startswith("@") else f"@{value}"
+
 
 class GoalCheck(BaseModel):
     """One goal the learner's message earned, with the words that earned it."""
@@ -88,6 +93,17 @@ class CorrectionResult(BaseModel):
     tone_ok: bool = True
     goals_met: list[GoalCheck] = Field(default_factory=list)
     still_missing_en: str = ""
+
+    @field_validator("explanation_en", "learner_en", "still_missing_en", mode="before")
+    @classmethod
+    def _null_is_nothing_to_say(cls, value: object) -> object:
+        """Small models send null instead of an empty string. That is no reason to ask again."""
+        return "" if value is None else value
+
+    @field_validator("goals_met", mode="before")
+    @classmethod
+    def _null_is_no_goal(cls, value: object) -> object:
+        return [] if value is None else value
 
 
 class WritingReview(BaseModel):

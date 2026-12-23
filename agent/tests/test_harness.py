@@ -454,3 +454,16 @@ def test_ollama_answers_without_thinking_so_it_cannot_run_out_of_tokens() -> Non
     client = OllamaClient(http_client=httpx.Client(transport=httpx.MockTransport(answer)))
     client.complete_json(system_prompt="s", user_prompt="u", schema_name="NpcReply")
     assert sent[0]["reasoning_effort"] == "none"
+
+
+def test_coach_answer_with_nulls_is_accepted_first_time() -> None:
+    raw = {
+        "status": "green",
+        "explanation_en": None,
+        "still_missing_en": None,
+        "goals_met": None,
+        "streamer_feed": [{"handle": "max_berlin", "message": "Gut!", "tone": "green"}],
+    }
+    result = CorrectionResult.model_validate(raw)
+    assert (result.explanation_en, result.still_missing_en, result.goals_met) == ("", "", [])
+    assert result.streamer_feed[0].handle == "@max_berlin"
