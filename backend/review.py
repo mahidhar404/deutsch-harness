@@ -60,11 +60,26 @@ class ReviewCollector:
                 found.setdefault(mission_id, []).append(mission_from_record(rec))
         return found
 
-    def items(self, now: datetime) -> list[LedgerRevisionItem]:
-        """All review items, newest mission first, each id once."""
+    def mission_names(self) -> list[dict[str, str]]:
+        """The missions with something to review, newest first, each one once."""
+        rows = {
+            m.mission_id: {
+                "mission_id": m.mission_id,
+                "cefr": m.cefr,
+                "title": m.title,
+                "title_de": m.title_de,
+            }
+            for m in reversed(self.missions())
+        }
+        return list(rows.values())
+
+    def items(self, now: datetime, mission_id: str = "") -> list[LedgerRevisionItem]:
+        """The review items of one mission, or of all, newest mission first, each id once."""
         runs = [r for r in self._store.list_records("story_runs") if "mission_id" in r.metadata]
         unique: dict[str, LedgerRevisionItem] = {}
         for mission in reversed(self.missions()):
+            if mission_id and mission.mission_id != mission_id:
+                continue
             for item in self._mission_items(mission, runs, now):
                 unique.setdefault(item.item_id, item)
         return list(unique.values())

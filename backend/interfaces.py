@@ -127,6 +127,7 @@ class RevisionDatabaseQuery:
     )
     only_due: bool = False
     limit: int = 50
+    mission_id: str = ""  # Empty for every mission.
 
 
 class MissionServiceProtocol(Protocol):

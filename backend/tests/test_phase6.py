@@ -253,6 +253,30 @@ def test_without_ai_the_story_script_and_rules_carry_the_mission(
     assert _seal(client, CLOSING)["mission_passed"] is True
 
 
+def test_the_review_can_show_one_mission_at_a_time(isolated_chroma: Path, tmp_path: Path) -> None:
+    store = Store(isolated_chroma)
+    client = _offline_client(store, tmp_path)
+    assert client.get("/api/revision/missions").json() == []
+    for mission_id in ("A1-001", "A1-002"):
+        content_hash = client.get(f"/api/mission/{mission_id}").json()["content_hash"]
+        append_event(
+            store, "MissionPassed", {"mission_id": mission_id, "content_hash": content_hash}
+        )
+
+    rows = client.get("/api/revision/missions").json()
+    assert [row["mission_id"] for row in rows] == ["A1-002", "A1-001"]
+    assert rows[1]["title"] == "The Swapped Suitcase"
+    everything = client.get("/api/revision", params={"limit": 500}).json()
+    parts = [
+        client.get("/api/revision", params={"limit": 500, "mission_id": row["mission_id"]}).json()
+        for row in rows
+    ]
+    for row, items in zip(rows, parts, strict=True):
+        assert items
+        assert {item["mission_id"] for item in items} == {row["mission_id"]}
+    assert len(everything) == len({i["item_id"] for items in parts for i in items})
+
+
 def test_new_story_replaces_an_opened_mission_and_keeps_the_old_one(
     isolated_chroma: Path, tmp_path: Path
 ) -> None:

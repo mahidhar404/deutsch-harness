@@ -271,6 +271,13 @@ export interface SealVerdict {
   corrected_en: string;
 }
 
+export interface ReviewMission {
+  mission_id: string;
+  cefr: string;
+  title: string;
+  title_de: string;
+}
+
 export interface RevisionItem {
   item_id: string;
   category: 'word' | 'trick' | 'listening' | 'reading' | 'writing' | 'paragraph';
@@ -401,8 +408,12 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
-  searchRevision: (q: string, category: string, onlyDue: boolean): Promise<RevisionItem[]> => {
-    const params = new URLSearchParams({ q, category, only_due: String(onlyDue), limit: '2000' });
+  /** Missions with something to review, newest first. */
+  listReviewMissions: (): Promise<ReviewMission[]> => requestJson<ReviewMission[]>('/api/revision/missions'),
+
+  /** An empty `missionId` searches every mission. */
+  searchRevision: (q: string, category: string, onlyDue: boolean, missionId: string): Promise<RevisionItem[]> => {
+    const params = new URLSearchParams({ q, category, only_due: String(onlyDue), limit: '20000', mission_id: missionId });
     return requestJson<RevisionItem[]>(`/api/revision?${params.toString()}`);
   },
 

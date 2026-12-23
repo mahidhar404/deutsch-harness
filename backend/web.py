@@ -189,11 +189,11 @@ def _register_exam_routes(app: FastAPI, service: MissionService) -> None:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
-def _register_revision_tts_routes(
-    app: FastAPI,
-    service: MissionService,
-    tts: PiperSpeechSynthesizer,
-) -> None:
+def _register_revision_routes(app: FastAPI, service: MissionService) -> None:
+    @app.get("/api/revision/missions")
+    def review_missions() -> list[dict[str, str]]:
+        return service.review_missions()
+
     @app.get("/api/revision")
     def search_revision(
         q: Annotated[str, Query(max_length=120)] = "",
@@ -201,7 +201,8 @@ def _register_revision_tts_routes(
             "all", "word", "trick", "listening", "reading", "writing", "paragraph"
         ] = "all",
         only_due: bool = False,
-        limit: Annotated[int, Query(ge=1, le=2000)] = 50,
+        limit: Annotated[int, Query(ge=1, le=20000)] = 50,
+        mission_id: Annotated[str, Query(max_length=20)] = "",
     ) -> list[dict[str, object]]:
         items = service.search_revision_database(
             RevisionDatabaseQuery(
@@ -209,6 +210,7 @@ def _register_revision_tts_routes(
                 category=category,
                 only_due=only_due,
                 limit=limit,
+                mission_id=mission_id,
             )
         )
         return [asdict(item) for item in items]
@@ -221,6 +223,8 @@ def _register_revision_tts_routes(
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
 
+
+def _register_tts_routes(app: FastAPI, tts: PiperSpeechSynthesizer) -> None:
     @app.post("/api/tts")
     def synthesize_speech(body: TtsBody) -> dict[str, object]:
         try:
@@ -266,7 +270,8 @@ def create_app(
     _register_core_routes(app, resolved_service)
     _register_turn_routes(app, resolved_service)
     _register_exam_routes(app, resolved_service)
-    _register_revision_tts_routes(app, resolved_service, resolved_tts)
+    _register_revision_routes(app, resolved_service)
+    _register_tts_routes(app, resolved_tts)
 
     dist_dir = static_dir or (ROOT / "web" / "dist")
     if dist_dir.is_dir():

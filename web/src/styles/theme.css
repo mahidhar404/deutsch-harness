@@ -479,6 +479,8 @@ textarea:focus-visible, input[type='search']:focus-visible { border-color: var(-
 .collection { display: grid; gap: 14px; justify-items: start; }
 .collection-head { display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 8px; }
 .collection-head h2 { font-size: 1.5rem; }
+.mission-pick { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; width: 100%; font-weight: 700; }
+.mission-pick select { flex: 1 1 260px; min-width: 0; min-height: 52px; padding: 0 16px; border-radius: 16px; border: 3px solid var(--line); background: var(--white); color: inherit; font: inherit; cursor: pointer; }
 .search { position: relative; width: 100%; }
 .search .icon { position: absolute; left: 16px; top: 50%; translate: 0 -50%; color: var(--ink-2); }
 .search input { padding-left: 46px; }

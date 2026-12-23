@@ -601,6 +601,7 @@ The whole learner-facing app in `web/` was redrawn. The backend and its API did 
 - **Create**: the AI writes a mission in three parts, then practice that fits the story. A second call checks each part like a strict teacher, and the first call fixes what it finds, up to three times. A story part that is still wrong stops the mission, so no wrong German is saved. Practice that is still wrong is replaced by practice from the closest checked story. Sound guides always come from the checked stories. It is saved as `MY-001` and never takes a slot on the map.
 - **Side missions**: the 300 missions 051 to 100 stay in the database, but the map hides them and the app never suggests one until they have stories of their own.
 - **Facts (`backend/insights.py`)**: "Lukas says" and "Good to know" are written in advance and stored with their mission, so no AI is asked while you play. Every fact you see is saved in `insight_views` (append-only). The extra facts are always unread ones, picked by shared rare words with the mission and with facts you read before. The next ten missions keep their facts for themselves.
+- **Review by mission**: `GET /api/revision/missions` lists the missions with something to review, and `mission_id` on `GET /api/revision` loads only one of them. The page starts with the newest mission; "All missions" is the first entry of the drop-down.
 - **Review (`backend/review.py`)**: words, tricks, voice notes, letters, every message and every final text of a finished mission.
 
 ## 2. Catches Worth Remembering

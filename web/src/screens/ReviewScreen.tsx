@@ -1,7 +1,7 @@
 /** Everything the learner has met so far: progress, flashcards, and a searchable list. */
 
 import { useEffect, useState } from 'react';
-import { api, type BoardState, type HealthState, type MissionPublic, type RevisionItem, type SeenInsight } from '../lib/api';
+import { api, type BoardState, type HealthState, type MissionPublic, type ReviewMission, type RevisionItem, type SeenInsight } from '../lib/api';
 import { useApp } from '../lib/app';
 import { cleanTip, cleanTitle, objectFor } from '../lib/content';
 import { playSfx } from '../lib/sound';
@@ -31,6 +31,7 @@ const EMPTY_TEXT: Record<Category, string> = {
 };
 const CATEGORY_EMOJI: Record<RevisionItem['category'], string> = { word: '', trick: '🧩', listening: '🎧', reading: '📄', writing: '💬', paragraph: '✍️' };
 
+const groupOf = (m: ReviewMission) => (m.mission_id.startsWith('MY-') ? 'Your own missions' : `Level ${m.cefr}`);
 const artFor = (item: RevisionItem) => (item.category === 'word' ? objectFor(`${item.german_text} ${item.english_summary}`) : 'book');
 
 interface ReviewScreenProps {
@@ -49,6 +50,10 @@ export function ReviewScreen({ board, health, mission, streak, onReplay, onNext 
   const [category, setCategory] = useState<Category>('all');
   const [visible, setVisible] = useState(PAGE);
   const [dueOnly, setDueOnly] = useState(false);
+  const [missions, setMissions] = useState<ReviewMission[] | null>(null);
+  /** Null until the learner picks one: then the newest mission shows. Empty means all missions. */
+  const [everything, setEverything] = useState<RevisionItem[] | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
   const [items, setItems] = useState<RevisionItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
@@ -62,21 +67,36 @@ export function ReviewScreen({ board, health, mission, streak, onReplay, onNext 
 
   useEffect(() => {
     let live = true;
+    api
+      .listReviewMissions()
+      .then((res) => { if (live) setMissions(res); return api.searchRevision('', 'all', false, ''); })
+      .then((res) => { if (live) setEverything(res); })
+      .catch((err: unknown) => { if (live) setError(err instanceof Error ? err.message : 'No connection.'); });
+    return () => { live = false; };
+  }, [retry]);
+
+  const from = picked ?? missions?.[0]?.mission_id ?? '';
+
+  useEffect(() => {
+    if (!missions) return;
+    let live = true;
     setError(null);
     setVisible(PAGE);
     api
-      .searchRevision(search, category, dueOnly)
+      .searchRevision(search, category, dueOnly, from)
       .then((res) => { if (live) setItems(res); })
       .catch((err: unknown) => { if (live) { setItems([]); setError(err instanceof Error ? err.message : 'No connection.'); } });
     return () => { live = false; };
-  }, [search, category, dueOnly, retry]);
+  }, [search, category, dueOnly, from, missions]);
 
   async function grade(item: RevisionItem, remembered: boolean): Promise<boolean> {
     if (saving) return false;
     setSaving(item.item_id);
     try {
       const next = await api.quickReview(item.item_id, remembered);
-      setItems((list) => list?.map((x) => (x.item_id === item.item_id ? { ...x, fsrs_recall_prob: next.fsrs_recall_prob, due_iso: next.due_iso } : x)) ?? null);
+      const update = (list: RevisionItem[] | null) => list?.map((x) => (x.item_id === item.item_id ? { ...x, fsrs_recall_prob: next.fsrs_recall_prob, due_iso: next.due_iso } : x)) ?? null;
+      setItems(update);
+      setEverything(update);
       playSfx(remembered ? 'correct' : 'pop');
       markActive();
       return true;
@@ -97,14 +117,13 @@ export function ReviewScreen({ board, health, mission, streak, onReplay, onNext 
     { icon: 'chat', label: 'Messages', value: s.writing_turns, tone: 'sun' },
     { icon: 'pencil', label: 'Texts', value: s.paragraphs_count, tone: 'sky' },
   ];
-  const strong = items?.filter((i) => i.fsrs_recall_prob >= 0.85).length ?? 0;
-  const fading = items?.filter((i) => i.fsrs_recall_prob < 0.6).length ?? 0;
-  const middle = (items?.length ?? 0) - strong - fading;
+  const strong = everything?.filter((i) => i.fsrs_recall_prob >= 0.85).length ?? 0;
+  const fading = everything?.filter((i) => i.fsrs_recall_prob < 0.6).length ?? 0;
+  const middle = (everything?.length ?? 0) - strong - fading;
 
-  function startDeck() {
-    if (!items) return;
-    const cards = [...items].filter((i) => i.category === 'word' || i.category === 'trick' || category !== 'all').sort((a, b) => a.fsrs_recall_prob - b.fsrs_recall_prob).slice(0, DECK);
-    setDeck(cards.length > 0 ? cards : items.slice(0, DECK));
+  function startDeck(source: RevisionItem[], kind: Category) {
+    const cards = source.filter((i) => i.category === 'word' || i.category === 'trick' || kind !== 'all').sort((a, b) => a.fsrs_recall_prob - b.fsrs_recall_prob).slice(0, DECK);
+    setDeck(cards.length > 0 ? cards : source.slice(0, DECK));
   }
 
   if (deck) return <Deck cards={deck} busy={saving !== null} onGrade={grade} onClose={() => { setDeck(null); setRetry((n) => n + 1); }} />;
@@ -126,12 +145,12 @@ export function ReviewScreen({ board, health, mission, streak, onReplay, onNext 
       <div className="review-grid">
         <section className="card card-sky deck-card">
           <h2>Flashcards</h2>
-          <p>The ones you’re closest to forgetting come first.</p>
-          <button type="button" className="btn btn-sun btn-big" disabled={!items || items.length === 0} onClick={startDeck}><Icon name="cards" /> Practise now</button>
+          <p>From all your missions. The ones you’re closest to forgetting come first.</p>
+          <button type="button" className="btn btn-sun btn-big" disabled={!everything || everything.length === 0} onClick={() => startDeck(everything ?? [], 'all')}><Icon name="cards" /> Practise now</button>
         </section>
         <section className="card">
           <h2>How well it’s sticking</h2>
-          {items && items.length > 0 ? (
+          {everything && everything.length > 0 ? (
             <>
               <div className="memory" role="img" aria-label={`${strong} strong, ${middle} so-so, ${fading} fading`}>
                 {strong > 0 && <i className="mem-strong" style={{ flexGrow: strong }} />}{middle > 0 && <i className="mem-mid" style={{ flexGrow: middle }} />}{fading > 0 && <i className="mem-fade" style={{ flexGrow: fading }} />}
@@ -148,12 +167,28 @@ export function ReviewScreen({ board, health, mission, streak, onReplay, onNext 
           <h2>Your collection</h2>
           <label className="switch"><input type="checkbox" checked={dueOnly} onChange={(e) => setDueOnly(e.target.checked)} /><i /> Only what’s due</label>
         </div>
+        {missions && missions.length > 0 && (
+          <div className="mission-pick">
+            <label htmlFor="mission-pick">Mission</label>
+            <select id="mission-pick" value={from} onChange={(e) => setPicked(e.target.value)}>
+              <option value="">All missions ({missions.length})</option>
+              {[...new Set(missions.map(groupOf))].sort().map((group) => (
+                <optgroup key={group} label={group}>
+                  {missions.filter((m) => groupOf(m) === group).map((m) => <option key={m.mission_id} value={m.mission_id}>{m.mission_id} · {cleanTitle(m.title)}</option>)}
+                </optgroup>
+              ))}
+            </select>
+            <button type="button" className="btn btn-white" disabled={!items || items.length === 0} onClick={() => startDeck(items ?? [], category)}><Icon name="cards" /> Practise these</button>
+          </div>
+        )}
         <label className="search"><Icon name="search" /><input type="search" value={query} placeholder="Search German or English" aria-label="Search your collection" onChange={(e) => setQuery(e.target.value)} /></label>
         <div className="segmented segmented-wrap" role="group" aria-label="Kind">{TABS.map((t) => <button key={t.id} type="button" aria-pressed={category === t.id} onClick={() => setCategory(t.id)}>{t.label}</button>)}</div>
         {error && <Notice icon="x" tone="coral"><p>Your collection did not load. {error}</p><button type="button" className="btn btn-white" onClick={() => setRetry((n) => n + 1)}>Try again</button></Notice>}
         {!items && !error && <p className="muted">Loading…</p>}
         {items?.length === 0 && !error && (
-          <BrunoSays mood={dueOnly ? 'cheer' : 'think'}>{dueOnly ? 'Nothing is due right now. Nice work!' : search ? `Nothing matches “${search}”.` : EMPTY_TEXT[category]}</BrunoSays>
+          <BrunoSays mood={dueOnly ? 'cheer' : 'think'}>{dueOnly ? 'Nothing is due right now. Nice work!' : search ? `Nothing matches “${search}”.` : EMPTY_TEXT[category]}
+            {search && from && <button type="button" className="btn btn-white" onClick={() => setPicked('')}>Search all missions</button>}
+          </BrunoSays>
         )}
         <ul className="items">
           {items?.slice(0, visible).map((item) => (

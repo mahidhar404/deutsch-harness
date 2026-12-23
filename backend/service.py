@@ -385,7 +385,7 @@ class MissionService:
         ledger = self.get_ledger()
         recommended = self._planner.next_recommended_mission(ledger)
         unlocked = self._planner.unlocked_missions(ledger)
-        counts = count_by_category(self._review_items())
+        counts = count_by_category(self._review().items(datetime.now(UTC)))
         return {
             "active_cefr": self._planner.difficulty_tier(ledger),
             "recommended_mission_id": recommended,
@@ -1099,14 +1099,17 @@ class MissionService:
             corrected_en=writing.corrected_en,
         )
 
-    def _review_items(self) -> list[LedgerRevisionItem]:
-        events = list_events(self._store)
-        return ReviewCollector(self._store, self.get_ledger(), events).items(datetime.now(UTC))
+    def _review(self) -> ReviewCollector:
+        return ReviewCollector(self._store, self.get_ledger(), list_events(self._store))
+
+    def review_missions(self) -> list[dict[str, str]]:
+        """The missions the learner can pick in the review, newest first."""
+        return self._review().mission_names()
 
     def search_revision_database(self, query: RevisionDatabaseQuery) -> list[LedgerRevisionItem]:
         """Search strictly encountered words, tricks, and artifacts inside Stage D Ledger."""
         now = datetime.now(UTC)
-        items = self._review_items()
+        items = self._review().items(now, query.mission_id)
         needle = fold(query.search_text.strip())
         filtered = [
             item
@@ -1122,7 +1125,7 @@ class MissionService:
 
     def record_quick_revision(self, item_id: str, remembered: bool) -> LedgerRevisionItem:
         """Validate `item_id` against encountered items and record real FSRS-5 review."""
-        known = {item.item_id: item for item in self._review_items()}
+        known = {item.item_id: item for item in self._review().items(datetime.now(UTC))}
         if item_id not in known:
             msg = f"Revision item not found in encountered items: '{item_id}'"
             raise KeyError(msg)
